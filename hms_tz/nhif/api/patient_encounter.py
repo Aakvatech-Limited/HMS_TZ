@@ -180,6 +180,44 @@ def set_new_encounter_values(doc, method):
 		doc.poc_reference_no = ""
 
 
+def set_auto_pharmacy(doc, method):
+	"""Pharmacy from HMS TZ Setting (cash) or the coverage plan (insurance) when auto set is on.
+
+	Runs on every save, as the practitioner fetch replaces the pharmacy before `before_save`.
+	"""
+	if doc.company and doc.mode_of_payment:
+		set_pharmacy_from(doc, "HMS TZ Setting", doc.company, "opd_cash_pharmacy", "ipd_cash_pharmacy")
+
+	if doc.insurance_coverage_plan:
+		set_pharmacy_from(
+			doc,
+			"Healthcare Insurance Coverage Plan",
+			doc.insurance_coverage_plan,
+			"opd_insurance_pharmacy",
+			"ipd_insurance_pharmacy",
+		)
+
+
+def set_pharmacy_from(doc, doctype, name, opd_field, ipd_field):
+	pharmacy_field = ipd_field if doc.inpatient_record else opd_field
+	details = frappe.get_cached_value(
+		doctype, name, ["auto_set_pharmacy_on_patient_encounter", pharmacy_field], as_dict=True
+	)
+	if not details or not details.auto_set_pharmacy_on_patient_encounter:
+		return
+
+	if not details[pharmacy_field]:
+		frappe.throw(
+			_("Please set {0} in {1}: {2} to allow auto set of pharmacy").format(
+				frappe.bold(_(frappe.get_meta(doctype).get_label(pharmacy_field))),
+				_(doctype),
+				frappe.bold(name),
+			)
+		)
+
+	doc.default_healthcare_service_unit = details[pharmacy_field]
+
+
 def after_insert(doc, method):
 	if doc.appointment and doc.encounter_type == "Initial":
 		appointment_doc = frappe.get_cached_doc("Patient Appointment", doc.appointment)
