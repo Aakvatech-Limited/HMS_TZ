@@ -4,7 +4,12 @@ import frappe
 from frappe.model.document import Document
 from frappe.tests.utils import FrappeTestCase
 
-from hms_tz.nhif.api.patient_encounter import after_insert, set_new_encounter_values, set_patient_age
+from hms_tz.nhif.api.patient_encounter import (
+	after_insert,
+	set_auto_pharmacy,
+	set_new_encounter_values,
+	set_patient_age,
+)
 from hms_tz.patches import delete_duplicate_patient_encounter_versions as patch_module
 from hms_tz.tests.utils import insert
 
@@ -85,6 +90,49 @@ class TestEncounterDoubleSave(FrappeTestCase):
 			msgprint.assert_not_called()
 
 		self.assertIsNone(doc.patient_age)
+
+	def auto_pharmacy_encounter(self, **values):
+		doc = frappe.new_doc("Patient Encounter")
+		doc.update({"default_healthcare_service_unit": "Practitioner Unit", **values})
+		return doc
+
+	def test_auto_pharmacy_replaces_practitioner_unit(self):
+		doc = self.auto_pharmacy_encounter(company="_Test Company", mode_of_payment="Cash")
+		setting = frappe._dict(auto_set_pharmacy_on_patient_encounter=1, opd_cash_pharmacy="OPD Pharmacy")
+
+		with patch.object(frappe, "get_cached_value", return_value=setting) as get_cached_value:
+			set_auto_pharmacy(doc, "before_save")
+
+		self.assertEqual(doc.default_healthcare_service_unit, "OPD Pharmacy")
+		self.assertIn("opd_cash_pharmacy", get_cached_value.call_args.args[2])
+
+	def test_auto_pharmacy_uses_ipd_pharmacy_for_inpatients(self):
+		doc = self.auto_pharmacy_encounter(insurance_coverage_plan="_Test Plan", inpatient_record="IP-1")
+		plan = frappe._dict(auto_set_pharmacy_on_patient_encounter=1, ipd_insurance_pharmacy="IPD Pharmacy")
+
+		with patch.object(frappe, "get_cached_value", return_value=plan):
+			set_auto_pharmacy(doc, "before_save")
+
+		self.assertEqual(doc.default_healthcare_service_unit, "IPD Pharmacy")
+
+	def test_auto_pharmacy_off_keeps_practitioner_unit(self):
+		doc = self.auto_pharmacy_encounter(company="_Test Company", mode_of_payment="Cash")
+		setting = frappe._dict(auto_set_pharmacy_on_patient_encounter=0, opd_cash_pharmacy="OPD Pharmacy")
+
+		with patch.object(frappe, "get_cached_value", return_value=setting):
+			set_auto_pharmacy(doc, "before_save")
+
+		self.assertEqual(doc.default_healthcare_service_unit, "Practitioner Unit")
+
+	def test_auto_pharmacy_without_pharmacy_throws(self):
+		doc = self.auto_pharmacy_encounter(company="_Test Company", mode_of_payment="Cash")
+		setting = frappe._dict(auto_set_pharmacy_on_patient_encounter=1, opd_cash_pharmacy=None)
+
+		with (
+			patch.object(frappe, "get_cached_value", return_value=setting),
+			self.assertRaises(frappe.ValidationError),
+		):
+			set_auto_pharmacy(doc, "before_save")
 
 	def test_only_back_to_back_duplicates_are_deleted(self):
 		insert_version("_Test DS V1", '{"changed": [["a", null, ""]]}', "2026-11-01 08:00:00")
