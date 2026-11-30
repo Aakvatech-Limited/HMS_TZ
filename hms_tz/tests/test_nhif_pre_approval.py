@@ -215,7 +215,7 @@ class TestNHIFPreApprovalBeds(FrappeTestCase):
 
 	def test_disease_code_has_no_standard_prefix_or_space(self):
 		row = frappe._dict(medical_code="ICD-10 Z22.0", parentfield="lab_test_prescription")
-		self.assertEqual(pre_approval.get_disease_row(row), {"diseaseCode": "Z22.0", "status": "Preliminary"})
+		self.assertEqual(pre_approval.get_disease_row(row), {"diseaseCode": "Z22.0", "status": "Provisional"})
 
 	def test_disease_code_drops_description_after_newline(self):
 		for medical_code, expected in [
