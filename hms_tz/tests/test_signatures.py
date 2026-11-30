@@ -1,11 +1,13 @@
 import os
 import shutil
+from contextlib import contextmanager
 from unittest.mock import patch
 
 import frappe
 from frappe.tests.utils import FrappeTestCase
 
 from hms_tz import signatures
+from hms_tz.patches import enable_signature_pointer
 from hms_tz.patches import move_signatures_to_store as migration
 from hms_tz.signatures import dehydrate, get_signature, hydrate, is_pointer, resolve_signature, store
 from hms_tz.tests.utils import insert
@@ -16,6 +18,19 @@ SVG = "data:image/svg+xml;base64,PHN2Zy8+"
 CLAIM = "NHIF Patient Claim"
 
 
+def set_signature_pointer(value):
+	frappe.db.set_single_value("Healthcare Settings", signatures.SETTING, value)
+
+
+@contextmanager
+def signature_pointer_off():
+	set_signature_pointer(0)
+	try:
+		yield
+	finally:
+		set_signature_pointer(1)
+
+
 class TestSignatures(FrappeTestCase):
 	def setUp(self):
 		# keep test files apart from real ones
@@ -23,11 +38,11 @@ class TestSignatures(FrappeTestCase):
 		self.folder = frappe.utils.get_files_path(folder, is_private=True)
 		for patcher in [
 			patch.object(signatures, "FOLDER", folder),
-			patch.dict(frappe.conf, {"hms_tz_signature_store": 1}),
 			patch.object(frappe.db, "commit"),
 		]:
 			patcher.start()
 			self.addCleanup(patcher.stop)
+		set_signature_pointer(1)
 
 	def tearDown(self):
 		frappe.db.rollback()
@@ -54,7 +69,7 @@ class TestSignatures(FrappeTestCase):
 
 	def test_value_to_save_is_a_pointer_only_with_the_flag(self):
 		self.assertTrue(is_pointer(signatures.get_value_to_save(PNG)))
-		with patch.dict(frappe.conf, {"hms_tz_signature_store": 0}):
+		with signature_pointer_off():
 			self.assertEqual(signatures.get_value_to_save(PNG), PNG)
 
 	def test_values_that_are_not_pointers_are_returned_unchanged(self):
@@ -88,7 +103,7 @@ class TestSignatures(FrappeTestCase):
 		doc = frappe.new_doc(CLAIM)
 		doc.patient_signature = PNG
 
-		with patch.dict(frappe.conf, {"hms_tz_signature_store": 0}):
+		with signature_pointer_off():
 			dehydrate(doc)
 		self.assertEqual(doc.patient_signature, PNG)
 
@@ -216,7 +231,7 @@ class TestSignatures(FrappeTestCase):
 		self.assertEqual(values[0], values[2])
 		self.assertEqual(migration.verify(), [])
 
-		with patch.dict(frappe.conf, {"hms_tz_signature_store": 0}):
+		with signature_pointer_off():
 			migration.restore()
 		self.assertEqual(self.get_claim_signatures(), [PNG, OTHER_PNG, PNG])
 
@@ -257,16 +272,33 @@ class TestSignatures(FrappeTestCase):
 
 		self.assertIn(("Print Format", "_Test Sig Print Format", ["doctors_signature"]), found)
 
-	def test_enable_needs_the_audit_reviewed(self):
-		with (
-			patch.object(migration, "audit", return_value=[("Client Script", "x", ["patient_signature"])]),
-			patch.object(migration, "update_site_config") as update_site_config,
-		):
-			self.assertRaises(frappe.ValidationError, migration.enable)
-			update_site_config.assert_not_called()
+	def test_setting_turns_the_store_on_and_off(self):
+		self.assertTrue(signatures.is_enabled())
+		with signature_pointer_off():
+			self.assertFalse(signatures.is_enabled())
 
-			migration.enable(force=True)
-			update_site_config.assert_called_once_with("hms_tz_signature_store", 1)
+	def test_patch_turns_the_store_on_for_existing_sites(self):
+		set_signature_pointer(0)
+
+		enable_signature_pointer.execute()
+
+		self.assertTrue(signatures.is_enabled())
+
+	def test_store_is_off_until_the_setting_field_exists(self):
+		with patch("frappe.model.meta.Meta.has_field", return_value=False):
+			self.assertFalse(signatures.is_enabled())
+
+	def test_turning_the_store_on_lists_customisations_to_review(self):
+		settings = frappe.get_doc("Healthcare Settings")
+		frappe.clear_messages()
+		with patch.object(migration, "audit", return_value=[("Client Script", "x", ["patient_signature"])]):
+			signatures.warn_on_enable(settings)
+			self.assertIn("Client Script", str(frappe.message_log))
+
+			frappe.clear_messages()
+			settings._doc_before_save = frappe.copy_doc(settings)
+			signatures.warn_on_enable(settings)
+			self.assertFalse(frappe.message_log)
 
 	def test_prune_deletes_old_unused_files_only(self):
 		in_document, in_deleted_document, unused, new = (store(f"{PNG[:-2]}{i}==") for i in "ABCD")
