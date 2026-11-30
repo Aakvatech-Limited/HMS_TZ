@@ -144,6 +144,9 @@ doc_events = {
 	"Code Value": {
 		"autoname": "hms_tz.nhif.api.code_value.autoname",
 	},
+	"Healthcare Settings": {
+		"validate": "hms_tz.signatures.warn_on_enable",
+	},
 	"Patient Appointment": {
 		"onload": "hms_tz.nhif.api.patient_appointment.onload",
 		"before_insert": "hms_tz.nhif.api.patient_appointment.before_insert",
