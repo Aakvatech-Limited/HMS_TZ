@@ -1,0 +1,13 @@
+[
+    {
+        "dt": "Healthcare Settings",
+        "fieldname": "enable_signature_pointer",
+        "fieldtype": "Check",
+        "label": "Enable Signature Pointer",
+        "insert_after": "enable_auto_quantity_calculation",
+        "default": "1",
+        "bold": 1,
+        "description": "If checked, each signature is saved once as a file and documents keep a pointer to it.",
+        "doctype": "Custom Field"
+    }
+]
