@@ -68,4 +68,6 @@ hms_tz.patches.custom_fields.no_copy_dn_original_items
 hms_tz.patches.trim_delivery_note_versions
 hms_tz.patches.trim_nhif_patient_claim_versions
 hms_tz.patches.drop_stored_previous_encounter_details
+hms_tz.patches.enable_signature_pointer
+hms_tz.patches.move_signatures_to_store
 hms_tz.patches.add_insurance_subscription_to_global_search
