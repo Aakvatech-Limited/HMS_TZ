@@ -1,11 +1,11 @@
 """Move inline Signature field values into the signature store (hms_tz/signatures.py).
 
-Not in patches.txt: run it by hand, in a quiet hour, e.g. in screen:
+In patches.txt, after enable_signature_pointer: `execute` only queues `move_signatures` on the long queue,
+so migrate doesn't wait for it. To run it by hand instead, e.g. in screen:
 
     bench --site SITE execute hms_tz.patches.move_signatures_to_store.audit    # fix what it lists first
-    # Healthcare Settings > Enable Signature Pointer is on (patch enable_signature_pointer); new saves store signatures
     bench --site SITE execute hms_tz.patches.move_signatures_to_store.estimate
-    bench --site SITE execute hms_tz.patches.move_signatures_to_store.execute
+    bench --site SITE execute hms_tz.patches.move_signatures_to_store.move_signatures
     bench --site SITE execute hms_tz.patches.move_signatures_to_store.verify
 
 - Re-runnable: a run only picks up values still inline. If replicas fall behind, throttle it with
@@ -19,7 +19,7 @@ Not in patches.txt: run it by hand, in a quiet hour, e.g. in screen:
 - The database now needs private/files/hms_signatures: sync it wherever the database goes (replicas,
   backups, copies), then run `verify` there.
 - Files no document points to any more (re-drawn or deleted signatures) can be removed with `prune`.
-- Undo by unticking Enable Signature Pointer, then `restore`. Unlike `execute`, `restore` writes the images into the binlog.
+- Undo by unticking Enable Signature Pointer, then `restore`. Unlike `move_signatures`, `restore` writes the images into the binlog.
 """
 
 import os
@@ -37,6 +37,8 @@ from hms_tz import signatures
 from hms_tz.signatures import POINTER, get_path, get_signature_fields, is_enabled, resolve_signature, store
 
 BATCH_SIZE = 200
+# seconds; a large site moves millions of rows, and a run cut short is picked up by the next one
+JOB_TIMEOUT = 24 * 3600
 MD5 = CustomFunction("MD5", ["value"])
 POINTER_IN_TEXT = re.compile(r"sig:[0-9a-f]{64}\.(?:png|jpg|txt)")
 LENGTH = CustomFunction("LENGTH", ["value"])
@@ -102,7 +104,20 @@ def estimate():
 		print(f"{doctype}.{fieldname}: {rows} inline ({distinct} distinct), {(size or 0) / 2**20:.1f} MB")
 
 
-def execute(pause=0):
+def execute():
+	"""Patch: queue the move, so migrate doesn't wait for it. Queued only once the migrate commits."""
+	frappe.enqueue(
+		"hms_tz.patches.move_signatures_to_store.move_signatures",
+		queue="long",
+		timeout=JOB_TIMEOUT,
+		job_id="hms_tz_move_signatures_to_store",
+		deduplicate=True,
+		enqueue_after_commit=True,
+	)
+
+
+def move_signatures(pause=0):
+	"""Move the inline values of every stored Signature field."""
 	if not is_enabled():
 		frappe.throw(
 			_(
