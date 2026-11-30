@@ -9,7 +9,8 @@ so it is never changed or removed: a re-drawn signature gets a new file, and doc
 were signed with even if the master changes or is deleted. Files are kept in subfolders by the first two
 characters of the hash, so no folder gets too large to list or sync.
 
-- Writing pointers is behind the site config flag `hms_tz_signature_store`, for doctypes of APPS.
+- Writing pointers is behind the Healthcare Settings check `enable_signature_pointer` (one switch for the
+  whole site), for doctypes of APPS.
 - Code reading a signature from the database directly (e.g. a print format using frappe.db.get_value
   for a practitioner's signature) must call `resolve_signature()`; move_signatures_to_store.audit
   lists such customisations on a site.
@@ -29,7 +30,7 @@ from hashlib import sha256
 
 import frappe
 from frappe import _
-from frappe.utils import cint, get_files_path
+from frappe.utils import get_files_path
 
 # Apps whose doctypes have their Signature fields stored. At some sites healthcare doctypes are
 # moved into the Hms Tz module, so both apps are listed.
@@ -40,10 +41,14 @@ INLINE = re.compile(r"^data:\s*([\w.+/-]*)\s*;base64,(.*)$", re.IGNORECASE | re.
 # Images stored as image files (smaller than base64); anything else is kept as is in a .txt file
 EXTENSIONS = {"image/png": "png", "image/jpeg": "jpg", "image/jpg": "jpg"}
 MIME_TYPES = {"png": "image/png", "jpg": "image/jpeg"}
+SETTING = "enable_signature_pointer"
 
 
 def is_enabled():
-	return bool(cint(frappe.conf.get("hms_tz_signature_store")))
+	# the field is missing until its patch runs, and patches before it save documents
+	if not frappe.get_meta("Healthcare Settings").has_field(SETTING):
+		return False
+	return bool(frappe.db.get_single_value("Healthcare Settings", SETTING))
 
 
 def is_pointer(value):
@@ -276,3 +281,24 @@ def holds(doctype, name, fieldname, pointer):
 	if fieldname not in meta.get_permitted_fieldnames(parenttype=values.get("parenttype")):
 		raise frappe.PermissionError
 	return True
+
+
+def warn_on_enable(doc, method=None):
+	"""Healthcare Settings validate: list the customisations to review when the store is turned on."""
+	if not (doc.get(SETTING) and doc.has_value_changed(SETTING)):
+		return
+
+	from hms_tz.patches.move_signatures_to_store import audit
+
+	if found := audit():
+		rows = "".join(
+			f"<li>{frappe.bold(doctype)} {name}: {', '.join(fields)}</li>" for doctype, name, fields in found
+		)
+		frappe.msgprint(
+			_(
+				"These customisations read a signature field. Where they read it from another document, wrap it in resolve_signature():"
+			)
+			+ f"<ul>{rows}</ul>",
+			title=_("Review Signature Customisations"),
+			indicator="orange",
+		)
