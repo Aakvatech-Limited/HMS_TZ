@@ -15,21 +15,6 @@
 
     <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:items-end">
       <div>
-        <FieldLabel label="Authorization no" />
-        <div
-          v-if="apiEnabled"
-          class="min-h-[28px] rounded border border-gray-200 bg-white px-2 py-1 text-sm text-gray-500"
-        >
-          Requested from Jubilee on create
-        </div>
-        <FormControl
-          v-else
-          v-model="form.verification.authorization_number"
-          type="text"
-          placeholder="Authorization no"
-        />
-      </div>
-      <div>
         <FieldLabel label="Referral no" />
         <FormControl
           v-model="form.verification.referral_no"
@@ -37,10 +22,32 @@
           placeholder="If referred"
         />
       </div>
+      <div>
+        <FieldLabel label="Authorization no" />
+        <FormControl
+          v-model="form.verification.authorization_number"
+          type="text"
+          placeholder="Authorization no"
+        />
+      </div>
     </div>
     <div>
       <FieldLabel label="Remarks" />
       <FormControl v-model="form.verification.remarks" type="textarea" />
+    </div>
+
+    <div v-if="apiEnabled && canAuthorize" class="flex justify-end">
+      <Button
+        variant="solid"
+        :loading="authorizing"
+        :disabled="authorizing"
+        @click="emit('authorize')"
+      >
+        <template #prefix>
+          <FeatherIcon name="shield" class="h-4 w-4" />
+        </template>
+        Authorize
+      </Button>
     </div>
   </section>
 </template>
@@ -51,5 +58,8 @@ import FieldLabel from "./FieldLabel.vue";
 defineProps({
   form: { type: Object, required: true },
   apiEnabled: { type: Boolean, default: false },
+  authorizing: { type: Boolean, default: false },
+  canAuthorize: { type: Boolean, default: false },
 });
+const emit = defineEmits(["authorize"]);
 </script>

@@ -5,14 +5,21 @@
     <PaymentSection
       :form="form"
       :is-insurance="isInsurance"
+      :is-nhif="isNhif"
       :can-check-card="canCheckCard"
       :checking="busy"
+      :card-needs-check="cardNeedsCheck"
       @set-payment="setPayment"
+      @change-card="changeCard"
       @check-card="checkCard"
       @select-subscription="selectSubscription"
     />
 
-    <PatientSection :form="form" @select-patient="selectPatient" />
+    <PatientSection
+      :form="form"
+      @select-patient="selectPatient"
+      @set-patient-mode="setPatientMode"
+    />
 
     <SubscriptionSection
       v-if="isInsurance"
@@ -25,12 +32,16 @@
       :form="form"
       :api-enabled="settings.enable_nhif_api"
       :authorizing="busy"
-      @authorize="authorize"
+      :can-authorize="canAuthorize"
+      @authorize="authorizeNhif(captureBiometric)"
     />
     <JubileeAuthorizationSection
       v-else-if="isInsurance"
       :form="form"
       :api-enabled="form.payment === 'Jubilee' && settings.enable_jubilee_api"
+      :authorizing="busy"
+      :can-authorize="canAuthorizeJubilee"
+      @authorize="authorizeJubilee"
     />
 
     <BiometricCaptureDialog
@@ -66,15 +77,22 @@ const {
   busy,
   status,
   isInsurance,
+  isNhif,
   canCheckCard,
   creates,
+  canAuthorize,
+  canAuthorizeJubilee,
+  cardNeedsCheck,
+  changeCard,
   canSubmit,
   loadSettings,
   setPayment,
+  setPatientMode,
   selectPatient,
   selectSubscription,
   checkCard,
   authorizeNhif,
+  authorizeJubilee,
   book,
 } = useBookingForm({
   company: props.company,
@@ -97,15 +115,17 @@ const onCaptured = (result) => {
   resolveCapture = null;
 };
 
-const authorize = () => authorizeNhif(captureBiometric);
-
 const submit = async () => {
   const appointment = await book();
   if (appointment) emit("created", appointment, form.payment);
 };
 
-watch([busy, status], () =>
-  emit("progress", { busy: busy.value, ...status.value })
+// The progress overlay would cover the capture dialog, so it waits until the capture is done.
+watch([busy, status, showCapture], () =>
+  emit("progress", {
+    busy: busy.value && !showCapture.value,
+    ...status.value,
+  })
 );
 
 onMounted(loadSettings);

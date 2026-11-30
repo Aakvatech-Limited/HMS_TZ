@@ -1,84 +1,67 @@
 <template>
-  <section class="flex flex-col gap-3.5 border-t border-gray-200 pt-5">
-    <div class="flex items-center gap-2">
-      <h3 class="text-[15px] font-semibold text-gray-900">
-        NHIF verification
-      </h3>
-      <Badge theme="blue" variant="subtle">NHIF only</Badge>
-    </div>
+  <section class="flex flex-col gap-3 border-t border-gray-200 pt-5">
+    <h3 class="text-[15px] font-semibold text-gray-900">Verification</h3>
 
-    <div class="flex flex-wrap items-center gap-3">
-      <span class="text-sm font-medium text-gray-600">Verify patient by:</span>
-      <TabButtons
-        :buttons="METHODS"
-        v-model="form.verification.method"
-        :disabled="Boolean(form.authorization)"
-      />
-    </div>
-
-    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-      <div>
-        <FieldLabel label="Referral no" />
-        <FormControl
-          v-model="form.verification.referral_no"
-          type="text"
-          placeholder="If the visit type needs it"
+    <div
+      class="grid grid-cols-1 gap-4 sm:grid-cols-[auto_1fr_1fr] sm:items-end"
+    >
+      <div class="sm:mr-24">
+        <FieldLabel label="Verify patient by" />
+        <TabButtons
+          :buttons="METHODS"
+          v-model="form.verification.method"
+          :disabled="Boolean(form.authorization)"
         />
       </div>
       <div>
         <FieldLabel
-          label="Remarks"
-          :required="form.verification.method === 'NONE'"
+          label="Referral no"
+          :required="Boolean(form.visitType.requires_referral_no)"
         />
         <FormControl
-          v-model="form.verification.remarks"
+          v-model="form.verification.referral_no"
           type="text"
-          placeholder="Required when method is None"
+          placeholder="Referral no"
+        />
+      </div>
+      <div>
+        <FieldLabel label="Authorization no" />
+        <FormControl
+          v-model="form.verification.authorization_number"
+          type="text"
+          placeholder="Authorization no"
         />
       </div>
     </div>
 
-    <div
-      v-if="apiEnabled"
-      class="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:items-end"
-    >
-      <div>
-        <FieldLabel label="Authorization no" />
-        <div
-          class="min-h-[28px] rounded border border-gray-200 bg-white px-2 py-1 text-sm"
-          :class="form.authorization ? 'text-gray-900' : 'text-gray-500'"
-        >
-          {{
-            form.authorization?.authorization_number || "Not authorized yet"
-          }}
-        </div>
-      </div>
+    <div>
+      <FieldLabel
+        label="Remarks"
+        :required="
+          form.verification.method === 'NONE' ||
+          Boolean(form.visitType.requires_remarks)
+        "
+      />
+      <FormControl
+        v-model="form.verification.remarks"
+        type="textarea"
+        placeholder="Remarks"
+      />
+    </div>
+
+    <div v-if="apiEnabled" class="flex justify-end">
       <Button
         variant="solid"
         :loading="authorizing"
-        :disabled="authorizing || Boolean(form.authorization)"
+        :disabled="authorizing || !canAuthorize"
         @click="emit('authorize')"
       >
         <template #prefix>
           <FeatherIcon name="shield" class="h-4 w-4" />
         </template>
-        {{ form.authorization ? "Patient authorized" : "Authorize patient" }}
+        Authorize
       </Button>
     </div>
-    <div v-else>
-      <FieldLabel label="Authorization no" />
-      <FormControl
-        v-model="form.verification.authorization_number"
-        type="text"
-        placeholder="Authorization no"
-      />
-    </div>
-
-    <p v-if="apiEnabled" class="text-xs text-gray-500">
-      Saves a new patient and subscription first, then captures the fingerprint
-      or face and gets the authorization no from NHIF. Create appointment stays
-      disabled until it is filled.
-    </p>
   </section>
 </template>
 
@@ -96,6 +79,7 @@ defineProps({
   form: { type: Object, required: true },
   apiEnabled: { type: Boolean, default: false },
   authorizing: { type: Boolean, default: false },
+  canAuthorize: { type: Boolean, default: false },
 });
 const emit = defineEmits(["authorize"]);
 </script>

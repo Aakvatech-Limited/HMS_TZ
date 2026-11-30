@@ -2,14 +2,20 @@ import frappe
 from frappe import _
 from frappe.core.doctype.user_permission.user_permission import get_user_permissions
 from frappe.query_builder import DocType
-from frappe.utils import get_datetime, get_time, getdate, now_datetime
+from frappe.utils import cint, get_datetime, get_time, getdate, now_datetime
 
+from hms_tz.api.appointment_insurance import link_jubilee_benefits
 from hms_tz.nhif.api.patient_appointment import (
 	add_cancel_comment,
+	change_visit_type,
 	get_cash_amount,
 	get_consulting_charge_item,
 	validate_cancellable,
+	validate_cash_billing,
+	validate_patient_can_book,
 )
+
+DEFAULT_SLOT_DURATION = 10
 
 
 @frappe.whitelist()
@@ -29,7 +35,36 @@ def get_user_companies():
 	if default_company not in companies:
 		default_company = companies[0] if companies else None
 
-	return {"companies": companies, "default_company": default_company}
+	return {
+		"companies": companies,
+		"default_company": default_company,
+		"slot_durations": get_slot_durations(companies),
+	}
+
+
+def get_slot_durations(companies):
+	"""Appointment grid slot minutes per company, from HMS TZ Setting; companies without one get the default."""
+	configured = dict(
+		frappe.get_all(
+			"HMS TZ Setting",
+			filters={"name": ["in", companies]},
+			fields=["name", "appointment_slot_duration"],
+			as_list=True,
+		)
+	)
+	return {company: configured.get(company) or DEFAULT_SLOT_DURATION for company in companies}
+
+
+@frappe.whitelist()
+def search_visit_types(txt=""):
+	"""Enabled Appointment Types whose name contains the text."""
+	return frappe.get_list(
+		"Appointment Type",
+		fields=["name as value"],
+		filters={"name": ["like", f"%{txt}%"], "disabled": 0},
+		order_by="name asc",
+		limit=20,
+	)
 
 
 @frappe.whitelist()
@@ -43,70 +78,172 @@ def create_appointment(appointment_data):
 	# Checks the role and the user's company permission before ignore_permissions saves.
 	appointment_doc.check_permission("create")
 	validate_not_in_past(appointment_doc.appointment_date, appointment_doc.appointment_time)
+	validate_active_practitioner(appointment_doc.practitioner)
 
-	billing_item = get_consulting_charge_item(
-		appointment_data.get("appointment_type"),
-		appointment_data.get("practitioner"),
+	appointment_doc.billing_item = get_consulting_charge_item(
+		appointment_doc.appointment_type, appointment_doc.practitioner
 	)
-	appointment_doc.billing_item = billing_item
-
-	if appointment_data.get("payment_mode") == "Cash":
-		mops = get_mode_of_payment()
-
-		cash_mop = next((mop for mop in mops if mop.type == "Cash"), None)
-		mode_of_payment = cash_mop.mode_of_payment if cash_mop else mops[0].mode_of_payment
-		appointment_doc.mode_of_payment = mode_of_payment
-
-		appointment_doc.paid_amount = get_cash_amount(
-			billing_item,
-			mop=mode_of_payment,
-			company=appointment_data.get("company"),
-			patient=appointment_data.get("patient"),
-		)
+	if appointment_doc.payment_mode == "Cash":
+		appointment_doc.mode_of_payment = get_cash_mode_of_payment()
+		if appointment_doc.billing_item:
+			appointment_doc.paid_amount = get_cash_amount(
+				appointment_doc.billing_item,
+				mop=appointment_doc.mode_of_payment,
+				company=appointment_doc.company,
+				patient=appointment_doc.patient,
+			)
+		# Checked on validate, after free follow-ups and visit types without charges set the amount to 0.
+		appointment_doc.flags.validate_cash_billing = True
 
 	appointment_doc.insert(ignore_permissions=True)
+	# Reload so an unset duration (None) becomes the stored 0; set_only_once compares them on save.
+	appointment_doc.reload()
 	if appointment_doc.insurance_subscription and appointment_doc.authorization_number:
+		link_jubilee_benefits(appointment_doc)
 		# make_next_doc creates the vital signs only on a save after insert, as the desk does.
 		appointment_doc.save(ignore_permissions=True)
-	appointment_doc.reload()
+		appointment_doc.reload()
 
 	return appointment_doc.as_dict()
 
 
 @frappe.whitelist()
-def update_appointment(appointment_id, practitioner, appointment_time, appointment_type):
-	"""
-	Update an existing appointment with the provided data.
-	"""
+def validate_new_patient_cash_booking(practitioner, appointment_type, company):
+	"""Refuses a cash booking that cannot be billed before the dialog creates a new patient.
 
-	has_changed = False
+	A new patient has no earlier visit, so only a visit type without cash charges makes the booking free.
+	"""
+	frappe.has_permission("Patient Appointment", "create", throw=True)
+	booking = frappe._dict(
+		practitioner=practitioner,
+		billing_item=get_consulting_charge_item(appointment_type, practitioner),
+		invoiced=cint(
+			frappe.get_cached_value(
+				"Appointment Type", appointment_type, "has_no_consultation_charges_for_cash"
+			)
+		),
+		mode_of_payment=get_cash_mode_of_payment(),
+	)
+	if booking.billing_item and not booking.invoiced:
+		booking.paid_amount = get_cash_amount(
+			booking.billing_item, mop=booking.mode_of_payment, company=company
+		)
+	validate_cash_billing(booking)
+
+
+def get_cash_mode_of_payment():
+	"""The user's Cash mode of payment, else their first one."""
+	mops = get_mode_of_payment()
+	return next((mop for mop in mops if mop.type == "Cash"), mops[0]).mode_of_payment
+
+
+@frappe.whitelist()
+def update_appointment(
+	appointment_id,
+	practitioner,
+	appointment_time,
+	appointment_type,
+	authorization_number=None,
+	referral_no=None,
+	remarks=None,
+	biometric_method=None,
+):
+	"""Save the changed values of an open or scheduled appointment; a blank authorization no keeps the saved one."""
 	appointment_doc = frappe.get_doc("Patient Appointment", appointment_id)
 	appointment_doc.check_permission("write")
-	if appointment_doc.practitioner != practitioner:
+	validate_editable(appointment_doc)
+	validate_active_practitioner(appointment_doc.practitioner)
+
+	values = {
+		"practitioner": practitioner,
+		"appointment_type": appointment_type,
+		"authorization_number": (authorization_number or "").strip() or None,
+		"referral_no": referral_no,
+		"remarks": remarks,
+		"biometric_method": biometric_method,
+	}
+	changes = {
+		fieldname: value
+		for fieldname, value in values.items()
+		if value is not None and value != (appointment_doc.get(fieldname) or "")
+	}
+	if "practitioner" in changes:
+		validate_practitioner_changeable(appointment_doc)
+		validate_active_practitioner(practitioner)
 		validate_practitioner_level(
 			appointment_doc.practitioner, practitioner, appointment_doc.inpatient_record
 		)
-
-		has_changed = True
-		appointment_doc.practitioner = practitioner
+		set_department_of_practitioner(appointment_doc, practitioner)
+	if "authorization_number" in changes and not appointment_doc.insurance_subscription:
+		frappe.throw(_("Appointment {0} is not an insurance appointment").format(appointment_doc.name))
 
 	new_appointment_time = get_time(appointment_time)
 	if get_time(appointment_doc.appointment_time) != new_appointment_time:
 		validate_not_in_past(appointment_doc.appointment_date, new_appointment_time)
-		has_changed = True
-		appointment_doc.appointment_time = new_appointment_time
+		changes["appointment_time"] = new_appointment_time
 
-	if appointment_doc.appointment_type != appointment_type:
-		has_changed = True
-		appointment_doc.appointment_type = appointment_type
+	# Checked against the saved appointment, before a typed authorization no is applied.
+	visit_type = changes.pop("appointment_type", None)
+	if not changes and not visit_type:
+		return False
 
-	if has_changed:
+	change_visit_type(appointment_doc, visit_type)
+	if changes:
+		appointment_doc.update(changes)
 		appointment_doc.save(ignore_permissions=True)
-		appointment_doc.reload()
+	return True
 
-		return True
 
-	return False
+def validate_practitioner_changeable(appointment_doc):
+	"""The submitted invoice names the practitioner, so an invoiced appointment keeps its practitioner."""
+	if appointment_doc.ref_sales_invoice:
+		frappe.throw(
+			_(
+				"Appointment {0} is invoiced in {1}, so its practitioner cannot change. The time can still change."
+			).format(appointment_doc.name, appointment_doc.ref_sales_invoice)
+		)
+
+
+def set_department_of_practitioner(appointment_doc, practitioner):
+	"""The department follows a new practitioner.
+
+	Department is set only once on save, so it is written to the database first; `modified` is kept, so the save
+	of the practitioner that follows still passes the timestamp and set-only-once checks.
+	"""
+	department = frappe.db.get_value("Healthcare Practitioner", practitioner, "department")
+	if not department or department == appointment_doc.department:
+		return
+	frappe.db.set_value(
+		"Patient Appointment", appointment_doc.name, "department", department, update_modified=False
+	)
+	appointment_doc.department = department
+
+
+def validate_editable(appointment_doc):
+	"""Closed and cancelled appointments are read only."""
+	if appointment_doc.status in ("Closed", "Cancelled"):
+		frappe.throw(
+			_("Appointment {0} is {1} and cannot be edited").format(
+				appointment_doc.name, appointment_doc.status
+			)
+		)
+
+
+@frappe.whitelist()
+def check_patient_can_book(patient):
+	"""Refuses an admitted or disabled patient before the dialog creates a subscription, authorization or appointment."""
+	frappe.has_permission("Patient Appointment", "create", throw=True)
+	validate_patient_can_book(patient)
+
+
+def validate_active_practitioner(practitioner):
+	"""Appointments of a disabled practitioner are kept as records and cannot be added or changed."""
+	if frappe.db.get_value("Healthcare Practitioner", practitioner, "status") == "Disabled":
+		frappe.throw(
+			_("Practitioner {0} is disabled, so appointments cannot be added or changed for them").format(
+				practitioner
+			)
+		)
 
 
 @frappe.whitelist()
@@ -260,3 +397,13 @@ def validate_practitioner_level(current_practitioner, new_practitioner, inpatien
 		)
 
 	return True
+
+
+@frappe.whitelist()
+def get_default_print_format(doctype):
+	"""The doctype's default print format as the desk uses it, with its Property Setter applied.
+
+	A receptionist has no read access to Property Setter, so the page cannot look it up itself.
+	"""
+	frappe.has_permission(doctype, "read", throw=True)
+	return frappe.get_meta(doctype).default_print_format

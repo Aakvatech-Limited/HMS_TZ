@@ -57,6 +57,7 @@ doctype_js = {
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 
 doctype_list_js = {
+	"Patient Appointment": "nhif/api/patient_appointment_list.js",
 	"Therapy Plan": ["nhif/api/therapy_plan_list.js"],
 	"Custom Field": "hms_tz/patches/custom_fields/custom_field.js",
 	"Property Setter": "hms_tz/patches/property_setter/property_setter.js",
@@ -364,6 +365,12 @@ before_tests = "hms_tz.install.before_tests"
 #
 # auto_cancel_exempted_doctypes = ["Auto Repeat"]
 
+# Kept when Global Search Settings are reset to the app defaults.
+global_search_doctypes = {"Default": [{"doctype": "Healthcare Insurance Subscription"}]}
+
 website_route_rules = [
 	{"from_route": "/frontend/<path:app_path>", "to_route": "frontend"},
 ]
+
+# The Vue pages show only the errors of a failed request, not its info alerts.
+after_request = ["hms_tz.api.page_errors.drop_alerts_from_page_errors"]

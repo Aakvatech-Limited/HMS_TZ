@@ -6,61 +6,122 @@
     class="z-[1100]"
   >
     <template #body-content>
+      <DialogErrorPanel
+        v-if="dialogError"
+        class="mb-3"
+        :error="dialogError"
+        @close="dialogError = null"
+      />
       <div v-if="method === 'FACIAL'" class="flex flex-col gap-3">
-        <div>
-          <FieldLabel label="Camera" />
-          <Select
-            :options="cameraOptions"
-            :model-value="selectedCamera"
-            @update:model-value="startCamera"
-          />
+        <div v-if="cameraError" class="flex flex-col items-center gap-3 py-6">
+          <FeatherIcon name="camera-off" class="h-8 w-8 text-red-500" />
+          <p class="text-center text-sm text-gray-800">{{ cameraError }}</p>
+          <Button variant="subtle" @click="openFacial">Try again</Button>
         </div>
-        <div class="mx-auto h-72 w-72 overflow-hidden rounded-lg bg-gray-100">
-          <video
-            v-show="!photo"
-            ref="video"
-            autoplay
-            playsinline
-            muted
-            class="h-full w-full object-cover"
-          ></video>
-          <img
-            v-if="photo"
-            :src="photo"
-            alt="Captured face"
-            class="h-full w-full object-cover"
-          />
-        </div>
-        <p v-if="cameraError" class="text-sm text-red-600">
-          {{ cameraError }}
-        </p>
-        <div class="flex justify-center gap-2">
-          <Button
-            v-if="!photo"
-            variant="subtle"
-            :disabled="!stream"
-            @click="capturePhoto"
+        <template v-else>
+          <div>
+            <FieldLabel label="Camera" />
+            <Select
+              :options="cameraOptions"
+              :model-value="selectedCamera"
+              @update:model-value="startCamera"
+            />
+          </div>
+          <div
+            class="relative mx-auto h-72 w-72 overflow-hidden rounded-lg bg-gray-100"
           >
-            Capture
-          </Button>
-          <Button v-else variant="subtle" @click="photo = ''">Retake</Button>
+            <div
+              v-if="!cameraReady && !photo"
+              class="absolute inset-0 flex items-center justify-center gap-2 text-sm text-gray-600"
+            >
+              <LoadingIndicator class="h-4 w-4" />
+              Starting the camera...
+            </div>
+            <video
+              v-show="!photo"
+              ref="video"
+              autoplay
+              playsinline
+              muted
+              class="h-full w-full object-cover"
+            ></video>
+            <img
+              v-if="photo"
+              :src="photo"
+              alt="Captured face"
+              class="h-full w-full object-cover"
+            />
+          </div>
+          <div class="flex justify-center gap-2">
+            <Button
+              v-if="!photo"
+              variant="subtle"
+              :disabled="!cameraReady"
+              @click="capturePhoto"
+            >
+              Capture
+            </Button>
+            <Button v-else variant="subtle" @click="retakePhoto"
+              >Retake</Button
+            >
+          </div>
+        </template>
+      </div>
+
+      <div
+        v-else-if="searching"
+        class="flex items-center justify-center gap-2 py-10 text-sm text-gray-600"
+      >
+        <LoadingIndicator class="h-4 w-4" />
+        Looking for fingerprint readers...
+      </div>
+
+      <div v-else-if="!devices.length" class="text-sm text-gray-800">
+        <!-- Same wording and look as the desk Fingerprint dialog -->
+        <div class="p-1 leading-relaxed">
+          <strong>No Device Connected.</strong><br />
+          Please download and install drivers:
         </div>
+        <ul class="my-2.5 list-disc pl-10">
+          <li
+            v-for="driver in FINGERPRINT_DRIVER_DOWNLOADS"
+            :key="driver.url"
+            class="my-1"
+          >
+            <a
+              :href="driver.url"
+              target="_blank"
+              rel="noopener"
+              class="font-bold"
+              style="color: blue"
+              >{{ driver.label }}</a
+            >
+          </li>
+        </ul>
+        <div class="px-4 pb-4 text-xs text-gray-600">
+          After installation, restart your browser and ensure services are
+          running.
+        </div>
+        <Button variant="subtle" class="ml-1" @click="openFingerprint">
+          <template #prefix>
+            <FeatherIcon name="refresh-cw" class="h-4 w-4" />
+          </template>
+          Search again
+        </Button>
       </div>
 
       <div v-else class="flex flex-col gap-3">
+        <p class="flex items-center gap-1 text-sm text-green-700">
+          <FeatherIcon name="check-circle" class="h-4 w-4" />
+          Device Connected
+        </p>
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
-            <FieldLabel label="Device" />
-            <Select
-              :options="deviceOptions"
-              v-model="selectedDevice"
-              :placeholder="
-                deviceOptions.length ? 'Select device' : 'No reader found'
-              "
-            />
+            <FieldLabel label="Select Device" />
+            <Select :options="deviceOptions" v-model="selectedDevice" />
           </div>
           <div>
-            <FieldLabel label="Finger" />
+            <FieldLabel label="Select Finger to Scan" />
             <Select
               :options="FINGER_CODES"
               v-model="finger"
@@ -77,27 +138,22 @@
             alt="Fingerprint"
             class="h-full w-full"
           />
-          <span v-else-if="scanner.scanning.value"
-            >Place the finger on the reader</span
-          >
-          <span v-else>No scan yet</span>
+          <span v-else-if="scanning">Place the finger on the reader</span>
+          <span v-else>Select a finger to start the scan</span>
         </div>
-        <div class="flex justify-center">
-          <Button
-            variant="subtle"
-            :loading="scanner.scanning.value"
-            :disabled="!selectedDevice || !finger || scanner.scanning.value"
-            @click="scan"
-          >
-            Scan
-          </Button>
+        <div v-if="finger && !scanning" class="flex justify-center">
+          <Button variant="subtle" @click="scan">Scan again</Button>
         </div>
       </div>
     </template>
     <template #actions>
       <div class="flex justify-end gap-2">
         <Button variant="subtle" @click="cancel">Cancel</Button>
-        <Button variant="solid" :disabled="!captured" @click="confirm"
+        <Button
+          v-if="method === 'FACIAL'"
+          variant="solid"
+          :disabled="!captured"
+          @click="confirm"
           >Use capture</Button
         >
       </div>
@@ -106,12 +162,16 @@
 </template>
 
 <script setup>
-import { computed, onBeforeUnmount, ref, watch } from "vue";
+import { computed, nextTick, onBeforeUnmount, ref, watch } from "vue";
 import { useToast } from "@/composables/useToast";
+import { provideDialogError } from "@/composables/dialogError";
+import { FaceCamera } from "@desk/facial/camera.js";
+import { FINGERPRINT_DRIVER_DOWNLOADS } from "@desk/fingerprint/drivers.js";
 import {
   FINGER_CODES,
-  useFingerprintScanner,
-} from "@/composables/useFingerprintScanner";
+  FingerprintScanner,
+} from "@desk/fingerprint/scanner.js";
+import DialogErrorPanel from "../DialogErrorPanel.vue";
 import FieldLabel from "./FieldLabel.vue";
 
 const props = defineProps({
@@ -120,141 +180,147 @@ const props = defineProps({
 });
 const emit = defineEmits(["update:show", "captured"]);
 
-const { showError } = useToast();
-const scanner = useFingerprintScanner({ onError: showError });
+const dialogError = provideDialogError();
+const { showError, clearError } = useToast(dialogError);
 
 const video = ref(null);
-const stream = ref(null);
 const cameras = ref([]);
 const selectedCamera = ref("");
+const cameraReady = ref(false);
 const cameraError = ref("");
 const photo = ref("");
 
+const devices = ref([]);
+const searching = ref(false);
+const scanning = ref(false);
 const selectedDevice = ref("");
 const finger = ref("");
 const fingerprintImage = ref("");
-const fingerprintData = ref("");
+const result = ref(null);
+
+let camera = null;
+let scanner = null;
 
 const title = computed(() =>
-  props.method === "FACIAL"
-    ? "Capture the patient's face"
-    : "Scan the patient's fingerprint"
+  props.method === "FACIAL" ? "Capture the patient's face" : "Scan Fingerprint"
 );
 const cameraOptions = computed(() =>
-  cameras.value.map((camera, index) => ({
-    label: camera.label || `Camera ${index + 1}`,
-    value: camera.deviceId,
+  cameras.value.map((item, index) => ({
+    label: item.label || `Camera ${index + 1}`,
+    value: item.deviceId,
   }))
 );
 const deviceOptions = computed(() =>
-  scanner.devices.value.map((device) => ({
-    label: device.name,
-    value: device.name,
-  }))
+  devices.value.map((device) => ({ label: device.name, value: device.name }))
 );
-const captured = computed(() =>
-  props.method === "FACIAL"
-    ? Boolean(photo.value)
-    : Boolean(fingerprintData.value)
-);
+const captured = computed(() => Boolean(result.value));
 
-const startCamera = async (deviceId) => {
-  stopCamera();
-  selectedCamera.value = deviceId;
+const openFacial = async () => {
+  closeDevices();
+  photo.value = "";
+  result.value = null;
   cameraError.value = "";
-  try {
-    stream.value = await navigator.mediaDevices.getUserMedia({
-      video: {
-        deviceId: deviceId ? { exact: deviceId } : undefined,
-        width: { ideal: 720 },
-        height: { ideal: 720 },
-        facingMode: "user",
-      },
-    });
-    video.value.srcObject = stream.value;
-  } catch (error) {
-    cameraError.value = `Camera not available: ${error.message}`;
-  }
+  camera = new FaceCamera({
+    onError: (message) => (cameraError.value = message),
+  });
+  // The video element renders with the dialog body, after show turns true
+  await nextTick();
+  cameras.value = await camera.open(video.value);
+  cameraReady.value = Boolean(camera.stream);
+  selectedCamera.value = camera.deviceId;
 };
 
-const stopCamera = () => {
-  for (const track of stream.value?.getTracks() || []) track.stop();
-  stream.value = null;
+const startCamera = async (deviceId) => {
+  cameraReady.value = await camera.start(video.value, deviceId);
+  selectedCamera.value = camera.deviceId;
 };
 
 const capturePhoto = () => {
-  const size = Math.min(video.value.videoWidth, video.value.videoHeight);
-  const canvas = document.createElement("canvas");
-  canvas.width = size;
-  canvas.height = size;
-  const x = (video.value.videoWidth - size) / 2;
-  const y = (video.value.videoHeight - size) / 2;
-  canvas
-    .getContext("2d")
-    .drawImage(video.value, x, y, size, size, 0, 0, size, size);
-  photo.value = canvas.toDataURL("image/jpeg", 0.9);
+  const capture = camera.capture(video.value);
+  photo.value = capture.image;
+  result.value = capture.result;
 };
 
-const openFacial = async () => {
+const retakePhoto = () => {
   photo.value = "";
-  const devices = await navigator.mediaDevices
-    .enumerateDevices()
-    .catch(() => []);
-  cameras.value = devices.filter((device) => device.kind === "videoinput");
-  await startCamera(cameras.value[0]?.deviceId || "");
+  result.value = null;
 };
 
 const openFingerprint = async () => {
+  closeDevices();
   fingerprintImage.value = "";
-  fingerprintData.value = "";
+  result.value = null;
   finger.value = "";
-  await scanner.enumerateDevices();
-  selectedDevice.value = scanner.devices.value[0]?.name || "";
+  scanner = new FingerprintScanner({
+    // A scan goes straight on to the NHIF call, like the desk dialog
+    onSample: ({ result: sample, image }) => {
+      scanning.value = false;
+      result.value = sample;
+      fingerprintImage.value = image;
+      confirm();
+    },
+    onError: (message) => {
+      scanning.value = false;
+      showError(message);
+    },
+  });
+  searching.value = true;
+  try {
+    devices.value = await scanner.findDevices();
+  } finally {
+    searching.value = false;
+  }
+  selectedDevice.value = devices.value[0]?.name || "";
 };
 
 const scan = () => {
-  const device = scanner.devices.value.find(
+  const device = devices.value.find(
     (item) => item.name === selectedDevice.value
   );
+  if (!device || !finger.value) return;
   fingerprintImage.value = "";
-  fingerprintData.value = "";
-  scanner.scan(device, ({ data, image }) => {
-    fingerprintData.value = data;
-    fingerprintImage.value = image;
-  });
+  result.value = null;
+  scanning.value = true;
+  clearError();
+  scanner.scan(device, finger.value);
 };
 
-const close = async () => {
-  stopCamera();
-  await scanner.destroy();
+const closeDevices = () => {
+  camera?.stop();
+  cameraReady.value = false;
+  scanner?.destroy();
+  scanner = null;
+  scanning.value = false;
+};
+
+const close = () => {
+  closeDevices();
   emit("update:show", false);
 };
 
-const cancel = async () => {
-  await close();
+const cancel = () => {
+  close();
   emit("captured", null);
 };
 
-const confirm = async () => {
-  const result =
-    props.method === "FACIAL"
-      ? { Data: photo.value.split(",")[1], fpCode: "FACE" }
-      : { Data: fingerprintData.value, fpCode: finger.value };
-  await close();
-  emit("captured", result);
+const confirm = () => {
+  const capture = result.value;
+  close();
+  emit("captured", capture);
 };
+
+watch(selectedDevice, () => (finger.value = ""));
+watch(finger, (value) => value && scan());
 
 watch(
   () => props.show,
   (show) => {
     if (!show) return;
+    clearError();
     if (props.method === "FACIAL") openFacial();
     else openFingerprint();
   }
 );
 
-onBeforeUnmount(() => {
-  stopCamera();
-  scanner.destroy();
-});
+onBeforeUnmount(closeDevices);
 </script>

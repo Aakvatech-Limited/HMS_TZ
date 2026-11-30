@@ -20,16 +20,15 @@
 
     <div
       v-if="form.subscriptionMode === 'existing'"
-      class="grid grid-cols-1 gap-4 sm:grid-cols-3"
+      class="grid grid-cols-1 gap-4 sm:grid-cols-4"
     >
-      <div>
+      <div class="sm:col-span-2">
         <FieldLabel label="Subscription" required />
-        <Link
-          :value="form.subscription?.name || ''"
-          doctype="Healthcare Insurance Subscription"
-          :filters="subscriptionFilters"
-          placeholder="Subscription"
-          @change="(value) => emit('select-subscription', value)"
+        <SubscriptionSearch
+          :provider="form.payment"
+          :patient="form.patient"
+          :selected="form.subscription"
+          @select="(name) => emit('select-subscription', name)"
         />
       </div>
       <div>
@@ -50,12 +49,13 @@
       </div>
     </div>
 
-    <div v-else class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+    <div v-else class="grid grid-cols-1 gap-4 sm:grid-cols-4">
       <div>
         <FieldLabel label="Insurance company" required />
         <Link
           :value="form.newSubscription.insurance_company"
           doctype="Healthcare Insurance Company"
+          :filters="companyFilters"
           placeholder="Insurance company"
           @change="(value) => (form.newSubscription.insurance_company = value)"
         />
@@ -94,6 +94,7 @@ import { computed } from "vue";
 import { TabButtons } from "frappe-ui";
 import Link from "@/components/controls/Link.vue";
 import FieldLabel from "./FieldLabel.vue";
+import SubscriptionSearch from "./SubscriptionSearch.vue";
 
 const SUBSCRIPTION_MODES = [
   { label: "Use existing", value: "existing" },
@@ -103,18 +104,37 @@ const SUBSCRIPTION_MODES = [
 const props = defineProps({ form: { type: Object, required: true } });
 const emit = defineEmits(["select-subscription"]);
 
-const subscriptionFilters = computed(() => ({
-  docstatus: 1,
-  is_active: 1,
-  ...(props.form.patient ? { patient: props.form.patient } : {}),
-}));
+// Same split as provider_condition in api/appointment_insurance.py.
+const PROVIDER_FILTERS = {
+  Jubilee: [["like", "%Jubilee%"]],
+  Other: [
+    ["not like", "%NHIF%"],
+    ["not like", "%Jubilee%"],
+  ],
+};
 
-const planFilters = computed(() => ({
-  is_active: 1,
-  ...(props.form.newSubscription.insurance_company
-    ? { insurance_company: props.form.newSubscription.insurance_company }
-    : {}),
-}));
+const providerFilters = (doctype, field) =>
+  (PROVIDER_FILTERS[props.form.payment] || []).map(([operator, value]) => [
+    doctype,
+    field,
+    operator,
+    value,
+  ]);
+
+const companyFilters = computed(() =>
+  providerFilters("Healthcare Insurance Company", "name")
+);
+
+const planFilters = computed(() => {
+  const plan = "Healthcare Insurance Coverage Plan";
+  const company = props.form.newSubscription.insurance_company;
+  return [
+    [plan, "is_active", "=", 1],
+    ...(company
+      ? [[plan, "insurance_company", "=", company]]
+      : providerFilters(plan, "insurance_company")),
+  ];
+});
 </script>
 
 <style scoped>

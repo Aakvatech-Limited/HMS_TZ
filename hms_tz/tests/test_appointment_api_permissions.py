@@ -1,6 +1,7 @@
 from unittest.mock import patch
 
 import frappe
+from frappe.custom.doctype.property_setter.property_setter import make_property_setter
 from frappe.permissions import add_user_permission
 from frappe.tests.utils import FrappeTestCase
 from frappe.utils import add_days, nowdate
@@ -55,8 +56,23 @@ class TestAppointmentApiPermissions(FrappeTestCase):
 		self.assertFalse(frappe.has_permission("Company", "read"))
 		self.assertEqual(
 			appointment_api.get_user_companies(),
-			{"companies": [COMPANY], "default_company": COMPANY},
+			{
+				"companies": [COMPANY],
+				"default_company": COMPANY,
+				"slot_durations": {COMPANY: appointment_api.DEFAULT_SLOT_DURATION},
+			},
 		)
+
+	def test_slot_durations_come_from_hms_tz_setting(self):
+		insert("HMS TZ Setting", COMPANY, company=COMPANY, appointment_slot_duration=15)
+
+		self.assertEqual(
+			appointment_api.get_slot_durations([COMPANY, OTHER_COMPANY]),
+			{COMPANY: 15, OTHER_COMPANY: appointment_api.DEFAULT_SLOT_DURATION},
+		)
+
+	def test_slot_durations_of_no_companies_is_empty(self):
+		self.assertEqual(appointment_api.get_slot_durations([]), {})
 
 	def test_user_without_company_permissions_gets_every_company(self):
 		companies = appointment_api.get_user_companies()["companies"]
@@ -131,11 +147,16 @@ class TestAppointmentApiPermissions(FrappeTestCase):
 			practitioner_name="Test Practitioner",
 			status="Active",
 			hms_tz_company=COMPANY,
+			practitioner_role="Doctor",
+			op_consulting_charge_item="_Test Specialist",
+			inpatient_visit_charge_item="_Test Super Specialist",
 		)
 		frappe.set_user(USER)
 
 		practitioners = practitioner_api.get_practioner_list(COMPANY, nowdate())["practitioners"]
 		self.assertEqual([practitioner["name"] for practitioner in practitioners], [PRACTITIONER])
+		self.assertEqual(practitioners[0]["billing_item"], "_Test Specialist")
+		self.assertEqual(practitioners[0]["inpatient_billing_item"], "_Test Super Specialist")
 
 		self.assertEqual(practitioner_api.get_practioner_list(OTHER_COMPANY, nowdate())["practitioners"], [])
 
@@ -147,7 +168,31 @@ class TestAppointmentApiPermissions(FrappeTestCase):
 
 		publish_realtime.assert_called_once_with(
 			"patient_appointment_update",
-			{"company": COMPANY, "appointment_date": nowdate(), "user": "Administrator"},
+			{"company": COMPANY, "appointment_date": nowdate()},
 			room="doctype:Patient Appointment",
 			after_commit=True,
 		)
+
+
+class TestDefaultPrintFormat(FrappeTestCase):
+	def tearDown(self):
+		frappe.set_user("Administrator")
+		frappe.db.rollback()
+		frappe.clear_cache(doctype="ToDo")
+
+	def test_property_setter_sets_the_default(self):
+		make_property_setter(
+			"ToDo", None, "default_print_format", "_Test ToDo Format", "Data", for_doctype=True
+		)
+		frappe.clear_cache(doctype="ToDo")
+
+		self.assertEqual(appointment_api.get_default_print_format("ToDo"), "_Test ToDo Format")
+
+	def test_no_default_is_empty(self):
+		self.assertFalse(appointment_api.get_default_print_format("ToDo"))
+
+	def test_user_without_read_access_is_refused(self):
+		frappe.set_user("Guest")
+
+		with self.assertRaises(frappe.PermissionError):
+			appointment_api.get_default_print_format("Sales Invoice")

@@ -1,10 +1,10 @@
 <template>
   <Dialog
-    :model-value="localShowDialog"
-    @update:model-value="updateDialogState"
+    :model-value="showDialog"
+    @update:model-value="emit('update:showDialog', $event)"
     :options="{
       title: 'Make Payment',
-      size: '2xl',
+      size: '4xl',
       icon: {
         name: 'dollar-sign',
         appearance: 'blue',
@@ -15,6 +15,12 @@
   >
     <template #body-content>
       <div class="space-y-4 p-4">
+        <DialogErrorPanel
+          v-if="dialogError"
+          :error="dialogError"
+          @close="dialogError = null"
+        />
+
         <!-- Amount to be Paid -->
         <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
           <div class="flex items-center justify-between">
@@ -54,19 +60,14 @@
 
         <!-- Error State for Mode of Payments -->
         <div
-          v-else-if="modeOfPaymentError"
+          v-else-if="paymentMethodsFailed"
           class="bg-red-50 border border-red-200 rounded-lg p-4"
         >
           <div class="flex items-center space-x-3">
             <div class="flex-shrink-0">
               <FeatherIcon name="x-circle" class="h-4 w-4 text-red-600" />
             </div>
-            <div>
-              <p class="text-sm text-red-700">Error loading payment methods</p>
-              <h3 class="text-base font-medium text-red-800 mt-1">
-                {{ modeOfPaymentError }}
-              </h3>
-            </div>
+            <p class="text-sm text-red-700">Error loading payment methods</p>
           </div>
           <div class="mt-4">
             <Button
@@ -99,17 +100,17 @@
               <thead class="bg-gray-50">
                 <tr>
                   <th
-                    class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+                    class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
                   >
                     Payment Method
                   </th>
                   <th
-                    class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+                    class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
                   >
                     Amount (TZS)
                   </th>
                   <th
-                    class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+                    class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
                   >
                     Payment Reference
                   </th>
@@ -122,7 +123,7 @@
                   class="hover:bg-gray-50"
                 >
                   <!-- Payment Method -->
-                  <td class="px-6 py-4 whitespace-nowrap">
+                  <td class="px-4 py-4 whitespace-nowrap">
                     <div class="flex items-center">
                       <div class="flex-shrink-0">
                         <div
@@ -170,7 +171,7 @@
                   </td>
 
                   <!-- Amount Input -->
-                  <td class="px-6 py-4 whitespace-nowrap">
+                  <td class="px-4 py-4 whitespace-nowrap">
                     <div class="relative">
                       <input
                         v-model.number="payment.amount"
@@ -178,7 +179,7 @@
                         step="0.01"
                         min="0"
                         :max="totalAmountToPay"
-                        class="block w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 text-sm"
+                        class="block w-full min-w-[12rem] px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 text-lg font-semibold"
                         placeholder="0.00"
                         :class="{
                           'border-red-300 ring-red-500':
@@ -196,7 +197,7 @@
                   </td>
 
                   <!-- Payment Reference -->
-                  <td class="px-6 py-4 whitespace-nowrap">
+                  <td class="px-4 py-4 whitespace-nowrap">
                     <div class="relative">
                       <input
                         v-model="payment.payment_reference"
@@ -342,10 +343,12 @@
 </template>
 
 <script setup>
-import { computed, reactive, watch, ref, onMounted } from "vue";
+import { computed, reactive, watch, ref } from "vue";
 import { createResource } from "frappe-ui";
-import { useToast } from "@/composables/useToast";
+import { serverErrorText, useToast } from "@/composables/useToast";
+import { provideDialogError } from "@/composables/dialogError";
 import FeatherIcon from "frappe-ui/src/components/FeatherIcon.vue";
+import DialogErrorPanel from "@/components/appointments/DialogErrorPanel.vue";
 
 // Props
 const props = defineProps({
@@ -363,16 +366,19 @@ const props = defineProps({
 const emit = defineEmits(["update:showDialog", "paymentCompleted"]);
 
 // Composables
-const { notifications } = useToast();
+const dialogError = provideDialogError();
+const { notifications, showErrorReply, handleResourceError, clearError } =
+  useToast(dialogError);
 
 // Reactive state
-const localShowDialog = ref(props.showDialog);
 const modeOfPayments = ref([]);
 const paymentEntries = ref([]);
-const totalAmountToPay = ref(0);
+const totalAmountToPay = computed(
+  () => Number.parseFloat(props.appointmentData?.paid_amount) || 0
+);
 const isLoadingModeOfPayments = ref(false);
 const isProcessingPayment = ref(false);
-const modeOfPaymentError = ref("");
+const paymentMethodsFailed = ref(false);
 const errors = reactive({});
 
 // Resource to fetch mode of payments
@@ -384,11 +390,14 @@ const modeOfPaymentResource = createResource({
     modeOfPayments.value = data || [];
     initializePaymentEntries();
     isLoadingModeOfPayments.value = false;
-    modeOfPaymentError.value = "";
+    paymentMethodsFailed.value = false;
   },
   onError: (error) => {
-    modeOfPaymentError.value =
-      error.messages[0] || "Failed to load payment methods";
+    showErrorReply({
+      title: "Error loading payment methods",
+      message: serverErrorText(error),
+    });
+    paymentMethodsFailed.value = true;
     isLoadingModeOfPayments.value = false;
     modeOfPayments.value = [];
   },
@@ -407,28 +416,24 @@ const salesInvoiceResource = createResource({
     isProcessingPayment.value = false;
   },
   onError: (error) => {
-    const errorMessage = error.messages
-      ? error.messages[0]
-      : "Failed to create invoice";
-    notifications.error.generic(errorMessage);
+    handleResourceError(error);
     isProcessingPayment.value = false;
   },
 });
 
-// Initialize payment entries based on mode of payments
 const initializePaymentEntries = () => {
   paymentEntries.value = modeOfPayments.value.map((mop) => ({
     mode_of_payment: mop.mode_of_payment,
     type: mop.type,
-    amount: 0,
-    payment_reference: "",
   }));
+  resetPayments();
 };
 
 // Fetch mode of payments
 const fetchModeOfPayments = () => {
   isLoadingModeOfPayments.value = true;
-  modeOfPaymentError.value = "";
+  paymentMethodsFailed.value = false;
+  clearError();
   modeOfPaymentResource.fetch();
 };
 
@@ -494,9 +499,12 @@ const validatePaymentEntry = (index) => {
   }
 };
 
+const clearErrors = () => {
+  for (const key of Object.keys(errors)) delete errors[key];
+};
+
 const validateAllPayments = () => {
-  // Clear all errors
-  Object.keys(errors).forEach((key) => delete errors[key]);
+  clearErrors();
 
   // Validate total amount (should be automatically set from appointment)
   if (!totalAmountToPay.value || totalAmountToPay.value <= 0) {
@@ -545,14 +553,8 @@ const canProcessPayment = computed(() => {
   );
 });
 
-// Dialog management
-const updateDialogState = (value) => {
-  localShowDialog.value = value;
-  emit("update:showDialog", value);
-};
-
 const closeDialog = () => {
-  updateDialogState(false);
+  emit("update:showDialog", false);
 };
 
 // Payment processing
@@ -565,6 +567,7 @@ const processPayment = () => {
   }
 
   isProcessingPayment.value = true;
+  clearError();
 
   // Get only entries with amounts > 0
   const activePayments = paymentEntries.value.filter(
@@ -579,58 +582,36 @@ const processPayment = () => {
 
   // Call the API to create
   salesInvoiceResource.submit({
-    name: props.appointmentData.name || props.appointmentData.id,
+    name: props.appointmentData.name,
     mops: paymentMethods,
   });
 };
 
-// Reset payments
+// Put the full amount on the first cash method so the cashier only confirms
 const resetPayments = () => {
-  paymentEntries.value.forEach((entry) => {
-    entry.amount = 0;
+  const cashEntry = paymentEntries.value.find((entry) =>
+    isCashPayment(entry.mode_of_payment)
+  );
+  for (const entry of paymentEntries.value) {
+    entry.amount = entry === cashEntry ? totalAmountToPay.value : 0;
     entry.payment_reference = "";
-  });
-  Object.keys(errors).forEach((key) => delete errors[key]);
+  }
+  clearErrors();
 };
 
-// Watch for dialog show/hide
 watch(
   () => props.showDialog,
-  (newValue) => {
-    localShowDialog.value = newValue;
-    if (newValue) {
-      // Set total amount from appointment data
-      totalAmountToPay.value =
-        parseFloat(props.appointmentData?.paid_amount || 0) || 0;
+  (isOpen) => {
+    if (!isOpen) return;
+    clearError();
+    if (modeOfPayments.value.length) {
       resetPayments();
-      Object.keys(errors).forEach((key) => delete errors[key]);
-
-      // Fetch mode of payments when dialog opens
-      if (modeOfPayments.value.length === 0) {
-        fetchModeOfPayments();
-      }
+    } else {
+      fetchModeOfPayments();
     }
-  }
+  },
+  { immediate: true }
 );
-
-// Watch for changes in appointment data
-watch(
-  () => props.appointmentData?.paid_amount,
-  (newAmount) => {
-    totalAmountToPay.value = parseFloat(newAmount || 0) || 0;
-  }
-);
-
-// Initialize on mount
-onMounted(() => {
-  // Set initial total amount from appointment data
-  totalAmountToPay.value =
-    parseFloat(props.appointmentData?.paid_amount || 0) || 0;
-
-  if (props.showDialog) {
-    fetchModeOfPayments();
-  }
-});
 </script>
 
 <style scoped>

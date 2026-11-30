@@ -9,28 +9,29 @@ export const getSlotTime = (time, slotDuration) => {
   return dayjs().startOf("day").add(slotMinutes, "minute").format("HH:mm");
 };
 
+/** One day of `slotDuration`-minute slots on `date`, from 00:00 to the last slot that starts before midnight. */
+export const getTimeSlots = (date, slotDuration) => {
+  const day = dayjs(date);
+  const slots = [];
+  for (let minute = 0; minute < 24 * 60; minute += slotDuration) {
+    const slotStart = day.add(minute, "minute");
+    slots.push({
+      time: slotStart.format("HH:mm"),
+      timestamp: slotStart.valueOf(),
+    });
+  }
+  return slots;
+};
+
 export const useDateStore = defineStore("date", {
   state: () => ({
     selectedDate: dayjs().format("YYYY-MM-DD"),
-    slotDuration: 10, // minutes
+    slotDuration: 10, // minutes; the grid sets it per company from HMS TZ Setting
     bufferTime: 5, // minutes buffer for future bookings
   }),
 
   getters: {
-    /** Slots of `slotDuration` minutes across the whole selected day. */
-    timeSlots: (state) => {
-      const day = dayjs(state.selectedDate);
-      const slots = [];
-      for (let minute = 0; minute < 24 * 60; minute += state.slotDuration) {
-        const slotStart = day.add(minute, "minute");
-        slots.push({
-          time: slotStart.format("HH:mm"),
-          display: slotStart.format("h:mm A"),
-          timestamp: slotStart.valueOf(),
-        });
-      }
-      return slots;
-    },
+    timeSlots: (state) => getTimeSlots(state.selectedDate, state.slotDuration),
   },
 
   actions: {
