@@ -166,6 +166,7 @@ doc_events = {
 		"before_submit": "hms_tz.nhif.api.patient_encounter.before_submit",
 		"before_save": [
 			"hms_tz.nhif.api.patient_encounter.set_new_encounter_values",
+			"hms_tz.nhif.api.patient_encounter.set_auto_pharmacy",
 			"hms_tz.nhif.api.patient_encounter.on_submit_validation",
 		],
 		"on_trash": "hms_tz.nhif.api.patient_encounter.on_trash",
