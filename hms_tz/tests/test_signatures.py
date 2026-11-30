@@ -284,6 +284,23 @@ class TestSignatures(FrappeTestCase):
 
 		self.assertTrue(signatures.is_enabled())
 
+	def test_migration_patch_only_queues_the_move(self):
+		with (
+			patch.object(frappe, "enqueue") as enqueue,
+			patch.object(migration, "move_column") as move_column,
+		):
+			migration.execute()
+
+		move_column.assert_not_called()
+		enqueue.assert_called_once()
+		self.assertEqual(enqueue.call_args.args[0], "hms_tz.patches.move_signatures_to_store.move_signatures")
+		self.assertEqual(enqueue.call_args.kwargs["queue"], "long")
+		self.assertTrue(enqueue.call_args.kwargs["enqueue_after_commit"])
+
+	def test_move_needs_the_store_on(self):
+		with signature_pointer_off():
+			self.assertRaises(frappe.ValidationError, migration.move_signatures)
+
 	def test_store_is_off_until_the_setting_field_exists(self):
 		with patch("frappe.model.meta.Meta.has_field", return_value=False):
 			self.assertFalse(signatures.is_enabled())
