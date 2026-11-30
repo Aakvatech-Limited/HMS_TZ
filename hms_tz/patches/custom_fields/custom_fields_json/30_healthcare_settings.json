@@ -7,7 +7,7 @@
         "insert_after": "enable_auto_quantity_calculation",
         "default": "1",
         "bold": 1,
-        "description": "For the whole site. If checked, each signature is saved once as a file and documents keep a pointer to it. Existing signatures are moved by hms_tz.patches.move_signatures_to_store.",
+        "description": "If checked, each signature is saved once as a file and documents keep a pointer to it.",
         "doctype": "Custom Field"
     }
 ]
