@@ -3,7 +3,7 @@
 Not in patches.txt: run it by hand, in a quiet hour, e.g. in screen:
 
     bench --site SITE execute hms_tz.patches.move_signatures_to_store.audit    # fix what it lists first
-    bench --site SITE execute hms_tz.patches.move_signatures_to_store.enable   # new saves store signatures
+    # Healthcare Settings > Enable Signature Pointer is on (patch enable_signature_pointer); new saves store signatures
     bench --site SITE execute hms_tz.patches.move_signatures_to_store.estimate
     bench --site SITE execute hms_tz.patches.move_signatures_to_store.execute
     bench --site SITE execute hms_tz.patches.move_signatures_to_store.verify
@@ -19,7 +19,7 @@ Not in patches.txt: run it by hand, in a quiet hour, e.g. in screen:
 - The database now needs private/files/hms_signatures: sync it wherever the database goes (replicas,
   backups, copies), then run `verify` there.
 - Files no document points to any more (re-drawn or deleted signatures) can be removed with `prune`.
-- Undo with `disable`, then `restore`. Unlike `execute`, `restore` writes the images into the binlog.
+- Undo by unticking Enable Signature Pointer, then `restore`. Unlike `execute`, `restore` writes the images into the binlog.
 """
 
 import os
@@ -28,7 +28,7 @@ import time
 from hashlib import md5
 
 import frappe
-from frappe.installer import update_site_config
+from frappe import _
 from frappe.query_builder import CustomFunction
 from frappe.query_builder.functions import Count, Sum
 from frappe.utils import get_files_path
@@ -89,23 +89,6 @@ def audit():
 	return found
 
 
-def enable(force=False):
-	"""Turn the store on (site config `hms_tz_signature_store`), if `audit` lists nothing left to review.
-
-	Pass `--kwargs "{'force': 1}"` once the listed customisations are fixed or known to be fine.
-	"""
-	if (found := audit()) and not force:
-		frappe.throw(f"Review the {len(found)} customisations above first, then run with force=1")
-	update_site_config("hms_tz_signature_store", 1)
-	print("Signature store on")
-
-
-def disable():
-	"""Turn the store off. Stored signatures keep being shown; new saves keep images inline."""
-	update_site_config("hms_tz_signature_store", 0)
-	print("Signature store off")
-
-
 def estimate():
 	"""Print what `execute` would move. Reads every value once."""
 	for doctype, fieldname in get_columns():
@@ -121,7 +104,11 @@ def estimate():
 
 def execute(pause=0):
 	if not is_enabled():
-		frappe.throw("Turn on hms_tz_signature_store first, or new saves keep writing images inline")
+		frappe.throw(
+			_(
+				"Tick Enable Signature Pointer in Healthcare Settings first, or new saves keep writing images inline"
+			)
+		)
 
 	for doctype, fieldname in get_columns():
 		move_column(doctype, fieldname, pause)
@@ -215,7 +202,9 @@ def get_files():
 def restore():
 	"""Put the images back inline."""
 	if is_enabled():
-		frappe.throw("Turn off hms_tz_signature_store first, or saves store the images again")
+		frappe.throw(
+			_("Untick Enable Signature Pointer in Healthcare Settings first, or saves store the images again")
+		)
 
 	for doctype, fieldname in get_columns(stored=False):
 		table = frappe.qb.DocType(doctype)
