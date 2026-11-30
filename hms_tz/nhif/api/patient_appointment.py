@@ -682,7 +682,9 @@ def calculate_patient_age(patient, warn_if_no_dob=True):
 	if not dob:
 		if warn_if_no_dob:
 			frappe.msgprint(
-				"<h4 style='background-color: LightCoral'>Please update date of birth for this patient</h4>"
+				"<h4 style='background-color: LightCoral'>{}</h4>".format(
+					_("Please update date of birth for this patient")
+				)
 			)
 		return None
 	diff = date_diff(nowdate(), dob)
