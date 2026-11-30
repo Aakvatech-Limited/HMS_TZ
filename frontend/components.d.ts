@@ -10,11 +10,15 @@ declare module 'vue' {
   export interface GlobalComponents {
     AppointmentCard: typeof import('./src/components/appointments/AppointmentCard.vue')['default']
     AppointmentDialog: typeof import('./src/components/appointments/AppointmentDialog.vue')['default']
+    AppointmentFilters: typeof import('./src/components/appointments/AppointmentFilters.vue')['default']
     AppointmentGrid: typeof import('./src/components/appointments/AppointmentGrid.vue')['default']
+    AuthorizeAppointmentSection: typeof import('./src/components/appointments/AuthorizeAppointmentSection.vue')['default']
     Autocomplete: typeof import('./src/components/controls/Autocomplete.vue')['default']
     BiometricCaptureDialog: typeof import('./src/components/appointments/create/BiometricCaptureDialog.vue')['default']
     CreateAppointmentForm: typeof import('./src/components/appointments/create/CreateAppointmentForm.vue')['default']
+    DefaultViewControls: typeof import('./src/components/appointments/DefaultViewControls.vue')['default']
     DeskSearchBar: typeof import('./src/components/DeskSearchBar.vue')['default']
+    DialogErrorPanel: typeof import('./src/components/appointments/DialogErrorPanel.vue')['default']
     FieldLabel: typeof import('./src/components/appointments/create/FieldLabel.vue')['default']
     FieldMap: typeof import('./src/components/controls/FieldMap.vue')['default']
     Fields: typeof import('./src/components/controls/Fields.vue')['default']
@@ -24,6 +28,7 @@ declare module 'vue' {
     OTRosterCell: typeof import('./src/components/roster/OTRosterCell.vue')['default']
     PatientSection: typeof import('./src/components/appointments/create/PatientSection.vue')['default']
     PaymentDialog: typeof import('./src/components/appointments/PaymentDialog.vue')['default']
+    PaymentModeStrip: typeof import('./src/components/appointments/PaymentModeStrip.vue')['default']
     PaymentSection: typeof import('./src/components/appointments/create/PaymentSection.vue')['default']
     PractitionerCard: typeof import('./src/components/appointments/PractitionerCard.vue')['default']
     Print: typeof import('./src/components/controls/Print.vue')['default']
@@ -32,6 +37,7 @@ declare module 'vue' {
     RouterView: typeof import('vue-router')['RouterView']
     SlotCell: typeof import('./src/components/appointments/SlotCell.vue')['default']
     SlotFields: typeof import('./src/components/appointments/create/SlotFields.vue')['default']
+    SubscriptionSearch: typeof import('./src/components/appointments/create/SubscriptionSearch.vue')['default']
     SubscriptionSection: typeof import('./src/components/appointments/create/SubscriptionSection.vue')['default']
   }
 }

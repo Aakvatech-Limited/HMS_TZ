@@ -1,5 +1,9 @@
 import { defineStore } from "pinia";
 import { call } from "frappe-ui";
+import {
+  EMPTY_PRACTITIONER_FILTERS,
+  matchesPractitioner,
+} from "./appointmentFilters";
 import { fetchLatest } from "./latestRequest";
 
 export const usePractitionerStore = defineStore("practitioners", {
@@ -7,34 +11,20 @@ export const usePractitionerStore = defineStore("practitioners", {
     practitioners: [],
     isFetching: false,
     loadError: null,
-    searchQuery: "",
+    filters: { ...EMPTY_PRACTITIONER_FILTERS },
     latestRequest: 0,
   }),
 
   getters: {
-    filteredPractitioners: (state) => {
-      let filtered = state.practitioners;
-
-      // Apply search query
-      if (state.searchQuery) {
-        filtered = filtered.filter(
-          (practitioner) =>
-            practitioner.name
-              .toLowerCase()
-              .includes(state.searchQuery.toLowerCase()) ||
-            practitioner.department
-              .toLowerCase()
-              .includes(state.searchQuery.toLowerCase())
-        );
-      }
-
-      return filtered;
-    },
+    filteredPractitioners: (state) =>
+      state.practitioners.filter((practitioner) =>
+        matchesPractitioner(practitioner, state.filters)
+      ),
   },
 
   actions: {
-    setSearchQuery(query) {
-      this.searchQuery = query;
+    clearFilters() {
+      this.filters = { ...EMPTY_PRACTITIONER_FILTERS };
     },
 
     fetchPractitioners(company, date) {
@@ -45,6 +35,7 @@ export const usePractitionerStore = defineStore("practitioners", {
             ? call("hms_tz.api.practitioner.get_practioner_list", {
                 company,
                 date,
+                status: this.filters.practitioner_status,
               })
             : [],
         (data) => {

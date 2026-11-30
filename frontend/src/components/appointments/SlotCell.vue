@@ -13,7 +13,10 @@
     @keydown.space.prevent="openFromKeyboard"
   >
     <template v-if="kind === 'appointment'">
-      <AppointmentCard :appointment="appointments[0]" />
+      <AppointmentCard
+        :appointment="appointments[0]"
+        :has-more="appointments.length > 1"
+      />
       <!-- stop: the chip opens the list, not the first appointment -->
       <div v-if="appointments.length > 1" class="more-chip" @click.stop>
         <Popover v-model:show="isListOpen" placement="bottom-end">
@@ -32,7 +35,7 @@
           <template #body-main>
             <ul
               class="min-w-48 p-1"
-              :aria-label="`Appointments at ${timeSlot.display}`"
+              :aria-label="`Appointments at ${timeSlot.time}`"
               @keydown.esc.prevent="closeList"
               @keydown.down.prevent="moveListFocus(1)"
               @keydown.up.prevent="moveListFocus(-1)"
@@ -67,7 +70,7 @@
     <div
       v-else-if="kind === 'add'"
       class="add-appointment-button group cursor-pointer"
-      :title="`Create appointment for ${practitioner.name} at ${timeSlot.display}`"
+      :title="`Create appointment for ${practitioner.name} at ${timeSlot.time}`"
     >
       <span
         aria-hidden="true"
@@ -110,12 +113,13 @@ const kind = computed(() => {
   return "unavailable";
 });
 
-const unavailableReason = computed(() =>
-  props.isPast ? "Past time slot" : "Practitioner unavailable"
-);
+const unavailableReason = computed(() => {
+  if (props.practitioner.status === "Disabled") return "Practitioner disabled";
+  return props.isPast ? "Past time slot" : "Practitioner unavailable";
+});
 
 const ariaLabel = computed(() => {
-  const prefix = `${props.practitioner.name}, ${props.timeSlot.display}`;
+  const prefix = `${props.practitioner.name}, ${props.timeSlot.time}`;
   if (kind.value === "appointment") {
     const [{ patient_name, status }, ...others] = props.appointments;
     const more = others.length ? `, and ${others.length} more` : "";

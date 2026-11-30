@@ -1,9 +1,54 @@
 import { useToast as useVueToastification } from "vue-toastification";
+import { injectDialogError, providerReplyOf } from "./dialogError";
 
-export const useToast = () => {
+/** Plain text with line breaks kept: tags and entities removed. */
+export const toPlainText = (text) => {
+  const withBreaks = String(text ?? "").replace(
+    /<br\s*\/?>|<\/(p|div|h\d|li)>/gi,
+    "\n"
+  );
+  const plain =
+    new DOMParser().parseFromString(withBreaks, "text/html").body
+      .textContent || "";
+  return plain
+    .split("\n")
+    .map((line) => line.replace(/\s+/g, " ").trim())
+    .join("\n")
+    .trim();
+};
+
+/** One line of plain text from a server message. */
+export const htmlToText = (html) =>
+  toPlainText(html).replace(/\s+/g, " ").trim();
+
+/**
+ * Messages of a failed frappe call, one per entry.
+ * Frappe sends the raised error last, so it is moved first; a MandatoryError keeps the field order.
+ */
+export const serverErrors = (error) => {
+  const messages = (error?.messages || []).map(htmlToText).filter(Boolean);
+  if (!messages.length) {
+    return [
+      htmlToText(error?.message) || "The request failed. Please try again.",
+    ];
+  }
+  if (error.exc_type !== "MandatoryError") messages.unshift(messages.pop());
+  return [...new Set(messages)];
+};
+
+export const serverErrorText = (error) => {
+  const errors = serverErrors(error);
+  if (errors.length === 1) return errors[0];
+  return errors.map((e) => `• ${e}`).join("\n");
+};
+
+/** A dialog passes its own error ref; components inside a dialog get it injected. */
+export const useToast = (dialogError = injectDialogError()) => {
   const toast = useVueToastification();
 
-  const showToast = (message, type = "info", options = {}) => {
+  /** Every toast passes here, so server HTML never reaches the user. */
+  const showToast = (html, type = "info", options = {}) => {
+    const message = toPlainText(html);
     const defaultOptions = {
       timeout: options.timeout || 5000, // Default to 5 seconds for better readability
       position: options.position || "bottom-right",
@@ -40,8 +85,21 @@ export const useToast = () => {
     showToast(message, "success", options);
   };
 
+  /** Inside a dialog the error stays in its panel until dismissed, so it can be read and copied. */
+  const showErrorReply = ({ title, message }, options = {}) => {
+    if (!dialogError) {
+      showToast(title ? `${title}\n${message}` : message, "error", options);
+      return;
+    }
+    dialogError.value = { title: title || "Error", message };
+  };
+
   const showError = (message, options = {}) => {
-    showToast(message, "error", options);
+    showErrorReply({ message }, options);
+  };
+
+  const clearError = () => {
+    if (dialogError) dialogError.value = null;
   };
 
   const showWarning = (message, options = {}) => {
@@ -107,59 +165,11 @@ export const useToast = () => {
     processingRequest: () => showInfo("Processing your request..."),
   };
 
-  // Handle Frappe createResource errors (specific to appointment operations)
   const handleResourceError = (error) => {
-    if (error.messages && Array.isArray(error.messages)) {
-      showError(error.messages.join("\n"));
-    } else if (error.message) {
-      showError(error.message);
-    } else {
-      showError("An error occurred while processing your request.");
-    }
-  };
-
-  // Handle API errors specific to appointment operations
-  const handleApiError = (error) => {
-    console.error("API Error:", error); // For debugging
-
-    if (error.response) {
-      const status = error.response.status;
-      const message = error.response.data?.message || error.message;
-
-      switch (status) {
-        case 400:
-          showError(`Bad Request: ${message}`);
-          break;
-        case 401:
-          showError("Unauthorized. Please log in again.");
-          break;
-        case 403:
-          showError("You do not have permission to perform this action.");
-          break;
-        case 404:
-          showError("Resource not found.");
-          break;
-        case 409:
-          showError("Conflict: " + message);
-          break;
-        case 422:
-          showError("Validation Error: " + message);
-          break;
-        case 500:
-          showError("Server error. Please try again later.");
-          break;
-        default:
-          showError(message || "An error occurred.");
-      }
-    } else if (error.request) {
-      showError("Network error. Please check your connection");
-    } else if (error.messages && Array.isArray(error.messages)) {
-      showError(error.messages.join("\n"));
-    } else if (error.message) {
-      showError(error.message);
-    } else {
-      showError("An unexpected error occurred.");
-    }
+    showErrorReply(
+      providerReplyOf(error) || { message: serverErrorText(error) },
+      { timeout: 10000 }
+    );
   };
 
   // Convenience object for easy access to notification methods
@@ -174,16 +184,16 @@ export const useToast = () => {
     showToast,
     showSuccess,
     showError,
+    showErrorReply,
+    clearError,
     showWarning,
     showInfo,
     clear,
-    toast,
     notifySuccess,
     notifyError,
     notifyWarning,
     notifyInfo,
     handleResourceError,
-    handleApiError,
     notifications,
   };
 };

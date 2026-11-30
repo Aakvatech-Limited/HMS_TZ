@@ -11,35 +11,39 @@ from frappe.realtime import get_doctype_room
 from frappe.utils import cint, date_diff, nowdate, nowtime
 from healthcare.healthcare.doctype.healthcare_settings.healthcare_settings import get_receivable_account
 
-from hms_tz.hms_tz.doctype.patient.patient import create_customer
+from hms_tz.hms_tz.doctype.patient.patient import get_patient_customer
 from hms_tz.hms_tz.doctype.patient_appointment.patient_appointment import get_appointment_item
 from hms_tz.nhif.api.healthcare_utils import get_discount_percent, get_item_rate, get_mop_amount
 
 
 def before_insert(doc, method):
-	validate_disabled_patient(doc.patient, doc.patient_name)
+	validate_patient_can_book(doc.patient)
+	get_patient_customer(doc.patient)
 
-	if doc.inpatient_record:
+
+def validate_patient_can_book(patient):
+	"""A disabled or admitted patient gets no appointment.
+
+	The appointments page also checks this before it asks NHIF or Jubilee for an authorization, which is used up
+	even if the appointment is then refused.
+	"""
+	patient_name, inpatient_record = frappe.db.get_value(
+		"Patient", patient, ["patient_name", "inpatient_record"]
+	) or (None, None)
+	validate_disabled_patient(patient, patient_name)
+	if inpatient_record:
 		frappe.throw(
 			_(
 				"You cannot create an appointment for a patient already admitted.<br>First <b>discharge the patient</b> and then create the appointment."
 			)
 		)
 
-	patient_doc = frappe.get_cached_doc("Patient", doc.patient)
-	if not patient_doc.customer:
-		create_customer(patient_doc)
-
 
 def publish_grid_update(doc, method):
 	"""Tell open appointment grids which company and date changed, once the save commits."""
 	frappe.publish_realtime(
 		"patient_appointment_update",
-		{
-			"company": doc.company,
-			"appointment_date": str(doc.appointment_date),
-			"user": frappe.session.user,
-		},
+		{"company": doc.company, "appointment_date": str(doc.appointment_date)},
 		room=get_doctype_room(doc.doctype),
 		after_commit=True,
 	)
@@ -196,7 +200,7 @@ def invoice_appointment(name, mops=None):
 	):
 		sales_invoice = frappe.new_doc("Sales Invoice")
 		sales_invoice.patient = appointment_doc.patient
-		sales_invoice.customer = frappe.get_cached_value("Patient", appointment_doc.patient, "customer")
+		sales_invoice.customer = get_patient_customer(appointment_doc.patient)
 		sales_invoice.appointment = appointment_doc.name
 		sales_invoice.set_posting_time = 1
 		sales_invoice.posting_date = appointment_doc.appointment_date
@@ -566,12 +570,74 @@ def set_follow_up(appointment_doc, method):
 			# frappe.msgprint(_("This appointment requires to be paid for!"), alert=True)
 
 
+def change_visit_type(appointment, appointment_type):
+	"""Sets a new visit type before the appointment is authorized or invoiced.
+
+	The billing item follows the visit type (NHIF follow-up and fast track items), and so does a cash amount.
+	Visit type is set only once on save, so the values are written to the database; `modified` is kept, so a
+	save of the same document later in the request still passes the timestamp and set-only-once checks.
+	"""
+	if not appointment_type or appointment_type == appointment.appointment_type:
+		return
+	if appointment.authorization_number or appointment.invoiced:
+		frappe.throw(
+			_("The visit type of appointment {0} cannot change after it is authorized or invoiced").format(
+				appointment.name
+			)
+		)
+	values = {
+		"appointment_type": appointment_type,
+		"billing_item": get_consulting_charge_item(
+			appointment_type,
+			appointment.practitioner,
+			appointment.inpatient_record,
+			appointment.insurance_company,
+			appointment.insurance_subscription,
+			appointment.apply_fasttrack_charge,
+		),
+	}
+	if appointment.mode_of_payment:
+		values["paid_amount"] = get_cash_amount(
+			values["billing_item"], appointment.mode_of_payment, appointment.company, appointment.patient
+		)
+	frappe.db.set_value("Patient Appointment", appointment.name, values, update_modified=False)
+	# The database write skips on_update and the version log, so the change is told and recorded here.
+	appointment.add_comment(
+		"Info", _("Visit type changed from {0} to {1}").format(appointment.appointment_type, appointment_type)
+	)
+	appointment.update(values)
+	publish_grid_update(appointment, "on_update")
+
+
+def validate_cash_billing(appointment):
+	"""Refuses a charged cash appointment that cannot be billed.
+
+	Free follow-ups and visit types without cash charges are marked invoiced, so they need no item or price.
+	"""
+	if appointment.invoiced:
+		return
+	if not appointment.billing_item:
+		frappe.throw(
+			_(
+				"Practitioner {0} has no OPD consulting charge item, so a cash appointment cannot be billed. Set the item on the practitioner first."
+			).format(appointment.practitioner)
+		)
+	if not appointment.paid_amount:
+		frappe.throw(
+			_(
+				"Consulting charge item {0} has no price for mode of payment {1}, so a cash appointment cannot be billed. Add an Item Price first."
+			).format(appointment.billing_item, appointment.mode_of_payment)
+		)
+
+
 def make_next_doc(doc, method, from_hook=True):
 	validate_disabled_patient(doc.patient, doc.patient_name)
 	validate_insurance_subscription(doc)
 	check_multiple_appointments(doc)
 	if doc.is_new():
 		validate_has_no_consultation(doc, method)
+		if doc.flags.validate_cash_billing:
+			validate_cash_billing(doc)
 		return
 
 	if doc.insurance_subscription:

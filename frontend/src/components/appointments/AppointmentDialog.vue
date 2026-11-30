@@ -4,7 +4,7 @@
     @update:model-value="updateDialogState"
     :options="{
       title: dialogTitle,
-      size: '2xl',
+      size: '4xl',
       icon: {
         name: 'book',
         appearance: 'black',
@@ -24,6 +24,12 @@
     </template> -->
     <template #body-content>
       <div class="space-y-4 relative">
+        <DialogErrorPanel
+          v-if="dialogError"
+          :error="dialogError"
+          @close="dialogError = null"
+        />
+
         <!-- Mode Badge -->
         <div
           v-if="!isCreateMode"
@@ -67,7 +73,9 @@
             <Button
               v-if="
                 appointment['Patient Appointment']['status']?.toLowerCase() !==
-                  'cancelled' && canShowCancelButton
+                  'cancelled' &&
+                canShowCancelButton &&
+                !isPractitionerDisabled
               "
               variant="subtle"
               size="md"
@@ -90,7 +98,8 @@
               v-if="
                 appointment['Patient Appointment']['payment_mode'] ===
                   'Cash' &&
-                !appointment['Patient Appointment']['ref_sales_invoice']
+                !appointment['Patient Appointment']['ref_sales_invoice'] &&
+                !isPractitionerDisabled
               "
               variant="subtle"
               size="lg"
@@ -104,6 +113,25 @@
                 <FeatherIcon name="dollar-sign" class="w-4 h-4" />
               </template>
               Make Payment
+            </Button>
+
+            <Button
+              v-if="appointmentStore.canViewItemizedBill"
+              variant="subtle"
+              size="lg"
+              :disabled="!isClosed"
+              :title="
+                isClosed
+                  ? 'Open the Itemized Bill Report to view and print it'
+                  : 'The itemized bill is ready after the appointment is Closed'
+              "
+              class="font-semibold inline-flex items-center"
+              @click="openItemizedBill"
+            >
+              <template #prefix>
+                <FeatherIcon name="file-text" class="w-4 h-4" />
+              </template>
+              Itemized Bill
             </Button>
 
             <!-- Print Button - Only show if invoice has been created -->
@@ -185,7 +213,14 @@
                 Edit Mode: You can modify selected fields
               </p>
               <p class="text-xs text-blue-600 mt-1">
-                Only practitioner, and appointment time can be edited.
+                Only practitioner, appointment time and, for insurance, the
+                authorization no, referral no and remarks can be edited. The
+                visit type can be changed until the appointment is authorized
+                or invoiced.
+                <template v-if="isInvoiced">
+                  This appointment is invoiced, so its practitioner cannot
+                  change.
+                </template>
               </p>
             </div>
           </div>
@@ -210,11 +245,35 @@
               @progress="onProgress"
               @created="onCreated"
             />
-            <FieldMap
-              v-else-if="sections"
-              :sections="sections"
-              :data="appointment"
-            />
+            <template v-else-if="sections">
+              <div
+                v-if="isViewMode && isPractitionerDisabled"
+                class="mb-5 flex items-center gap-2 rounded-lg border border-gray-200 bg-gray-50 p-3 text-sm text-gray-700"
+              >
+                <FeatherIcon name="lock" class="h-4 w-4 shrink-0" />
+                The practitioner is disabled. This appointment is kept as a
+                record and cannot be changed.
+              </div>
+              <div
+                v-else-if="isViewMode && isUnauthorized"
+                class="mb-5 flex items-center gap-2 rounded-lg border border-orange-200 bg-orange-50 p-3 text-sm text-orange-800"
+              >
+                <FeatherIcon name="alert-triangle" class="h-4 w-4 shrink-0" />
+                The patient is not authorized. Click Edit to authorize or to
+                enter the authorization no.
+              </div>
+              <PaymentModeStrip :payment="paymentSection" />
+              <FieldMap :sections="sections" :data="appointment" />
+              <AuthorizeAppointmentSection
+                v-if="props.mode === 'edit' && isUnauthorized"
+                ref="authorizeSection"
+                :key="appointment['Patient Appointment'].name"
+                class="mt-5"
+                :appointment="appointment['Patient Appointment']"
+                @progress="onProgress"
+                @authorized="onAuthorized"
+              />
+            </template>
 
             <!-- Local Dialog Content Overlay -->
             <Transition name="loading-fade">
@@ -273,7 +332,7 @@
 
                   <!-- Loading Title -->
                   <h3 class="text-xl font-semibold text-gray-900 mb-2">
-                    Creating Appointment
+                    {{ loadingTitle }}
                   </h3>
 
                   <!-- Dynamic Status Message -->
@@ -303,6 +362,13 @@
             </div>
           </Transition>
         </Teleport>
+
+        <!-- Nested inside this Dialog so headlessui hands focus to it -->
+        <PaymentDialog
+          v-model:show-dialog="showPaymentDialog"
+          :appointment-data="appointment['Patient Appointment']"
+          @paymentCompleted="handlePaymentCompleted"
+        />
       </div>
     </template>
 
@@ -346,9 +412,7 @@
         <div class="flex gap-2">
           <template v-if="isViewMode">
             <Button
-              v-if="
-                appointment['Patient Appointment']['status'] !== 'cancelled'
-              "
+              v-if="!isReadOnlyStatus && !isPractitionerDisabled"
               variant="subtle"
               size="lg"
               theme="gray"
@@ -380,7 +444,7 @@
               :disabled="isCreating || !createForm?.canSubmit"
               @click="createForm.submit()"
             >
-              Create appointment
+              Create
             </Button>
           </template>
 
@@ -486,14 +550,6 @@
       </div>
     </template>
   </Dialog>
-
-  <!-- Payment Dialog -->
-  <PaymentDialog
-    :show-dialog="showPaymentDialog"
-    @update:show-dialog="showPaymentDialog = $event"
-    :appointment-data="appData"
-    @paymentCompleted="handlePaymentCompleted"
-  />
 </template>
 
 <script setup>
@@ -508,11 +564,17 @@ import {
 } from "vue";
 import { createResource } from "frappe-ui";
 import { useAppointmentStore } from "@/data/appointment";
+import { usePractitionerStore } from "@/data/practitioner";
 import { useDateStore } from "@/data/date";
 import { useToast } from "@/composables/useToast";
+import { provideDialogError } from "@/composables/dialogError";
 import FieldMap from "@/components/controls/FieldMap.vue";
+import PaymentModeStrip from "@/components/appointments/PaymentModeStrip.vue";
+import { getPaymentOption } from "@/data/appointmentFilters";
 import CreateAppointmentForm from "@/components/appointments/create/CreateAppointmentForm.vue";
 import PaymentDialog from "@/components/appointments/PaymentDialog.vue";
+import AuthorizeAppointmentSection from "@/components/appointments/AuthorizeAppointmentSection.vue";
+import DialogErrorPanel from "@/components/appointments/DialogErrorPanel.vue";
 import Print from "@/components/controls/Print.vue";
 import dayjs from "dayjs";
 
@@ -554,13 +616,17 @@ const emit = defineEmits([
 ]);
 
 const appointmentStore = useAppointmentStore();
+const practitionerStore = usePractitionerStore();
 const dateStore = useDateStore();
-const { notifications, handleResourceError, showError } = useToast();
+const dialogError = provideDialogError();
+const { notifications, handleResourceError, showError, showInfo, clearError } =
+  useToast(dialogError);
 
 // Local dialog state for v-model approach
 const localShowDialog = ref(props.showDialog);
 const isCreating = ref(false);
 const statusMessage = ref("");
+const loadingTitle = ref("Creating Appointment");
 const error = ref("");
 const loadingProgress = ref(0);
 const justCreated = ref(false);
@@ -611,6 +677,22 @@ const modeBadgeText = computed(() => {
   }
 });
 
+// The Itemized Bill Report refuses appointments that are not Closed.
+const isClosed = computed(
+  () => appointment["Patient Appointment"].status?.toLowerCase() === "closed"
+);
+
+// The desk report owns the data and its print template; its filters come from the URL.
+const openItemizedBill = () => {
+  const { name, patient } = appointment["Patient Appointment"];
+  const filters = new URLSearchParams({ patient, patient_appointment: name });
+  window.open(
+    `/app/query-report/Itemized%20Bill%20Report?${filters}`,
+    "_blank",
+    "noopener"
+  );
+};
+
 // Role-based visibility for Cancel button
 const canShowCancelButton = computed(() => {
   return appointmentStore.canCancelAppointment;
@@ -618,6 +700,7 @@ const canShowCancelButton = computed(() => {
 
 const emptyAppointment = () => ({
   "Patient Appointment": {
+    name: "",
     payment_mode: "",
     patient: "",
     patient_name: "",
@@ -628,14 +711,16 @@ const emptyAppointment = () => ({
     appointment_date: "",
     appointment_time: "",
     follow_up: false,
+    apply_fasttrack_charge: false,
     has_no_consultation_charges: false,
     billing_item: "",
     paid_amount: "",
     referral_no: "",
     remarks: "",
     insurance_subscription: "",
+    insurance_company: "",
+    coverage_plan_name: "",
     coverage_plan_card_number: "",
-    national_id: "",
     authorization_number: "",
     require_fingerprint: "",
     require_facial_recognation: "",
@@ -644,6 +729,7 @@ const emptyAppointment = () => ({
     poc_reference_no: "",
     mode_of_payment: "",
     ref_sales_invoice: "",
+    invoiced: 0,
     status: "",
     company: "",
   },
@@ -658,7 +744,6 @@ const emptyAppointment = () => ({
     scheme_id: "",
     membership_no: "",
     card_no: "",
-    national_id: "",
     next_to_kin_name: "",
     next_to_kin_mobile_no: "",
     next_to_kin_relationship: "",
@@ -669,13 +754,85 @@ const emptyAppointment = () => ({
     insurance_company: "",
     healthcare_insurance_coverage_plan: "",
     coverage_plan_card_number: "",
-    national_id: "",
   },
 });
 
 const appointment = reactive(emptyAppointment());
 
-const EDITABLE_FIELDS = ["practitioner", "appointment_time"];
+const isInsurance = computed(
+  () => appointment["Patient Appointment"]["payment_mode"] === "Insurance"
+);
+const paymentSection = computed(() =>
+  getPaymentOption(
+    isInsurance.value,
+    appointment["Patient Appointment"]["insurance_company"] ?? ""
+  )
+);
+const isNhif = computed(() => paymentSection.value === "NHIF");
+// Edit mode keeps the number saved when it opened, so typing in the field does not swap in the authorization section.
+const authorizationNumberAtEdit = ref("");
+watch(
+  () => props.mode,
+  (mode) => {
+    if (mode === "edit") {
+      authorizationNumberAtEdit.value =
+        appointment["Patient Appointment"]["authorization_number"] || "";
+    }
+  },
+  { immediate: true }
+);
+const isUnauthorized = computed(() => {
+  const doc = appointment["Patient Appointment"];
+  const authorizationNumber =
+    props.mode === "edit"
+      ? authorizationNumberAtEdit.value
+      : doc.authorization_number;
+  return (
+    isInsurance.value &&
+    !authorizationNumber &&
+    doc.status?.toLowerCase() !== "cancelled"
+  );
+});
+
+const isReadOnlyStatus = computed(() =>
+  ["closed", "cancelled"].includes(
+    appointment["Patient Appointment"]["status"]?.toLowerCase()
+  )
+);
+
+// Appointments of a disabled practitioner are records only; the server refuses changes too.
+const isPractitionerDisabled = computed(() =>
+  practitionerStore.practitioners.some(
+    ({ name, status }) =>
+      name === appointment["Patient Appointment"].practitioner &&
+      status === "Disabled"
+  )
+);
+
+const EDITABLE_FIELDS = [
+  "practitioner",
+  "appointment_time",
+  "authorization_number",
+  "referral_no",
+  "remarks",
+];
+
+// The visit type decides what NHIF authorizes and what is billed, so it changes only before either.
+const canChangeVisitType = computed(
+  () =>
+    !authorizationNumberAtEdit.value &&
+    !appointment["Patient Appointment"].invoiced
+);
+// The submitted invoice names the practitioner, so an invoiced appointment keeps it.
+const isInvoiced = computed(() =>
+  Boolean(appointment["Patient Appointment"].ref_sales_invoice)
+);
+const editableFields = computed(() => {
+  const fields = EDITABLE_FIELDS.filter(
+    (name) => name !== "practitioner" || !isInvoiced.value
+  );
+  return canChangeVisitType.value ? [...fields, "appointment_type"] : fields;
+});
 
 const field = (name, label, type, extra = {}) => ({
   name,
@@ -685,51 +842,61 @@ const field = (name, label, type, extra = {}) => ({
   ...extra,
 });
 
-// View and edit show the saved appointment; only EDITABLE_FIELDS open in edit mode.
+// View and edit show the saved appointment; only editableFields open in edit mode.
 const sections = computed(() => {
   const readOnly = (fields) =>
     fields.map((item) => ({
       ...item,
-      read_only: isViewMode.value || !EDITABLE_FIELDS.includes(item.name),
+      read_only: isViewMode.value || !editableFields.value.includes(item.name),
     }));
-  const revenueFields = [
-    field("mode_of_payment", "Mode of Payment", "Data"),
-    field("billing_item", "Billing Item", "Link", { options: "Item" }),
-    field("paid_amount", "Paid Amount", "Currency"),
-  ];
+  const revenueFields = isInsurance.value
+    ? [
+        field("insurance_company", "Insurance Company", "Data"),
+        field("coverage_plan_name", "Coverage Plan", "Data"),
+        field("coverage_plan_card_number", "Card No", "Data"),
+        // In edit mode the authorization section below owns these fields.
+        ...(props.mode === "edit" && isUnauthorized.value
+          ? []
+          : [
+              field("authorization_number", "Authorization No", "Data", {
+                highlight: isUnauthorized.value,
+                placeholder: isUnauthorized.value
+                  ? "Not authorized"
+                  : "Authorization No",
+              }),
+              field("referral_no", "Referral No", "Data"),
+            ]),
+        field("billing_item", "Billing Item", "Link", { options: "Item" }),
+        field("paid_amount", "Billing Amount", "Currency"),
+        ...(props.mode === "edit" && isUnauthorized.value
+          ? []
+          : [field("remarks", "Remarks", "Small Text")]),
+      ]
+    : [
+        field("mode_of_payment", "Mode of Payment", "Data"),
+        field("billing_item", "Billing Item", "Link", { options: "Item" }),
+        field("paid_amount", "Paid Amount", "Currency"),
+      ];
   if (appointment["Patient Appointment"]["ref_sales_invoice"]) {
     revenueFields.push(field("ref_sales_invoice", "Sales Invoice", "Data"));
   }
 
   return [
     {
-      label: "Initial Data",
-      doctype: "Patient Appointment",
-      fields: readOnly([
-        field("payment_mode", "Payment Mode", "Select", {
-          options: [
-            { label: "", value: "" },
-            { label: "Cash", value: "Cash" },
-            { label: "Insurance", value: "Insurance" },
-          ],
-          reqd: true,
-        }),
-      ]),
-      columns: 2,
-      hideLabel: true,
-    },
-    {
       label: "Flags",
       doctype: "Patient Appointment",
       fields: readOnly([
         field("follow_up", "Follow Up", "Check"),
+        ...(isNhif.value
+          ? [field("apply_fasttrack_charge", "Fast Track", "Check")]
+          : []),
         field(
           "has_no_consultation_charges",
           "Has No Consultation Charges",
           "Check"
         ),
       ]),
-      columns: 2,
+      columns: isNhif.value ? 3 : 2,
       hideLabel: true,
     },
     {
@@ -749,7 +916,7 @@ const sections = computed(() => {
         field("department", "Department", "Link", {
           options: "Medical Department",
         }),
-        field("appointment_type", "Appointment Type", "Link", {
+        field("appointment_type", "Visit Type", "Link", {
           options: "Appointment Type",
           reqd: true,
         }),
@@ -768,6 +935,9 @@ const sections = computed(() => {
     },
   ];
 });
+
+// An error belongs to one opening of the dialog.
+watch(localShowDialog, clearError);
 
 // Dialog state update handler
 const updateDialogState = (newVal) => {
@@ -1002,31 +1172,11 @@ const loadAppointmentData = (appointmentData) => {
     }
   }
 
-  // Auto-fill payment mode for view/edit mode based on insurance subscription
-  if (props.mode === "view" || props.mode === "edit") {
-    // Check multiple ways an appointment might have insurance
-    const hasInsurance =
-      appointment["Patient Appointment"]["insurance_subscription"] ||
-      appointment["Healthcare Insurance Subscription"]["insurance_company"];
-
-    appointment["Patient Appointment"]["payment_mode"] = hasInsurance
-      ? "Insurance"
-      : "Cash";
-
-    // If we don't have a payment_mode value already, try to determine it from the original data
-    if (
-      !appointment["Patient Appointment"]["payment_mode"] &&
-      appointmentData
-    ) {
-      const originalPaymentMode =
-        appointmentData["Patient Appointment"]?.payment_mode ||
-        appointmentData.payment_mode;
-      if (originalPaymentMode) {
-        appointment["Patient Appointment"]["payment_mode"] =
-          originalPaymentMode;
-      }
-    }
-  }
+  appointment["Patient Appointment"]["payment_mode"] = appointment[
+    "Patient Appointment"
+  ]["insurance_subscription"]
+    ? "Insurance"
+    : "Cash";
 
   // Reset loading states
   isCreating.value = false;
@@ -1106,10 +1256,15 @@ const update_appointment_doc = createResource({
       practitioner: appointment["Patient Appointment"]["practitioner"],
       appointment_time: appointment["Patient Appointment"]["appointment_time"],
       appointment_type: appointment["Patient Appointment"]["appointment_type"],
+      ...authorizationValues(),
     };
   },
   onSuccess: async (data) => {
-    notifications.success.appointmentUpdated();
+    if (data) {
+      notifications.success.appointmentUpdated();
+    } else {
+      showInfo("No changes to save");
+    }
 
     // Reset loading state
     isCreating.value = false;
@@ -1135,7 +1290,6 @@ const update_appointment_doc = createResource({
   },
   onError: (err) => {
     handleResourceError(err);
-    notifications.error.appointmentUpdateFailed(err.message);
 
     // Reset loading state on error
     isCreating.value = false;
@@ -1146,15 +1300,36 @@ const update_appointment_doc = createResource({
 
 const handleSubmit = async () => {
   error.value = "";
+  clearError();
   if (props.mode === "edit" && validateForm()) {
     await update_appointment();
   }
 };
 
 const createForm = ref(null);
+const authorizeSection = ref(null);
 
-const onProgress = ({ busy, message, percent }) => {
+// The authorization section owns these values while the appointment is unauthorized.
+const authorizationValues = () => {
+  const verification = authorizeSection.value?.verification;
+  const source = verification || appointment["Patient Appointment"];
+  const { authorization_number, referral_no, remarks } = source;
+  return {
+    authorization_number,
+    referral_no,
+    remarks,
+    biometric_method: verification?.method,
+  };
+};
+
+const onAuthorized = async () => {
+  await fetchLatestAppointmentData(appointment["Patient Appointment"].name);
+  backToViewMode();
+};
+
+const onProgress = ({ busy, title, message, percent }) => {
   isCreating.value = busy;
+  loadingTitle.value = title;
   statusMessage.value = message;
   loadingProgress.value = percent;
 };
@@ -1182,6 +1357,7 @@ async function update_appointment() {
   loadingProgress.value = 0;
 
   try {
+    loadingTitle.value = "Updating Appointment";
     statusMessage.value = "Updating appointment...";
     loadingProgress.value = 50;
 
@@ -1253,12 +1429,7 @@ const cancel_appointment_doc = createResource({
     // Close dialog automatically
     closeDialog();
   },
-  onError: (err) => {
-    handleResourceError(err);
-    notifications.error.appointmentUpdateFailed(
-      err.message || "Failed to cancel appointment"
-    );
-  },
+  onError: handleResourceError,
 });
 
 const cancelAppointment = async () => {
@@ -1267,6 +1438,7 @@ const cancelAppointment = async () => {
 
 const confirmCancelAppointment = async () => {
   showCancelConfirmation.value = false;
+  clearError();
   try {
     await cancel_appointment_doc.submit();
   } catch (error) {
@@ -1320,18 +1492,16 @@ onUnmounted(() => {
   document.removeEventListener("keydown", handleKeyDown);
 });
 
-// Handle keyboard events to prevent closing during loading
+/** Escape closes the Details dialog only; New and Edit keep typed data until Close is clicked. */
 const handleKeyDown = (event) => {
-  if (isCreating.value && (event.key === "Escape" || event.keyCode === 27)) {
-    event.preventDefault();
-    event.stopPropagation();
-    return false;
-  }
+  if (event.key !== "Escape" || event.defaultPrevented) return;
+  if (!localShowDialog.value || !isViewMode.value) return;
+  if (showPaymentDialog.value || showCancelConfirmation.value) return;
+  closeDialog();
 };
 
-// Add keyboard event listener
 onMounted(() => {
-  document.addEventListener("keydown", handleKeyDown, { capture: true });
+  document.addEventListener("keydown", handleKeyDown);
 
   // Fetch user roles when component mounts
   appointmentStore.fetchUserRoles();
