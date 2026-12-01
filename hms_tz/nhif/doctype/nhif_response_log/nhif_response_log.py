@@ -2,6 +2,8 @@
 # For license information, please see license.txt
 
 
+import json
+
 import frappe
 from frappe.model.document import Document
 
@@ -39,3 +41,15 @@ def add_log(
 	doc.save(ignore_permissions=True)
 	frappe.db.commit()
 	return doc.name
+
+
+def get_nhif_message(response):
+	"""Return the message (or reasonPhrase) of an NHIF error response, or the raw response text."""
+	text = getattr(response, "text", response) or ""
+	try:
+		data = json.loads(text) if isinstance(text, str) else text
+	except ValueError:
+		return text
+	if isinstance(data, dict):
+		return data.get("message") or data.get("Message") or data.get("reasonPhrase") or text
+	return text

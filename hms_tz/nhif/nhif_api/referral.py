@@ -4,7 +4,7 @@ import frappe
 import requests
 from frappe.utils import get_datetime, get_fullname
 
-from hms_tz.nhif.doctype.nhif_response_log.nhif_response_log import add_log
+from hms_tz.nhif.doctype.nhif_response_log.nhif_response_log import add_log, get_nhif_message
 
 
 def create_referral(doc):
@@ -63,11 +63,11 @@ def create_treatment_referral(doc):
 		)
 		doc.add_comment(
 			comment_type="Comment",
-			text=f"Failed to create treatment referral!<br><br><b>Message from NHIF:</b><br>{data.get('message')}",
+			text=f"Failed to create treatment referral!<br><br><b>Message from NHIF:</b><br>{get_nhif_message(r)}",
 		)
 		frappe.db.commit()
 
-		frappe.throw(str(data.get("message")))
+		frappe.throw(get_nhif_message(r))
 
 	else:
 		data = json.loads(r.text)
@@ -163,10 +163,10 @@ def create_service_referral(doc):
 
 		doc.add_comment(
 			comment_type="Comment",
-			text=f"Failed to create service referral!<br><br><b>Message from NHIF:</b><br>{data.get('message')}",
+			text=f"Failed to create service referral!<br><br><b>Message from NHIF:</b><br>{get_nhif_message(r)}",
 		)
 		frappe.db.commit()
-		frappe.throw(str(data.get("message")))
+		frappe.throw(get_nhif_message(r))
 
 	else:
 		data = json.loads(r.text)
@@ -238,10 +238,10 @@ def update_referral(ref_doctype, ref_docname):
 		)
 		doc.add_comment(
 			comment_type="Comment",
-			text=f"Failed to update referral!<br><br><b>Message from NHIF:</b><br>{data.get('reasonPhrase')}",
+			text=f"Failed to update referral!<br><br><b>Message from NHIF:</b><br>{get_nhif_message(r)}",
 		)
 		doc.reload()
-		frappe.msgprint(str(data.get("reasonPhrase")))
+		frappe.msgprint(get_nhif_message(r))
 
 	else:
 		data = json.loads(r.text)
@@ -289,7 +289,7 @@ def acknowledge_referral(company, referral_no):
 			status_code=r.status_code,
 			company=settings_doc.name,
 		)
-		frappe.throw(str(data.get("reasonPhrase")))
+		frappe.throw(get_nhif_message(r))
 
 	else:
 		data = json.loads(r.text)
