@@ -237,7 +237,7 @@ def create_healthcare_docs(doc):
 			if len(consumable_item_parents) > 0:
 				for row in consumable_item_parents:
 					cons_doc = frappe.get_doc("Consumable Record", row.consumable_record_no)
-					cons_doc.try_create_delivery_note()
+					cons_doc.try_create_stock_document()
 
 
 def update_drug_prescription(doc):
