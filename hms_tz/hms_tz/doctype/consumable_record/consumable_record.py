@@ -9,6 +9,7 @@ from frappe.permissions import get_allowed_docs_for_doctype
 from frappe.utils import flt, nowdate, nowtime
 
 from hms_tz.hms_tz.doctype.consumable_item.consumable_item import get_billable_qty
+from hms_tz.hms_tz.doctype.consumable_record.consumable_api import get_uom_conversion_factor
 from hms_tz.hms_tz.doctype.hms_tz_setting.hms_tz_setting import is_cash_inpatient_deposit_allowed
 from hms_tz.nhif.api.patient_encounter import validate_patient_balance_vs_patient_costs
 
@@ -20,6 +21,7 @@ class ConsumableRecord(Document):
 	def before_save(self):
 		self.set_inpatient_record()
 		self.set_stock_item_flags()
+		self.set_conversion_factors()
 		self.calculate_totals()
 
 	def before_submit(self):
@@ -42,6 +44,13 @@ class ConsumableRecord(Document):
 			if item.item_code:
 				is_stock = frappe.get_cached_value("Item", item.item_code, "is_stock_item")
 				item.is_stock_item = 1 if is_stock else 0
+
+	def set_conversion_factors(self):
+		for item in self.items:
+			if not item.item_code:
+				continue
+			item.uom = item.uom or frappe.get_cached_value("Item", item.item_code, "stock_uom")
+			item.conversion_factor = get_uom_conversion_factor(item.item_code, item.uom)
 
 	def calculate_totals(self):
 		"""Calculate amount per item and total amount."""
@@ -181,6 +190,8 @@ class ConsumableRecord(Document):
 				dn_item.item_code = row.item_code
 				dn_item.item_name = item_name
 				dn_item.warehouse = warehouse
+				dn_item.uom = row.uom
+				dn_item.conversion_factor = row.conversion_factor
 				dn_item.qty = get_billable_qty(row)
 				dn_item.rate = flt(row.rate)
 				dn_item.price_list_rate = flt(row.rate)
