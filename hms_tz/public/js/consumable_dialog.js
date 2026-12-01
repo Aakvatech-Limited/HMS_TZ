@@ -214,7 +214,13 @@ class ConsumableDialog {
         fieldtype: "Link",
         label: __("UOM"),
         options: "UOM",
-        read_only: 1,
+        in_list_view: 1,
+        reqd: 1,
+        columns: 1,
+        get_query: (row) => ({
+          query: "erpnext.controllers.queries.get_item_uom_query",
+          filters: { item_code: row.item_code },
+        }),
       },
       {
         fieldname: "qty_requested",
@@ -238,7 +244,7 @@ class ConsumableDialog {
         label: __("Amount"),
         in_list_view: 1,
         read_only: 1,
-        columns: 2,
+        columns: 1,
       },
       {
         fieldname: "percent_covered",
@@ -275,6 +281,20 @@ class ConsumableDialog {
         hidden: 1,
       },
       hidden_data("price_list", "Price List"),
+      hidden_data("stock_uom", "Stock UOM"),
+      {
+        fieldname: "conversion_factor",
+        fieldtype: "Float",
+        label: __("UOM Conversion Factor"),
+        default: 1,
+        hidden: 1,
+      },
+      {
+        fieldname: "stock_uom_rate",
+        fieldtype: "Currency",
+        label: __("Rate per Stock UOM"),
+        hidden: 1,
+      },
       hidden_data("insurance_subscription", "Ins. Subscription"),
       hidden_data("insurance_company", "Ins. Company"),
       hidden_data("insurance_coverage_plan", "Coverage Plan"),
@@ -337,12 +357,18 @@ class ConsumableDialog {
       if (!row || !row.item_code) return;
       if (row.item_code === dialog.previous_item_codes[row.name]) return;
       dialog.previous_item_codes[row.name] = row.item_code;
+      row.uom = "";
+      row.conversion_factor = 1;
       dialog.fetch_item_details(row);
+    });
+    this.set_change_handler("uom", function () {
+      const row = this.doc;
+      if (row && row.item_code && row.uom) dialog.fetch_conversion_factor(row);
     });
     this.set_change_handler("qty_requested", function () {
       const row = this.doc;
       if (!row) return;
-      row.amount = (flt(row.qty_requested) || 1) * flt(row.rate);
+      dialog.set_amount(row);
       dialog.refresh_row(row.name);
       dialog.recalculate_total();
     });
@@ -396,13 +422,13 @@ class ConsumableDialog {
 
     Object.assign(current_row, {
       item_name: details.item_name || "",
-      uom: details.uom || "",
+      stock_uom: details.uom || "",
+      uom: current_row.uom || details.uom || "",
       is_stock_item: details.is_stock_item || 0,
-      rate: flt(details.rate),
+      stock_uom_rate: flt(details.rate),
       price_list: details.price_list || "",
     });
-    current_row.amount =
-      (flt(current_row.qty_requested) || 1) * flt(current_row.rate);
+    this.set_amount(current_row);
     this.refresh_row(cdn);
     this.recalculate_total();
 
@@ -416,6 +442,31 @@ class ConsumableDialog {
         indicator: "orange",
       });
     }
+  }
+
+  async fetch_conversion_factor(row) {
+    const cdn = row.name;
+    let conversion_factor = 1;
+    try {
+      ({ message: conversion_factor } = await frappe.call({
+        method: `${CONSUMABLE_API}.get_uom_conversion_factor`,
+        args: { item_code: row.item_code, uom: row.uom },
+      }));
+    } catch (error) {
+      const current_row = this.get_row(cdn);
+      if (current_row) current_row.uom = current_row.stock_uom;
+    }
+    const current_row = this.get_row(cdn);
+    if (!current_row) return;
+    current_row.conversion_factor = flt(conversion_factor) || 1;
+    this.set_amount(current_row);
+    this.refresh_row(cdn);
+    this.recalculate_total();
+  }
+
+  set_amount(row) {
+    row.rate = flt(row.stock_uom_rate) * flt(row.conversion_factor || 1);
+    row.amount = (flt(row.qty_requested) || 1) * row.rate;
   }
 
   is_nhif_plan() {
