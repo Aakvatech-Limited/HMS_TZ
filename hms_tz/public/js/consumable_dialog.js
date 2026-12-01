@@ -188,10 +188,6 @@ class ConsumableDialog {
   }
 
   get_item_fields() {
-    const item_filters = { is_stock_item: 1, disabled: 0 };
-    if (this.consumable_item_group) {
-      item_filters.item_group = this.consumable_item_group;
-    }
     const hidden_data = (fieldname, label) => ({
       fieldname,
       fieldtype: "Data",
@@ -207,7 +203,13 @@ class ConsumableDialog {
         in_list_view: 1,
         reqd: 1,
         columns: 3,
-        get_query: () => ({ filters: item_filters }),
+        get_query: () => ({
+          query: `${CONSUMABLE_API}.get_items_with_stock`,
+          filters: {
+            warehouse: this.dialog.get_value("warehouse"),
+            item_group: this.consumable_item_group,
+          },
+        }),
       },
       {
         fieldname: "uom",
@@ -415,6 +417,7 @@ class ConsumableDialog {
           this.dialog.get_value("insurance_subscription") || "",
         insurance_company: this.dialog.get_value("insurance_company") || "",
         patient: this.dialog.get_value("patient"),
+        warehouse: this.dialog.get_value("warehouse"),
       },
     });
     const current_row = this.get_row(cdn);
@@ -432,6 +435,16 @@ class ConsumableDialog {
     this.refresh_row(cdn);
     this.recalculate_total();
 
+    if (details.is_stock_item && flt(details.actual_qty) <= 0) {
+      frappe.msgprint({
+        title: __("No Stock"),
+        message: __(
+          "Item <b>{0}</b> has no stock in Warehouse <b>{1}</b>. Request it from the main store before you issue it.",
+          [row.item_code, this.dialog.get_value("warehouse")]
+        ),
+        indicator: "red",
+      });
+    }
     if (payment_type === "Insurance" && this.is_nhif_plan()) {
       this.fetch_coverage_percent(current_row);
     }
