@@ -11,7 +11,7 @@ from pypika.terms import Not
 from hms_tz.hms_tz.doctype.inpatient_record.inpatient_record import admit_patient as local_admit_patient
 from hms_tz.nhif.api.healthcare_utils import get_item_rate
 from hms_tz.nhif.api.inpatient_record import get_last_encounter
-from hms_tz.nhif.doctype.nhif_response_log.nhif_response_log import add_log
+from hms_tz.nhif.doctype.nhif_response_log.nhif_response_log import add_log, get_nhif_message
 from hms_tz.nhif.nhif_api.referral import get_disease_code
 from hms_tz.nhif.nhif_api.verification import get_poc_reference_no
 
@@ -506,13 +506,13 @@ def admit_patient(
 		data = json.loads(r.text) if r.text else {}
 		doc.add_comment(
 			comment_type="Comment",
-			text=f"NHIF Admission failed<br><br>Status Code: {r.status_code}<br>NHIF Response: <b>{data.get('message') or r.text}<b>",
+			text=f"NHIF Admission failed<br><br>Status Code: {r.status_code}<br>NHIF Response: <b>{get_nhif_message(r)}<b>",
 		)
 		frappe.db.commit()
 
 		frappe.throw(
 			title="NHIF API Error",
-			msg=f"Failed to Admit Patient<br><br>Status Code: {r.status_code}<br>NHIF Response: <b>{r.text}</b>",
+			msg=f"Failed to Admit Patient<br><br>Status Code: {r.status_code}<br>NHIF Response: <b>{get_nhif_message(r)}</b>",
 		)
 
 	else:
@@ -675,12 +675,12 @@ def discharge_patient(discharge_type, ref_doctype, ref_docname):
 		)
 		doc.add_comment(
 			comment_type="Comment",
-			text=f"NHIF Discharge failed<br><br>Status Code: {r.status_code}<br>NHIF Response: <b>{r.text}<b>",
+			text=f"NHIF Discharge failed<br><br>Status Code: {r.status_code}<br>NHIF Response: <b>{get_nhif_message(r)}<b>",
 		)
 		frappe.db.commit()
 		frappe.throw(
 			title="NHIF API Error",
-			msg=f"Failed to Discharge Patient<br><br>Status Code: {r.status_code}<br>NHIF Response: <b>{r.text}</b>",
+			msg=f"Failed to Discharge Patient<br><br>Status Code: {r.status_code}<br>NHIF Response: <b>{get_nhif_message(r)}</b>",
 		)
 
 	else:
@@ -785,13 +785,13 @@ def transfer_patient(
 		)
 		doc.add_comment(
 			comment_type="Comment",
-			text=f"NHIF Transfer failed<br><br>Status Code: {r.status_code}<br>NHIF Response: <b>{r.text}<b>",
+			text=f"NHIF Transfer failed<br><br>Status Code: {r.status_code}<br>NHIF Response: <b>{get_nhif_message(r)}<b>",
 		)
 		frappe.db.commit()
 
 		frappe.throw(
 			title="NHIF API Error",
-			msg=f"Failed to Transfer Patient<br><br>Status Code: {r.status_code}<br>NHIF Response: <b>{r.text}</b>",
+			msg=f"Failed to Transfer Patient<br><br>Status Code: {r.status_code}<br>NHIF Response: <b>{get_nhif_message(r)}</b>",
 		)
 	else:
 		data = json.loads(r.text)
@@ -904,7 +904,7 @@ def send_overstay_nofication():
 
 				inpatient_doc.add_comment(
 					comment_type="Comment",
-					text=f"NHIF Overstay Notification failed<br><br>Status Code: {r.status_code}<br>NHIF Response: <b>{r.text}<b>",
+					text=f"NHIF Overstay Notification failed<br><br>Status Code: {r.status_code}<br>NHIF Response: <b>{get_nhif_message(r)}<b>",
 				)
 				continue
 

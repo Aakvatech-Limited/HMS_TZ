@@ -5,7 +5,7 @@ import requests
 from frappe import _
 from frappe.utils import add_to_date, escape_html, flt, get_datetime, get_fullname
 
-from hms_tz.nhif.doctype.nhif_response_log.nhif_response_log import add_log
+from hms_tz.nhif.doctype.nhif_response_log.nhif_response_log import add_log, get_nhif_message
 from hms_tz.signatures import get_value_to_save, resolve_signature
 
 # (connect, read) seconds; the user waits on a frozen screen during SignFolio
@@ -118,13 +118,13 @@ def sign_folio(
 		)
 		doc.add_comment(
 			comment_type="Comment",
-			text=f"Failed to sign folio!<br><br><b>Message from NHIF:</b><br>{r.text}",
+			text=f"Failed to sign folio!<br><br><b>Message from NHIF:</b><br>{get_nhif_message(r)}",
 		)
 		frappe.db.commit()
 
 		frappe.msgprint(
 			f"NHIF responded with HTTP status code: {r.status_code}\
-                <br><br><b>Message from NHIF:</b><br>{r.text}"
+                <br><br><b>Message from NHIF:</b><br>{get_nhif_message(r)}"
 		)
 		return "Error"
 
@@ -191,7 +191,7 @@ def submit_folio(doc):
 			)
 			if str(r) and r.status_code == 500 and "A claim with Similar" in r.text:
 				frappe.msgprint(
-					f"This folio was NOT sent. However, since the folio is already existing at NHIF, it has been submitted!<br><b>Message from NHIF:</b><br><br>{r.text}"
+					f"This folio was NOT sent. However, since the folio is already existing at NHIF, it has been submitted!<br><b>Message from NHIF:</b><br><br>{get_nhif_message(r)}"
 				)
 			elif (
 				str(r)
@@ -199,13 +199,13 @@ def submit_folio(doc):
 				and f"Folio Number {doc.folio_no} has already been submited." in r.text
 			):
 				frappe.msgprint(
-					f"This folio was NOT sent. However, since it is already existing at NHIF, it has been submitted!<br><b>Message from NHIF:</b><br><br>{r.text}"
+					f"This folio was NOT sent. However, since it is already existing at NHIF, it has been submitted!<br><b>Message from NHIF:</b><br><br>{get_nhif_message(r)}"
 				)
 			else:
 				frappe.msgprint(
 					f"NHIF responded with HTTP status code: {str(r.status_code if r.status_code else 'NO STATUS CODE')}"
 				)
-				frappe.throw(str(r.text) if r.text else str(r))
+				frappe.throw(get_nhif_message(r) or str(r))
 
 		else:
 			data = json.loads(r.text)
@@ -245,7 +245,7 @@ def submit_folio(doc):
 		)
 		doc.add_comment(
 			comment_type="Comment",
-			text=r.text if str(r) else "NO RESPONSE",
+			text=get_nhif_message(r) if str(r) else "NO RESPONSE",
 		)
 		frappe.db.commit()
 
@@ -400,7 +400,7 @@ def get_submitted_claims(doc):
 
 		frappe.throw(
 			f"NHIF responded with HTTP status code: {str(r.status_code if r.status_code else 'NO STATUS CODE')}\
-                <br><br><b>Message from NHIF:</b><br>{r.text}"
+                <br><br><b>Message from NHIF:</b><br>{get_nhif_message(r)}"
 		)
 
 	else:
@@ -494,7 +494,7 @@ def submit_monthly_claim(doc):
 
 		frappe.throw(
 			f"NHIF responded with HTTP status code: {str(r.status_code if r.status_code else 'NO STATUS CODE')}\
-                <br><br><b>Message from NHIF:</b><br>{r.text}"
+                <br><br><b>Message from NHIF:</b><br>{get_nhif_message(r)}"
 		)
 
 	else:
@@ -561,7 +561,7 @@ def send_confirmation_code(ref_doctype, ref_docname):
 
 		frappe.throw(
 			f"NHIF responded with HTTP status code: {str(r.status_code if r.status_code else 'NO STATUS CODE')}\
-                <br><br><b>Message from NHIF:</b><br>{r.text}"
+                <br><br><b>Message from NHIF:</b><br>{get_nhif_message(r)}"
 		)
 	else:
 		data = json.loads(r.text)
@@ -621,13 +621,13 @@ def get_receipt(ref_doctype=None, ref_docname=None, doc=None, validate_only=Fals
 		if not validate_only:
 			doc.add_comment(
 				comment_type="Comment",
-				text=f"Failed to retrieve receipt!<br><br><b>Message from NHIF:</b><br>{r.text}",
+				text=f"Failed to retrieve receipt!<br><br><b>Message from NHIF:</b><br>{get_nhif_message(r)}",
 			)
 			frappe.db.commit()
 
 			frappe.throw(
 				f"NHIF responded with HTTP status code: {str(r.status_code if r.status_code else 'NO STATUS CODE')}\
-                <br><br><b>Message from NHIF:</b><br>{r.text}"
+                <br><br><b>Message from NHIF:</b><br>{get_nhif_message(r)}"
 			)
 	else:
 		data = json.loads(r.text)
@@ -658,7 +658,7 @@ def get_receipt(ref_doctype=None, ref_docname=None, doc=None, validate_only=Fals
 		frappe.throw(
 			_(
 				"Do not bypass sending to NHIF. Claim {0} has not yet reached NHIF.<br><br><b>Message from NHIF:</b><br>{1}"
-			).format(doc.name, escape_html(r.text)),
+			).format(doc.name, escape_html(get_nhif_message(r))),
 			title=_("Claim Not Received by NHIF"),
 		)
 	return True

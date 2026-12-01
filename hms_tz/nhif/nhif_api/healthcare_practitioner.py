@@ -4,7 +4,7 @@ import frappe
 import requests
 from frappe.utils import escape_html, get_fullname, getdate, nowdate
 
-from hms_tz.nhif.doctype.nhif_response_log.nhif_response_log import add_log
+from hms_tz.nhif.doctype.nhif_response_log.nhif_response_log import add_log, get_nhif_message
 
 
 @frappe.whitelist()
@@ -122,16 +122,13 @@ def make_nhif_practitioners_request(company: str, path: str, request_type: str, 
 		ref_doctype="Healthcare Practitioner",
 	)
 
-	try:
-		data = r.json() if r.text else {}
-	except ValueError:
-		data = {"message": r.text}
-
 	if r.status_code != 200:
-		message = data.get("message") if isinstance(data, dict) else None
 		frappe.throw(
 			title="NHIF API Error",
-			msg=f"<b>{escape_html(message or r.text)}</b><br><br>Status Code: {r.status_code}",
+			msg=f"<b>{escape_html(get_nhif_message(r))}</b><br><br>Status Code: {r.status_code}",
 		)
 
-	return data
+	try:
+		return r.json() if r.text else {}
+	except ValueError:
+		return {"message": r.text}

@@ -5,7 +5,7 @@ import frappe
 import requests
 
 from hms_tz.nhif.api.patient_appointment import update_insurance_subscription
-from hms_tz.nhif.doctype.nhif_response_log.nhif_response_log import add_log
+from hms_tz.nhif.doctype.nhif_response_log.nhif_response_log import add_log, get_nhif_message
 from hms_tz.nhif.doctype.nhif_scheme.nhif_scheme import add_scheme
 
 
@@ -263,13 +263,9 @@ def get_card_details_by_card_no(company, card_no, ref_doctype, ref_docname=None,
 			ref_docname=ref_docname,
 			card_no=card_no,
 		)
-		data = {}
-		if r.text:
-			data = json.loads(r.text)
-
 		frappe.msgprint(
 			title="NHIF API Error",
-			msg=f"Failed to Fetch card details<br><br>Status Code: {r.status_code}<br>NHIF Response: <b>{data.get('reasonPhrase')}<b>",
+			msg=f"Failed to Fetch card details<br><br>Status Code: {r.status_code}<br>NHIF Response: <b>{get_nhif_message(r)}<b>",
 			indicator="red",
 		)
 		return "Error"
@@ -321,14 +317,9 @@ def get_card_details_by_national_id(company, national_id, ref_doctype, ref_docna
 			ref_docname=ref_docname,
 			card_no=national_id,
 		)
-		response = ""
-		if r.text:
-			data = json.loads(r.text)
-			response = data.get("message")
-
 		frappe.msgprint(
 			title="NHIF API Error",
-			msg=f"Failed to Fetch card details<br><br>Status Code: {r.status_code}<br>NHIF Response: <b>{response}<b>",
+			msg=f"Failed to Fetch card details<br><br>Status Code: {r.status_code}<br>NHIF Response: <b>{get_nhif_message(r)}<b>",
 			indicator="red",
 		)
 		return "Error"
@@ -599,7 +590,7 @@ def authorize_patient(
 		)
 		frappe.msgprint(
 			title="NHIF API Error",
-			msg=f"Failed to AuthorizePatient<br><br>Status Code: {r.status_code}<br>NHIF Response: <b>{auth_data.get('errors') or auth_data.get('message')}<b>",
+			msg=f"Failed to AuthorizePatient<br><br>Status Code: {r.status_code}<br>NHIF Response: <b>{get_nhif_message(r)}<b>",
 			indicator="red",
 		)
 		return "Error"
@@ -672,7 +663,7 @@ def get_poc_reference_no(
 			ref_doctype=ref_doctype,
 			ref_docname=ref_docname,
 		)
-		msg = f"Failed to Fetch POC Reference No<br><br>Status Code: {r.status_code}<br>NHIF Response: <b>{data.get('errors') or data.get('message')}<b>"
+		msg = f"Failed to Fetch POC Reference No<br><br>Status Code: {r.status_code}<br>NHIF Response: <b>{get_nhif_message(r)}<b>"
 
 		if ref_doctype == "Patient Appointment":
 			frappe.msgprint(
