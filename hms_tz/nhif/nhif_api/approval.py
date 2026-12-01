@@ -14,7 +14,7 @@ from hms_tz.hms_tz.doctype.healthcare_service_request.healthcare_service_request
 	get_item_refcode,
 )
 from hms_tz.nhif.doctype.insurance_approval_log.insurance_approval_log import log_unissued_lines
-from hms_tz.nhif.doctype.nhif_response_log.nhif_response_log import add_log
+from hms_tz.nhif.doctype.nhif_response_log.nhif_response_log import add_log, get_nhif_message
 from hms_tz.nhif.nhif_api.approval_status import update_approval_status
 from hms_tz.nhif.nhif_api.referral import get_disease_code
 
@@ -91,12 +91,12 @@ def get_service_approval(
 
 		doc.add_comment(
 			comment_type="Comment",
-			text=f"Service approval request failed<br><br>Status Code: {r.status_code}<br>NHIF Response: <b>{data.get('message') or r.text}<b>",
+			text=f"Service approval request failed<br><br>Status Code: {r.status_code}<br>NHIF Response: <b>{get_nhif_message(r)}<b>",
 		)
 		doc.reload()
 		frappe.msgprint(
 			title="NHIF API Error",
-			msg=f"Request Approval Failed<br><br>Status Code: {r.status_code}<br>NHIF Response: <b>{data.get('message') or r.text}<b>",
+			msg=f"Request Approval Failed<br><br>Status Code: {r.status_code}<br>NHIF Response: <b>{get_nhif_message(r)}<b>",
 			indicator="red",
 		)
 		if r.text:
@@ -396,7 +396,7 @@ def request_approvals_api(settings_doc, request_type, query, ref_doctype, ref_do
 			_("Request: {0}<br>Status Code: {1}<br>NHIF Response: {2}").format(
 				frappe.utils.escape_html(request),
 				r.status_code,
-				frappe.bold(frappe.utils.escape_html(r.text)),
+				frappe.bold(frappe.utils.escape_html(get_nhif_message(r))),
 			),
 			title=_("NHIF API Error"),
 		)
@@ -474,12 +474,12 @@ def update_service_approval(
 
 		doc.add_comment(
 			comment_type="Comment",
-			text=f"Update approval request failed<br><br>Status Code: {r.status_code}<br>NHIF Response: <b>{data.get('message') or data}<b>",
+			text=f"Update approval request failed<br><br>Status Code: {r.status_code}<br>NHIF Response: <b>{get_nhif_message(r)}<b>",
 		)
 		doc.reload()
 		frappe.msgprint(
 			title="NHIF API Error",
-			msg=f"Request Approval Failed<br><br>Status Code: {r.status_code}<br>NHIF Response: <b>{data.get('message') or data}<b>",
+			msg=f"Request Approval Failed<br><br>Status Code: {r.status_code}<br>NHIF Response: <b>{get_nhif_message(r)}<b>",
 			indicator="red",
 		)
 		if r.text:
@@ -581,13 +581,13 @@ def issue_approved_service(
 		)
 		doc.add_comment(
 			"Comment",
-			text=f"Failed to Issue Service<br><br>Status Code: {r.status_code}<br>NHIF Response: <b>{data.get('errors') or data.get('message')}<b>",
+			text=f"Failed to Issue Service<br><br>Status Code: {r.status_code}<br>NHIF Response: <b>{get_nhif_message(r)}<b>",
 		)
 		frappe.db.commit()
 
 		frappe.throw(
 			title="NHIF API Error",
-			msg=f"Failed to Issue Service<br><br>Status Code: {r.status_code}<br>NHIF Response: <b>{data.get('errors') or data.get('message')}<b>",
+			msg=f"Failed to Issue Service<br><br>Status Code: {r.status_code}<br>NHIF Response: <b>{get_nhif_message(r)}<b>",
 		)
 	else:
 		data = json.loads(r.text)
@@ -1037,7 +1037,7 @@ def verify_service_reference_no(
 		)
 		frappe.msgprint(
 			title="NHIF API Error",
-			msg=f"Failed to Verify Service Reference No<br><br>Status Code: {r.status_code}<br>NHIF Response: <b>{r.text}<b>",
+			msg=f"Failed to Verify Service Reference No<br><br>Status Code: {r.status_code}<br>NHIF Response: <b>{get_nhif_message(r)}<b>",
 			indicator="red",
 		)
 		return False
