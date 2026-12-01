@@ -3,7 +3,9 @@
 
 import frappe
 from frappe import _
+from frappe.core.doctype.user_permission.user_permission import get_user_permissions
 from frappe.model.document import Document
+from frappe.permissions import get_allowed_docs_for_doctype
 from frappe.utils import flt, nowdate, nowtime
 
 from hms_tz.hms_tz.doctype.consumable_item.consumable_item import get_billable_qty
@@ -12,6 +14,9 @@ from hms_tz.nhif.api.patient_encounter import validate_patient_balance_vs_patien
 
 
 class ConsumableRecord(Document):
+	def validate(self):
+		self.validate_warehouse_permissions()
+
 	def before_save(self):
 		self.set_inpatient_record()
 		self.set_stock_item_flags()
@@ -59,6 +64,23 @@ class ConsumableRecord(Document):
 				frappe.throw(_(f"Row {item.idx}: Warehouse is required"))
 			if flt(item.qty_requested) <= 0:
 				frappe.throw(_(f"Row {item.idx}: Qty Requested must be greater than 0"))
+
+	def validate_warehouse_permissions(self):
+		"""Records are inserted with ignore_permissions, so apply Warehouse User Permissions here."""
+		allowed_warehouses = get_allowed_docs_for_doctype(
+			get_user_permissions().get("Warehouse", []), self.doctype
+		)
+		if not allowed_warehouses:
+			return
+
+		for item in self.items:
+			if item.warehouse and item.warehouse not in allowed_warehouses:
+				frappe.throw(
+					_("Row {0}: You are not allowed to issue consumables from Warehouse {1}").format(
+						item.idx, frappe.bold(item.warehouse)
+					),
+					frappe.PermissionError,
+				)
 
 	def validate_cash_patient_deposit(self):
 		"""For cash patients, validate deposit balance including all patient costs."""
