@@ -449,8 +449,7 @@ class ConsumableDialog {
       frappe.show_alert(
         {
           message: __(
-            "Item <b>{0}</b> is covered at <b>{1}%</b>. " +
-              "Add another row for the remaining <b>{2}%</b> and set payment type to Cash.",
+            "Item <b>{0}</b> is covered at <b>{1}%</b>. Add another row for the remaining <b>{2}%</b> and set payment type to Cash.",
             [row.item_code, percent, 100 - percent]
           ),
           indicator: "orange",
@@ -523,9 +522,7 @@ class ConsumableDialog {
     frappe.msgprint({
       title: __("Insufficient Deposit"),
       message: __(
-        "Patient does not have sufficient deposit.<br>" +
-          "Required: <b>{0}</b><br>Available: <b>{1}</b><br>" +
-          "Please request the patient to deposit <b>{2}</b> more.",
+        "Patient does not have sufficient deposit.<br>Required: <b>{0}</b><br>Available: <b>{1}</b><br>Please request the patient to deposit <b>{2}</b> more.",
         [
           format_currency(cash_total),
           format_currency(message.current_balance),
