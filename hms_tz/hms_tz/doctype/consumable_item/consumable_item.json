@@ -99,7 +99,8 @@
    "options": "UOM",
    "fetch_if_empty": 1,
    "in_list_view": 1,
-   "columns": 1
+   "columns": 1,
+   "read_only": 1
   },
   {
    "default": "1",
