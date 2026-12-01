@@ -102,6 +102,26 @@ def get_consumable_item_details(
 
 
 @frappe.whitelist()
+def get_uom_conversion_factor(item_code: str, uom: str) -> float:
+	"""Stock UOM units in one `uom`, from the Item's UOM Conversion table."""
+	if uom == frappe.get_cached_value("Item", item_code, "stock_uom"):
+		return 1.0
+
+	conversion_factor = frappe.db.get_value(
+		"UOM Conversion Detail",
+		{"parenttype": "Item", "parent": item_code, "uom": uom},
+		"conversion_factor",
+	)
+	if not conversion_factor:
+		frappe.throw(
+			_("Item {0} has no conversion factor for UOM {1}. Add it in the Item's UOM table.").format(
+				frappe.bold(item_code), frappe.bold(uom)
+			)
+		)
+	return flt(conversion_factor)
+
+
+@frappe.whitelist()
 def get_nhif_coverage_percent(
 	appointment, company, item_code, insurance_coverage_plan, insurance_company, payment_type
 ):
