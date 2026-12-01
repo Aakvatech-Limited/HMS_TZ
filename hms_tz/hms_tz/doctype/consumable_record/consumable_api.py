@@ -261,7 +261,7 @@ def create_consumable_record(args):
 	          payment_type, percent_covered, is_billable, insurance_subscription,
 	          insurance_company, insurance_coverage_plan
 
-	Returns: dict with name, delivery_note, has_pending_payment, message
+	Returns: dict with name, delivery_note, stock_entry, has_pending_payment, message
 	"""
 	if isinstance(args, str):
 		args = json.loads(args)
@@ -313,22 +313,25 @@ def create_consumable_record(args):
 		"message": _("Consumable Record {0} created successfully.").format(doc.name),
 	}
 
-	# Try to submit
+	# a failed submit must not leave the record or its stock documents half saved
+	frappe.db.savepoint("submit_consumable_record")
 	try:
 		doc.submit()
 		doc.reload()
 		result["delivery_note"] = doc.delivery_note or ""
+		result["stock_entry"] = doc.stock_entry or ""
 		result["has_pending_payment"] = doc.has_pending_payment
 		if doc.has_pending_payment:
 			result["message"] = _(
 				"Consumable Record {0} created. Some items require cash payment before dispensing."
 			).format(doc.name)
-		elif doc.delivery_note:
-			result["message"] = _("Consumable Record {0} created. Delivery Note {1} created (Draft).").format(
-				doc.name, doc.delivery_note
+		elif doc.delivery_note or doc.stock_entry:
+			result["message"] = _("Consumable Record {0} created. Stock issued by {1}.").format(
+				doc.name, doc.delivery_note or doc.stock_entry
 			)
 	except frappe.ValidationError as e:
-		# Submission blocked (e.g., insufficient deposit)
+		# Submission blocked (e.g., insufficient deposit or stock)
+		frappe.db.rollback(save_point="submit_consumable_record")
 		result["message"] = str(e)
 		result["has_pending_payment"] = 1
 
