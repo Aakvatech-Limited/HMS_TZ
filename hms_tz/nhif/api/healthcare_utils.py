@@ -15,6 +15,7 @@ from frappe.utils import (
 	add_months,
 	add_to_date,
 	create_batch,
+	flt,
 	get_first_day,
 	get_url_to_form,
 	now_datetime,
@@ -238,6 +239,7 @@ def get_healthcare_services_to_invoice(
 			ci.item_code,
 			get_billable_qty_column(ci).as_("qty"),
 			ci.rate,
+			ci.conversion_factor,
 			ci.name.as_("consumable_item_name"),
 			cr.name.as_("consumable_record"),
 		)
@@ -255,8 +257,9 @@ def get_healthcare_services_to_invoice(
 		new_row["reference_type"] = "Consumable Item"
 		new_row["reference_name"] = row.consumable_item_name
 		new_row["service"] = row.item_code
-		new_row["rate"] = row.rate
-		new_row["qty"] = row.qty
+		# the invoice is in stock UOM; the amount stays the same
+		new_row["rate"] = flt(row.rate) / flt(row.conversion_factor)
+		new_row["qty"] = flt(row.qty) * flt(row.conversion_factor)
 		new_row["service_request"] = ""
 
 		services_to_invoice.append(new_row)
