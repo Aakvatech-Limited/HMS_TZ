@@ -22,6 +22,7 @@ class ConsumableRecord(Document):
 		self.set_inpatient_record()
 		self.set_stock_item_flags()
 		self.set_conversion_factors()
+		self.validate_stock_available()
 		self.calculate_totals()
 
 	def before_submit(self):
@@ -51,6 +52,39 @@ class ConsumableRecord(Document):
 				continue
 			item.uom = item.uom or frappe.get_cached_value("Item", item.item_code, "stock_uom")
 			item.conversion_factor = get_uom_conversion_factor(item.item_code, item.uom)
+
+	def validate_stock_available(self):
+		"""Stop a draft whose stock items need more than the warehouse holds."""
+		stock_items = [item for item in self.items if item.is_stock_item and item.warehouse]
+		if self.docstatus != 0 or not stock_items:
+			return
+
+		bins = frappe.get_all(
+			"Bin",
+			filters={
+				"item_code": ["in", {item.item_code for item in stock_items}],
+				"warehouse": ["in", {item.warehouse for item in stock_items}],
+			},
+			fields=["item_code", "warehouse", "actual_qty"],
+		)
+		actual_qty = {(bin.item_code, bin.warehouse): flt(bin.actual_qty) for bin in bins}
+		for item in stock_items:
+			needed_qty = flt(item.qty_requested) * flt(item.conversion_factor or 1)
+			available_qty = actual_qty.get((item.item_code, item.warehouse), 0)
+			if needed_qty > available_qty:
+				frappe.throw(
+					_(
+						"Row {0}: Item {1} needs {2} {3} but Warehouse {4} has {5}. Request stock from the main store first."
+					).format(
+						item.idx,
+						frappe.bold(item.item_code),
+						needed_qty,
+						frappe.get_cached_value("Item", item.item_code, "stock_uom"),
+						frappe.bold(item.warehouse),
+						available_qty,
+					),
+					title=_("Not Enough Stock"),
+				)
 
 	def calculate_totals(self):
 		"""Calculate amount per item and total amount."""
