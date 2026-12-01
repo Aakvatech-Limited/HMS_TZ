@@ -157,22 +157,22 @@ class TestCashInpatientDeposit(FrappeTestCase):
 	def test_no_deposit_flow_holds_consumable_delivery_note(self):
 		set_deposit_allowed(0)
 		record = self.make_consumable_record(invoiced=0)
-		with patch.object(record, "db_set"), patch.object(record, "_create_delivery_note") as create_dn:
-			record.try_create_delivery_note()
+		with patch.object(record, "db_set"), patch.object(record, "create_stock_document") as create_dn:
+			record.try_create_stock_document()
 		create_dn.assert_not_called()
 
 	def test_no_deposit_flow_delivers_invoiced_consumable(self):
 		set_deposit_allowed(0)
 		record = self.make_consumable_record(invoiced=1)
-		with patch.object(record, "db_set"), patch.object(record, "_create_delivery_note") as create_dn:
-			record.try_create_delivery_note()
+		with patch.object(record, "db_set"), patch.object(record, "create_stock_document") as create_dn:
+			record.try_create_stock_document()
 		create_dn.assert_called_once()
 
 	def test_deposit_flow_delivers_consumable_at_once(self):
 		set_deposit_allowed(1)
 		record = self.make_consumable_record(invoiced=0)
-		with patch.object(record, "db_set"), patch.object(record, "_create_delivery_note") as create_dn:
-			record.try_create_delivery_note()
+		with patch.object(record, "db_set"), patch.object(record, "create_stock_document") as create_dn:
+			record.try_create_stock_document()
 		create_dn.assert_called_once()
 
 	def test_existing_delivery_note_is_not_created_again(self):
@@ -180,8 +180,8 @@ class TestCashInpatientDeposit(FrappeTestCase):
 		frappe.get_doc(doctype="Delivery Note", name="_Test CR Delivery Note").db_insert()
 		record = self.make_consumable_record(invoiced=1)
 		record.delivery_note = "_Test CR Delivery Note"
-		with patch.object(record, "db_set"), patch.object(record, "_create_delivery_note") as create_dn:
-			record.try_create_delivery_note()
+		with patch.object(record, "db_set"), patch.object(record, "create_stock_document") as create_dn:
+			record.try_create_stock_document()
 		create_dn.assert_not_called()
 
 	def test_cancelled_delivery_note_is_created_again(self):
@@ -191,8 +191,8 @@ class TestCashInpatientDeposit(FrappeTestCase):
 		).db_insert()
 		record = self.make_consumable_record(invoiced=1)
 		record.delivery_note = "_Test CR Cancelled Delivery Note"
-		with patch.object(record, "db_set"), patch.object(record, "_create_delivery_note") as create_dn:
-			record.try_create_delivery_note()
+		with patch.object(record, "db_set"), patch.object(record, "create_stock_document") as create_dn:
+			record.try_create_stock_document()
 		create_dn.assert_called_once()
 
 	def make_submitted_encounter(self):
