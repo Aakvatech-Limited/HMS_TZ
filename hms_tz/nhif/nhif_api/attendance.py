@@ -4,7 +4,7 @@ import frappe
 import requests
 from frappe.utils import nowdate
 
-from hms_tz.nhif.doctype.nhif_response_log.nhif_response_log import add_log
+from hms_tz.nhif.doctype.nhif_response_log.nhif_response_log import add_log, get_nhif_message
 
 
 @frappe.whitelist()
@@ -87,7 +87,7 @@ def login_practitioner(fingerprint, fpcode, settings_doc=None):
 		)
 		frappe.msgprint(
 			title="NHIF API Error",
-			msg=f"Failed to LoginPractitioner<br><br>Status Code: {r.status_code}<br>Response: <b>{data.get('errors') or data.get('message')}<b>",
+			msg=f"Failed to LoginPractitioner<br><br>Status Code: {r.status_code}<br>NHIF Response: <b>{get_nhif_message(r)}<b>",
 			indicator="red",
 		)
 		return "Error"
@@ -172,7 +172,7 @@ def logout_practitioner(settings_doc=None):
 		)
 		frappe.msgprint(
 			title="NHIF API Error",
-			msg=f"Failed to LogoutPractitioner<br><br>Status Code: {r.status_code}<br>Response: <b>{data.get('errors') or data.get('message')}<b>",
+			msg=f"Failed to LogoutPractitioner<br><br>Status Code: {r.status_code}<br>NHIF Response: <b>{get_nhif_message(r)}<b>",
 			indicator="red",
 		)
 		return "Error"
