@@ -68,17 +68,22 @@ class ConsumableRecord(Document):
 			fields=["item_code", "warehouse", "actual_qty"],
 		)
 		actual_qty = {(bin.item_code, bin.warehouse): flt(bin.actual_qty) for bin in bins}
+		needed_qty = {}
 		for item in stock_items:
-			needed_qty = flt(item.qty_requested) * flt(item.conversion_factor or 1)
-			available_qty = actual_qty.get((item.item_code, item.warehouse), 0)
-			if needed_qty > available_qty:
+			key = (item.item_code, item.warehouse)
+			# rows of the same item share one stock, so compare their running total
+			needed_qty[key] = needed_qty.get(key, 0) + flt(item.qty_requested) * flt(
+				item.conversion_factor or 1
+			)
+			available_qty = actual_qty.get(key, 0)
+			if needed_qty[key] > available_qty:
 				frappe.throw(
 					_(
 						"Row {0}: Item {1} needs {2} {3} but Warehouse {4} has {5}. Request stock from the main store first."
 					).format(
 						item.idx,
 						frappe.bold(item.item_code),
-						needed_qty,
+						needed_qty[key],
 						frappe.get_cached_value("Item", item.item_code, "stock_uom"),
 						frappe.bold(item.warehouse),
 						available_qty,
