@@ -11,6 +11,8 @@ import json
 import frappe
 from erpnext.accounts.utils import get_balance_on
 from frappe import _
+from frappe.query_builder import Order
+from frappe.query_builder.functions import Coalesce
 from frappe.utils import flt, nowdate, nowtime
 
 from hms_tz.nhif.api.healthcare_utils import get_discount_percent, get_item_rate, get_mop_amount
@@ -24,6 +26,7 @@ def get_consumable_item_details(
 	insurance_subscription=None,
 	insurance_company=None,
 	patient=None,
+	warehouse=None,
 ):
 	"""
 	Get item details including rate based on payment type.
@@ -31,7 +34,7 @@ def get_consumable_item_details(
 	For Insurance: uses get_item_rate from healthcare_utils
 	For Cash: uses get_mop_amount from healthcare_utils
 
-	Returns: dict with rate, is_stock_item, item_name, uom, price_list
+	Returns: dict with rate, is_stock_item, item_name, uom, price_list, actual_qty
 	"""
 	if not item_code or not company:
 		frappe.throw(_("Item Code and Company are required"))
@@ -51,6 +54,11 @@ def get_consumable_item_details(
 		"is_stock_item": item_doc.is_stock_item,
 		"rate": 0,
 		"price_list": "",
+		"actual_qty": flt(
+			frappe.db.get_value("Bin", {"item_code": item_code, "warehouse": warehouse}, "actual_qty")
+		)
+		if warehouse
+		else 0,
 	}
 
 	if payment_type == "Insurance" and insurance_subscription:
@@ -119,6 +127,40 @@ def get_uom_conversion_factor(item_code: str, uom: str) -> float:
 			)
 		)
 	return flt(conversion_factor)
+
+
+@frappe.whitelist()
+@frappe.validate_and_sanitize_search_inputs
+def get_items_with_stock(doctype, txt, searchfield, start, page_len, filters):
+	"""Enabled stock items with their stock in the dialog's warehouse, in-stock items first."""
+	if not filters.get("warehouse"):
+		frappe.throw(_("Select a Warehouse first"))
+	frappe.has_permission("Warehouse", doc=filters["warehouse"], throw=True)
+
+	item = frappe.qb.DocType("Item")
+	bin = frappe.qb.DocType("Bin")
+	actual_qty = Coalesce(bin.actual_qty, 0)
+	query = (
+		frappe.qb.from_(item)
+		.left_join(bin)
+		.on((bin.item_code == item.name) & (bin.warehouse == filters["warehouse"]))
+		.select(item.name, item.item_name, actual_qty, item.stock_uom)
+		.where(
+			(item.disabled == 0)
+			& (item.is_stock_item == 1)
+			& ((item.name.like(f"%{txt}%")) | (item.item_name.like(f"%{txt}%")))
+		)
+		.orderby(actual_qty, order=Order.desc)
+		.orderby(item.name)
+		.limit(page_len)
+		.offset(start)
+	)
+	if filters.get("item_group"):
+		query = query.where(item.item_group == filters["item_group"])
+	return [
+		(name, item_name, _("Stock: {0} {1}").format(flt(qty), stock_uom))
+		for name, item_name, qty, stock_uom in query.run()
+	]
 
 
 @frappe.whitelist()
