@@ -76,5 +76,20 @@ class TestConsumableItemStock(FrappeTestCase):
 		with self.assertRaises(frappe.ValidationError):
 			self.make_record("_Test CIS In Stock", 1, conversion_factor=10).validate_stock_available()
 
+	def test_record_sums_rows_of_the_same_item(self):
+		record = self.make_record("_Test CIS In Stock", 3)
+		record.append(
+			"items",
+			{
+				"item_code": "_Test CIS In Stock",
+				"warehouse": WAREHOUSE,
+				"is_stock_item": 1,
+				"qty_requested": 3,
+				"conversion_factor": 1,
+			},
+		)
+		with self.assertRaises(frappe.ValidationError):
+			record.validate_stock_available()
+
 	def test_record_passes_when_stock_is_enough(self):
 		self.make_record("_Test CIS In Stock", 5).validate_stock_available()
