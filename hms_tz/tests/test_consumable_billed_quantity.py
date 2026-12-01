@@ -18,7 +18,9 @@ def insert(doctype, name, **values):
 	doc.db_insert()
 
 
-def insert_item(name, qty_requested, qty_dispensed=0, qty_used=0, is_billable=1, rate=100):
+def insert_item(
+	name, qty_requested, qty_dispensed=0, qty_used=0, is_billable=1, rate=100, conversion_factor=1
+):
 	insert(
 		"Consumable Item",
 		name,
@@ -33,6 +35,7 @@ def insert_item(name, qty_requested, qty_dispensed=0, qty_used=0, is_billable=1,
 		amount=rate * (qty_used or qty_dispensed or qty_requested),
 		payment_type="Cash",
 		is_billable=is_billable,
+		conversion_factor=conversion_factor,
 	)
 
 
@@ -85,6 +88,17 @@ class TestConsumableBilledQuantity(FrappeTestCase):
 		self.assertEqual(
 			quantities, {"_Test CBQ Requested": 5, "_Test CBQ Dispensed": 4, "_Test CBQ Used": 3}
 		)
+
+	def test_invoice_converts_quantity_to_stock_uom(self):
+		frappe.db.delete("Consumable Item", {"parent": RECORD})
+		insert_item("_Test CBQ Box", qty_requested=2, rate=5000, conversion_factor=10)
+		insert("Patient Encounter", ENCOUNTER, appointment=APPOINTMENT, docstatus=1)
+
+		services = get_healthcare_services_to_invoice(
+			patient_encounter_list=[frappe._dict(name=ENCOUNTER, inpatient_record=None)]
+		)
+
+		self.assertEqual([(row["qty"], row["rate"]) for row in services], [(20, 500)])
 
 	def test_ipd_summary_ignores_non_billable_items(self):
 		insert_item("_Test CBQ Free", qty_requested=10, is_billable=0)
