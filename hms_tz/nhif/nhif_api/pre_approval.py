@@ -12,7 +12,7 @@ from hms_tz.hms_tz.doctype.healthcare_service_request.healthcare_service_request
 	get_item_refcode,
 )
 from hms_tz.nhif.api.patient_appointment import validate_appointment_not_cancelled
-from hms_tz.nhif.doctype.nhif_response_log.nhif_response_log import add_log
+from hms_tz.nhif.doctype.nhif_response_log.nhif_response_log import add_log, get_nhif_message
 from hms_tz.nhif.nhif_api.referral import get_disease_code
 
 
@@ -113,13 +113,13 @@ def get_service_preapproval(
 
 		source_doc.add_comment(
 			comment_type="Comment",
-			text=f"Pre-approval request Failed..!<br><br>Status Code: {r.status_code}<br>NHIF Response: <b>{r.text}<b>",
+			text=f"Pre-approval request Failed..!<br><br>Status Code: {r.status_code}<br>NHIF Response: <b>{get_nhif_message(r)}<b>",
 		)
 		frappe.db.commit()
 
 		frappe.throw(
 			title="NHIF API Error",
-			msg=f"Pre-approval failed<br><br>Status Code: {r.status_code}<br>NHIF Response: <b>{r.text}<b>",
+			msg=f"Pre-approval failed<br><br>Status Code: {r.status_code}<br>NHIF Response: <b>{get_nhif_message(r)}<b>",
 		)
 	else:
 		data = json.loads(r.text)
@@ -233,13 +233,13 @@ def cancel_preapproval(
 
 		source_doc.add_comment(
 			comment_type="Comment",
-			text=f"Cancel Pre-approval request Failed..!<br><br>Status Code: {r.status_code}<br>NHIF Response: <b>{r.text}<b>",
+			text=f"Cancel Pre-approval request Failed..!<br><br>Status Code: {r.status_code}<br>NHIF Response: <b>{get_nhif_message(r)}<b>",
 		)
 		frappe.db.commit()
 
 		frappe.msgprint(
 			title="NHIF API Error",
-			msg=f"Cancel Pre-approval failed<br><br>Status Code: {r.status_code}<br>NHIF Response: <b>{r.text}<b>",
+			msg=f"Cancel Pre-approval failed<br><br>Status Code: {r.status_code}<br>NHIF Response: <b>{get_nhif_message(r)}<b>",
 			indicator="red",
 		)
 		return False

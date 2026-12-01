@@ -19,7 +19,7 @@ from hms_tz.api.insurance import (
 from hms_tz.nhif.doctype.nhif_custom_excluded_services.nhif_custom_excluded_services import (
 	get_custom_excluded_services,
 )
-from hms_tz.nhif.doctype.nhif_response_log.nhif_response_log import add_log
+from hms_tz.nhif.doctype.nhif_response_log.nhif_response_log import add_log, get_nhif_message
 
 
 @frappe.whitelist()
@@ -106,7 +106,7 @@ def get_price_package(company):
 			company=settings_doc.name,
 			ref_doctype="NHIF Price Package",
 		)
-		frappe.throw(json.loads(r.text))
+		frappe.throw(get_nhif_message(r))
 	else:
 		packages = json.loads(r.text)
 		log_name = add_log(
@@ -516,7 +516,7 @@ def get_nhif_copayment_items(company):
 			company=settings_doc.name,
 			ref_doctype="NHIF Co-Payment Item",
 		)
-		frappe.throw(json.loads(r.text))
+		frappe.throw(get_nhif_message(r))
 	else:
 		data = json.loads(r.text)
 		add_log(
