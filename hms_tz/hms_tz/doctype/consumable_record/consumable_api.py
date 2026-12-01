@@ -393,4 +393,5 @@ def submit_consumable_record(consumable_record: str):
 		"name": doc.name,
 		"status": doc.status,
 		"delivery_note": doc.delivery_note or "",
+		"stock_entry": doc.stock_entry or "",
 	}
