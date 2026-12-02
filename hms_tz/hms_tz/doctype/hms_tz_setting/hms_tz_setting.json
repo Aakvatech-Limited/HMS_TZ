@@ -49,9 +49,11 @@
   "hms_tz_minimum_cash_limit_percent",
   "hms_tz_limit_exceed_action",
   "nursing_conf_section",
+  "consumable_item_group",
   "auto_create_shift_assignment_from_nursing_roster",
   "column_break_jsba",
-  "consumable_item_group",
+  "consumable_stock_document",
+  "auto_submit_consumable_stock_document",
   "reporting_section",
   "start_date",
   "nhif_tab",
@@ -724,6 +726,20 @@
    "options": "Item Group"
   },
   {
+   "default": "Delivery Note",
+   "description": "Document that takes consumables out of stock",
+   "fieldname": "consumable_stock_document",
+   "fieldtype": "Select",
+   "label": "Consumable Stock Document",
+   "options": "Delivery Note\nStock Entry"
+  },
+  {
+   "default": "0",
+   "fieldname": "auto_submit_consumable_stock_document",
+   "fieldtype": "Check",
+   "label": "Auto Submit Stock Document"
+  },
+  {
    "default": "0",
    "description": "If ticket, Inpatient Medication Order will be auto created during submission of delivery note for admitted patients",
    "fieldname": "auto_create_imo_from_delivery_note",
@@ -741,7 +757,7 @@
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-11-19 10:54:19.507188",
+ "modified": "2026-12-01 17:30:30.067358",
  "modified_by": "Administrator",
  "module": "Hms Tz",
  "name": "HMS TZ Setting",
