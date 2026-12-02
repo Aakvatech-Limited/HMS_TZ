@@ -512,13 +512,7 @@ function render_lt_consumables_section(frm) {
   $('<button class="btn btn-primary btn-sm">')
     .html('<i class="fa fa-plus mr-1"></i>' + __("Add Consumables"))
     .on("click", () => {
-      if (!window.hms_tz || !hms_tz.open_consumable_dialog) {
-        frappe.msgprint(
-          __("Consumable dialog not loaded. Please reload the page.")
-        );
-        return;
-      }
-      hms_tz.open_consumable_dialog({
+      new ConsumableDialog({
         patient: frm.doc.patient,
         patient_name: frm.doc.patient_name,
         appointment: frm.doc.appointment || "",

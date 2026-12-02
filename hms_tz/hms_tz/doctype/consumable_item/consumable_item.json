@@ -14,6 +14,7 @@
   "column_break_pricing",
   "item_name",
   "uom",
+  "conversion_factor",
   "price_list",
   "section_break_billing",
   "rate",
@@ -96,6 +97,17 @@
    "fieldtype": "Link",
    "label": "UOM",
    "options": "UOM",
+   "fetch_if_empty": 1,
+   "in_list_view": 1,
+   "columns": 1,
+   "read_only": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "conversion_factor",
+   "fieldtype": "Float",
+   "label": "UOM Conversion Factor",
+   "non_negative": 1,
    "read_only": 1
   },
   {
@@ -204,7 +216,7 @@
  ],
  "istable": 1,
  "links": [],
- "modified": "2026-05-04 23:27:08.239035",
+ "modified": "2026-12-01 16:30:00.000000",
  "modified_by": "Administrator",
  "module": "Hms Tz",
  "name": "Consumable Item",
