@@ -17,14 +17,25 @@ class ClaimLock:
 		self.doc = doc
 		self.key = frappe.cache.make_key(f"hms_tz:claim_lock:{doc.doctype}:{doc.name}")
 		self.token = frappe.generate_hash(length=12)
+		self.is_owner = False
 
 	def acquire(self):
+		"""Take the lock, or join it when this request already holds it (a save inside a save)."""
+		held = get_held_claim_locks()
+		if self.key in held:
+			self.token = held[self.key]
+		else:
+			self.take()
+			self.is_owner = True
+			held[self.key] = self.token
+		self.check_if_latest()
+
+	def take(self):
 		value = f"{frappe.session.user}|{self.token}"
 		# The key is site-scoped by make_key; set_value has no atomic NX, so raw Redis is used here
 		# nosemgrep
 		if not frappe.cache.set(self.key, value, ex=LOCK_SECONDS, nx=True):
 			self.throw_locked()
-		self.check_if_latest()
 
 	def throw_locked(self):
 		holder = self.value.split("|")[0]
@@ -59,13 +70,25 @@ class ClaimLock:
 		return (frappe.cache.get(self.key) or b"").decode()
 
 	def release(self):
+		if not self.is_owner:
+			return
+		get_held_claim_locks().pop(self.key, None)
 		if self.value.endswith(f"|{self.token}"):
 			frappe.cache.delete(self.key)
 
 	def release_after_transaction(self):
 		"""Hold the lock until the changes are committed, so the next request reads them."""
+		if not self.is_owner:
+			return
 		frappe.db.after_commit.add(self.release)
 		frappe.db.after_rollback.add(self.release)
+
+
+def get_held_claim_locks():
+	"""Claim locks held by the current request, by key."""
+	if not hasattr(frappe.local, "claim_locks"):
+		frappe.local.claim_locks = {}
+	return frappe.local.claim_locks
 
 
 class ClaimLockMixin:
