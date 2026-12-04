@@ -31,6 +31,7 @@ from pypdf import PdfWriter
 
 from hms_tz.hms_tz.doctype.insurance_folio_counter.insurance_folio_counter import get_or_create_folio_counter
 from hms_tz.jubilee.doctype.jubilee_response_log.jubilee_response_log import add_jubilee_log
+from hms_tz.nhif.api.claim_lock import ClaimLockMixin
 from hms_tz.nhif.api.healthcare_utils import to_base64
 from hms_tz.nhif.api.patient_encounter import finalized_encounter
 from hms_tz.nhif.doctype.nhif_patient_claim.nhif_patient_claim import get_row_values, keep_saved_rows
@@ -48,7 +49,7 @@ REBUILT_TABLE_KEYS = {
 }
 
 
-class JubileePatientClaim(Document):
+class JubileePatientClaim(ClaimLockMixin, Document):
 	def before_insert(self):
 		if frappe.db.exists(
 			{
@@ -131,6 +132,7 @@ class JubileePatientClaim(Document):
 			).run()
 
 	def before_submit(self):
+		self.validate_has_claim_items("jubilee_patient_claim_item")
 		if not self.allow_changes:
 			self.db_set("allow_changes", 1)
 
