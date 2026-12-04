@@ -7,7 +7,6 @@ import os
 
 import frappe
 from frappe import _
-from frappe.model.document import Document
 from frappe.query_builder import DocType
 from frappe.utils import (
 	cint,
@@ -26,7 +25,7 @@ from frappe.utils.pdf import get_pdf
 from pypdf import PdfWriter
 
 from hms_tz.hms_tz.doctype.insurance_folio_counter.insurance_folio_counter import get_or_create_folio_counter
-from hms_tz.nhif.api.claim_lock import ClaimLockMixin
+from hms_tz.nhif.api.claim_lock import ClaimDocument
 from hms_tz.nhif.api.healthcare_utils import get_approval_number_from_LRPMT, to_base64
 from hms_tz.nhif.api.patient_encounter import finalized_encounter
 from hms_tz.nhif.doctype.nhif_tracking_claim_change.nhif_tracking_claim_change import (
@@ -47,7 +46,7 @@ REBUILT_TABLE_KEYS = {
 }
 
 
-class NHIFPatientClaim(ClaimLockMixin, Document):
+class NHIFPatientClaim(ClaimDocument):
 	def before_insert(self):
 		if frappe.db.exists(
 			{
