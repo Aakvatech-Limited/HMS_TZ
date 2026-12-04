@@ -1,5 +1,6 @@
 import frappe
 from frappe import _
+from frappe.model.document import Document
 from frappe.utils import get_datetime
 
 # Longer than the 300 s NHIF/Jubilee submit timeout, so a live submit never loses its lock
@@ -91,8 +92,8 @@ def get_held_claim_locks():
 	return frappe.local.claim_locks
 
 
-class ClaimLockMixin:
-	"""Wrap every save and submit of a claim document in a ClaimLock."""
+class ClaimDocument(Document):
+	"""Base controller for patient claims: every save and submit runs inside a ClaimLock."""
 
 	def _save(self, *args, **kwargs):
 		lock = ClaimLock(self)
