@@ -26,6 +26,7 @@ from frappe.utils.pdf import get_pdf
 from pypdf import PdfWriter
 
 from hms_tz.hms_tz.doctype.insurance_folio_counter.insurance_folio_counter import get_or_create_folio_counter
+from hms_tz.nhif.api.claim_lock import ClaimLockMixin
 from hms_tz.nhif.api.healthcare_utils import get_approval_number_from_LRPMT, to_base64
 from hms_tz.nhif.api.patient_encounter import finalized_encounter
 from hms_tz.nhif.doctype.nhif_tracking_claim_change.nhif_tracking_claim_change import (
@@ -46,7 +47,7 @@ REBUILT_TABLE_KEYS = {
 }
 
 
-class NHIFPatientClaim(Document):
+class NHIFPatientClaim(ClaimLockMixin, Document):
 	def before_insert(self):
 		if frappe.db.exists(
 			{
@@ -124,6 +125,7 @@ class NHIFPatientClaim(Document):
 
 	def before_submit(self):
 		self.validate_reqd_fields()
+		self.validate_has_claim_items("nhif_patient_claim_item")
 
 		if not self.allow_changes:
 			self.db_set("allow_changes", 1)
