@@ -293,8 +293,12 @@ def create_healthcare_service_order(encounter):
 def create_patient_referral(args):
 	patient_referral = frappe.new_doc("Patient Referral")
 	args = json.loads(args)
+	if not args.get("patient_encounter"):
+		frappe.throw(_("A referral needs the patient encounter it comes from."))
+	frappe.get_doc("Patient Encounter", args["patient_encounter"]).check_permission("read")
 	for key in args:
 		patient_referral.set(key, args[key] if args[key] else "")
+	# Doctors refer without Patient Referral create rights; access is checked on the encounter above.
 	patient_referral.save(ignore_permissions=True)
 
 
