@@ -565,6 +565,9 @@ def checkـforـduplicate(doc, method):
 @frappe.whitelist()
 def duplicate_encounter(encounter):
 	doc = frappe.get_cached_doc("Patient Encounter", encounter)
+	doc.check_permission("read")
+	if not frappe.has_permission("Patient Encounter", "create"):
+		frappe.throw(_("You are not allowed to continue this encounter."), frappe.PermissionError)
 	if doc.healthcare_package_order:
 		frappe.throw(
 			_(
@@ -1029,6 +1032,7 @@ def validate_clinical_notes_length(doc):
 
 @frappe.whitelist()
 def finalized_encounter(cur_encounter, ref_encounter=None):
+	frappe.get_doc("Patient Encounter", cur_encounter).check_permission("submit")
 	patient, cur_inpatient_record = frappe.get_cached_value(
 		"Patient Encounter", cur_encounter, ["patient", "inpatient_record"]
 	)
@@ -1060,6 +1064,7 @@ def finalized_encounter(cur_encounter, ref_encounter=None):
 
 @frappe.whitelist()
 def undo_finalized_encounter(cur_encounter, ref_encounter=None):
+	frappe.get_doc("Patient Encounter", cur_encounter).check_permission("submit")
 	frappe.set_value("Patient Encounter", cur_encounter, "encounter_type", "Ongoing")
 	if not ref_encounter:
 		frappe.set_value("Patient Encounter", cur_encounter, "finalized", 0)
@@ -1736,6 +1741,10 @@ def get_encounter_cost_estimate(encounter_doc):
 	]
 
 	encounter_doc = frappe.get_doc(json.loads(encounter_doc))
+	if frappe.db.exists("Patient Encounter", encounter_doc.name):
+		frappe.get_doc("Patient Encounter", encounter_doc.name).check_permission("read")
+	else:
+		encounter_doc.check_permission("create")
 	# set encounter amounts
 	set_amounts(encounter_doc)
 	# get encounter cost estimate details
