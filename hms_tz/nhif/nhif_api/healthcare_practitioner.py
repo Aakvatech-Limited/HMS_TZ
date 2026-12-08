@@ -2,6 +2,7 @@ from urllib.parse import quote
 
 import frappe
 import requests
+from frappe import _
 from frappe.utils import escape_html, get_fullname, getdate, nowdate
 
 from hms_tz.nhif.doctype.nhif_response_log.nhif_response_log import add_log, get_nhif_message
@@ -12,18 +13,32 @@ def get_nhif_practitioner_login_status():
 	practitioner_details = frappe.get_cached_value(
 		"Healthcare Practitioner",
 		{"user_id": frappe.session.user},
-		["hms_tz_company", "date_loggedin_to_nhif"],
+		["name", "hms_tz_company", "date_loggedin_to_nhif"],
 		as_dict=True,
 	)
 	if not practitioner_details:
 		return {"show_login": False, "show_logout": False}
 
+	company = practitioner_details.hms_tz_company
+	if not company:
+		frappe.throw(
+			_("Set the company on Healthcare Practitioner {0} before using NHIF.").format(
+				frappe.bold(practitioner_details.name)
+			),
+			title=_("Company Missing"),
+		)
+
 	hms_tz_details = frappe.get_cached_value(
 		"HMS TZ Setting",
-		practitioner_details.hms_tz_company,
+		company,
 		["validate_nhif_practitioner_attendance", "enable_nhif_api"],
 		as_dict=True,
 	)
+	if not hms_tz_details:
+		frappe.throw(
+			_("Create the HMS TZ Setting for company {0} before using NHIF.").format(frappe.bold(company)),
+			title=_("HMS TZ Setting Missing"),
+		)
 
 	if not hms_tz_details.enable_nhif_api:
 		return {"show_login": False, "show_logout": False, "show_poc": False}

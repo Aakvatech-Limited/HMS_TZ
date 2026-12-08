@@ -84,7 +84,11 @@ class JubileePatientClaim(ClaimDocument):
 				# because Jubilee API involves only the services provided before the admission
 
 				last_encounter = encounter_list[-1].encounter
-				finalized_encounter(last_encounter)
+				frappe.flags.finalize_from_claim = True
+				try:
+					finalized_encounter(last_encounter)
+				finally:
+					frappe.flags.finalize_from_claim = False
 
 			self.set_claim_values(opd_encounters)
 
