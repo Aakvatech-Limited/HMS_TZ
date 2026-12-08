@@ -27,7 +27,7 @@ from pypdf import PdfWriter
 
 from hms_tz.hms_tz.doctype.insurance_folio_counter.insurance_folio_counter import get_or_create_folio_counter
 from hms_tz.nhif.api.healthcare_utils import get_approval_number_from_LRPMT, to_base64
-from hms_tz.nhif.api.patient_encounter import finalized_encounter
+from hms_tz.nhif.api.patient_encounter import finalize_encounter
 from hms_tz.nhif.doctype.nhif_tracking_claim_change.nhif_tracking_claim_change import (
 	track_changes_of_claim_items,
 )
@@ -76,7 +76,7 @@ class NHIFPatientClaim(Document):
 			final_encounter = [row.encounter for row in encounter_list if row.encounter_type == "Final"]
 			if len(final_encounter) == 0:
 				last_encounter = encounter_list[-1].encounter
-				finalized_encounter(last_encounter)
+				finalize_encounter(last_encounter)
 
 			self.set_claim_values(encounter_list)
 
