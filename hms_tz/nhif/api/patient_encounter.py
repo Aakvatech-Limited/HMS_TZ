@@ -1032,12 +1032,9 @@ def validate_clinical_notes_length(doc):
 
 @frappe.whitelist()
 def finalized_encounter(cur_encounter, ref_encounter=None):
-	frappe.get_doc("Patient Encounter", cur_encounter).check_permission("submit")
-	return finalize_encounter(cur_encounter, ref_encounter)
-
-
-def finalize_encounter(cur_encounter, ref_encounter=None):
-	"""Mark the encounter Final and its chain finalized; claims call it without the user check."""
+	# claims set this flag in server code; a request cannot set frappe.flags
+	if not frappe.flags.finalize_from_claim:
+		frappe.get_doc("Patient Encounter", cur_encounter).check_permission("submit")
 	patient, cur_inpatient_record = frappe.get_cached_value(
 		"Patient Encounter", cur_encounter, ["patient", "inpatient_record"]
 	)
@@ -1069,18 +1066,22 @@ def finalize_encounter(cur_encounter, ref_encounter=None):
 
 @frappe.whitelist()
 def undo_finalized_encounter(cur_encounter, ref_encounter=None):
-	frappe.get_doc("Patient Encounter", cur_encounter).check_permission("submit")
-	frappe.set_value("Patient Encounter", cur_encounter, "encounter_type", "Ongoing")
+	# write, not submit: IT undoes Set as Final without the doctor's submit right
+	doc = frappe.get_doc("Patient Encounter", cur_encounter)
+	doc.check_permission("write")
+	frappe.db.set_value("Patient Encounter", cur_encounter, "encounter_type", "Ongoing")
+	# db.set_value adds no Version, so the comment records who undid it
+	doc.add_comment("Info", _("Undid Set as Final: encounter type changed from Final to Ongoing."))
 	if not ref_encounter:
-		frappe.set_value("Patient Encounter", cur_encounter, "finalized", 0)
+		frappe.db.set_value("Patient Encounter", cur_encounter, "finalized", 0)
 		return
 
-	encounters_list = frappe.get_all(
+	encounters_list = frappe.db.get_all(
 		"Patient Encounter",
 		filters={"docstatus": 1, "reference_encounter": ref_encounter},
 	)
 	for element in encounters_list:
-		frappe.set_value("Patient Encounter", element.name, "finalized", 0)
+		frappe.db.set_value("Patient Encounter", element.name, "finalized", 0)
 
 	return True
 
