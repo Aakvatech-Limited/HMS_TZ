@@ -107,6 +107,16 @@ class TestEncounterActionPermissions(FrappeTestCase):
 			)
 		)
 
+	def test_duplicate_names_the_missing_create_permission(self):
+		role = "_Test Encounter Read Only"
+		insert("Role", role, role_name=role, desk_access=1)
+		add_permission("Patient Encounter", role)
+		insert_user(IT_USER, role)
+		frappe.set_user(IT_USER)
+
+		with self.assertRaisesRegex(frappe.PermissionError, "need Create permission on Patient Encounter"):
+			patient_encounter.duplicate_encounter(ENCOUNTER)
+
 	def test_referral_needs_its_encounter(self):
 		with self.assertRaisesRegex(frappe.ValidationError, "needs the patient encounter"):
 			create_patient_referral(json.dumps({"patient": "_Test Patient"}))
