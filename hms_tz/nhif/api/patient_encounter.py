@@ -1033,6 +1033,11 @@ def validate_clinical_notes_length(doc):
 @frappe.whitelist()
 def finalized_encounter(cur_encounter, ref_encounter=None):
 	frappe.get_doc("Patient Encounter", cur_encounter).check_permission("submit")
+	return finalize_encounter(cur_encounter, ref_encounter)
+
+
+def finalize_encounter(cur_encounter, ref_encounter=None):
+	"""Mark the encounter Final and its chain finalized; claims call it without the user check."""
 	patient, cur_inpatient_record = frappe.get_cached_value(
 		"Patient Encounter", cur_encounter, ["patient", "inpatient_record"]
 	)
