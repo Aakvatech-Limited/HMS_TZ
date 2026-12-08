@@ -59,6 +59,18 @@ class TestEncounterActionPermissions(FrappeTestCase):
 
 		self.assertEqual(frappe.db.get_value("Patient Encounter", ENCOUNTER, "encounter_type"), "Ongoing")
 
+	def test_claims_finalize_without_the_user_check(self):
+		insert("Patient", "_Test Encounter Action Patient", first_name="Action", sex="Female")
+		frappe.db.set_value("Patient Encounter", ENCOUNTER, "patient", "_Test Encounter Action Patient")
+		frappe.set_user(OUTSIDER)
+
+		patient_encounter.finalize_encounter(ENCOUNTER)
+
+		self.assertEqual(
+			frappe.db.get_value("Patient Encounter", ENCOUNTER, ["encounter_type", "finalized"]),
+			("Final", 1),
+		)
+
 	def test_referral_needs_its_encounter(self):
 		with self.assertRaisesRegex(frappe.ValidationError, "needs the patient encounter"):
 			create_patient_referral(json.dumps({"patient": "_Test Patient"}))
