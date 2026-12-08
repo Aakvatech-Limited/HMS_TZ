@@ -1077,6 +1077,19 @@ frappe.ui.form.on("Procedure Prescription", {
 frappe.ui.form.on("Drug Prescription", {
   drug_code: function (frm, cdt, cdn) {
     let row = frappe.get_doc(cdt, cdn);
+    if (row.preapproval_no) {
+      frappe.model.set_value(cdt, cdn, "preapproval_no", "");
+      frappe.model.set_value(cdt, cdn, "preapproval_status", "");
+      frappe.model.set_value(cdt, cdn, "rejection_reason_code", "");
+      frappe.model.set_value(cdt, cdn, "rejection_details", "");
+      frappe.model.set_value(cdt, cdn, "preapproval_cancel_remarks", "");
+      frappe.show_alert({
+        message: __(
+          "Pre-approval number cleared. Please request a new pre-approval for the new drug."
+        ),
+        indicator: "orange",
+      });
+    }
     if (!row.drug_code) {
       return;
     }
