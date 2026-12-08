@@ -23,6 +23,7 @@ def make_claim(**values):
 			"main_diagnosis_code": "A00.0",
 			"allow_changes": 1,
 			"bypass_sending_to_nhif": 1,
+			"nhif_patient_claim_item": [{"item_code": "_Test Item", "item_quantity": 1}],
 			**values,
 		}
 	)
