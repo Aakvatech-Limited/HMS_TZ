@@ -1,6 +1,7 @@
 import json
 
 import frappe
+from frappe.permissions import add_permission, update_permission_property
 from frappe.tests.utils import FrappeTestCase
 
 from hms_tz.hms_tz.doctype.patient_encounter.patient_encounter import create_patient_referral
@@ -11,6 +12,7 @@ from hms_tz.tests.utils import insert
 
 OUTSIDER = "_test_encounter_outsider@example.com"
 DOCTOR = "_test_encounter_doctor@example.com"
+IT_USER = "_test_encounter_it@example.com"
 ENCOUNTER = "_Test Encounter Action Permissions"
 PRACTITIONER = "_Test Encounter Action Practitioner"
 TEMPLATE_DOCTYPES = (
@@ -41,6 +43,7 @@ class TestEncounterActionPermissions(FrappeTestCase):
 		frappe.db.rollback()
 		frappe.clear_cache(user=OUTSIDER)
 		frappe.clear_cache(user=DOCTOR)
+		frappe.clear_cache(user=IT_USER)
 
 	def test_user_without_encounter_access_cannot_act_on_it(self):
 		frappe.set_user(OUTSIDER)
@@ -64,11 +67,44 @@ class TestEncounterActionPermissions(FrappeTestCase):
 		frappe.db.set_value("Patient Encounter", ENCOUNTER, "patient", "_Test Encounter Action Patient")
 		frappe.set_user(OUTSIDER)
 
-		patient_encounter.finalize_encounter(ENCOUNTER)
+		frappe.flags.finalize_from_claim = True
+		try:
+			patient_encounter.finalized_encounter(ENCOUNTER)
+		finally:
+			frappe.flags.finalize_from_claim = False
 
 		self.assertEqual(
 			frappe.db.get_value("Patient Encounter", ENCOUNTER, ["encounter_type", "finalized"]),
 			("Final", 1),
+		)
+
+	def test_undo_final_needs_write_not_submit(self):
+		role = "_Test Encounter Undo Final"
+		insert("Role", role, role_name=role, desk_access=1)
+		add_permission("Patient Encounter", role)
+		update_permission_property("Patient Encounter", role, 0, "write", 1)
+		insert_user(IT_USER, role)
+		frappe.db.set_value("Patient Encounter", ENCOUNTER, {"encounter_type": "Final", "finalized": 1})
+		frappe.set_user(IT_USER)
+
+		self.assertFalse(frappe.has_permission("Patient Encounter", "submit", ENCOUNTER))
+		patient_encounter.undo_finalized_encounter(ENCOUNTER)
+
+		self.assertEqual(
+			frappe.db.get_value("Patient Encounter", ENCOUNTER, ["encounter_type", "finalized"]),
+			("Ongoing", 0),
+		)
+		self.assertTrue(
+			frappe.db.exists(
+				"Comment",
+				{
+					"reference_doctype": "Patient Encounter",
+					"reference_name": ENCOUNTER,
+					"comment_type": "Info",
+					"comment_email": IT_USER,
+					"content": ["like", "Undid Set as Final%"],
+				},
+			)
 		)
 
 	def test_referral_needs_its_encounter(self):
