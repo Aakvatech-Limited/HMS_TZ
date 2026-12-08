@@ -78,7 +78,7 @@ def get_stg_rows(diagnoses):
 	stg_rows = frappe.get_all(
 		"NHIF STG",
 		filters={"code_value": ["in", list(diagnoses)], "disabled": 0},
-		fields=["code_value", "stg_type", "service_type", "service_name"],
+		fields=["name", "code_value", "code", "stg_type", "service_type", "service_name", "item_code"],
 		order_by="code_value, stg_type, service_name",
 	)
 	for row in stg_rows:

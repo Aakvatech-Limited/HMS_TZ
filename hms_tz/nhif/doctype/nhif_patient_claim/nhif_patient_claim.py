@@ -76,7 +76,11 @@ class NHIFPatientClaim(ClaimDocument):
 			final_encounter = [row.encounter for row in encounter_list if row.encounter_type == "Final"]
 			if len(final_encounter) == 0:
 				last_encounter = encounter_list[-1].encounter
-				finalized_encounter(last_encounter)
+				frappe.flags.finalize_from_claim = True
+				try:
+					finalized_encounter(last_encounter)
+				finally:
+					frappe.flags.finalize_from_claim = False
 
 			self.set_claim_values(encounter_list)
 

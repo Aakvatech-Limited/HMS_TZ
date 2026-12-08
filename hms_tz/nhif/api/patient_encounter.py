@@ -565,6 +565,15 @@ def checkـforـduplicate(doc, method):
 @frappe.whitelist()
 def duplicate_encounter(encounter):
 	doc = frappe.get_cached_doc("Patient Encounter", encounter)
+	doc.check_permission("read")
+	if not frappe.has_permission("Patient Encounter", "create"):
+		frappe.throw(
+			_(
+				"You need Create permission on Patient Encounter to duplicate encounter {0}. Ask your System Manager to give your role this permission."
+			).format(frappe.bold(encounter)),
+			frappe.PermissionError,
+			title=_("Create Permission Missing"),
+		)
 	if doc.healthcare_package_order:
 		frappe.throw(
 			_(
@@ -1029,6 +1038,9 @@ def validate_clinical_notes_length(doc):
 
 @frappe.whitelist()
 def finalized_encounter(cur_encounter, ref_encounter=None):
+	# claims set this flag in server code; a request cannot set frappe.flags
+	if not frappe.flags.finalize_from_claim:
+		frappe.get_doc("Patient Encounter", cur_encounter).check_permission("submit")
 	patient, cur_inpatient_record = frappe.get_cached_value(
 		"Patient Encounter", cur_encounter, ["patient", "inpatient_record"]
 	)
@@ -1060,17 +1072,20 @@ def finalized_encounter(cur_encounter, ref_encounter=None):
 
 @frappe.whitelist()
 def undo_finalized_encounter(cur_encounter, ref_encounter=None):
-	frappe.set_value("Patient Encounter", cur_encounter, "encounter_type", "Ongoing")
+	doc = frappe.get_doc("Patient Encounter", cur_encounter)
+	doc.check_permission("write")
+	frappe.db.set_value("Patient Encounter", cur_encounter, "encounter_type", "Ongoing")
+	doc.add_comment("Info", _("Undid Set as Final: encounter type changed from Final to Ongoing."))
 	if not ref_encounter:
-		frappe.set_value("Patient Encounter", cur_encounter, "finalized", 0)
+		frappe.db.set_value("Patient Encounter", cur_encounter, "finalized", 0)
 		return
 
-	encounters_list = frappe.get_all(
+	encounters_list = frappe.db.get_all(
 		"Patient Encounter",
 		filters={"docstatus": 1, "reference_encounter": ref_encounter},
 	)
 	for element in encounters_list:
-		frappe.set_value("Patient Encounter", element.name, "finalized", 0)
+		frappe.db.set_value("Patient Encounter", element.name, "finalized", 0)
 
 	return True
 
@@ -1736,6 +1751,10 @@ def get_encounter_cost_estimate(encounter_doc):
 	]
 
 	encounter_doc = frappe.get_doc(json.loads(encounter_doc))
+	if frappe.db.exists("Patient Encounter", encounter_doc.name):
+		frappe.get_doc("Patient Encounter", encounter_doc.name).check_permission("read")
+	else:
+		encounter_doc.check_permission("create")
 	# set encounter amounts
 	set_amounts(encounter_doc)
 	# get encounter cost estimate details
