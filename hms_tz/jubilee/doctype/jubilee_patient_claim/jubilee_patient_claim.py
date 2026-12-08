@@ -32,7 +32,7 @@ from pypdf import PdfWriter
 from hms_tz.hms_tz.doctype.insurance_folio_counter.insurance_folio_counter import get_or_create_folio_counter
 from hms_tz.jubilee.doctype.jubilee_response_log.jubilee_response_log import add_jubilee_log
 from hms_tz.nhif.api.healthcare_utils import to_base64
-from hms_tz.nhif.api.patient_encounter import finalize_encounter
+from hms_tz.nhif.api.patient_encounter import finalized_encounter
 from hms_tz.nhif.doctype.nhif_patient_claim.nhif_patient_claim import get_row_values, keep_saved_rows
 
 pa = DocType("Patient Appointment")
@@ -84,7 +84,11 @@ class JubileePatientClaim(Document):
 				# because Jubilee API involves only the services provided before the admission
 
 				last_encounter = encounter_list[-1].encounter
-				finalize_encounter(last_encounter)
+				frappe.flags.finalize_from_claim = True
+				try:
+					finalized_encounter(last_encounter)
+				finally:
+					frappe.flags.finalize_from_claim = False
 
 			self.set_claim_values(opd_encounters)
 
