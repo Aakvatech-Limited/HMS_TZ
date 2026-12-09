@@ -158,6 +158,7 @@ def procurement(company, emit):
         linked.update(item.material_request for item in doc.items if item.material_request)
     for row in requests:
         emit("Purchase", "Material Request", "Submitted PO link present" if row.name in linked else "No submitted PO link", str(getdate(row.creation)), 1, row.name)
+    expired_batches(company, emit)
     if company:
         emit("Stores", "Item", "Site-wide reorder configuration excluded by company filter", "", None)
         return
@@ -173,8 +174,25 @@ def role_conflicts(company, emit):
     if company:
         emit("Controls", "Role", "Site-wide role analysis excluded by company filter", "", None)
         return
-    # Do not treat create + submit as a violation without a policy.
-    emit("Controls", "Role", "No approved segregation-of-duties rule configured", "", None, "Requires customer policy; no conflicts asserted")
+    import json
+    if not frappe.has_permission("Hospital Audit Settings", "read"):
+        emit("Controls", "Role", "Policy unavailable", "", None)
+        return
+    rules = json.loads(frappe.db.get_single_value("Hospital Audit Settings", "role_conflict_rules") or "[]")
+    if not rules:
+        emit("Controls", "Role", "No approved segregation-of-duties rule configured", "", None)
+        return
+    users = records("User", None, ["name"], extra={"enabled": 1, "user_type": "System User"})
+    if users is None:
+        emit("Controls", "User", "Unavailable", "", None)
+        return
+    for user in users:
+        doc = frappe.get_doc("User", user.name)
+        doc.check_permission("read")
+        roles = {r.role for r in doc.roles}
+        for left, right in rules:
+            if left in roles and right in roles:
+                emit("Controls", "Role", "Configured role conflict", "", 1, f"{user.name}: {left} / {right}")
 
 
 def master_usage(company, emit):
@@ -205,3 +223,24 @@ def master_usage(company, emit):
         for row in masters:
             if row.name not in used:
                 emit("Masters", master, "No reference in selected sources", "", 1, row.name)
+
+
+def expired_batches(company, emit):
+    from erpnext.stock.doctype.batch.batch import get_batch_qty
+    from frappe.utils import nowdate
+
+    if not frappe.has_permission("Batch", "select") or not frappe.has_permission("Stock Ledger Entry", "read"):
+        emit("Stores", "Batch", "Expired batch balance unavailable", "", None)
+        return
+    warehouses = records("Warehouse", company, ["name"], extra={"is_group": 0})
+    batches = records("Batch", None, ["name", "item", "expiry_date", "stock_uom"], extra={"expiry_date": ["<", nowdate()]})
+    if warehouses is None or batches is None:
+        emit("Stores", "Batch", "Expired batch balance unavailable", "", None)
+        return
+    allowed = {row.name for row in warehouses}
+    for batch in batches:
+        if not frappe.has_permission("Item", "read", doc=batch.item):
+            continue
+        for row in get_batch_qty(batch_no=batch.name, item_code=batch.item, for_stock_levels=True, ignore_reserved_stock=True) or []:
+            if row.warehouse in allowed and flt(row.qty) > 0:
+                emit("Stores", "Batch", "Expired stock quantity", str(batch.expiry_date), flt(row.qty), f"{batch.name} / {row.warehouse} / {batch.stock_uom}")

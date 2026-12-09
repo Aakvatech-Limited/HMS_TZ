@@ -1,0 +1,14 @@
+{
+ "doctype": "Number Card",
+ "name": "Hospital Audit Pharmacy and Stores 90 Days",
+ "label": "Hospital Audit Pharmacy and Stores 90 Days",
+ "type": "Custom",
+ "document_type": "Patient Encounter",
+ "method": "hms_tz.hospital_audit_analytics.card_dispensing",
+ "module": "Hms Tz",
+ "is_standard": 1,
+ "is_public": 0,
+ "show_percentage_stats": 0,
+ "filters_json": "{}",
+ "filters_config": "[]"
+}

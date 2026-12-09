@@ -1,0 +1,19 @@
+{
+ "doctype": "Dashboard",
+ "name": "Hospital Audit Clinical Compliance",
+ "dashboard_name": "Hospital Audit Clinical Compliance",
+ "module": "Hms Tz",
+ "is_standard": 1,
+ "is_default": 0,
+ "charts": [
+  {
+   "chart": "Hospital Audit Clinical Compliance Trend",
+   "width": "Full"
+  }
+ ],
+ "cards": [
+  {
+   "card": "Hospital Audit Clinical Compliance 90 Days"
+  }
+ ]
+}

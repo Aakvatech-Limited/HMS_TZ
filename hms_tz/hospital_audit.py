@@ -126,9 +126,9 @@ def execute_report(kind, filters=None):
                 elif available(source, company):
                     count_series(domain, source, ["owner"], lambda row: ["Administrator created"] if row.owner == "Administrator" else [])
                     if frappe.get_meta(source).is_submittable:
-                        rows = records(source, company, ["name", "creation", "docstatus"], extra={"docstatus": 0, "creation": ["<", str(end - timedelta(days=7)) + " 00:00:00"]})
+                        rows = records(source, company, ["name", "creation", "docstatus"], extra={"docstatus": 0, "creation": ["<", str(end - timedelta(days=frappe.db.get_single_value("Hospital Audit Settings", "draft_age_days") or 7)) + " 00:00:00"]})
                         for row in rows:
-                            emit(domain, source, "Current draft older than 7 days", str(getdate(row.creation)), 1, row.name)
+                            emit(domain, source, "Current draft older than configured threshold", str(getdate(row.creation)), 1, row.name)
         if kind == "adoption":
             from hms_tz.hospital_audit_extended import user_activity
             user_activity(company, end, recent, months, emit)

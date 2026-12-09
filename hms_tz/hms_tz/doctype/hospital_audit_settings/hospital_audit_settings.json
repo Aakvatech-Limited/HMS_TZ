@@ -1,0 +1,71 @@
+{
+ "doctype": "DocType",
+ "name": "Hospital Audit Settings",
+ "module": "Hms Tz",
+ "issingle": 1,
+ "track_changes": 1,
+ "field_order": [
+  "policy_section",
+  "draft_age_days",
+  "column_break",
+  "approval_age_days",
+  "rules_section",
+  "role_conflict_rules"
+ ],
+ "fields": [
+  {
+   "fieldname": "policy_section",
+   "fieldtype": "Section Break",
+   "label": "Exception thresholds",
+   "collapsible": 0
+  },
+  {
+   "fieldname": "draft_age_days",
+   "fieldtype": "Int",
+   "label": "Draft age (days)",
+   "default": "7",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "approval_age_days",
+   "fieldtype": "Int",
+   "label": "Approval age (days)",
+   "default": "7",
+   "reqd": 1
+  },
+  {
+   "fieldname": "rules_section",
+   "fieldtype": "Section Break",
+   "label": "Segregation of duties",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "role_conflict_rules",
+   "fieldtype": "Code",
+   "label": "Approved conflicting role pairs (JSON)",
+   "options": "JSON",
+   "description": "Example: [[\"Role A\",\"Role B\"]]. Leave blank until approved."
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "Hospital Audit Manager",
+   "read": 1,
+   "write": 1
+  },
+  {
+   "role": "Hospital Audit Viewer",
+   "read": 1
+  }
+ ]
+}
