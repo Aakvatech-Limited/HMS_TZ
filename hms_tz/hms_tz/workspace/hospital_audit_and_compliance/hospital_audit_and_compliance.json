@@ -21,7 +21,7 @@
   {
    "type": "Card Break",
    "label": "Audit reports",
-   "link_count": 12
+   "link_count": 13
   },
   {
    "type": "Link",
@@ -118,6 +118,13 @@
    "link_to": "Hospital Master Reference Coverage",
    "hidden": 0,
    "is_query_report": 1
+  },
+  {
+   "type": "Link",
+   "label": "Hospital Audit Settings",
+   "link_type": "DocType",
+   "link_to": "Hospital Audit Settings",
+   "hidden": 0
   }
  ],
  "content": "[{\"id\":\"audit_header\",\"type\":\"header\",\"data\":{\"text\":\"<span class='h4'>Hospital Audit and Compliance (Preview)</span>\",\"col\":12}},{\"id\":\"audit_reports\",\"type\":\"card\",\"data\":{\"card_name\":\"Audit reports\",\"col\":12}},{\"id\":\"hospital_audit_adoption_card\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Hospital Audit Adoption 90 Days\",\"col\":4}},{\"id\":\"hospital_audit_adoption_chart\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Hospital Audit Adoption Trend\",\"col\":6}},{\"id\":\"hospital_audit_modules_card\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Hospital Audit Module Usage 90 Days\",\"col\":4}},{\"id\":\"hospital_audit_modules_chart\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Hospital Audit Module Usage Trend\",\"col\":6}},{\"id\":\"hospital_audit_encounters_card\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Hospital Audit Clinical Compliance 90 Days\",\"col\":4}},{\"id\":\"hospital_audit_encounters_chart\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Hospital Audit Clinical Compliance Trend\",\"col\":6}},{\"id\":\"hospital_audit_billing_card\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Hospital Audit Revenue Assurance 90 Days\",\"col\":4}},{\"id\":\"hospital_audit_billing_chart\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Hospital Audit Revenue Assurance Trend\",\"col\":6}},{\"id\":\"hospital_audit_dispensing_card\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Hospital Audit Pharmacy and Stores 90 Days\",\"col\":4}},{\"id\":\"hospital_audit_dispensing_chart\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Hospital Audit Pharmacy and Stores Trend\",\"col\":6}},{\"id\":\"hospital_audit_controls_card\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Hospital Audit Internal Controls 90 Days\",\"col\":4}},{\"id\":\"hospital_audit_controls_chart\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Hospital Audit Internal Controls Trend\",\"col\":6}}]",

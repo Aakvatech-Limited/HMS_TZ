@@ -3,7 +3,7 @@ from collections import Counter, defaultdict
 from datetime import timedelta
 
 import frappe
-from frappe.utils import getdate, flt
+from frappe.utils import flt, getdate
 
 from hms_tz.hospital_audit import MODULES, records
 

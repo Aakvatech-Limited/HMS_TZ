@@ -124,7 +124,7 @@ def execute_report(kind, filters=None):
                 elif kind == "adoption":
                     count_series(domain, source, ["owner"], lambda row: [row.owner], note="Document creator; not a login or approval count")
                 elif available(source, company):
-                    count_series(domain, source, ["owner"], lambda row: ["Administrator created"] if row.owner == "Administrator" else [])
+                    count_series(domain, source, ["owner"], lambda row: ["Administrator created"] if row.owner == "Administrator" else [], expected=("Administrator created",))
                     if frappe.get_meta(source).is_submittable:
                         rows = records(source, company, ["name", "creation", "docstatus"], extra={"docstatus": 0, "creation": ["<", str(end - timedelta(days=frappe.db.get_single_value("Hospital Audit Settings", "draft_age_days") or 7)) + " 00:00:00"]})
                         for row in rows:
