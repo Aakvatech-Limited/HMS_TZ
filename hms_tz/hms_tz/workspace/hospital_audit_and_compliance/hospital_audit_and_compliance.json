@@ -1,0 +1,110 @@
+{
+ "doctype": "Workspace",
+ "name": "Hospital Audit and Compliance",
+ "label": "Hospital Audit and Compliance",
+ "title": "Hospital Audit and Compliance",
+ "module": "Hms Tz",
+ "public": 1,
+ "is_hidden": 0,
+ "roles": [
+  {
+   "role": "System Manager"
+  }
+ ],
+ "links": [
+  {
+   "type": "Card Break",
+   "label": "Audit reports",
+   "link_count": 11
+  },
+  {
+   "type": "Link",
+   "label": "Hospital Module Utilization",
+   "link_type": "Report",
+   "link_to": "Hospital Module Utilization",
+   "hidden": 0,
+   "is_query_report": 1
+  },
+  {
+   "type": "Link",
+   "label": "Hospital User Productivity",
+   "link_type": "Report",
+   "link_to": "Hospital User Productivity",
+   "hidden": 0,
+   "is_query_report": 1
+  },
+  {
+   "type": "Link",
+   "label": "Hospital Encounter Documentation",
+   "link_type": "Report",
+   "link_to": "Hospital Encounter Documentation",
+   "hidden": 0,
+   "is_query_report": 1
+  },
+  {
+   "type": "Link",
+   "label": "Hospital Clinical Results Status",
+   "link_type": "Report",
+   "link_to": "Hospital Clinical Results Status",
+   "hidden": 0,
+   "is_query_report": 1
+  },
+  {
+   "type": "Link",
+   "label": "Hospital Referral Status",
+   "link_type": "Report",
+   "link_to": "Hospital Referral Status",
+   "hidden": 0,
+   "is_query_report": 1
+  },
+  {
+   "type": "Link",
+   "label": "Hospital Billing Exceptions",
+   "link_type": "Report",
+   "link_to": "Hospital Billing Exceptions",
+   "hidden": 0,
+   "is_query_report": 1
+  },
+  {
+   "type": "Link",
+   "label": "Hospital NHIF Submission Status",
+   "link_type": "Report",
+   "link_to": "Hospital NHIF Submission Status",
+   "hidden": 0,
+   "is_query_report": 1
+  },
+  {
+   "type": "Link",
+   "label": "Hospital Dispensing Activity",
+   "link_type": "Report",
+   "link_to": "Hospital Dispensing Activity",
+   "hidden": 0,
+   "is_query_report": 1
+  },
+  {
+   "type": "Link",
+   "label": "Hospital Stock Activity",
+   "link_type": "Report",
+   "link_to": "Hospital Stock Activity",
+   "hidden": 0,
+   "is_query_report": 1
+  },
+  {
+   "type": "Link",
+   "label": "Hospital Procurement Status",
+   "link_type": "Report",
+   "link_to": "Hospital Procurement Status",
+   "hidden": 0,
+   "is_query_report": 1
+  },
+  {
+   "type": "Link",
+   "label": "Hospital Internal Controls",
+   "link_type": "Report",
+   "link_to": "Hospital Internal Controls",
+   "hidden": 0,
+   "is_query_report": 1
+  }
+ ],
+ "content": "[{\"id\":\"audit_header\",\"type\":\"header\",\"data\":{\"text\":\"<span class='h4'>Hospital Audit and Compliance (Preview)</span>\",\"col\":12}},{\"id\":\"audit_reports\",\"type\":\"card\",\"data\":{\"card_name\":\"Audit reports\",\"col\":12}}]"
+}

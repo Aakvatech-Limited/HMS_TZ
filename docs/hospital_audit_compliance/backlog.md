@@ -85,3 +85,7 @@ Repository v15-beta contains Patient, Patient Appointment, Patient Encounter, Tr
 ## Delivery gate
 
 Implement batches 01–07 in order, maintaining dependencies and updating this file in every PR. Use Frappe v15-native navigation/export schemas; apply Aakvatech PR governance, prefer ORM/query builder, avoid raw SQL unless approved. Verify source, installed DB and rendered UI independently. No release-ready claim until clean install, upgrade migration, CI, security, onboarding and representative UAT evidence are available. No v16 port in this scope.
+
+## Implementation checkpoint — draft preview
+
+Source-only implementation: eleven permission-scoped Script Reports and a v15 Workspace; creation-date monthly/90-day counts; encounter documentation presence; referral, order billing flags, claims submission evidence, stock/dispensing/procurement status, administrator and aged draft indicators. All original acceptance criteria remain Pending until fully satisfied. Partial progress relates to HMS-AUD-02.02, 02.04, 03.01–03.03, 04.01–04.03, 05.01–05.03, 06.01–06.02, 07.01–07.02. System Manager only for this preview; dedicated roles, settings, full reconciliation, historical backfill, native charts/cards/dashboard records, user login, unused masters, role conflicts, batch/expiry and live validation remain outstanding. No test evidence yet. Do not deploy as a completed audit.

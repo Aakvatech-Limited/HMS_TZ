@@ -1,0 +1,17 @@
+{
+ "doctype": "Report",
+ "name": "Hospital Clinical Results Status",
+ "report_name": "Hospital Clinical Results Status",
+ "module": "Hms Tz",
+ "ref_doctype": "Patient Encounter",
+ "report_type": "Script Report",
+ "is_standard": "Yes",
+ "roles": [
+  {
+   "role": "System Manager"
+  }
+ ],
+ "add_total_row": 0,
+ "disabled": 0,
+ "prepared_report": 0
+}
