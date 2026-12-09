@@ -9,13 +9,19 @@
  "roles": [
   {
    "role": "System Manager"
+  },
+  {
+   "role": "Hospital Audit Manager"
+  },
+  {
+   "role": "Hospital Audit Viewer"
   }
  ],
  "links": [
   {
    "type": "Card Break",
    "label": "Audit reports",
-   "link_count": 11
+   "link_count": 12
   },
   {
    "type": "Link",
@@ -102,6 +108,14 @@
    "label": "Hospital Internal Controls",
    "link_type": "Report",
    "link_to": "Hospital Internal Controls",
+   "hidden": 0,
+   "is_query_report": 1
+  },
+  {
+   "type": "Link",
+   "label": "Hospital Master Reference Coverage",
+   "link_type": "Report",
+   "link_to": "Hospital Master Reference Coverage",
    "hidden": 0,
    "is_query_report": 1
   }

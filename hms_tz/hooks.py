@@ -381,3 +381,6 @@ website_route_rules = [
 
 # The Vue pages show only the errors of a failed request, not its info alerts.
 after_request = ["hms_tz.api.page_errors.drop_alerts_from_page_errors"]
+
+# Audit roles are installed idempotently; source permissions remain explicit.
+after_migrate.append("hms_tz.hospital_audit_setup.ensure_roles")

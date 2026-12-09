@@ -1,0 +1,20 @@
+{
+ "doctype": "Report",
+ "name": "Hospital Master Reference Coverage",
+ "report_name": "Hospital Master Reference Coverage",
+ "module": "Hms Tz",
+ "ref_doctype": "Patient Encounter",
+ "report_type": "Script Report",
+ "is_standard": "Yes",
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Hospital Audit Manager"
+  },
+  {
+   "role": "Hospital Audit Viewer"
+  }
+ ]
+}

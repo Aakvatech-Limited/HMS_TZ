@@ -25,8 +25,8 @@ MODULES = {
 
 
 def authorize():
-    if "System Manager" not in frappe.get_roles():
-        frappe.throw("Hospital audit requires System Manager.", frappe.PermissionError)
+    if not set(frappe.get_roles()).intersection({"System Manager", "Hospital Audit Manager", "Hospital Audit Viewer"}):
+        frappe.throw("Hospital audit role required.", frappe.PermissionError)
 
 
 def periods(as_of=None):
@@ -81,7 +81,7 @@ def execute_report(kind, filters=None):
         {"fieldname": "source", "label": "Source", "fieldtype": "Data", "width": 200},
         {"fieldname": "metric", "label": "Indicator", "fieldtype": "Data", "width": 240},
         {"fieldname": "period", "label": "Period", "fieldtype": "Data", "width": 115},
-        {"fieldname": "value", "label": "Count", "fieldtype": "Int", "width": 100},
+        {"fieldname": "value", "label": "Value", "fieldtype": "Float", "width": 100},
         {"fieldname": "coverage", "label": "Interpretation / coverage", "fieldtype": "Data", "width": 380},
     ]
     result = []
@@ -92,13 +92,13 @@ def execute_report(kind, filters=None):
     def unavailable(domain, source):
         emit(domain, source, "Unavailable", "", None, "Missing source/field, read permission or company mapping")
 
-    def count_series(domain, source, fields, classify, extra=None, note="Visible records only"):
-        rows = records(source, company, ["name", "creation", *fields], start, end, extra)
+    def count_series(domain, source, fields, classify, extra=None, note="Visible records only", expected=()):
+        rows = records(source, company, list(dict.fromkeys(["name", "creation", *fields])), start, end, extra)
         if rows is None:
             unavailable(domain, source)
             return
         counts = Counter()
-        labels = set()
+        labels = set(expected)
         for row in rows:
             day = getdate(row.creation)
             for label in classify(row):
@@ -116,7 +116,7 @@ def execute_report(kind, filters=None):
         for domain, sources in MODULES.items():
             for source in sources:
                 if kind == "modules":
-                    count_series(domain, source, [], lambda row: ["Documents created"])
+                    count_series(domain, source, [], lambda row: ["Documents created"], expected=("Documents created",))
                     rows = records(source, company, ["creation"], start, end)
                     if rows is not None:
                         latest = max((r.creation for r in rows), default=None)
@@ -130,9 +130,11 @@ def execute_report(kind, filters=None):
                         for row in rows:
                             emit(domain, source, "Current draft older than 7 days", str(getdate(row.creation)), 1, row.name)
         if kind == "adoption":
-            emit("Users", "User", "Login and inactivity analysis not implemented", "", None, "Transaction ownership is not login history")
+            from hms_tz.hospital_audit_extended import user_activity
+            user_activity(company, end, recent, months, emit)
         if kind == "controls":
-            emit("Controls", "Role / Workflow", "Segregation of duties not implemented", "", None, "Requires approved conflict rules")
+            from hms_tz.hospital_audit_extended import role_conflicts
+            role_conflicts(company, emit)
     elif kind == "encounters":
         source = "Patient Encounter"
         rows = records(source, company, ["name", "creation"], start, end, {"docstatus": ["!=", 2]})
@@ -159,18 +161,24 @@ def execute_report(kind, filters=None):
                     note = f"{count / total:.1%} of encounters; presence only, not clinical eligibility" if total else "No denominator"
                     emit("Clinical", source, label, bucket, count, note)
     elif kind == "results":
+        from hms_tz.hospital_audit_extended import order_results
+        order_results(company, start, end, recent, months, emit)
         count_series("Lab", "Lab Test", ["status"], lambda r: [r.status or "Unknown"], {"docstatus": ["!=", 2]}, "Record status; not order-result reconciliation")
         count_series("Radiology", "Radiology Examination", ["docstatus"], lambda r: ["Submitted" if r.docstatus == 1 else "Draft"], {"docstatus": ["!=", 2]}, "Document status; not proof of results")
     elif kind == "referrals":
         count_series("Clinical", "Patient Referral", ["status"], lambda r: [r.status or "Unknown"], {"docstatus": ["!=", 2]})
         count_series("Clinical", "Healthcare Referral", ["referral_status"], lambda r: [r.referral_status or "Unknown"], {"docstatus": ["!=", 2]}, "Referral transmission status, not external completion")
     elif kind == "billing":
+        from hms_tz.hospital_audit_extended import billing_links
+        billing_links(company, start, end, recent, months, emit)
         count_series("Billing", "Healthcare Service Order", ["invoiced", "status"], lambda r: [("Invoiced flag" if r.invoiced else "Not invoiced flag") + " / " + (r.status or "Unknown")], {"docstatus": ["!=", 2]}, "Order flag only; not confirmed revenue leakage")
         count_series("Billing", "Sales Invoice", ["docstatus"], lambda r: [{0: "Draft", 1: "Submitted", 2: "Cancelled"}.get(r.docstatus, "Unknown")])
     elif kind == "claims":
         count_series("Insurance", "NHIF Patient Claim", ["submission_id", "date_submitted", "docstatus"], lambda r: ["Cancelled" if r.docstatus == 2 else "Submission evidence present" if r.submission_id or r.date_submitted else "No submission evidence"], note="Not payer acceptance or payment status")
         count_series("Insurance", "NHIF Monthly Claim", ["docstatus"], lambda r: [{0: "Draft", 1: "Submitted", 2: "Cancelled"}.get(r.docstatus, "Unknown")])
     elif kind == "dispensing":
+        from hms_tz.hospital_audit_extended import dispensing
+        dispensing(company, start, end, recent, months, emit)
         count_series("Pharmacy", "Dispensed Medication", [], lambda r: ["Dispensing records"], note="Not quantity or prescription reconciliation")
     elif kind == "consumption":
         count_series("Stores", "Consumable Record", ["status"], lambda r: [r.status or "Unknown"], note="Document counts, not stock quantities")
@@ -178,7 +186,9 @@ def execute_report(kind, filters=None):
     elif kind == "procurement":
         count_series("Purchase", "Material Request", ["status"], lambda r: [r.status or "Unknown"])
         count_series("Purchase", "Purchase Order", ["status"], lambda r: [r.status or "Unknown"])
-        emit("Stores", "Batch", "Expiry and reorder reconciliation not implemented", "", None, "Requires batch balance and procurement link validation")
+        from hms_tz.hospital_audit_extended import procurement
+        procurement(company, emit)
     elif kind == "masters":
-        emit("Masters", "Item / Practitioner / Service Unit", "Unused master analysis not implemented", "", None, "Requires verified reference inventory")
+        from hms_tz.hospital_audit_extended import master_usage
+        master_usage(company, emit)
     return columns, result
