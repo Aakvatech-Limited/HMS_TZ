@@ -32,6 +32,7 @@ from hms_tz.hms_tz.doctype.hospital_revenue_entry.hospital_revenue_entry import 
 	update_returned_or_cancelled_revenue_entry,
 )
 from hms_tz.nhif.api.delivery_note import update_drug_prescription
+from hms_tz.nhif.api.patient_encounter import clear_stale_preapprovals_on_drug_change
 
 HSR_UPDATE_QUEUE = "short"
 NHIF_ITEM_FIELDS = (
@@ -75,6 +76,7 @@ class MedicationChangeRequest(Document):
 			)
 
 	def validate(self):
+		clear_stale_preapprovals_on_drug_change(self, "validate")
 		self.validate_duplicate_medication_change_request()
 
 		self.title = f"{self.patient_encounter}/{self.delivery_note or self.sales_order}"
