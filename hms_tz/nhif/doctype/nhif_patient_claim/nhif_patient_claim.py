@@ -978,6 +978,7 @@ def get_missing_patient_signature(self):
 		if not signature:
 			frappe.throw(_("Patient signature is required"))
 		self.patient_signature = signature
+		self.folio_signed = 1
 
 
 def validate_submit_date(self):
