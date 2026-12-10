@@ -2448,7 +2448,7 @@ def update_invoice_reference_in_lrpmt_childs(child, item, fieldname=""):
 @frappe.whitelist(methods=["POST"])
 def auto_submit_nhif_patient_claim(setting_dict=None):
 	"""Routine to submit patient claims and will be triggered:
-	1. Every 00:01 am at night by cron job
+	1. Every hour by the scheduler
 	2. By a button called 'Auto Submit Patient Claim' which is on HMS TZ Setting
 	"""
 	company_setting_detail = []
@@ -2471,6 +2471,9 @@ def auto_submit_nhif_patient_claim(setting_dict=None):
 			queue="long",
 			timeout=1000000,
 			is_async=True,
+			# a run still going when the next hour starts must not submit the same claims again
+			job_id=f"auto_submit_nhif_patient_claim::{detail.company}",
+			deduplicate=True,
 			setting_obj=detail,
 		)
 
