@@ -9,6 +9,8 @@ from frappe.tests.utils import FrappeTestCase
 
 from hms_tz.nhif.nhif_api import patient_claim
 from hms_tz.nhif.nhif_api.patient_claim import SIGN_FOLIO_TIMEOUT, sign_folio
+from hms_tz.signatures import get_value_to_save
+from hms_tz.tests.test_patient_signature_size import DOT, SIGNED
 
 CLAIM = "_Test Sign Folio Claim"
 
@@ -61,10 +63,15 @@ class TestNHIFSignFolio(FrappeTestCase):
 		delete_test_claim()
 
 	def sign(self, **kwargs):
-		return sign_folio("NHIF Patient Claim", CLAIM, signature="data:image/png;base64,abc", **kwargs)
+		return sign_folio("NHIF Patient Claim", CLAIM, **{"signature": SIGNED, **kwargs})
 
 	def is_signed(self):
 		return frappe.db.get_value("NHIF Patient Claim", CLAIM, "folio_signed")
+
+	@patch.object(patient_claim.requests, "request", return_value=nhif_response(200))
+	def test_dot_signature_is_not_sent(self, request):
+		self.assertRaisesRegex(frappe.ValidationError, "too small", self.sign, signature=DOT)
+		request.assert_not_called()
 
 	@patch.object(patient_claim.requests, "request", return_value=nhif_response(200))
 	def test_success_marks_folio_signed(self, request):
@@ -74,7 +81,7 @@ class TestNHIFSignFolio(FrappeTestCase):
 		)
 		self.assertEqual(claim.folio_signed, 1)
 		self.assertEqual(claim.signed_amount, 1500)
-		self.assertEqual(claim.patient_signature, "data:image/png;base64,abc")
+		self.assertEqual(claim.patient_signature, get_value_to_save(SIGNED))
 		self.assertEqual(request.call_args.kwargs["timeout"], SIGN_FOLIO_TIMEOUT)
 
 	@patch.object(patient_claim.requests, "request", return_value=nhif_response(200))
@@ -87,7 +94,7 @@ class TestNHIFSignFolio(FrappeTestCase):
 				"AuthorizationNo": "AUTH-1",
 				"AmountClaimed": 1500,
 				"SignedBy": "PATIENT",
-				"SignatureData": "abc",
+				"SignatureData": SIGNED.replace("data:image/png;base64,", ""),
 				"SignatureMethod": "SIGNATURE",
 				"SignedByName": "Test Patient",
 			},
@@ -144,7 +151,7 @@ class TestNHIFSignFolio(FrappeTestCase):
 
 	def test_other_doctypes_are_rejected(self):
 		with self.assertRaises(frappe.ValidationError):
-			sign_folio("Patient", CLAIM, signature="data:image/png;base64,abc")
+			sign_folio("Patient", CLAIM, signature=SIGNED)
 
 	def test_blank_signature_is_rejected(self):
 		with self.assertRaises(frappe.ValidationError):
