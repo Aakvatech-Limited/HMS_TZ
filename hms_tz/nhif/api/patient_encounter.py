@@ -124,8 +124,14 @@ def get_previous_encounters(doc):
 	return encounters[::-1]
 
 
+
 def clear_stale_preapprovals_on_drug_change(doc, method):
-    
+	"""
+	Safety check: if a Drug Prescription row's drug_code is changed and the
+	old row had a preapproval_no, clear all preapproval-related fields so the
+	new drug must go through a fresh NHIF/Jubilee pre-approval request.
+	This prevents stale approval numbers from bypassing submit-time validation.
+	"""
 	previous = doc.get_doc_before_save()
 	if not previous or not doc.drug_prescription:
 		return
@@ -148,6 +154,7 @@ def keep_saved_previous_details(doc, method):
 
 	doc.hms_tz_previous_examination_detail = saved.hms_tz_previous_examination_detail if saved else ""
 
+	clear_stale_preapprovals_on_drug_change(doc, method)
 
 def on_trash(doc, method):
 	pmr_list = frappe.get_all(

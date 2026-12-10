@@ -171,7 +171,6 @@ doc_events = {
 		"onload": "hms_tz.nhif.api.patient_encounter.onload",
 		"before_print": "hms_tz.nhif.api.patient_encounter.before_print",
 		"before_validate": [
-			"hms_tz.nhif.api.patient_encounter.clear_stale_preapprovals_on_drug_change",
 			"hms_tz.nhif.api.patient_encounter.keep_saved_previous_details",
 			"hms_tz.nhif.api.patient_encounter.set_patient_age",
 		],
@@ -189,9 +188,6 @@ doc_events = {
 		],
 		"before_insert": "hms_tz.nhif.api.patient_encounter.before_insert",
 		"after_insert": "hms_tz.nhif.api.patient_encounter.after_insert",
-	},
-	"Medication Change Request": {
-		"before_validate": "hms_tz.nhif.api.patient_encounter.clear_stale_preapprovals_on_drug_change",
 	},
 	"Healthcare Service Order": {
 		"before_insert": "hms_tz.nhif.api.service_order.set_missing_values",
