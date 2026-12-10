@@ -61,10 +61,19 @@ def update_approval_status(doc, appointment, data, dni_id=None):
 
 	show_approved_documents(approved)
 
-	reference_no = frappe.db.get_value(
-		DELIVERY_NOTE_ITEM if dni_id else doc.doctype, dni_id or doc.name, "approval_number"
-	)
-	return {"status": "success", "reference_no": reference_no}
+	return {"status": "success", "reference_no": get_reference_no(doc, dni_id)}
+
+
+def get_reference_no(doc, dni_id=None):
+	"""The approval number of the service the user asked about.
+
+	A Delivery Note keeps approval numbers on its items, so without `dni_id` (the background job) it has none.
+	"""
+	if dni_id:
+		return frappe.db.get_value(DELIVERY_NOTE_ITEM, dni_id, "approval_number")
+	if doc.doctype == "Delivery Note":
+		return None
+	return frappe.db.get_value(doc.doctype, doc.name, "approval_number")
 
 
 def get_restricted_documents(appointment):
