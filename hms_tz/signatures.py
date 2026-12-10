@@ -47,6 +47,7 @@ SETTING = "enable_signature_pointer"
 # A drawn mark smaller than this is rejected as a dot; a short signature such as a letter passes
 MIN_PEN_PIXELS = 60
 MIN_PEN_SPAN = 0.05
+BASELINE_ROW_SHARE = 0.3
 
 
 def is_enabled():
@@ -329,19 +330,25 @@ def validate_drawn_signature(value):
 def is_too_small(value):
 	"""Whether a drawn signature is only a dot: too few pen pixels, or spread too little across the pad.
 
-	The pad's grey baseline (equal red, green and blue) is part of every image, so it is not counted.
+	Every image has the pad's baseline, a long horizontal line in the pen's colour or grey; rows inked across
+	BASELINE_ROW_SHARE of the width or more are taken as the baseline and not counted.
 	"""
 	match = INLINE.match(resolve_signature(value))
 	if not match or match.group(1).lower() not in EXTENSIONS:
 		return False
 
 	image = Image.open(BytesIO(b64decode(match.group(2)))).convert("RGBA")
-	pen = Image.new("L", image.size)
-	pen.putdata(
-		[255 if alpha and not red == green == blue else 0 for red, green, blue, alpha in image.getdata()]
-	)
-	box = pen.getbbox()
-	if not box or pen.histogram()[255] < MIN_PEN_PIXELS:
+	ink = image.getchannel("A").point(lambda alpha: 255 if alpha else 0)
+	width, height = image.size
+	pixels = ink.load()
+	for y in range(height):
+		row = [pixels[x, y] for x in range(width)]
+		if row.count(255) >= BASELINE_ROW_SHARE * width:
+			for x in range(width):
+				pixels[x, y] = 0
+
+	box = ink.getbbox()
+	if not box or ink.histogram()[255] < MIN_PEN_PIXELS:
 		return True
 	left, top, right, bottom = box
-	return max(right - left, bottom - top) < MIN_PEN_SPAN * image.width
+	return max(right - left, bottom - top) < MIN_PEN_SPAN * width
