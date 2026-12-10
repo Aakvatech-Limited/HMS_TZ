@@ -124,7 +124,6 @@ def get_previous_encounters(doc):
 	return encounters[::-1]
 
 
-
 def clear_stale_preapprovals_on_drug_change(doc, method):
 	"""
 	Safety check: if a Drug Prescription row's drug_code is changed and the
@@ -155,6 +154,7 @@ def keep_saved_previous_details(doc, method):
 	doc.hms_tz_previous_examination_detail = saved.hms_tz_previous_examination_detail if saved else ""
 
 	clear_stale_preapprovals_on_drug_change(doc, method)
+
 
 def on_trash(doc, method):
 	pmr_list = frappe.get_all(
