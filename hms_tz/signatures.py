@@ -27,10 +27,12 @@ import os
 import re
 from base64 import b64decode, b64encode
 from hashlib import sha256
+from io import BytesIO
 
 import frappe
 from frappe import _
 from frappe.utils import get_files_path
+from PIL import Image
 
 # Apps whose doctypes have their Signature fields stored. At some sites healthcare doctypes are
 # moved into the Hms Tz module, so both apps are listed.
@@ -42,6 +44,10 @@ INLINE = re.compile(r"^data:\s*([\w.+/-]*)\s*;base64,(.*)$", re.IGNORECASE | re.
 EXTENSIONS = {"image/png": "png", "image/jpeg": "jpg", "image/jpg": "jpg"}
 MIME_TYPES = {"png": "image/png", "jpg": "image/jpeg"}
 SETTING = "enable_signature_pointer"
+# A drawn mark smaller than this is rejected as a dot; a short signature such as a letter passes
+MIN_PEN_PIXELS = 60
+MIN_PEN_SPAN = 0.05
+BASELINE_ROW_SHARE = 0.3
 
 
 def is_enabled():
@@ -302,3 +308,47 @@ def warn_on_enable(doc, method=None):
 			title=_("Review Signature Customisations"),
 			indicator="orange",
 		)
+
+
+def validate_changed_signature(doc, fieldname):
+	"""Reject a signature newly drawn on `doc` that is too small to read; saved signatures are kept."""
+	value = doc.get(fieldname)
+	doc_before_save = doc.get_doc_before_save()
+	saved_value = doc_before_save.get(fieldname) if doc_before_save else None
+	if value and value != saved_value and not is_unchanged(saved_value, value):
+		validate_drawn_signature(value)
+
+
+def validate_drawn_signature(value):
+	if is_too_small(value):
+		frappe.throw(
+			_("The signature is too small to read. Please ask the patient to sign properly on the pad."),
+			title=_("Invalid Signature"),
+		)
+
+
+def is_too_small(value):
+	"""Whether a drawn signature is only a dot: too few pen pixels, or spread too little across the pad.
+
+	Every image has the pad's baseline, a long horizontal line in the pen's colour or grey; rows inked across
+	BASELINE_ROW_SHARE of the width or more are taken as the baseline and not counted.
+	"""
+	match = INLINE.match(resolve_signature(value))
+	if not match or match.group(1).lower() not in EXTENSIONS:
+		return False
+
+	image = Image.open(BytesIO(b64decode(match.group(2)))).convert("RGBA")
+	ink = image.getchannel("A").point(lambda alpha: 255 if alpha else 0)
+	width, height = image.size
+	pixels = ink.load()
+	for y in range(height):
+		row = [pixels[x, y] for x in range(width)]
+		if row.count(255) >= BASELINE_ROW_SHARE * width:
+			for x in range(width):
+				pixels[x, y] = 0
+
+	box = ink.getbbox()
+	if not box or ink.histogram()[255] < MIN_PEN_PIXELS:
+		return True
+	left, top, right, bottom = box
+	return max(right - left, bottom - top) < MIN_PEN_SPAN * width

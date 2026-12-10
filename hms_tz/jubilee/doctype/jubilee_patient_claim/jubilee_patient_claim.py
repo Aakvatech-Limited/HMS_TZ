@@ -34,6 +34,7 @@ from hms_tz.nhif.api.claim_lock import ClaimDocument
 from hms_tz.nhif.api.healthcare_utils import to_base64
 from hms_tz.nhif.api.patient_encounter import finalized_encounter
 from hms_tz.nhif.doctype.nhif_patient_claim.nhif_patient_claim import get_row_values, keep_saved_rows
+from hms_tz.signatures import validate_changed_signature, validate_drawn_signature
 
 pa = DocType("Patient Appointment")
 pe = DocType("Patient Encounter")
@@ -121,6 +122,7 @@ class JubileePatientClaim(ClaimDocument):
 
 	def validate(self):
 		self.validate_appointment_info()
+		validate_changed_signature(self, "patient_signature")
 
 	def on_trash(self):
 		# check if claim number exist in appointment record
@@ -1222,6 +1224,7 @@ def get_missing_patient_signature(doc):
 		signature = frappe.get_cached_value("Patient", doc.patient, "patient_signature")
 		if not signature:
 			frappe.throw(_("Patient signature is required"))
+		validate_drawn_signature(signature)
 
 		doc.patient_signature = signature
 

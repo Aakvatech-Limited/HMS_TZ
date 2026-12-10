@@ -6,7 +6,7 @@ from frappe import _
 from frappe.utils import add_to_date, escape_html, flt, get_datetime, get_fullname
 
 from hms_tz.nhif.doctype.nhif_response_log.nhif_response_log import add_log, get_nhif_message
-from hms_tz.signatures import get_value_to_save, resolve_signature
+from hms_tz.signatures import get_value_to_save, resolve_signature, validate_drawn_signature
 
 # (connect, read) seconds; the user waits on a frozen screen during SignFolio
 SIGN_FOLIO_TIMEOUT = (10, 60)
@@ -51,6 +51,9 @@ def sign_folio(
 
 	if signature_method == "signature" and not signature:
 		frappe.throw("Patient signature is required before signing the folio.")
+
+	if signature_method == "signature":
+		validate_drawn_signature(signature)
 
 	if signed_by not in SIGNED_BY_OPTIONS:
 		frappe.throw(f"Signed By must be one of: {', '.join(SIGNED_BY_OPTIONS)}")
