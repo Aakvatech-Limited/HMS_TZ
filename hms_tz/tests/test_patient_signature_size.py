@@ -40,9 +40,15 @@ class TestPatientSignatureSize(FrappeTestCase):
 		self.assertTrue(is_too_small(DOT))
 		self.assertTrue(is_too_small(BLANK))
 
-	def test_short_signature_is_accepted(self):
-		letter_z = draw([(190, 180), (230, 175), (195, 215), (235, 210)])
-		self.assertFalse(is_too_small(letter_z))
+	def test_single_letter_is_accepted(self):
+		letters = {
+			"A": [(200, 215), (215, 180), (230, 215), (222, 198), (208, 198)],
+			"E": [(230, 180), (205, 180), (205, 197), (225, 197), (205, 197), (205, 215), (230, 215)],
+			"Z": [(205, 180), (230, 180), (205, 215), (230, 215)],
+		}
+		for letter, stroke in letters.items():
+			with self.subTest(letter=letter):
+				self.assertFalse(is_too_small(draw(stroke)))
 
 	def test_short_stroke_is_rejected(self):
 		self.assertTrue(is_too_small(draw([(200, 100), (210, 100)])))
