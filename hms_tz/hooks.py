@@ -155,6 +155,7 @@ doc_events = {
 		"on_update": "hms_tz.nhif.api.patient_appointment.publish_grid_update",
 	},
 	"Vital Signs": {
+		"before_insert": "hms_tz.nhif.api.vital_signs.before_insert",
 		"on_submit": "hms_tz.nhif.api.patient_appointment.make_encounter",
 	},
 	"Patient": {
