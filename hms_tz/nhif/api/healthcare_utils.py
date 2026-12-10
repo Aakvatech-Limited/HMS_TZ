@@ -2498,13 +2498,18 @@ def enqueue_auto_sending_of_patient_claims(setting_obj):
 	success_count = 0
 	failed_count = 0
 	for claim in patient_claims:
-		doc = frappe.get_cached_doc("NHIF Patient Claim", claim.name)
 		try:
-			doc.submit()
-			doc.reload()
-			if doc.docstatus == 1:
-				success_count += 1
-		except BaseException:
+			frappe.get_doc("NHIF Patient Claim", claim.name).submit()
+			frappe.db.commit()
+			success_count += 1
+		except Exception as error:
+			# undo this claim's partial changes, keep the reason on the claim for the auto submission report
+			frappe.db.rollback()
+			frappe.get_doc("NHIF Patient Claim", claim.name).add_comment(
+				comment_type="Comment",
+				text=_("Auto submission failed: {0}").format(str(error) or type(error).__name__),
+			)
+			frappe.db.commit()
 			failed_count += 1
 
 	description = f"CLAIM'S AUTO SUBMISSION SUMMARY\n\n\ncompany: {setting_obj.company}\n\nTotal Claims Prepared for auto submit: {len(patient_claims)}\
