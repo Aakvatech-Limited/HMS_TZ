@@ -293,7 +293,10 @@ scheduler_events = {
 	# 		"hms_tz.tasks.all"
 	# 	],
 	# "cron": {"*/1 * * * *": ["hms_tz.nhif.api.service_order.real_auto_submit"]},
-	"hourly": ["hms_tz.nhif.api.healthcare_utils.set_uninvoiced_so_closed"],
+	"hourly": [
+		"hms_tz.nhif.api.healthcare_utils.set_uninvoiced_so_closed",
+		"hms_tz.nhif.api.healthcare_utils.auto_submit_nhif_patient_claim",
+	],
 	"daily": ["hms_tz.nhif.api.inpatient_record.daily_update_inpatient_occupancies"],
 	"cron": {
 		# Routine for every 15 minutes: auto-create Nurse Records for admitted patients
@@ -301,7 +304,6 @@ scheduler_events = {
 			"hms_tz.hms_tz.doctype.nursing_schedule.nursing_schedule.create_nurse_records_for_admitted_patients"
 		],
 		# Routine for every day 00:01 am at night
-		"1 0 * * *": ["hms_tz.nhif.api.healthcare_utils.auto_submit_nhif_patient_claim"],
 		# Routine for every day 01:30am at night
 		"30 1 * * *": ["hms_tz.nhif.nhif_api.admission.send_overstay_nofication"],
 		# Routine for every 12 hours at 03:30 and 15:30
