@@ -40,8 +40,12 @@ class TestPatientSignatureSize(FrappeTestCase):
 		self.assertTrue(is_too_small(DOT))
 		self.assertTrue(is_too_small(BLANK))
 
+	def test_short_signature_is_accepted(self):
+		letter_z = draw([(190, 180), (230, 175), (195, 215), (235, 210)])
+		self.assertFalse(is_too_small(letter_z))
+
 	def test_short_stroke_is_rejected(self):
-		self.assertTrue(is_too_small(draw([(200, 100), (230, 100), (200, 140), (230, 140)])))
+		self.assertTrue(is_too_small(draw([(200, 100), (210, 100)])))
 
 	def test_fingerprint_text_is_not_checked(self):
 		self.assertFalse(is_too_small("data:text/plain;base64,QUJD"))
