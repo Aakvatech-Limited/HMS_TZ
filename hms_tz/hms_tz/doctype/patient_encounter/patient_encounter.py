@@ -15,27 +15,12 @@ from hms_tz.hms_tz.utils import make_healthcare_service_order
 class PatientEncounter(Document):
 	def validate(self):
 		self.set_title()
-		self._clear_stale_preapprovals_on_drug_change()
 		if self.drug_prescription:
 			for drug in self.drug_prescription:
 				if not drug.quantity or drug.quantity == 0:
 					# Remarked by MPC_TZ 2022-06-10 16:16 to avoid automatic qty calculations
 					# drug.quantity = get_quantity(drug)
 					drug.quantity = 0
-
-	def _clear_stale_preapprovals_on_drug_change(self):
-		previous = self.get_doc_before_save()
-		if not previous or not self.drug_prescription:
-			return
-		old_rows = {r.name: r for r in (previous.drug_prescription or [])}
-		for row in self.drug_prescription:
-			old = old_rows.get(row.name)
-			if old and old.drug_code != row.drug_code and old.preapproval_no:
-				row.preapproval_no = ""
-				row.preapproval_status = ""
-				row.rejection_reason_code = ""
-				row.rejection_details = ""
-				row.preapproval_cancel_remarks = ""
 
 	def on_update(self):
 		if self.appointment:
