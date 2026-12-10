@@ -44,10 +44,9 @@ INLINE = re.compile(r"^data:\s*([\w.+/-]*)\s*;base64,(.*)$", re.IGNORECASE | re.
 EXTENSIONS = {"image/png": "png", "image/jpeg": "jpg", "image/jpg": "jpg"}
 MIME_TYPES = {"png": "image/png", "jpg": "image/jpeg"}
 SETTING = "enable_signature_pointer"
-# A drawn signature smaller than this is rejected as unreadable, e.g. a dot. Real signatures have 650+ pen
-# pixels across half the pad or more.
-MIN_PEN_PIXELS = 300
-MIN_PEN_WIDTH = 0.2
+# A drawn mark smaller than this is rejected as a dot; a short signature such as a letter passes
+MIN_PEN_PIXELS = 60
+MIN_PEN_SPAN = 0.05
 
 
 def is_enabled():
@@ -328,7 +327,7 @@ def validate_drawn_signature(value):
 
 
 def is_too_small(value):
-	"""Whether a drawn signature has too few pen pixels, or spans too little of the pad.
+	"""Whether a drawn signature is only a dot: too few pen pixels, or spread too little across the pad.
 
 	The pad's grey baseline (equal red, green and blue) is part of every image, so it is not counted.
 	"""
@@ -337,12 +336,12 @@ def is_too_small(value):
 		return False
 
 	image = Image.open(BytesIO(b64decode(match.group(2)))).convert("RGBA")
-	width = image.width
-	pen_columns = [
-		index % width
-		for index, (red, green, blue, alpha) in enumerate(image.getdata())
-		if alpha and not red == green == blue
-	]
-	if len(pen_columns) < MIN_PEN_PIXELS:
+	pen = Image.new("L", image.size)
+	pen.putdata(
+		[255 if alpha and not red == green == blue else 0 for red, green, blue, alpha in image.getdata()]
+	)
+	box = pen.getbbox()
+	if not box or pen.histogram()[255] < MIN_PEN_PIXELS:
 		return True
-	return max(pen_columns) - min(pen_columns) < MIN_PEN_WIDTH * width
+	left, top, right, bottom = box
+	return max(right - left, bottom - top) < MIN_PEN_SPAN * image.width
