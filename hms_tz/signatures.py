@@ -27,10 +27,12 @@ import os
 import re
 from base64 import b64decode, b64encode
 from hashlib import sha256
+from io import BytesIO
 
 import frappe
 from frappe import _
 from frappe.utils import get_files_path
+from PIL import Image
 
 # Apps whose doctypes have their Signature fields stored. At some sites healthcare doctypes are
 # moved into the Hms Tz module, so both apps are listed.
@@ -42,6 +44,10 @@ INLINE = re.compile(r"^data:\s*([\w.+/-]*)\s*;base64,(.*)$", re.IGNORECASE | re.
 EXTENSIONS = {"image/png": "png", "image/jpeg": "jpg", "image/jpg": "jpg"}
 MIME_TYPES = {"png": "image/png", "jpg": "image/jpeg"}
 SETTING = "enable_signature_pointer"
+# A drawn signature smaller than this is rejected as unreadable, e.g. a dot. Real signatures have 650+ pen
+# pixels across half the pad or more.
+MIN_PEN_PIXELS = 300
+MIN_PEN_WIDTH = 0.2
 
 
 def is_enabled():
@@ -302,3 +308,41 @@ def warn_on_enable(doc, method=None):
 			title=_("Review Signature Customisations"),
 			indicator="orange",
 		)
+
+
+def validate_changed_signature(doc, fieldname):
+	"""Reject a signature newly drawn on `doc` that is too small to read; saved signatures are kept."""
+	value = doc.get(fieldname)
+	doc_before_save = doc.get_doc_before_save()
+	saved_value = doc_before_save.get(fieldname) if doc_before_save else None
+	if value and value != saved_value and not is_unchanged(saved_value, value):
+		validate_drawn_signature(value)
+
+
+def validate_drawn_signature(value):
+	if is_too_small(value):
+		frappe.throw(
+			_("The signature is too small to read. Please ask the patient to sign properly on the pad."),
+			title=_("Invalid Signature"),
+		)
+
+
+def is_too_small(value):
+	"""Whether a drawn signature has too few pen pixels, or spans too little of the pad.
+
+	The pad's grey baseline (equal red, green and blue) is part of every image, so it is not counted.
+	"""
+	match = INLINE.match(resolve_signature(value))
+	if not match or match.group(1).lower() not in EXTENSIONS:
+		return False
+
+	image = Image.open(BytesIO(b64decode(match.group(2)))).convert("RGBA")
+	width = image.width
+	pen_columns = [
+		index % width
+		for index, (red, green, blue, alpha) in enumerate(image.getdata())
+		if alpha and not red == green == blue
+	]
+	if len(pen_columns) < MIN_PEN_PIXELS:
+		return True
+	return max(pen_columns) - min(pen_columns) < MIN_PEN_WIDTH * width
