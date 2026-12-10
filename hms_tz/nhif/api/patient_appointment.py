@@ -359,6 +359,7 @@ def make_vital(appointment_doc, method):
 		)
 		vital_doc.flags.ignore_permissions = True
 		vital_doc.flags.ignore_mandatory = True
+		vital_doc.flags.appointment = appointment_doc
 		vital_doc.save()
 		appointment_doc.ref_vital_signs = vital_doc.name
 		appointment_doc.db_update()
