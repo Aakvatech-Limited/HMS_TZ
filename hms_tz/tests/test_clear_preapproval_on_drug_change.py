@@ -39,10 +39,24 @@ def make_doc(current_rows, previous_rows=None):
 class TestClearStalePreapprovalOnDrugChange(FrappeTestCase):
 	def test_clears_all_fields_when_drug_changes(self):
 		"""All five preapproval fields are cleared when the drug on a row changes."""
-		old = Row("r1", "Drug A", preapproval_no="PA-001", preapproval_status="Accepted",
-			rejection_reason_code="R01", rejection_details="Some reason", preapproval_cancel_remarks="Note")
-		new = Row("r1", "Drug B", preapproval_no="PA-001", preapproval_status="Accepted",
-			rejection_reason_code="R01", rejection_details="Some reason", preapproval_cancel_remarks="Note")
+		old = Row(
+			"r1",
+			"Drug A",
+			preapproval_no="PA-001",
+			preapproval_status="Accepted",
+			rejection_reason_code="R01",
+			rejection_details="Some reason",
+			preapproval_cancel_remarks="Note",
+		)
+		new = Row(
+			"r1",
+			"Drug B",
+			preapproval_no="PA-001",
+			preapproval_status="Accepted",
+			rejection_reason_code="R01",
+			rejection_details="Some reason",
+			preapproval_cancel_remarks="Note",
+		)
 
 		clear_stale_preapprovals_on_drug_change(make_doc([new], [old]), "validate")
 
@@ -86,7 +100,7 @@ class TestClearStalePreapprovalOnDrugChange(FrappeTestCase):
 
 		clear_stale_preapprovals_on_drug_change(make_doc([new1, new2], [old1, old2]), "validate")
 
-		self.assertEqual(new1.preapproval_no, "")       # cleared
+		self.assertEqual(new1.preapproval_no, "")  # cleared
 		self.assertEqual(new2.preapproval_no, "PA-002")  # untouched
 
 	def test_new_row_with_no_match_in_previous(self):
@@ -98,4 +112,4 @@ class TestClearStalePreapprovalOnDrugChange(FrappeTestCase):
 		clear_stale_preapprovals_on_drug_change(make_doc([new_existing, new_added], [old]), "validate")
 
 		self.assertEqual(new_existing.preapproval_no, "PA-001")  # unchanged
-		self.assertEqual(new_added.preapproval_no, "")           # no previous row to compare against
+		self.assertEqual(new_added.preapproval_no, "")  # no previous row to compare against
