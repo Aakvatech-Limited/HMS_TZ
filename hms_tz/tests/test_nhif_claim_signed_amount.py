@@ -52,6 +52,13 @@ class TestNHIFClaimSignedAmount(FrappeTestCase):
 		make_claim(total_amount=1500).run_method("before_submit")
 		get_missing_patient_signature.assert_called_once()
 
+	@patch.object(frappe, "get_cached_doc", return_value=frappe._dict(patient_signature="/files/sign.png"))
+	def test_patient_signature_signs_folio(self, get_cached_doc):
+		claim = make_claim(total_amount=1500)
+		claim.run_method("before_submit")
+		self.assertEqual(claim.patient_signature, "/files/sign.png")
+		self.assertEqual(claim.folio_signed, 1)
+
 	@patch.object(nhif_patient_claim, "get_missing_patient_signature", new=lambda doc: None)
 	def test_total_above_signed_amount_blocks_submit(self):
 		claim = make_claim(folio_signed=1, signed_amount=1500, total_amount=2000)
