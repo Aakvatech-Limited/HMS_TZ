@@ -124,6 +124,22 @@ def get_previous_encounters(doc):
 	return encounters[::-1]
 
 
+def clear_stale_preapprovals_on_drug_change(doc, method):
+    
+	previous = doc.get_doc_before_save()
+	if not previous or not doc.drug_prescription:
+		return
+	old_rows = {r.name: r for r in (previous.drug_prescription or [])}
+	for row in doc.drug_prescription:
+		old = old_rows.get(row.name)
+		if old and old.drug_code != row.drug_code and old.preapproval_no:
+			row.preapproval_no = ""
+			row.preapproval_status = ""
+			row.rejection_reason_code = ""
+			row.rejection_details = ""
+			row.preapproval_cancel_remarks = ""
+
+
 def keep_saved_previous_details(doc, method):
 	"""Previous details are only shown, never saved: keep what is stored."""
 	saved = doc.get_doc_before_save()
