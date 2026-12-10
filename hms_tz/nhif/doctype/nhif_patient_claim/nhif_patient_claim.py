@@ -32,6 +32,7 @@ from hms_tz.nhif.doctype.nhif_tracking_claim_change.nhif_tracking_claim_change i
 	track_changes_of_claim_items,
 )
 from hms_tz.nhif.nhif_api.patient_claim import get_receipt, submit_folio
+from hms_tz.signatures import validate_changed_signature, validate_drawn_signature
 
 pa = DocType("Patient Appointment")
 pe = DocType("Patient Encounter")
@@ -113,6 +114,7 @@ class NHIFPatientClaim(ClaimDocument):
 
 	def validate(self):
 		self.validate_appointment_info()
+		validate_changed_signature(self, "patient_signature")
 
 	def on_trash(self):
 		# check if claim number exist in appointment record
@@ -977,6 +979,7 @@ def get_missing_patient_signature(self):
 		signature = patient_doc.patient_signature
 		if not signature:
 			frappe.throw(_("Patient signature is required"))
+		validate_drawn_signature(signature)
 		self.patient_signature = signature
 
 
