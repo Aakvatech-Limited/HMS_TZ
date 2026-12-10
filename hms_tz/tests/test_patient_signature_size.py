@@ -15,13 +15,13 @@ PEN = (54, 65, 76, 255)
 BASELINE = (121, 121, 121, 255)
 
 
-def draw(stroke=None):
+def draw(stroke=None, pen=PEN):
 	"""A pad image like the Signature control's: the grey baseline plus an optional pen stroke."""
 	image = Image.new("RGBA", (425, 300), (0, 0, 0, 0))
 	pad = ImageDraw.Draw(image)
 	pad.line([(88, 240), (337, 240)], fill=BASELINE, width=4)
 	if stroke:
-		pad.line(stroke, fill=PEN, width=4)
+		pad.line(stroke, fill=pen, width=4)
 	buffer = BytesIO()
 	image.save(buffer, format="PNG")
 	return f"data:image/png;base64,{b64encode(buffer.getvalue()).decode()}"
@@ -49,6 +49,11 @@ class TestPatientSignatureSize(FrappeTestCase):
 		for letter, stroke in letters.items():
 			with self.subTest(letter=letter):
 				self.assertFalse(is_too_small(draw(stroke)))
+
+	def test_grey_pen_is_counted(self):
+		letter_z = [(205, 180), (230, 180), (205, 215), (230, 215)]
+		self.assertFalse(is_too_small(draw(letter_z, pen=BASELINE)))
+		self.assertTrue(is_too_small(draw([(200, 238), (202, 238)], pen=BASELINE)))
 
 	def test_short_stroke_is_rejected(self):
 		self.assertTrue(is_too_small(draw([(200, 100), (210, 100)])))
