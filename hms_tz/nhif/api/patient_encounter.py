@@ -124,6 +124,27 @@ def get_previous_encounters(doc):
 	return encounters[::-1]
 
 
+def clear_stale_preapprovals_on_drug_change(doc, method):
+	"""
+	Safety check: if a Drug Prescription row's drug_code is changed and the
+	old row had a preapproval_no, clear all preapproval-related fields so the
+	new drug must go through a fresh NHIF/Jubilee pre-approval request.
+	This prevents stale approval numbers from bypassing submit-time validation.
+	"""
+	previous = doc.get_doc_before_save()
+	if not previous or not doc.drug_prescription:
+		return
+	old_rows = {r.name: r for r in (previous.drug_prescription or [])}
+	for row in doc.drug_prescription:
+		old = old_rows.get(row.name)
+		if old and old.drug_code != row.drug_code and old.preapproval_no:
+			row.preapproval_no = ""
+			row.preapproval_status = ""
+			row.rejection_reason_code = ""
+			row.rejection_details = ""
+			row.preapproval_cancel_remarks = ""
+
+
 def keep_saved_previous_details(doc, method):
 	"""Previous details are only shown, never saved: keep what is stored."""
 	saved = doc.get_doc_before_save()
@@ -131,6 +152,8 @@ def keep_saved_previous_details(doc, method):
 		doc.set(previous_table, saved.get(previous_table) if saved else [])
 
 	doc.hms_tz_previous_examination_detail = saved.hms_tz_previous_examination_detail if saved else ""
+
+	clear_stale_preapprovals_on_drug_change(doc, method)
 
 
 def on_trash(doc, method):
