@@ -1,0 +1,19 @@
+{
+ "doctype": "Dashboard",
+ "name": "Hospital Audit Internal Controls",
+ "dashboard_name": "Hospital Audit Internal Controls",
+ "module": "Hms Tz",
+ "is_standard": 1,
+ "is_default": 0,
+ "charts": [
+  {
+   "chart": "Hospital Audit Internal Controls Trend",
+   "width": "Full"
+  }
+ ],
+ "cards": [
+  {
+   "card": "Hospital Audit Internal Controls 90 Days"
+  }
+ ]
+}

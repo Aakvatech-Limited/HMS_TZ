@@ -89,7 +89,7 @@ doctype_list_js = {
 # ------------
 
 # before_install = "hms_tz.install.before_install"
-after_install = "hms_tz.install.after_install"
+after_install = "hms_tz.hospital_audit_setup.after_install"
 
 
 after_migrate = [
@@ -384,3 +384,6 @@ website_route_rules = [
 
 # The Vue pages show only the errors of a failed request, not its info alerts.
 after_request = ["hms_tz.api.page_errors.drop_alerts_from_page_errors"]
+
+# Audit roles are installed idempotently; source permissions remain explicit.
+after_migrate.append("hms_tz.hospital_audit_setup.ensure_roles")

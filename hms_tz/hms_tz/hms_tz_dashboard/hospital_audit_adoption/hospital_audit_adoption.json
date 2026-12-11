@@ -1,0 +1,19 @@
+{
+ "doctype": "Dashboard",
+ "name": "Hospital Audit Adoption",
+ "dashboard_name": "Hospital Audit Adoption",
+ "module": "Hms Tz",
+ "is_standard": 1,
+ "is_default": 0,
+ "charts": [
+  {
+   "chart": "Hospital Audit Adoption Trend",
+   "width": "Full"
+  }
+ ],
+ "cards": [
+  {
+   "card": "Hospital Audit Adoption 90 Days"
+  }
+ ]
+}
