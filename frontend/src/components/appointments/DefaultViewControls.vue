@@ -7,7 +7,7 @@
       @update:model-value="saveOpenByDefault"
     />
     <Button
-      icon-left="list"
+      icon-left="lucide-list"
       label="List View"
       title="Open the Patient Appointment list"
       @click="openListView"

@@ -19,20 +19,18 @@
       />
       <!-- stop: the chip opens the list, not the first appointment -->
       <div v-if="appointments.length > 1" class="more-chip" @click.stop>
-        <Popover v-model:show="isListOpen" placement="bottom-end">
-          <template #target>
+        <Popover v-model:open="isListOpen" side="bottom" align="end">
+          <template #trigger>
             <button
               type="button"
               tabindex="-1"
               class="rounded-full bg-gray-900 px-1.5 text-xs-bold text-white"
               :aria-label="`Show all ${appointments.length} appointments`"
-              :aria-expanded="isListOpen"
-              @click="isListOpen = !isListOpen"
             >
               +{{ appointments.length - 1 }}
             </button>
           </template>
-          <template #body-main>
+          <template #default>
             <ul
               class="min-w-48 p-1"
               :aria-label="`Appointments at ${timeSlot.time}`"

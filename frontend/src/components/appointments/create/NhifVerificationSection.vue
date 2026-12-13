@@ -8,7 +8,7 @@
       <div class="sm:mr-24">
         <FieldLabel label="Verify patient by" />
         <TabButtons
-          :buttons="METHODS"
+          :options="METHODS"
           v-model="form.verification.method"
           :disabled="Boolean(form.authorization)"
         />
@@ -57,7 +57,7 @@
         @click="emit('authorize')"
       >
         <template #prefix>
-          <FeatherIcon name="shield" class="h-4 w-4" />
+          <span class="lucide-shield h-4 w-4" aria-hidden="true" />
         </template>
         Authorize
       </Button>
