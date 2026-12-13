@@ -16,10 +16,6 @@
       class="z-high-popover"
       @update:query="reload"
     >
-      <template #target="{ open, togglePopover }">
-        <slot name="target" v-bind="{ open, togglePopover }" />
-      </template>
-
       <template #prefix>
         <slot name="prefix" />
       </template>
