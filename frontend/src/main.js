@@ -14,28 +14,24 @@ import {
   Avatar,
   Badge,
   Button,
-  Card,
   Checkbox,
   DatePicker,
   Dialog,
   Dropdown,
   ErrorMessage,
-  FeatherIcon,
   FormControl,
-  Input,
   LoadingIndicator,
   LoadingText,
   Popover,
   Select,
   TextInput,
-  TextEditor,
   Tooltip,
   frappeRequest,
-  pageMetaPlugin,
   resourcesPlugin,
   setConfig,
 } from "frappe-ui";
 
+import FeatherIcon from "./components/common/FeatherIcon.vue";
 import "./index.css";
 
 const globalComponents = {
@@ -44,16 +40,13 @@ const globalComponents = {
   Avatar,
   Badge,
   Button,
-  Card,
 
   // Form Components
   Checkbox,
   DatePicker,
   FormControl,
-  Input,
   Select,
   TextInput,
-  TextEditor,
 
   // Layout & Navigation
   Dialog,
@@ -78,7 +71,6 @@ setConfig("resourceFetcher", frappeRequest);
 app.use(pinia);
 app.use(router);
 app.use(resourcesPlugin);
-app.use(pageMetaPlugin);
 app.use(Toast, {
   position: "bottom-right",
   timeout: 6000,
