@@ -6,18 +6,21 @@
   >
     <div class="flex items-start justify-between gap-3">
       <div class="flex items-center gap-2 text-red-700">
-        <FeatherIcon name="alert-triangle" class="h-5 w-5 shrink-0" />
+        <span
+          class="lucide-triangle-alert h-5 w-5 shrink-0"
+          aria-hidden="true"
+        />
         <h3 class="text-base-semibold">{{ error.title }}</h3>
       </div>
       <div class="flex gap-2">
         <Button variant="subtle" @click="copy">
           <template #prefix>
-            <FeatherIcon name="copy" class="h-4 w-4" />
+            <span class="lucide-copy h-4 w-4" aria-hidden="true" />
           </template>
           {{ copied ? "Copied" : "Copy" }}
         </Button>
         <Button variant="ghost" aria-label="Close" @click="emit('close')">
-          <FeatherIcon name="x" class="h-4 w-4" />
+          <span class="lucide-x h-4 w-4" aria-hidden="true" />
         </Button>
       </div>
     </div>

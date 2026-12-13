@@ -2,27 +2,13 @@
   <Dialog
     :model-value="localShowDialog"
     @update:model-value="updateDialogState"
-    :options="{
-      title: dialogTitle,
-      size: '4xl',
-      icon: {
-        name: 'book',
-        appearance: 'black',
-      },
-    }"
-    :disable-outside-click-to-close="true"
+    :title="dialogTitle"
+    size="4xl"
+    icon="lucide-book"
+    :dismissible="false"
     class="appointment-dialog-overlay z-[1050]"
   >
-    <!-- <template #body-title>
-      <div class="flex gap-36 items-center justify-center mb-0">
-        <div class="w-112 mb-4 justify-center">
-          <h3 class="flex justify-center text-3xl-semibold text-center leading-6 text-gray-900">
-            {{ dialogTitle }}
-          </h3>
-        </div>
-      </div>
-    </template> -->
-    <template #body-content>
+    <template #default>
       <div class="space-y-4 relative">
         <DialogErrorPanel
           v-if="dialogError"
@@ -85,7 +71,7 @@
               @click="showCancelConfirmation = true"
             >
               <template #prefix>
-                <FeatherIcon name="x" class="w-4 h-4" />
+                <span class="lucide-x w-4 h-4" aria-hidden="true" />
               </template>
               Cancel Appointment
             </Button>
@@ -110,7 +96,7 @@
               title="Create Sales Invoice for Cash Appointment"
             >
               <template #prefix>
-                <FeatherIcon name="dollar-sign" class="w-4 h-4" />
+                <span class="lucide-dollar-sign w-4 h-4" aria-hidden="true" />
               </template>
               Make Payment
             </Button>
@@ -129,7 +115,7 @@
               @click="openItemizedBill"
             >
               <template #prefix>
-                <FeatherIcon name="file-text" class="w-4 h-4" />
+                <span class="lucide-file-text w-4 h-4" aria-hidden="true" />
               </template>
               Itemized Bill
             </Button>
@@ -250,7 +236,10 @@
                 v-if="isViewMode && isPractitionerDisabled"
                 class="mb-5 flex items-center gap-2 rounded-6 border border-gray-200 bg-gray-50 p-3 text-sm text-gray-700"
               >
-                <FeatherIcon name="lock" class="h-4 w-4 shrink-0" />
+                <span
+                  class="lucide-lock h-4 w-4 shrink-0"
+                  aria-hidden="true"
+                />
                 The practitioner is disabled. This appointment is kept as a
                 record and cannot be changed.
               </div>
@@ -258,7 +247,10 @@
                 v-else-if="isViewMode && isUnauthorized"
                 class="mb-5 flex items-center gap-2 rounded-6 border border-orange-200 bg-orange-50 p-3 text-sm text-orange-800"
               >
-                <FeatherIcon name="alert-triangle" class="h-4 w-4 shrink-0" />
+                <span
+                  class="lucide-triangle-alert h-4 w-4 shrink-0"
+                  aria-hidden="true"
+                />
                 The patient is not authorized. Click Edit to authorize or to
                 enter the authorization no.
               </div>
@@ -385,7 +377,7 @@
             @click="closeDialog()"
           >
             <template #prefix>
-              <FeatherIcon name="x" class="w-4 h-4 mr-1" />
+              <span class="lucide-x w-4 h-4 mr-1" aria-hidden="true" />
             </template>
             Close
           </Button>
@@ -401,7 +393,10 @@
             title="Back to previous page"
           >
             <template #prefix>
-              <FeatherIcon name="arrow-left" class="w-6 h-4 mr-1" />
+              <span
+                class="lucide-arrow-left w-6 h-4 mr-1"
+                aria-hidden="true"
+              />
             </template>
             Back
           </Button>
@@ -418,7 +413,10 @@
               @click="editAppointment()"
             >
               <template #suffix>
-                <FeatherIcon name="edit-3" class="w-4 h-4 mr-1" />
+                <span
+                  class="lucide-pen-line w-4 h-4 mr-1"
+                  aria-hidden="true"
+                />
               </template>
               Edit
             </Button>
@@ -455,7 +453,7 @@
               @click="closeDialog()"
             >
               <template #prefix>
-                <FeatherIcon name="x" class="w-4 h-4 mr-1" />
+                <span class="lucide-x w-4 h-4 mr-1" aria-hidden="true" />
               </template>
               Close
             </Button>
@@ -470,7 +468,10 @@
             >
               Update
               <template #suffix>
-                <FeatherIcon name="check-circle" class="w-4 h-4 mr-1" />
+                <span
+                  class="lucide-circle-check w-4 h-4 mr-1"
+                  aria-hidden="true"
+                />
               </template>
             </Button>
           </template>
@@ -483,24 +484,23 @@
   <Dialog
     :model-value="showCancelConfirmation"
     @update:model-value="showCancelConfirmation = $event"
-    :options="{
-      title: 'Confirm',
-      size: 'md',
-      icon: {
-        name: 'alert-triangle',
-        appearance: 'blue',
-      },
-    }"
+    title="Confirm"
+    size="md"
+    icon="lucide-triangle-alert"
+    theme="blue"
     class="cancel-confirmation-dialog z-[1100]"
   >
-    <template #body-content>
+    <template #default>
       <div class="p-6">
         <div class="flex items-start space-x-4">
           <div class="flex-shrink-0">
             <div
               class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-blue-100"
             >
-              <FeatherIcon name="help-circle" class="h-6 w-6 text-blue-600" />
+              <span
+                class="lucide-circle-help h-6 w-6 text-blue-600"
+                aria-hidden="true"
+              />
             </div>
           </div>
           <div class="flex-1">
@@ -527,7 +527,7 @@
           @click="showCancelConfirmation = false"
         >
           <template #prefix>
-            <FeatherIcon name="x" class="w-4 h-4" />
+            <span class="lucide-x w-4 h-4" aria-hidden="true" />
           </template>
           No, Keep It
         </Button>
@@ -541,7 +541,7 @@
           @click="confirmCancelAppointment()"
         >
           <template #prefix>
-            <FeatherIcon name="check" class="w-4 h-4" />
+            <span class="lucide-check w-4 h-4" aria-hidden="true" />
           </template>
           Yes, Cancel
         </Button>

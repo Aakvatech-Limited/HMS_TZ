@@ -1,16 +1,13 @@
 <template>
-  <Popover placement="bottom-end">
-    <template #target="{ togglePopover, close, isOpen }">
+  <Popover side="bottom" align="end">
+    <template #trigger>
       <Button
-        icon-left="filter"
+        icon-left="lucide-filter"
         :label="activeCount ? `Filters ${activeCount}` : 'Filters'"
         :variant="activeCount ? 'subtle' : 'outline'"
-        :aria-expanded="isOpen"
-        @click="togglePopover()"
-        @keydown.esc="close()"
       />
     </template>
-    <template #body-main="{ close }">
+    <template #default="{ close }">
       <div
         class="flex w-[56rem] max-w-[calc(100vw-2rem)] flex-col gap-4 p-4"
         @keydown.esc="close()"
