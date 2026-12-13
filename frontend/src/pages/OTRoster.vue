@@ -152,9 +152,9 @@
               >Company</label
             >
             <FormControl
-              type="autocomplete"
+              type="combobox"
               :options="companyOptions"
-              v-model="companyModel"
+              v-model="store.company"
               placeholder="Select Company"
             />
           </div>
@@ -352,19 +352,6 @@ createResource({
     if (companyOptions.value.length === 1 && !store.company) {
       store.company = companyOptions.value[0].value;
     }
-  },
-});
-
-const companyModel = computed({
-  get() {
-    if (!store.company) return null;
-    return { label: store.company, value: store.company };
-  },
-  set(option) {
-    store.company =
-      option && typeof option === "object"
-        ? option.value || option.label || ""
-        : option || "";
   },
 });
 
