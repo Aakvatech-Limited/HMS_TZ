@@ -41,7 +41,7 @@
       </div>
       <div
         v-if="summary"
-        class="rounded-lg border border-gray-200 px-2.5 py-1.5 text-sm text-gray-600 sm:col-span-2"
+        class="rounded-6 border border-gray-200 px-2.5 py-1.5 text-sm text-gray-600 sm:col-span-2"
       >
         {{ summary }}
       </div>

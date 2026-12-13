@@ -1,7 +1,5 @@
 <template>
-  <div
-    class="mb-1.5 flex items-center gap-1.5 text-xs font-medium text-gray-600"
-  >
+  <div class="mb-1.5 flex items-center gap-1.5 text-xs-medium text-gray-600">
     <span>{{ label }}</span>
     <span v-if="required" class="text-red-500">*</span>
     <span

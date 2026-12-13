@@ -139,6 +139,6 @@ const planFilters = computed(() => {
 
 <style scoped>
 .readonly {
-  @apply min-h-[28px] rounded border border-gray-200 bg-white px-2 py-1 text-sm text-gray-600;
+  @apply min-h-[28px] rounded-4 border border-gray-200 bg-white px-2 py-1 text-sm text-gray-600;
 }
 </style>

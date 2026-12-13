@@ -1,22 +1,21 @@
 <template>
   <Combobox v-model="selectedValue" nullable v-slot="{ open: isComboboxOpen }">
-    <Popover class="w-full" v-model:show="showOptions">
-      <template #target="{ open: openPopover, togglePopover }">
-        <slot
-          name="target"
-          v-bind="{
-            open: openPopover,
-            togglePopover,
-            isOpen: showOptions,
-            selectedValue,
-            displayValue,
-          }"
-        >
-          <div class="w-full">
+    <Popover
+      v-model:open="showOptions"
+      bare
+      match-trigger-width
+      side="bottom"
+      align="start"
+    >
+      <template #trigger>
+        <div class="w-full">
+          <slot
+            name="target"
+            v-bind="{ isOpen: showOptions, selectedValue, displayValue }"
+          >
             <button
               class="flex w-full items-center justify-between focus:outline-none"
               :class="inputClasses"
-              @click="() => togglePopover()"
             >
               <div class="flex min-w-0 items-center">
                 <slot name="prefix" />
@@ -39,12 +38,12 @@
                 aria-hidden="true"
               />
             </button>
-          </div>
-        </slot>
+          </slot>
+        </div>
       </template>
-      <template #body="{ isOpen }">
-        <div v-show="isOpen">
-          <div class="mt-1 rounded-lg bg-white py-1 text-base shadow-2xl">
+      <template #default>
+        <div>
+          <div class="mt-1 rounded-6 bg-white py-1 text-base shadow-2xl">
             <div class="relative px-1.5 pt-0.5">
               <ComboboxInput
                 ref="search"
@@ -78,7 +77,7 @@
               >
                 <div
                   v-if="group.group && !group.hideLabel"
-                  class="px-2.5 py-1.5 text-sm font-medium text-gray-500"
+                  class="px-2.5 py-1.5 text-sm-medium text-gray-500"
                 >
                   {{ group.group }}
                 </div>
@@ -91,7 +90,7 @@
                 >
                   <li
                     :class="[
-                      'flex items-center rounded px-2.5 py-1.5 text-base',
+                      'flex items-center rounded-4 px-2.5 py-1.5 text-base',
                       { 'bg-gray-100': active },
                     ]"
                   >
@@ -110,7 +109,7 @@
               </div>
               <li
                 v-if="groups.length == 0"
-                class="mt-1.5 rounded-md px-2.5 py-1.5 text-base text-gray-600"
+                class="mt-1.5 rounded-5 px-2.5 py-1.5 text-base text-gray-600"
               >
                 No results found
               </li>
@@ -244,7 +243,7 @@ watch(query, (q) => {
 watch(showOptions, (val) => {
   if (val) {
     nextTick(() => {
-      search.value.el.focus();
+      search.value?.el?.focus();
     });
   }
 });
@@ -255,10 +254,10 @@ const textColor = computed(() => {
 
 const inputClasses = computed(() => {
   let sizeClasses = {
-    sm: "text-base rounded h-7",
-    md: "text-base rounded h-8",
-    lg: "text-lg rounded-md h-10",
-    xl: "text-xl rounded-md h-10",
+    sm: "text-base rounded-4 h-7",
+    md: "text-base rounded-4 h-8",
+    lg: "text-lg rounded-5 h-10",
+    xl: "text-2xl rounded-5 h-10",
   }[props.size];
 
   let paddingClasses = {

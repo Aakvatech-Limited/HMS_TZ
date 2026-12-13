@@ -1,7 +1,7 @@
 <template>
   <SetupLayout ref="layout" :company="company" @select-company="selectCompany">
     <header class="border-b bg-white px-6 py-4">
-      <h1 class="text-xl font-semibold text-gray-900">HMS TZ Setting</h1>
+      <h1 class="text-2xl-semibold text-gray-900">HMS TZ Setting</h1>
     </header>
 
     <main class="mx-auto max-w-screen-2xl space-y-6 p-6">
@@ -21,7 +21,7 @@
         </Alert>
 
         <div class="grid gap-6 xl:grid-cols-[1fr_300px]">
-          <section class="rounded-lg border bg-white">
+          <section class="rounded-6 border bg-white">
             <Tabs v-model="tabIndex" :tabs="tabs">
               <template #tab-panel="{ tab }">
                 <div class="p-6">
@@ -43,9 +43,9 @@
           </section>
 
           <aside class="h-fit space-y-6">
-            <section class="rounded-lg border bg-white p-6">
+            <section class="rounded-6 border bg-white p-6">
               <div class="mb-4 flex items-baseline justify-between">
-                <h2 class="text-lg font-semibold text-gray-900">Settings</h2>
+                <h2 class="text-lg-semibold text-gray-900">Settings</h2>
                 <span class="text-sm text-gray-600">
                   {{ completeGroupCount }} of {{ groups.length }} complete
                 </span>

@@ -38,7 +38,7 @@
         class="relative"
       >
         <div
-          class="flex min-w-0 flex-1 flex-col rounded-md px-2 py-1 text-[10px] leading-tight shadow-sm transition-all"
+          class="flex min-w-0 flex-1 flex-col rounded-5 px-2 py-1 text-[10px] leading-tight shadow-sm transition-all"
           :class="[
             asgn._pending
               ? 'bg-amber-50 border border-amber-300 text-amber-800'
@@ -73,7 +73,7 @@
       <!-- Add button (always visible for non-past, non-leave cells) -->
       <button
         v-if="!isPastDate"
-        class="flex h-7 items-center justify-center rounded-md border border-dashed border-gray-200 text-gray-400 transition-all hover:border-blue-400 hover:bg-blue-50/60 hover:text-blue-500"
+        class="flex h-7 items-center justify-center rounded-5 border border-dashed border-gray-200 text-gray-400 transition-all hover:border-blue-400 hover:bg-blue-50/60 hover:text-blue-500"
         @click.stop="openNewDialog"
         title="Add shift assignment"
       >
@@ -117,10 +117,10 @@
         <div class="flex flex-col gap-3">
           <!-- Nurse info bar -->
           <div
-            class="flex items-center gap-2 rounded-lg bg-gradient-to-r from-blue-50 to-indigo-50 px-3 py-2"
+            class="flex items-center gap-2 rounded-6 bg-gradient-to-r from-blue-50 to-indigo-50 px-3 py-2"
           >
             <div
-              class="flex h-7 w-7 items-center justify-center rounded-md bg-blue-100"
+              class="flex h-7 w-7 items-center justify-center rounded-5 bg-blue-100"
             >
               <svg
                 class="h-3.5 w-3.5 text-blue-600"
@@ -137,14 +137,14 @@
               </svg>
             </div>
             <div class="min-w-0">
-              <p class="truncate text-sm font-semibold text-gray-800">
+              <p class="truncate text-sm-semibold text-gray-800">
                 {{ nurse }}
               </p>
             </div>
           </div>
 
           <!-- Shift Type + Times (inline row) -->
-          <div class="rounded-lg border border-gray-100 bg-gray-50/50 p-3">
+          <div class="rounded-6 border border-gray-100 bg-gray-50/50 p-3">
             <div
               class="grid gap-3"
               :class="resolvedShiftTimes.start ? 'grid-cols-2' : 'grid-cols-1'"
@@ -158,7 +158,7 @@
               />
               <div
                 v-if="resolvedShiftTimes.start"
-                class="flex items-center gap-2 self-end rounded-md bg-white px-3 py-[7px] shadow-sm"
+                class="flex items-center gap-2 self-end rounded-5 bg-white px-3 py-[7px] shadow-sm"
               >
                 <svg
                   class="h-3.5 w-3.5 shrink-0 text-indigo-500"
@@ -173,11 +173,11 @@
                     d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
                   />
                 </svg>
-                <span class="text-sm font-medium text-gray-700">{{
+                <span class="text-sm-medium text-gray-700">{{
                   resolvedShiftTimes.start
                 }}</span>
                 <span class="text-gray-400">→</span>
-                <span class="text-sm font-medium text-gray-700">{{
+                <span class="text-sm-medium text-gray-700">{{
                   resolvedShiftTimes.end
                 }}</span>
               </div>
@@ -185,10 +185,10 @@
           </div>
 
           <!-- Date Range (side-by-side) -->
-          <div class="rounded-lg border border-gray-100 bg-gray-50/50 p-3">
+          <div class="rounded-6 border border-gray-100 bg-gray-50/50 p-3">
             <div class="grid grid-cols-2 gap-3">
               <div>
-                <label class="mb-1 block text-xs font-medium text-gray-600">
+                <label class="mb-1 block text-xs-medium text-gray-600">
                   Start Date *
                 </label>
                 <DatePicker
@@ -199,7 +199,7 @@
                 />
               </div>
               <div>
-                <label class="mb-1 block text-xs font-medium text-gray-600">
+                <label class="mb-1 block text-xs-medium text-gray-600">
                   End Date *
                 </label>
                 <DatePicker
@@ -212,7 +212,7 @@
             </div>
             <div
               v-if="!editingAssignment && dateRangeCount > 1"
-              class="mt-2 flex items-center gap-2 rounded-md bg-blue-50 px-2.5 py-1.5 text-[11px] text-blue-700"
+              class="mt-2 flex items-center gap-2 rounded-5 bg-blue-50 px-2.5 py-1.5 text-[11px] text-blue-700"
             >
               <svg
                 class="h-3 w-3 shrink-0"
@@ -237,7 +237,7 @@
 
           <!-- Location: Assign Based On + Ward/Room side-by-side -->
           <div
-            class="grid grid-cols-2 gap-3 rounded-lg border border-gray-100 bg-gray-50/50 p-3"
+            class="grid grid-cols-2 gap-3 rounded-6 border border-gray-100 bg-gray-50/50 p-3"
           >
             <FormControl
               type="select"

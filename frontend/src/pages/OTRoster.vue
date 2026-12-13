@@ -7,7 +7,7 @@
     >
       <div class="flex items-center gap-2 border-b px-3 py-3">
         <div
-          class="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-blue-600 text-white"
+          class="flex h-7 w-7 shrink-0 items-center justify-center rounded-5 bg-blue-600 text-white"
         >
           <svg
             class="h-4 w-4"
@@ -25,14 +25,14 @@
         </div>
         <span
           v-if="!isSidebarCollapsed"
-          class="truncate text-sm font-semibold text-gray-800"
+          class="truncate text-sm-semibold text-gray-800"
         >
           HMS TZ
         </span>
       </div>
       <nav class="flex flex-1 flex-col gap-0.5 p-2">
         <button
-          class="flex h-8 items-center gap-2 rounded-md px-2 text-sm font-medium text-gray-700 hover:bg-gray-200"
+          class="flex h-8 items-center gap-2 rounded-5 px-2 text-sm-medium text-gray-700 hover:bg-gray-200"
           @click="goTo('/frontend/nurse-roster')"
         >
           <svg
@@ -51,7 +51,7 @@
           <span v-if="!isSidebarCollapsed">Nurse Roster</span>
         </button>
         <button
-          class="flex h-8 items-center gap-2 rounded-md bg-blue-100 px-2 text-sm font-medium text-blue-700"
+          class="flex h-8 items-center gap-2 rounded-5 bg-blue-100 px-2 text-sm-medium text-blue-700"
         >
           <svg
             class="h-4 w-4 shrink-0 text-blue-600"
@@ -69,7 +69,7 @@
           <span v-if="!isSidebarCollapsed">OT Roster</span>
         </button>
         <button
-          class="flex h-8 items-center gap-2 rounded-md px-2 text-sm font-medium text-gray-700 hover:bg-gray-200"
+          class="flex h-8 items-center gap-2 rounded-5 px-2 text-sm-medium text-gray-700 hover:bg-gray-200"
           @click="goTo('/app/nursing-schedule')"
         >
           <svg
@@ -88,7 +88,7 @@
           <span v-if="!isSidebarCollapsed">Nursing Schedule</span>
         </button>
         <button
-          class="flex h-8 items-center gap-2 rounded-md px-2 text-sm font-medium text-gray-700 hover:bg-gray-200"
+          class="flex h-8 items-center gap-2 rounded-5 px-2 text-sm-medium text-gray-700 hover:bg-gray-200"
           @click="goTo('/app/ot-schedule')"
         >
           <svg
@@ -109,7 +109,7 @@
       </nav>
       <div class="border-t p-2">
         <button
-          class="flex h-8 w-full items-center gap-2 rounded-md px-2 text-sm text-gray-500 hover:bg-gray-200"
+          class="flex h-8 w-full items-center gap-2 rounded-5 px-2 text-sm text-gray-500 hover:bg-gray-200"
           @click="isSidebarCollapsed = !isSidebarCollapsed"
         >
           <svg
@@ -135,9 +135,7 @@
     <div class="flex flex-1 flex-col overflow-hidden bg-white">
       <!-- Top bar -->
       <div class="relative border-b bg-white px-6 py-4">
-        <h1 class="text-center text-xl font-semibold text-gray-900">
-          OT Roster
-        </h1>
+        <h1 class="text-center text-2xl-semibold text-gray-900">OT Roster</h1>
         <p class="mt-1 text-center text-sm" style="color: #60a5fa">
           Schedule surgeries across theater rooms
         </p>
@@ -150,7 +148,7 @@
       <div class="border-b bg-white px-6 py-3">
         <div class="flex flex-wrap items-end justify-center gap-4">
           <div class="w-52">
-            <label class="mb-1 block text-xs font-medium text-gray-600"
+            <label class="mb-1 block text-xs-medium text-gray-600"
               >Company</label
             >
             <FormControl
@@ -161,9 +159,7 @@
             />
           </div>
           <div class="w-40">
-            <label class="mb-1 block text-xs font-medium text-gray-600"
-              >Date</label
-            >
+            <label class="mb-1 block text-xs-medium text-gray-600">Date</label>
             <div class="relative">
               <input
                 type="date"
@@ -172,7 +168,7 @@
                 class="absolute inset-0 w-full opacity-0 cursor-pointer z-10"
               />
               <div
-                class="flex items-center justify-between rounded-md border border-gray-300 bg-white px-2.5 py-1.5 text-sm text-gray-700 cursor-pointer hover:border-gray-400 transition-colors"
+                class="flex items-center justify-between rounded-5 border border-gray-300 bg-white px-2.5 py-1.5 text-sm text-gray-700 cursor-pointer hover:border-gray-400 transition-colors"
               >
                 <span>{{ formattedDate }}</span>
                 <svg
@@ -204,12 +200,12 @@
       >
         <!-- Month header bar -->
         <div class="mb-3 flex items-center justify-between">
-          <span class="text-lg font-semibold text-gray-800">{{
+          <span class="text-lg-semibold text-gray-800">{{
             store.monthYearLabel
           }}</span>
           <div class="flex items-center gap-1">
             <button
-              class="flex h-7 w-7 items-center justify-center rounded-md text-gray-500 hover:bg-gray-100 transition-colors"
+              class="flex h-7 w-7 items-center justify-center rounded-5 text-gray-500 hover:bg-gray-100 transition-colors"
               @click="
                 store.goToPrevMonth();
                 reloadIfReady();
@@ -231,7 +227,7 @@
               </svg>
             </button>
             <button
-              class="rounded-md px-2.5 py-1 text-xs font-medium text-gray-600 hover:bg-gray-100 transition-colors"
+              class="rounded-5 px-2.5 py-1 text-xs-medium text-gray-600 hover:bg-gray-100 transition-colors"
               @click="
                 store.goToToday();
                 reloadIfReady();
@@ -240,7 +236,7 @@
               Today
             </button>
             <button
-              class="flex h-7 w-7 items-center justify-center rounded-md text-gray-500 hover:bg-gray-100 transition-colors"
+              class="flex h-7 w-7 items-center justify-center rounded-5 text-gray-500 hover:bg-gray-100 transition-colors"
               @click="
                 store.goToNextMonth();
                 reloadIfReady();
@@ -266,7 +262,7 @@
 
         <!-- Bordered calendar container -->
         <div
-          class="flex flex-1 flex-col overflow-hidden rounded-lg border border-gray-200"
+          class="flex flex-1 flex-col overflow-hidden rounded-6 border border-gray-200"
         >
           <!-- Day-of-week headers -->
           <div class="grid grid-cols-7 bg-gray-50/80">
@@ -318,9 +314,7 @@
             d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
           />
         </svg>
-        <h3 class="mt-3 text-sm font-medium text-gray-700">
-          No roster loaded
-        </h3>
+        <h3 class="mt-3 text-sm-medium text-gray-700">No roster loaded</h3>
         <p class="mt-1 text-xs text-gray-400">
           Select a company to view the OT calendar.
         </p>

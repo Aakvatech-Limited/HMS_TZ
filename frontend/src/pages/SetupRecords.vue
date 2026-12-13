@@ -1,7 +1,7 @@
 <template>
   <SetupLayout :company="company" @select-company="selectCompany">
     <header class="border-b bg-white px-6 py-4">
-      <h1 class="text-xl font-semibold text-gray-900">{{ title }}</h1>
+      <h1 class="text-2xl-semibold text-gray-900">{{ title }}</h1>
     </header>
 
     <main class="mx-auto max-w-screen-2xl space-y-6 p-6">
@@ -24,7 +24,7 @@
 
         <section
           v-if="importResult"
-          class="rounded-lg border bg-white px-6 py-4 text-base"
+          class="rounded-6 border bg-white px-6 py-4 text-base"
         >
           <div class="flex items-center justify-between">
             <p class="text-gray-900">
@@ -49,9 +49,9 @@
           </ul>
         </section>
 
-        <section class="rounded-lg border bg-white">
+        <section class="rounded-6 border bg-white">
           <div class="flex items-center justify-between border-b px-6 py-4">
-            <h2 class="text-lg font-semibold text-gray-900">
+            <h2 class="text-lg-semibold text-gray-900">
               {{
                 getCountText(
                   records.data.records.length,
@@ -157,8 +157,8 @@
           </div>
         </section>
 
-        <section v-if="runRows.length" class="rounded-lg border bg-white">
-          <h2 class="border-b px-6 py-4 text-lg font-semibold text-gray-900">
+        <section v-if="runRows.length" class="rounded-6 border bg-white">
+          <h2 class="border-b px-6 py-4 text-lg-semibold text-gray-900">
             Last runs
           </h2>
           <div class="overflow-x-auto">
@@ -225,10 +225,10 @@
       <template #body-content>
         <FieldMap :sections="dialogSections" :data="data" />
         <section v-if="screen.data.has_child_rows" class="mt-6 space-y-3">
-          <p class="text-base font-semibold text-gray-900">
+          <p class="text-base-semibold text-gray-900">
             {{ childRows.rows.length }} of {{ childRows.total }} rows
           </p>
-          <div class="max-h-96 overflow-auto rounded border">
+          <div class="max-h-96 overflow-auto rounded-4 border">
             <table class="w-full text-left text-sm">
               <thead class="sticky top-0 border-b bg-gray-50 text-gray-600">
                 <tr>
