@@ -1,7 +1,7 @@
 <template>
   <SetupLayout :company="company" @select-company="selectCompany">
     <header class="border-b bg-white px-6 py-4">
-      <h1 class="text-2xl-semibold text-gray-900">Run setup</h1>
+      <h1 class="text-3xl-semibold text-gray-900">Run setup</h1>
     </header>
 
     <main class="mx-auto max-w-5xl space-y-6 p-6">
@@ -20,18 +20,25 @@
             :key="item.label"
             class="flex items-center gap-2"
           >
-            <FeatherIcon
-              :name="item.ok ? 'check-circle' : 'alert-circle'"
+            <span
               class="h-4 w-4 shrink-0"
-              :class="item.ok ? 'text-green-600' : 'text-orange-500'"
+              :class="
+                item.ok
+                  ? 'lucide-check-circle text-green-600'
+                  : 'lucide-alert-circle text-orange-500'
+              "
+              aria-hidden="true"
             />
             {{ item.label }}
           </span>
         </section>
 
-        <Alert v-if="lockReason" title="Setup is locked">
-          {{ lockReason }}
-        </Alert>
+        <Alert
+          v-if="lockReason"
+          theme="blue"
+          title="Setup is locked"
+          :description="lockReason"
+        />
 
         <section class="rounded-6 border bg-white">
           <div
@@ -48,7 +55,7 @@
             <Button
               variant="solid"
               label="Start setup"
-              icon-left="play"
+              icon-left="lucide-play"
               :loading="starting || run.data.is_running"
               :disabled="Boolean(lockReason) || !steps.length"
               @click="start()"
@@ -66,10 +73,11 @@
             <li v-for="step in steps" :key="step.step" class="py-4">
               <div class="flex items-center justify-between gap-4">
                 <div class="flex items-center gap-3 text-base text-gray-900">
-                  <FeatherIcon
-                    :name="STATUS_ICONS[step.status]"
+                  <span
                     class="h-4 w-4 shrink-0"
+                    aria-hidden="true"
                     :class="[
+                      STATUS_ICONS[step.status],
                       STATUS_COLOURS[step.status],
                       { 'animate-spin': step.status === 'Running' },
                     ]"
@@ -99,7 +107,7 @@
                 <p class="text-sm text-red-600">{{ step.error }}</p>
                 <Button
                   label="Try again"
-                  icon-left="refresh-cw"
+                  icon-left="lucide-refresh-cw"
                   :disabled="run.data.is_running"
                   @click="start(step.step)"
                 />
@@ -142,10 +150,10 @@ import { useRoute, useRouter } from "vue-router";
 usePageMeta(() => ({ title: "Run setup - HMS TZ" }));
 
 const STATUS_ICONS = {
-  Waiting: "circle",
-  Running: "loader",
-  Done: "check-circle",
-  Failed: "x-circle",
+  Waiting: "lucide-circle",
+  Running: "lucide-loader",
+  Done: "lucide-check-circle",
+  Failed: "lucide-x-circle",
 };
 const STATUS_COLOURS = {
   Waiting: "text-gray-400",
