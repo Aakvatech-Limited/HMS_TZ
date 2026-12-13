@@ -96,14 +96,12 @@
 
     <!-- View/Details Dialog -->
     <Dialog
-      :options="{
-        title: viewSchedule ? viewSchedule.patient_name : '',
-        size: 'xl',
-      }"
+      :title="viewSchedule ? viewSchedule.patient_name : ''"
+      size="xl"
       v-model="showViewDialog"
       @close="closeViewDialog"
     >
-      <template #body-content>
+      <template #default>
         <div v-if="viewSchedule" class="flex flex-col gap-3">
           <!-- Status + priority badges -->
           <div class="flex items-center gap-2">
@@ -214,9 +212,8 @@
             <div class="grid grid-cols-2 gap-2">
               <Button
                 variant="subtle"
-                theme="orange"
                 size="sm"
-                class="w-full"
+                class="w-full !bg-surface-amber-2 !text-ink-amber-7 hover:!bg-surface-amber-3"
                 @click="handlePostpone"
               >
                 Postpone
@@ -254,15 +251,13 @@
 
     <!-- New Schedule Dialog -->
     <Dialog
-      :options="{
-        title: 'New Theater Booking',
-        size: '2xl',
-        actions: newDialogActions,
-      }"
+      title="New Theater Booking"
+      size="2xl"
+      :actions="newDialogActions"
       v-model="showNewDialog"
       @close="closeNewDialog"
     >
-      <template #body-content>
+      <template #default>
         <div class="flex flex-col gap-4">
           <!-- Date context -->
           <div
@@ -274,14 +269,14 @@
           <!-- Row 1: Theater Room | Patient | Start Time (3 columns) -->
           <div class="grid grid-cols-3 gap-4">
             <FormControl
-              type="autocomplete"
+              type="combobox"
               label="Theater Room *"
               :options="theaterRoomOptions"
-              v-model="newForm.theater_room_obj"
+              v-model="newForm.theater_room"
               placeholder="Select theater room..."
             />
             <FormControl
-              type="autocomplete"
+              type="combobox"
               label="Patient *"
               :options="patientOptions"
               :loading="patientSearchLoading"
@@ -304,7 +299,7 @@
           <!-- Row 2: Procedure | Priority | Duration (3 columns) -->
           <div class="grid grid-cols-3 gap-4">
             <FormControl
-              type="autocomplete"
+              type="combobox"
               label="Procedure Template *"
               :options="procedureOptions"
               v-model="newForm.procedure_template"
@@ -361,10 +356,10 @@
                   <option value="Nurse">Nurse</option>
                 </select>
                 <FormControl
-                  type="autocomplete"
+                  type="combobox"
                   class="flex-1"
                   :options="getPractitionerOptions(member.role)"
-                  v-model="member.practitioner_obj"
+                  v-model="member.practitioner"
                   placeholder="Search practitioner..."
                 />
                 <button
@@ -451,10 +446,18 @@ async function fetchPatients(searchText = "") {
       "hms_tz.hms_tz.doctype.ot_schedule.roster.search_patients",
       { search_text: searchText || "", limit: 30 }
     );
-    patientOptions.value = (results || []).map((p) => ({
+    const selected = patientOptions.value.find(
+      (o) => o.value === newForm.patient
+    );
+    const options = (results || []).map((p) => ({
       label: `${(p.patient_name || "").trim()} (${p.name})`,
       value: p.name,
     }));
+    // Keep the chosen patient so the combobox can still show its label.
+    if (selected && !options.some((o) => o.value === selected.value)) {
+      options.unshift(selected);
+    }
+    patientOptions.value = options;
   } catch (_) {
     patientOptions.value = [];
   } finally {
@@ -501,7 +504,7 @@ const nurseList = createResource({
 });
 
 const newForm = reactive({
-  theater_room_obj: null,
+  theater_room: null,
   patient: null,
   procedure_template: null,
   start_time: "",
@@ -509,10 +512,10 @@ const newForm = reactive({
   priority: "Elective",
   notes: "",
   team: [
-    { role: "Surgeon", practitioner_obj: null },
-    { role: "Assistant Surgeon", practitioner_obj: null },
-    { role: "Anesthetist", practitioner_obj: null },
-    { role: "Nurse", practitioner_obj: null },
+    { role: "Surgeon", practitioner: null },
+    { role: "Assistant Surgeon", practitioner: null },
+    { role: "Anesthetist", practitioner: null },
+    { role: "Nurse", practitioner: null },
   ],
 });
 
@@ -544,11 +547,11 @@ const priorityOptions = [
 
 const isNewFormValid = computed(() => {
   return (
-    !!newForm.theater_room_obj?.value &&
-    !!newForm.patient?.value &&
-    !!newForm.procedure_template?.value &&
+    !!newForm.theater_room &&
+    !!newForm.patient &&
+    !!newForm.procedure_template &&
     !!newForm.start_time &&
-    newForm.team.some((m) => m.role && m.practitioner_obj?.value)
+    newForm.team.some((m) => m.role && m.practitioner)
   );
 });
 
@@ -627,7 +630,7 @@ function closeNewDialog() {
 }
 
 function resetNewForm() {
-  newForm.theater_room_obj = null;
+  newForm.theater_room = null;
   newForm.patient = null;
   newForm.procedure_template = null;
   newForm.start_time = "";
@@ -635,15 +638,15 @@ function resetNewForm() {
   newForm.priority = "Elective";
   newForm.notes = "";
   newForm.team = [
-    { role: "Surgeon", practitioner_obj: null },
-    { role: "Assistant Surgeon", practitioner_obj: null },
-    { role: "Anesthetist", practitioner_obj: null },
-    { role: "Nurse", practitioner_obj: null },
+    { role: "Surgeon", practitioner: null },
+    { role: "Assistant Surgeon", practitioner: null },
+    { role: "Anesthetist", practitioner: null },
+    { role: "Nurse", practitioner: null },
   ];
 }
 
 function addTeamMember() {
-  newForm.team.push({ role: "", practitioner_obj: null });
+  newForm.team.push({ role: "", practitioner: null });
 }
 function removeTeamMember(idx) {
   newForm.team.splice(idx, 1);
@@ -652,12 +655,12 @@ function removeTeamMember(idx) {
 function submitNewSchedule() {
   if (!isNewFormValid.value) return;
   const teamData = newForm.team
-    .filter((m) => m.role && m.practitioner_obj?.value)
-    .map((m) => ({ role: m.role, practitioner: m.practitioner_obj.value }));
+    .filter((m) => m.role && m.practitioner)
+    .map((m) => ({ role: m.role, practitioner: m.practitioner }));
   emit("save", {
-    patient: newForm.patient.value,
-    procedure_template: newForm.procedure_template.value,
-    theater_room: newForm.theater_room_obj.value,
+    patient: newForm.patient,
+    procedure_template: newForm.procedure_template,
+    theater_room: newForm.theater_room,
     date: props.cell.date,
     start_time: newForm.start_time,
     estimated_duration: newForm.duration_mins
