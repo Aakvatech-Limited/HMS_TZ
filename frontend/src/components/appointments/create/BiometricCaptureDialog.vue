@@ -2,10 +2,11 @@
   <Dialog
     :model-value="show"
     @update:model-value="(value) => !value && cancel()"
-    :options="{ title, size: 'lg' }"
+    :title="title"
+    size="lg"
     class="z-[1100]"
   >
-    <template #body-content>
+    <template #default>
       <DialogErrorPanel
         v-if="dialogError"
         class="mb-3"
@@ -14,7 +15,10 @@
       />
       <div v-if="method === 'FACIAL'" class="flex flex-col gap-3">
         <div v-if="cameraError" class="flex flex-col items-center gap-3 py-6">
-          <FeatherIcon name="camera-off" class="h-8 w-8 text-red-500" />
+          <span
+            class="lucide-camera-off h-8 w-8 text-red-500"
+            aria-hidden="true"
+          />
           <p class="text-center text-sm text-gray-800">{{ cameraError }}</p>
           <Button variant="subtle" @click="openFacial">Try again</Button>
         </div>
@@ -104,7 +108,7 @@
         </div>
         <Button variant="subtle" class="ml-1" @click="openFingerprint">
           <template #prefix>
-            <FeatherIcon name="refresh-cw" class="h-4 w-4" />
+            <span class="lucide-refresh-cw h-4 w-4" aria-hidden="true" />
           </template>
           Search again
         </Button>
@@ -112,7 +116,7 @@
 
       <div v-else class="flex flex-col gap-3">
         <p class="flex items-center gap-1 text-sm text-green-700">
-          <FeatherIcon name="check-circle" class="h-4 w-4" />
+          <span class="lucide-circle-check h-4 w-4" aria-hidden="true" />
           Device Connected
         </p>
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">

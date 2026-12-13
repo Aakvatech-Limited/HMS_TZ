@@ -18,7 +18,10 @@
 
             <div class="flex items-center space-x-2">
               <Button variant="ghost" @click="goToPreviousDay">
-                <FeatherIcon name="chevron-left" class="h-4 w-4 text-black" />
+                <span
+                  class="lucide-chevron-left h-4 w-4 text-black"
+                  aria-hidden="true"
+                />
               </Button>
 
               <!-- A new date remounts the picker: frappe-ui keeps it open on Enter and on the old month. -->
@@ -31,7 +34,10 @@
               />
 
               <Button variant="ghost" @click="goToNextDay">
-                <FeatherIcon name="chevron-right" class="h-4 w-4 text-black" />
+                <span
+                  class="lucide-chevron-right h-4 w-4 text-black"
+                  aria-hidden="true"
+                />
               </Button>
             </div>
           </div>
@@ -40,7 +46,7 @@
             <DeskSearchBar />
             <AppointmentFilters />
             <Button
-              icon-left="refresh-cw"
+              icon-left="lucide-refresh-cw"
               label="Refresh"
               :loading="isLoadingDay"
               @click="refreshData"
@@ -51,14 +57,14 @@
             >
               <Button
                 size="lg"
-                icon="arrow-left"
+                icon="lucide-arrow-left"
                 label="Scroll practitioners left"
                 :disabled="!canScrollLeft"
                 @click="scrollPractitioners(-1)"
               />
               <Button
                 size="lg"
-                icon="arrow-right"
+                icon="lucide-arrow-right"
                 label="Scroll practitioners right"
                 :disabled="!canScrollRight"
                 @click="scrollPractitioners(1)"

@@ -19,9 +19,9 @@
       <div class="flex flex-col space-y-0.5">
         <!-- Coverage Plan -->
         <div class="flex items-start flex-shrink-0" :class="statusStyle.text">
-          <FeatherIcon
-            name="shield"
-            class="h-2 w-2 mr-1 flex-shrink-0 mt-0.5"
+          <span
+            class="lucide-shield h-2 w-2 mr-1 flex-shrink-0 mt-0.5"
+            aria-hidden="true"
           />
           <span
             class="text-2xs-semibold leading-tight truncate"
@@ -37,9 +37,9 @@
           class="flex items-start flex-shrink-0"
           :class="statusStyle.text"
         >
-          <FeatherIcon
-            name="file-text"
-            class="h-2 w-2 mr-1 flex-shrink-0 mt-0.5"
+          <span
+            class="lucide-file-text h-2 w-2 mr-1 flex-shrink-0 mt-0.5"
+            aria-hidden="true"
           />
           <span
             class="text-2xs-semibold leading-tight truncate"
@@ -54,9 +54,9 @@
           class="flex items-start gap-1 flex-shrink-0"
           :class="[statusStyle.text, { 'pr-6': hasMore }]"
         >
-          <FeatherIcon
-            name="dollar-sign"
-            class="h-2 w-2 flex-shrink-0 mt-0.5"
+          <span
+            class="lucide-dollar-sign h-2 w-2 flex-shrink-0 mt-0.5"
+            aria-hidden="true"
           />
           <span
             class="text-2xs-semibold leading-tight whitespace-nowrap"
@@ -73,10 +73,11 @@
             :class="paymentMarker.badge"
             :title="paymentMarker.label"
           >
-            <FeatherIcon
-              v-if="paymentMarker.icon"
-              :name="paymentMarker.icon"
+            <span
               class="h-2 w-2 mr-0.5 flex-shrink-0"
+              :class="paymentMarker.icon"
+              v-if="paymentMarker.icon"
+              aria-hidden="true"
             />
             <span class="truncate">{{ paymentMarker.label }}</span>
           </span>
@@ -88,7 +89,6 @@
 
 <script setup>
 import { computed } from "vue";
-import FeatherIcon from "@/components/common/FeatherIcon.vue";
 import { getPaymentMarker, getStatusStyle } from "./appointmentStatus";
 
 const props = defineProps({
