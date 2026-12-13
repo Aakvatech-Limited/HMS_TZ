@@ -22,7 +22,7 @@
         />
 
         <!-- Amount to be Paid -->
-        <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+        <div class="bg-blue-50 border border-blue-200 rounded-6 p-4">
           <div class="flex items-center justify-between">
             <div class="flex items-center space-x-3">
               <div class="flex-shrink-0">
@@ -32,13 +32,13 @@
                 />
               </div>
               <div>
-                <h3 class="text-lg font-semibold text-blue-900">
+                <h3 class="text-lg-semibold text-blue-900">
                   Total Amount to be Paid
                 </h3>
               </div>
             </div>
             <div class="text-right">
-              <div class="text-2xl font-bold text-blue-900">
+              <div class="text-4xl-bold text-blue-900">
                 {{ formatCurrency(totalAmountToPay) }}
               </div>
             </div>
@@ -54,14 +54,14 @@
             <div
               class="animate-spin rounded-full h-5 w-5 border-b-2 border-blue-600"
             ></div>
-            <span class="text-sm font-medium">Loading payment methods...</span>
+            <span class="text-sm-medium">Loading payment methods...</span>
           </div>
         </div>
 
         <!-- Error State for Mode of Payments -->
         <div
           v-else-if="paymentMethodsFailed"
-          class="bg-red-50 border border-red-200 rounded-lg p-4"
+          class="bg-red-50 border border-red-200 rounded-6 p-4"
         >
           <div class="flex items-center space-x-3">
             <div class="flex-shrink-0">
@@ -87,10 +87,10 @@
         <!-- Mode of Payment Table -->
         <div
           v-else-if="modeOfPayments.length > 0"
-          class="bg-white border border-gray-200 rounded-lg overflow-hidden"
+          class="bg-white border border-gray-200 rounded-6 overflow-hidden"
         >
           <div class="px-4 py-3 bg-gray-50 border-b border-gray-200">
-            <h3 class="text-lg font-semibold text-gray-900 text-center">
+            <h3 class="text-lg-semibold text-gray-900 text-center">
               Payment Methods
             </h3>
           </div>
@@ -100,17 +100,17 @@
               <thead class="bg-gray-50">
                 <tr>
                   <th
-                    class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+                    class="px-4 py-3 text-left text-xs-medium text-gray-500 uppercase tracking-wider"
                   >
                     Payment Method
                   </th>
                   <th
-                    class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+                    class="px-4 py-3 text-left text-xs-medium text-gray-500 uppercase tracking-wider"
                   >
                     Amount (TZS)
                   </th>
                   <th
-                    class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+                    class="px-4 py-3 text-left text-xs-medium text-gray-500 uppercase tracking-wider"
                   >
                     Payment Reference
                   </th>
@@ -160,7 +160,7 @@
                         </div>
                       </div>
                       <div class="ml-4">
-                        <div class="text-sm font-medium text-gray-900">
+                        <div class="text-sm-medium text-gray-900">
                           {{ payment.mode_of_payment }}
                         </div>
                         <div class="text-sm text-gray-500">
@@ -179,7 +179,7 @@
                         step="0.01"
                         min="0"
                         :max="totalAmountToPay"
-                        class="block w-full min-w-[12rem] px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 text-lg font-semibold"
+                        class="block w-full min-w-[12rem] px-3 py-2 border border-gray-300 rounded-5 focus:ring-blue-500 focus:border-blue-500 text-lg-semibold"
                         placeholder="0.00"
                         :class="{
                           'border-red-300 ring-red-500':
@@ -202,7 +202,7 @@
                       <input
                         v-model="payment.payment_reference"
                         type="text"
-                        class="block w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 text-sm"
+                        class="block w-full px-3 py-2 border border-gray-300 rounded-5 focus:ring-blue-500 focus:border-blue-500 text-sm"
                         :class="{
                           'border-red-300 ring-red-500':
                             errors[`payment_reference_${index}`],
@@ -264,7 +264,7 @@
         <!-- No Payment Methods Found -->
         <div
           v-else
-          class="bg-yellow-50 border border-yellow-200 rounded-lg p-4"
+          class="bg-yellow-50 border border-yellow-200 rounded-6 p-4"
         >
           <div class="flex items-center space-x-3">
             <div class="flex-shrink-0">
@@ -278,7 +278,7 @@
               </div>
             </div>
             <div>
-              <h3 class="text-sm font-medium text-yellow-800">
+              <h3 class="text-sm-medium text-yellow-800">
                 No payment methods available
               </h3>
               <p class="text-sm text-yellow-700 mt-1">
@@ -347,7 +347,7 @@ import { computed, reactive, watch, ref } from "vue";
 import { createResource } from "frappe-ui";
 import { serverErrorText, useToast } from "@/composables/useToast";
 import { provideDialogError } from "@/composables/dialogError";
-import FeatherIcon from "frappe-ui/src/components/FeatherIcon.vue";
+import FeatherIcon from "@/components/common/FeatherIcon.vue";
 import DialogErrorPanel from "@/components/appointments/DialogErrorPanel.vue";
 
 // Props

@@ -1,13 +1,13 @@
 <template>
   <section
     ref="panel"
-    class="flex flex-col gap-3 rounded-lg border-2 border-red-500 bg-red-50 p-4"
+    class="flex flex-col gap-3 rounded-6 border-2 border-red-500 bg-red-50 p-4"
     role="alert"
   >
     <div class="flex items-start justify-between gap-3">
       <div class="flex items-center gap-2 text-red-700">
         <FeatherIcon name="alert-triangle" class="h-5 w-5 shrink-0" />
-        <h3 class="text-base font-semibold">{{ error.title }}</h3>
+        <h3 class="text-base-semibold">{{ error.title }}</h3>
       </div>
       <div class="flex gap-2">
         <Button variant="subtle" @click="copy">
