@@ -272,11 +272,12 @@ def validate_point_of_care(doc, field):
 	if not doc.get(insurance_field) or "NHIF" not in doc.get(insurance_field, ""):
 		return
 
-	if not frappe.get_cached_value("HMS TZ Setting", doc.company, "enable_nhif_api"):
+	settings = frappe.db.get_value("HMS TZ Setting", doc.company, ["enable_nhif_api", field], as_dict=True)
+	if not settings or not settings.enable_nhif_api:
 		return
 
 	if not doc.get("poc_reference_no"):
-		if frappe.get_cached_value("HMS TZ Setting", doc.company, field):
+		if settings.get(field):
 			frappe.throw(
 				"<b>POC reference</b> no is not set for this document, Please get POC reference no from NHIF."
 			)
@@ -290,11 +291,10 @@ def validate_issued_services(ref_doctype, ref_docname, is_restricted=False, comp
 	if not is_restricted:
 		return
 
-	settings_doc = frappe.get_cached_doc("HMS TZ Setting", company)
-	if not settings_doc.enable_nhif_api:
+	if not frappe.db.get_value("HMS TZ Setting", company, "enable_nhif_api"):
 		return
 
-	if not frappe.get_cached_value(ref_doctype, ref_docname, "service_reference_no"):
+	if not frappe.db.get_value(ref_doctype, ref_docname, "service_reference_no"):
 		frappe.throw("Service is not Issued to NHIF. Please issue NHIF services before proceeding.")
 
 
