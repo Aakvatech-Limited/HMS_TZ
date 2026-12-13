@@ -1,6 +1,6 @@
 /* Selected segment of frappe-ui TabButtons: outlined raised chip and check mark so it can't be missed. */
 [role="radiogroup"] [role="radio"][aria-checked="true"] {
-  @apply bg-surface-white font-semibold text-ink-gray-9 shadow-lg ring-1 ring-outline-gray-5;
+  @apply bg-surface-base font-semibold text-ink-gray-9 shadow-lg ring-1 ring-outline-gray-7;
 }
 
 [role="radiogroup"] [role="radio"][aria-checked="true"]::before {
