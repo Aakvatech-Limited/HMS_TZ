@@ -9,7 +9,7 @@
     :title="title || `Print ${doctype}`"
   >
     <template #prefix v-if="showIcon">
-      <FeatherIcon name="printer" class="w-4 h-4" />
+      <span class="lucide-printer w-4 h-4" aria-hidden="true" />
     </template>
     <LoadingIndicator v-if="isLoading" class="w-4 h-4" />
     <template v-else>
