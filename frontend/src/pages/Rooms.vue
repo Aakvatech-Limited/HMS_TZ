@@ -1,7 +1,7 @@
 <template>
   <SetupLayout :company="company" @select-company="selectCompany">
     <header class="border-b bg-white px-6 py-4">
-      <h1 class="text-2xl-semibold text-gray-900">Rooms</h1>
+      <h1 class="text-3xl-semibold text-gray-900">Rooms</h1>
     </header>
 
     <main class="mx-auto max-w-screen-2xl space-y-6 p-6">
@@ -17,11 +17,10 @@
       <template v-else>
         <Alert
           v-if="!rooms.data.settings_complete"
+          theme="blue"
           title="Complete the settings first"
-        >
-          Rooms can be added once every settings group of {{ company }} is
-          complete on the setup page.
-        </Alert>
+          :description="`Rooms can be added once every settings group of ${company} is complete on the setup page.`"
+        />
 
         <section
           v-if="importResult"
@@ -35,7 +34,7 @@
             </p>
             <Button
               variant="ghost"
-              icon="x"
+              icon="lucide-x"
               label="Close"
               @click="importResult = null"
             />
@@ -60,20 +59,20 @@
               <Dropdown :options="templateOptions">
                 <Button
                   label="Download template"
-                  icon-left="download"
-                  icon-right="chevron-down"
+                  icon-left="lucide-download"
+                  icon-right="lucide-chevron-down"
                 />
               </Dropdown>
               <FileUploader
                 :file-types="['.csv', '.xlsx']"
-                :upload-args="{ private: true }"
+                private
                 @success="importFile"
                 @failure="(error) => showError(serverErrorText(error))"
               >
                 <template #default="{ openFileSelector, uploading }">
                   <Button
                     label="Import"
-                    icon-left="upload"
+                    icon-left="lucide-upload"
                     :loading="uploading || importing"
                     :disabled="!rooms.data.settings_complete"
                     @click="openFileSelector()"
@@ -83,7 +82,7 @@
               <Button
                 variant="solid"
                 label="Add room"
-                icon-left="plus"
+                icon-left="lucide-plus"
                 :disabled="!rooms.data.settings_complete"
                 @click="openRoom()"
               />
@@ -135,16 +134,12 @@
     </main>
 
     <Dialog
-      v-model="dialogOpen"
-      :options="{
-        title: editing ? `Change ${editing}` : 'Add room',
-        size: '2xl',
-        actions: dialogActions,
-      }"
+      v-model:open="dialogOpen"
+      :title="editing ? `Change ${editing}` : 'Add room'"
+      size="2xl"
+      :actions="dialogActions"
     >
-      <template #body-content>
-        <FieldMap :sections="dialogSections" :data="data" />
-      </template>
+      <FieldMap :sections="dialogSections" :data="data" />
     </Dialog>
   </SetupLayout>
 </template>
