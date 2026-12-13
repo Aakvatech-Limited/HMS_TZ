@@ -43,7 +43,7 @@ export const getStatusStyle = (status) =>
 
 const PAID = {
   label: "Paid",
-  icon: "check-circle",
+  icon: "lucide-circle-check",
   badge: "bg-white/70 text-[9px]",
 };
 // Solid badges in colours no status uses, so they stand out on every card.

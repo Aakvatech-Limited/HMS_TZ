@@ -3,7 +3,7 @@
     <h3 class="text-[15px] font-semibold text-gray-900">Payment</h3>
     <TabButtons
       class="w-fit"
-      :buttons="PAYMENT_OPTIONS"
+      :options="PAYMENT_OPTIONS"
       :model-value="form.payment"
       @update:model-value="emit('set-payment', $event)"
     />
@@ -38,7 +38,7 @@
           @click="emit('check-card')"
         >
           <template #prefix>
-            <FeatherIcon name="refresh-cw" class="h-4 w-4" />
+            <span class="lucide-refresh-cw h-4 w-4" aria-hidden="true" />
           </template>
           Check with {{ form.payment }}
         </Button>
@@ -63,9 +63,12 @@
         class="flex gap-2.5 rounded-6 p-3 text-sm"
         :class="statusClasses"
       >
-        <FeatherIcon
-          :name="form.cardStatus.tone === 'success' ? 'check' : 'info'"
+        <span
           class="mt-0.5 h-4 w-4 flex-none"
+          :class="
+            form.cardStatus.tone === 'success' ? 'lucide-check' : 'lucide-info'
+          "
+          aria-hidden="true"
         />
         <div class="flex flex-col gap-0.5">
           <strong class="font-semibold">{{ form.cardStatus.title }}</strong>

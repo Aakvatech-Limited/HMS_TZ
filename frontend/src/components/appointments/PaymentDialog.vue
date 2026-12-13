@@ -2,18 +2,14 @@
   <Dialog
     :model-value="showDialog"
     @update:model-value="emit('update:showDialog', $event)"
-    :options="{
-      title: 'Make Payment',
-      size: '4xl',
-      icon: {
-        name: 'dollar-sign',
-        appearance: 'blue',
-      },
-    }"
-    :disable-outside-click-to-close="true"
+    title="Make Payment"
+    size="4xl"
+    icon="lucide-dollar-sign"
+    theme="blue"
+    :dismissible="false"
     class="payment-dialog-overlay z-[1060]"
   >
-    <template #body-content>
+    <template #default>
       <div class="space-y-4 p-4">
         <DialogErrorPanel
           v-if="dialogError"
@@ -26,9 +22,9 @@
           <div class="flex items-center justify-between">
             <div class="flex items-center space-x-3">
               <div class="flex-shrink-0">
-                <FeatherIcon
-                  name="dollar-sign"
-                  class="h-5 w-5 text-blue-600"
+                <span
+                  class="lucide-dollar-sign h-5 w-5 text-blue-600"
+                  aria-hidden="true"
                 />
               </div>
               <div>
@@ -65,7 +61,10 @@
         >
           <div class="flex items-center space-x-3">
             <div class="flex-shrink-0">
-              <FeatherIcon name="x-circle" class="h-4 w-4 text-red-600" />
+              <span
+                class="lucide-circle-x h-4 w-4 text-red-600"
+                aria-hidden="true"
+              />
             </div>
             <p class="text-sm text-red-700">Error loading payment methods</p>
           </div>
@@ -77,7 +76,7 @@
               @click="fetchModeOfPayments"
             >
               <template #prefix>
-                <FeatherIcon name="refresh-cw" class="w-4 h-4" />
+                <span class="lucide-refresh-cw w-4 h-4" aria-hidden="true" />
               </template>
               Retry
             </Button>
@@ -271,9 +270,9 @@
               <div
                 class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-yellow-100"
               >
-                <FeatherIcon
-                  name="alert-triangle"
-                  class="h-6 w-6 text-yellow-600"
+                <span
+                  class="lucide-triangle-alert h-6 w-6 text-yellow-600"
+                  aria-hidden="true"
                 />
               </div>
             </div>
@@ -301,7 +300,7 @@
             @click="closeDialog()"
           >
             <template #prefix>
-              <FeatherIcon name="x" class="w-4 h-4" />
+              <span class="lucide-x w-4 h-4" aria-hidden="true" />
             </template>
             Close
           </Button>
@@ -316,7 +315,7 @@
             @click="resetPayments()"
           >
             <template #prefix>
-              <FeatherIcon name="refresh-cw" class="w-4 h-4" />
+              <span class="lucide-refresh-cw w-4 h-4" aria-hidden="true" />
             </template>
             Reset
           </Button>
@@ -331,7 +330,7 @@
               @click="processPayment()"
             >
               <template v-if="!isProcessingPayment" #prefix>
-                <FeatherIcon name="credit-card" class="w-4 h-4" />
+                <span class="lucide-credit-card w-4 h-4" aria-hidden="true" />
               </template>
               {{ isProcessingPayment ? "Processing..." : "Create Invoice" }}
             </Button>
@@ -347,7 +346,6 @@ import { computed, reactive, watch, ref } from "vue";
 import { createResource } from "frappe-ui";
 import { serverErrorText, useToast } from "@/composables/useToast";
 import { provideDialogError } from "@/composables/dialogError";
-import FeatherIcon from "@/components/common/FeatherIcon.vue";
 import DialogErrorPanel from "@/components/appointments/DialogErrorPanel.vue";
 
 // Props

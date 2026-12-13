@@ -3,7 +3,7 @@
     <div class="flex items-center justify-between gap-3">
       <h3 class="text-[15px] font-semibold text-gray-900">Patient</h3>
       <TabButtons
-        :buttons="PATIENT_MODES"
+        :options="PATIENT_MODES"
         :model-value="form.patientMode"
         @update:model-value="(mode) => emit('set-patient-mode', mode)"
       />

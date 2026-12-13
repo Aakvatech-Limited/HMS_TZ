@@ -13,10 +13,10 @@
         "
         :aria-current="option.value === payment || undefined"
       >
-        <FeatherIcon
+        <span
+          class="lucide-check h-3.5 w-3.5"
           v-if="option.value === payment"
-          name="check"
-          class="h-3.5 w-3.5"
+          aria-hidden="true"
         />
         {{ option.label }}
       </span>
