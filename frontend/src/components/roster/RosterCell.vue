@@ -103,17 +103,15 @@
 
     <!-- Assignment Dialog -->
     <Dialog
-      :options="{
-        title: editingAssignment
-          ? 'Edit Shift Assignment'
-          : 'New Shift Assignment',
-        size: 'md',
-        actions: dialogActions,
-      }"
+      :title="
+        editingAssignment ? 'Edit Shift Assignment' : 'New Shift Assignment'
+      "
+      size="md"
+      :actions="dialogActions"
       v-model="showDialog"
       @close="cancelEdit"
     >
-      <template #body-content>
+      <template #default>
         <div class="flex flex-col gap-3">
           <!-- Nurse info bar -->
           <div
@@ -150,7 +148,7 @@
               :class="resolvedShiftTimes.start ? 'grid-cols-2' : 'grid-cols-1'"
             >
               <FormControl
-                type="autocomplete"
+                type="combobox"
                 label="Shift Type *"
                 :options="shiftTypeOptions"
                 v-model="selectedShiftType"
@@ -193,7 +191,7 @@
                 </label>
                 <DatePicker
                   v-model="editStartDate"
-                  :formatValue="(val) => formatDateDD(val)"
+                  format="DD-MM-YYYY"
                   :disabled="!!editingAssignment"
                   placeholder="Select date"
                 />
@@ -204,7 +202,7 @@
                 </label>
                 <DatePicker
                   v-model="editEndDate"
-                  :formatValue="(val) => formatDateDD(val)"
+                  format="DD-MM-YYYY"
                   :disabled="!!editingAssignment"
                   placeholder="Select date"
                 />
@@ -247,7 +245,7 @@
             />
             <div v-if="editAssignBasedOn === 'Ward'">
               <FormControl
-                type="autocomplete"
+                type="combobox"
                 label="Ward *"
                 :options="wardOptions"
                 v-model="selectedWard"
@@ -256,7 +254,7 @@
             </div>
             <div v-if="editAssignBasedOn === 'Room'">
               <FormControl
-                type="autocomplete"
+                type="combobox"
                 label="Room *"
                 :options="roomOptions"
                 v-model="selectedRoom"
@@ -362,8 +360,9 @@ const shiftTypeOptions = computed(() =>
 // Resolve shift start/end times from the selected shift type
 const resolvedShiftTimes = computed(() => {
   if (!selectedShiftType.value) return { start: "", end: "" };
-  const val = selectedShiftType.value?.value || selectedShiftType.value;
-  const found = props.shiftTypes.find((s) => s.name === val);
+  const found = props.shiftTypes.find(
+    (s) => s.name === selectedShiftType.value
+  );
   if (!found) return { start: "", end: "" };
   return {
     start: formatTime(found.start_time),
@@ -385,14 +384,14 @@ const dateRangeCount = computed(() => {
 // Current location value
 const currentLocationValue = computed(() => {
   if (editAssignBasedOn.value === "Ward") {
-    return selectedWard.value?.value || "";
+    return selectedWard.value || "";
   }
-  return selectedRoom.value?.value || "";
+  return selectedRoom.value || "";
 });
 
 // Shift type value
 const shiftTypeValue = computed(() => {
-  return selectedShiftType.value?.value || selectedShiftType.value || "";
+  return selectedShiftType.value || "";
 });
 
 // Pill tooltip
@@ -414,11 +413,6 @@ function formatTime(timeStr) {
   const parts = String(timeStr).split(":");
   if (parts.length >= 2) return `${parts[0]}:${parts[1]}`;
   return timeStr;
-}
-
-function formatDateDD(val) {
-  if (!val) return "";
-  return dayjs(val).format("DD-MM-YYYY");
 }
 
 const cellClasses = computed(() => ({
@@ -463,19 +457,14 @@ function openEditDialog(asgn) {
   editAssignBasedOn.value = asgn.assign_based_on || "Ward";
 
   if (asgn.assign_based_on === "Room") {
-    const val = asgn.room || "";
-    selectedRoom.value = val ? { label: val, value: val } : null;
+    selectedRoom.value = asgn.room || null;
     selectedWard.value = null;
   } else {
-    const val = asgn.ward || "";
-    selectedWard.value = val ? { label: val, value: val } : null;
+    selectedWard.value = asgn.ward || null;
     selectedRoom.value = null;
   }
 
-  const shiftVal = asgn.shift_type || "";
-  selectedShiftType.value = shiftVal
-    ? { label: shiftVal, value: shiftVal }
-    : null;
+  selectedShiftType.value = asgn.shift_type || null;
 
   // For editing, only allow the single date
   editStartDate.value = asgn.assignment_date || props.date;
