@@ -60,7 +60,7 @@
       <div
         v-else-if="form.cardStatus"
         role="status"
-        class="flex gap-2.5 rounded-lg p-3 text-sm"
+        class="flex gap-2.5 rounded-6 p-3 text-sm"
         :class="statusClasses"
       >
         <FeatherIcon

@@ -1,7 +1,7 @@
 <template>
   <SetupLayout :company="company" @select-company="selectCompany">
     <header class="border-b bg-white px-6 py-4">
-      <h1 class="text-xl font-semibold text-gray-900">Rooms</h1>
+      <h1 class="text-2xl-semibold text-gray-900">Rooms</h1>
     </header>
 
     <main class="mx-auto max-w-screen-2xl space-y-6 p-6">
@@ -25,7 +25,7 @@
 
         <section
           v-if="importResult"
-          class="rounded-lg border bg-white px-6 py-4 text-base"
+          class="rounded-6 border bg-white px-6 py-4 text-base"
         >
           <div class="flex items-center justify-between">
             <p class="text-gray-900">
@@ -50,9 +50,9 @@
           </ul>
         </section>
 
-        <section class="rounded-lg border bg-white">
+        <section class="rounded-6 border bg-white">
           <div class="flex items-center justify-between border-b px-6 py-4">
-            <h2 class="text-lg font-semibold text-gray-900">
+            <h2 class="text-lg-semibold text-gray-900">
               {{ rooms.data.rooms.length }}
               {{ rooms.data.rooms.length === 1 ? "room" : "rooms" }}
             </h2>

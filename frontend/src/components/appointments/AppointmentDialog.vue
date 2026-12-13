@@ -16,7 +16,7 @@
     <!-- <template #body-title>
       <div class="flex gap-36 items-center justify-center mb-0">
         <div class="w-112 mb-4 justify-center">
-          <h3 class="flex justify-center text-2xl text-center font-semibold leading-6 text-gray-900">
+          <h3 class="flex justify-center text-3xl-semibold text-center leading-6 text-gray-900">
             {{ dialogTitle }}
           </h3>
         </div>
@@ -37,7 +37,7 @@
         >
           <div class="flex items-center space-x-2">
             <span
-              class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium"
+              class="inline-flex items-center px-3 py-1 rounded-full text-sm-medium"
               :class="modeBadgeClasses"
             >
               <svg
@@ -161,7 +161,7 @@
             justCreated &&
             appointment['Patient Appointment']['payment_mode'] === 'Cash'
           "
-          class="bg-green-50 border border-green-200 rounded-lg p-4 mb-4 animate-pulse-gentle"
+          class="bg-green-50 border border-green-200 rounded-6 p-4 mb-4 animate-pulse-gentle"
         >
           <div class="flex items-center">
             <div class="flex-shrink-0">
@@ -178,7 +178,7 @@
               </svg>
             </div>
             <div class="ml-3">
-              <p class="text-sm font-medium text-green-800">
+              <p class="text-sm-medium text-green-800">
                 Appointment created successfully!
               </p>
               <p class="text-xs text-green-600 mt-1">
@@ -192,7 +192,7 @@
         <!-- Edit Mode Banner -->
         <div
           v-if="props.mode === 'edit'"
-          class="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-4"
+          class="bg-blue-50 border border-blue-200 rounded-6 p-4 mb-4"
         >
           <div class="flex items-center">
             <div class="flex-shrink-0">
@@ -209,7 +209,7 @@
               </svg>
             </div>
             <div class="ml-3">
-              <p class="text-sm font-medium text-blue-800">
+              <p class="text-sm-medium text-blue-800">
                 Edit Mode: You can modify selected fields
               </p>
               <p class="text-xs text-blue-600 mt-1">
@@ -229,7 +229,7 @@
         <div class="bg-white px-2 pb-6 pt-1 sm:px-2">
           <div class="mb-5 flex gap-36 items-center justify-around">
             <!-- <div class="w-112 mb-4">
-              <h3 class="text-2xl text-center font-semibold leading-6 text-gray-900">
+              <h3 class="text-3xl-semibold text-center leading-6 text-gray-900">
                 {{ dialogTitle }}
               </h3>
             </div> -->
@@ -248,7 +248,7 @@
             <template v-else-if="sections">
               <div
                 v-if="isViewMode && isPractitionerDisabled"
-                class="mb-5 flex items-center gap-2 rounded-lg border border-gray-200 bg-gray-50 p-3 text-sm text-gray-700"
+                class="mb-5 flex items-center gap-2 rounded-6 border border-gray-200 bg-gray-50 p-3 text-sm text-gray-700"
               >
                 <FeatherIcon name="lock" class="h-4 w-4 shrink-0" />
                 The practitioner is disabled. This appointment is kept as a
@@ -256,7 +256,7 @@
               </div>
               <div
                 v-else-if="isViewMode && isUnauthorized"
-                class="mb-5 flex items-center gap-2 rounded-lg border border-orange-200 bg-orange-50 p-3 text-sm text-orange-800"
+                class="mb-5 flex items-center gap-2 rounded-6 border border-orange-200 bg-orange-50 p-3 text-sm text-orange-800"
               >
                 <FeatherIcon name="alert-triangle" class="h-4 w-4 shrink-0" />
                 The patient is not authorized. Click Edit to authorize or to
@@ -295,9 +295,7 @@
                       ></div>
                     </div>
                   </div>
-                  <p class="text-sm text-gray-600 font-medium">
-                    Processing...
-                  </p>
+                  <p class="text-sm-medium text-gray-600">Processing...</p>
                 </div>
               </div>
             </Transition>
@@ -316,7 +314,7 @@
               @touchstart.stop
             >
               <div
-                class="bg-white rounded-lg shadow-2xl p-8 max-w-md w-full mx-4 transform transition-all duration-300"
+                class="bg-white rounded-6 shadow-2xl p-8 max-w-md w-full mx-4 transform transition-all duration-300"
               >
                 <div class="text-center">
                   <!-- Animated Loading Spinner -->
@@ -331,7 +329,7 @@
                   </div>
 
                   <!-- Loading Title -->
-                  <h3 class="text-xl font-semibold text-gray-900 mb-2">
+                  <h3 class="text-2xl-semibold text-gray-900 mb-2">
                     {{ loadingTitle }}
                   </h3>
 
