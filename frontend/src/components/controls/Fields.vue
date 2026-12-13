@@ -2,10 +2,10 @@
   <div v-for="field in props.section.fields" :key="field.name">
     <div
       v-if="field.type != 'Check'"
-      class="mb-2 text-base text-gray-900 font-semibold"
+      class="mb-2 text-base-semibold text-gray-900"
     >
       {{ field.label }}
-      <span v-if="field.reqd" class="text-red-500 text-xl">*</span>
+      <span v-if="field.reqd" class="text-red-500 text-3xl">*</span>
     </div>
     <FormControl
       v-if="field.read_only && field.type !== 'Check'"
@@ -14,7 +14,7 @@
       v-model="data[section.doctype][field.name]"
       :disabled="true"
       variant="outline"
-      :class="field.highlight && 'rounded ring-2 ring-orange-400 shadow-md'"
+      :class="field.highlight && 'rounded-4 ring-2 ring-orange-400 shadow-md'"
     />
     <Select
       v-else-if="field.type === 'Select'"

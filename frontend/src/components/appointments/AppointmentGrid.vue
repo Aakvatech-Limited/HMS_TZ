@@ -4,7 +4,7 @@
       <div class="px-6 py-4">
         <div class="flex items-center justify-between flex-wrap gap-4">
           <div class="flex items-center space-x-6">
-            <h1 class="text-2xl font-semibold text-black">Appointments</h1>
+            <h1 class="text-3xl-semibold text-black">Appointments</h1>
 
             <div class="flex items-center">
               <Select
@@ -77,7 +77,7 @@
               class="flex items-center gap-1.5"
             >
               <span
-                class="h-3 w-3 rounded-sm border border-dotted"
+                class="h-3 w-3 rounded-1 border border-dotted"
                 :class="style.card"
               />
               {{ style.label }}
@@ -116,7 +116,7 @@
       >
         <div role="row" class="contents">
           <div role="columnheader" class="corner-cell">
-            <span class="text-sm font-semibold text-gray-600">Time Slots</span>
+            <span class="text-sm-semibold text-gray-600">Time Slots</span>
           </div>
           <div
             v-if="practitioners.length === 0"
@@ -152,9 +152,7 @@
             :class="{ 'current-time': row === currentSlotIndex }"
             :data-time-row="row"
           >
-            <span class="text-sm font-bold text-gray-900">{{
-              slot.time
-            }}</span>
+            <span class="text-sm-bold text-gray-900">{{ slot.time }}</span>
           </div>
           <SlotCell
             v-for="(practitioner, column) in practitioners"

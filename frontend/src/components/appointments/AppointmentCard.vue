@@ -1,13 +1,13 @@
 <template>
   <div
-    class="appointment-card cursor-pointer transition-colors duration-200 w-full h-full overflow-hidden rounded-md border border-dotted shadow-sm group"
+    class="appointment-card cursor-pointer transition-colors duration-200 w-full h-full overflow-hidden rounded-5 border border-dotted shadow-sm group"
     :class="statusStyle.card"
   >
     <div class="p-1 h-full flex flex-col">
       <!-- Patient Name -->
       <div class="flex-shrink-0 mb-1">
         <h4
-          class="text-xs font-bold leading-tight truncate"
+          class="text-xs-bold leading-tight truncate"
           :class="statusStyle.text"
           :title="appointment.patient_name"
         >
@@ -24,7 +24,7 @@
             class="h-2 w-2 mr-1 flex-shrink-0 mt-0.5"
           />
           <span
-            class="text-2xs font-semibold leading-tight truncate"
+            class="text-2xs-semibold leading-tight truncate"
             style="font-size: 10px"
             :title="coverageLabel"
             >{{ coverageLabel }}</span
@@ -42,7 +42,7 @@
             class="h-2 w-2 mr-1 flex-shrink-0 mt-0.5"
           />
           <span
-            class="text-2xs font-semibold leading-tight truncate"
+            class="text-2xs-semibold leading-tight truncate"
             style="font-size: 10px"
             :title="appointment.billing_item"
             >{{ appointment.billing_item }}</span
@@ -59,7 +59,7 @@
             class="h-2 w-2 flex-shrink-0 mt-0.5"
           />
           <span
-            class="text-2xs font-semibold leading-tight whitespace-nowrap"
+            class="text-2xs-semibold leading-tight whitespace-nowrap"
             style="font-size: 10px"
             >{{
               formatAmount(
@@ -69,7 +69,7 @@
           >
           <span
             v-if="paymentMarker"
-            class="ml-auto flex min-w-0 items-center rounded px-0.5 font-bold leading-tight"
+            class="ml-auto flex min-w-0 items-center rounded-4 px-0.5 font-bold leading-tight"
             :class="paymentMarker.badge"
             :title="paymentMarker.label"
           >
@@ -88,7 +88,7 @@
 
 <script setup>
 import { computed } from "vue";
-import { FeatherIcon } from "frappe-ui";
+import FeatherIcon from "@/components/common/FeatherIcon.vue";
 import { getPaymentMarker, getStatusStyle } from "./appointmentStatus";
 
 const props = defineProps({

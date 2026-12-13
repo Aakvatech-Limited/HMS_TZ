@@ -28,7 +28,7 @@
             />
           </div>
           <div
-            class="relative mx-auto h-72 w-72 overflow-hidden rounded-lg bg-gray-100"
+            class="relative mx-auto h-72 w-72 overflow-hidden rounded-6 bg-gray-100"
           >
             <div
               v-if="!cameraReady && !photo"
@@ -130,7 +130,7 @@
           </div>
         </div>
         <div
-          class="mx-auto flex h-36 w-28 items-center justify-center rounded border border-gray-300 text-center text-xs text-gray-500"
+          class="mx-auto flex h-36 w-28 items-center justify-center rounded-4 border border-gray-300 text-center text-xs text-gray-500"
         >
           <img
             v-if="fingerprintImage"
