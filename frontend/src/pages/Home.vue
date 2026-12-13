@@ -7,7 +7,7 @@
     <Button
       theme="gray"
       variant="solid"
-      icon-left="code"
+      icon-left="lucide-code"
       @click="ping.fetch"
       :loading="ping.loading"
     >
