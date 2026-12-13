@@ -1,7 +1,7 @@
 <template>
   <SetupLayout ref="layout" :company="company" @select-company="selectCompany">
     <header class="border-b bg-white px-6 py-4">
-      <h1 class="text-2xl-semibold text-gray-900">HMS TZ Setting</h1>
+      <h1 class="text-3xl-semibold text-gray-900">HMS TZ Setting</h1>
     </header>
 
     <main class="mx-auto max-w-screen-2xl space-y-6 p-6">
@@ -15,10 +15,12 @@
       <LoadingText v-else-if="!formReady" />
 
       <template v-else>
-        <Alert v-if="!setting" title="Create the HMS TZ Setting first">
-          {{ company }} has no HMS TZ Setting. Fill in the settings below and
-          create it before anything else.
-        </Alert>
+        <Alert
+          v-if="!setting"
+          theme="blue"
+          title="Create the HMS TZ Setting first"
+          :description="`${company} has no HMS TZ Setting. Fill in the settings below and create it before anything else.`"
+        />
 
         <div class="grid gap-6 xl:grid-cols-[1fr_300px]">
           <section class="rounded-6 border bg-white">
@@ -53,16 +55,14 @@
               <ul class="space-y-3">
                 <li v-for="group in groups" :key="group.label">
                   <div class="flex items-center gap-2 text-base text-gray-900">
-                    <FeatherIcon
-                      :name="
-                        group.missing.length ? 'alert-circle' : 'check-circle'
-                      "
+                    <span
                       class="h-4 w-4 shrink-0"
                       :class="
                         group.missing.length
-                          ? 'text-orange-500'
-                          : 'text-green-600'
+                          ? 'lucide-alert-circle text-orange-500'
+                          : 'lucide-check-circle text-green-600'
                       "
+                      aria-hidden="true"
                     />
                     {{ group.label }}
                   </div>
@@ -81,7 +81,10 @@
                 v-if="setting && !setup.data.settings_complete"
                 class="mt-3 flex items-start gap-2 text-sm text-gray-600"
               >
-                <FeatherIcon name="lock" class="mt-0.5 h-4 w-4 shrink-0" />
+                <span
+                  class="lucide-lock mt-0.5 h-4 w-4 shrink-0"
+                  aria-hidden="true"
+                />
                 Later setup stages stay locked until every settings group is
                 complete.
               </p>
@@ -137,7 +140,12 @@ const groups = computed(() => setup.data?.groups || []);
 const completeGroupCount = computed(
   () => groups.value.filter((group) => !group.missing.length).length
 );
-const tabs = computed(() => getSettingTabs(fields.data || []));
+const tabs = computed(() =>
+  getSettingTabs(fields.data || []).map((tab, index) => ({
+    ...tab,
+    value: index,
+  }))
+);
 
 async function loadSetting(result) {
   await fields.promise;
