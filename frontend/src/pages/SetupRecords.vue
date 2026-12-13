@@ -1,7 +1,7 @@
 <template>
   <SetupLayout :company="company" @select-company="selectCompany">
     <header class="border-b bg-white px-6 py-4">
-      <h1 class="text-2xl-semibold text-gray-900">{{ title }}</h1>
+      <h1 class="text-3xl-semibold text-gray-900">{{ title }}</h1>
     </header>
 
     <main class="mx-auto max-w-screen-2xl space-y-6 p-6">
@@ -16,11 +16,10 @@
       <template v-else>
         <Alert
           v-if="!records.data.settings_complete"
+          theme="blue"
           title="Complete the settings first"
-        >
-          {{ title }} can be added once every settings group of
-          {{ company }} is complete on the setup page.
-        </Alert>
+          :description="`${title} can be added once every settings group of ${company} is complete on the setup page.`"
+        />
 
         <section
           v-if="importResult"
@@ -34,7 +33,7 @@
             </p>
             <Button
               variant="ghost"
-              icon="x"
+              icon="lucide-x"
               label="Close"
               @click="importResult = null"
             />
@@ -68,8 +67,8 @@
               >
                 <Button
                   :label="group.label"
-                  icon-left="list"
-                  icon-right="chevron-down"
+                  icon-left="lucide-list"
+                  icon-right="lucide-chevron-down"
                   :loading="isGroupRunning(group, actionRuns)"
                 />
               </Dropdown>
@@ -77,20 +76,20 @@
                 <Dropdown :options="templateOptions">
                   <Button
                     label="Download template"
-                    icon-left="download"
-                    icon-right="chevron-down"
+                    icon-left="lucide-download"
+                    icon-right="lucide-chevron-down"
                   />
                 </Dropdown>
                 <FileUploader
                   :file-types="['.csv', '.xlsx']"
-                  :upload-args="{ private: true }"
+                  private
                   @success="importFile"
                   @failure="(error) => showError(serverErrorText(error))"
                 >
                   <template #default="{ openFileSelector, uploading }">
                     <Button
                       label="Import"
-                      icon-left="upload"
+                      icon-left="lucide-upload"
                       :loading="uploading || importing"
                       :disabled="!records.data.settings_complete"
                       @click="openFileSelector()"
@@ -100,7 +99,7 @@
                 <Button
                   variant="solid"
                   :label="`Add ${screen.data.label}`"
-                  icon-left="plus"
+                  icon-left="lucide-plus"
                   :disabled="!records.data.settings_complete"
                   @click="openRecord()"
                 />
@@ -215,57 +214,53 @@
 
     <Dialog
       v-if="screen.data"
-      v-model="dialogOpen"
-      :options="{
-        title: getDialogTitle(screen.data, editing),
-        size: screen.data.has_child_rows ? '5xl' : '2xl',
-        actions: dialogActions,
-      }"
+      v-model:open="dialogOpen"
+      :title="getDialogTitle(screen.data, editing)"
+      :size="screen.data.has_child_rows ? '5xl' : '2xl'"
+      :actions="dialogActions"
     >
-      <template #body-content>
-        <FieldMap :sections="dialogSections" :data="data" />
-        <section v-if="screen.data.has_child_rows" class="mt-6 space-y-3">
-          <p class="text-base-semibold text-gray-900">
-            {{ childRows.rows.length }} of {{ childRows.total }} rows
-          </p>
-          <div class="max-h-96 overflow-auto rounded-4 border">
-            <table class="w-full text-left text-sm">
-              <thead class="sticky top-0 border-b bg-gray-50 text-gray-600">
-                <tr>
-                  <th
-                    v-for="field in childRows.fields"
-                    :key="field.fieldname"
-                    class="whitespace-nowrap px-3 py-2 font-medium"
-                  >
-                    {{ field.label }}
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr
-                  v-for="(row, index) in childRows.rows"
-                  :key="index"
-                  class="border-b last:border-b-0"
+      <FieldMap :sections="dialogSections" :data="data" />
+      <section v-if="screen.data.has_child_rows" class="mt-6 space-y-3">
+        <p class="text-base-semibold text-gray-900">
+          {{ childRows.rows.length }} of {{ childRows.total }} rows
+        </p>
+        <div class="max-h-96 overflow-auto rounded-4 border">
+          <table class="w-full text-left text-sm">
+            <thead class="sticky top-0 border-b bg-gray-50 text-gray-600">
+              <tr>
+                <th
+                  v-for="field in childRows.fields"
+                  :key="field.fieldname"
+                  class="whitespace-nowrap px-3 py-2 font-medium"
                 >
-                  <td
-                    v-for="field in childRows.fields"
-                    :key="field.fieldname"
-                    class="px-3 py-2 align-top text-gray-900"
-                  >
-                    {{ row[field.fieldname] }}
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <Button
-            v-if="childRows.rows.length < childRows.total"
-            label="Show more"
-            :loading="loadingChildRows"
-            @click="loadChildRows(childRows.rows.length)"
-          />
-        </section>
-      </template>
+                  {{ field.label }}
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr
+                v-for="(row, index) in childRows.rows"
+                :key="index"
+                class="border-b last:border-b-0"
+              >
+                <td
+                  v-for="field in childRows.fields"
+                  :key="field.fieldname"
+                  class="px-3 py-2 align-top text-gray-900"
+                >
+                  {{ row[field.fieldname] }}
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <Button
+          v-if="childRows.rows.length < childRows.total"
+          label="Show more"
+          :loading="loadingChildRows"
+          @click="loadChildRows(childRows.rows.length)"
+        />
+      </section>
     </Dialog>
   </SetupLayout>
 </template>
