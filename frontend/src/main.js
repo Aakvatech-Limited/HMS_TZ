@@ -31,7 +31,6 @@ import {
   setConfig,
 } from "frappe-ui";
 
-import FeatherIcon from "./components/common/FeatherIcon.vue";
 import "./index.css";
 
 const globalComponents = {
@@ -55,7 +54,6 @@ const globalComponents = {
   Tooltip,
 
   // Icons & Indicators
-  FeatherIcon,
   LoadingIndicator,
   LoadingText,
 

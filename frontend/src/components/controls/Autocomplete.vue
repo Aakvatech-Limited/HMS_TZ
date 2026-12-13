@@ -32,9 +32,8 @@
                   {{ placeholder || "" }}
                 </span>
               </div>
-              <FeatherIcon
-                name="chevron-down"
-                class="h-4 w-4 flex-none text-gray-600"
+              <span
+                class="lucide-chevron-down h-4 w-4 flex-none text-gray-600"
                 aria-hidden="true"
               />
             </button>
@@ -62,7 +61,7 @@
                 class="absolute right-1.5 inline-flex h-7 w-7 items-center justify-center"
                 @click="selectedValue = null"
               >
-                <FeatherIcon name="x" class="w-4" />
+                <span class="lucide-x h-4 w-4" aria-hidden="true" />
               </button>
             </div>
             <ComboboxOptions

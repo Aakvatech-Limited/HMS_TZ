@@ -22,7 +22,6 @@ declare module 'vue' {
     DefaultViewControls: typeof import('./src/components/appointments/DefaultViewControls.vue')['default']
     DeskSearchBar: typeof import('./src/components/DeskSearchBar.vue')['default']
     DialogErrorPanel: typeof import('./src/components/appointments/DialogErrorPanel.vue')['default']
-    FeatherIcon: typeof import('./src/components/common/FeatherIcon.vue')['default']
     FieldLabel: typeof import('./src/components/appointments/create/FieldLabel.vue')['default']
     FieldMap: typeof import('./src/components/controls/FieldMap.vue')['default']
     Fields: typeof import('./src/components/controls/Fields.vue')['default']
