@@ -8,7 +8,7 @@
             : "Insurance details"
         }}
       </h3>
-      <Badge v-if="form.payment === 'Jubilee'" theme="orange" variant="subtle">
+      <Badge v-if="form.payment === 'Jubilee'" theme="amber" variant="subtle">
         Jubilee only
       </Badge>
     </div>
@@ -44,7 +44,7 @@
         @click="emit('authorize')"
       >
         <template #prefix>
-          <FeatherIcon name="shield" class="h-4 w-4" />
+          <span class="lucide-shield h-4 w-4" aria-hidden="true" />
         </template>
         Authorize
       </Button>

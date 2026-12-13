@@ -13,7 +13,7 @@
         </span>
       </div>
       <TabButtons
-        :buttons="SUBSCRIPTION_MODES"
+        :options="SUBSCRIPTION_MODES"
         v-model="form.subscriptionMode"
       />
     </div>
