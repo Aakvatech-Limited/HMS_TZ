@@ -1,0 +1,19 @@
+{
+ "doctype": "Dashboard",
+ "name": "Hospital Audit Module Usage",
+ "dashboard_name": "Hospital Audit Module Usage",
+ "module": "Hms Tz",
+ "is_standard": 1,
+ "is_default": 0,
+ "charts": [
+  {
+   "chart": "Hospital Audit Module Usage Trend",
+   "width": "Full"
+  }
+ ],
+ "cards": [
+  {
+   "card": "Hospital Audit Module Usage 90 Days"
+  }
+ ]
+}

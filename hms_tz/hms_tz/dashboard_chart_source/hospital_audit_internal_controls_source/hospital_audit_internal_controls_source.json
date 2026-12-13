@@ -1,0 +1,7 @@
+{
+ "doctype": "Dashboard Chart Source",
+ "name": "Hospital Audit Internal Controls Source",
+ "source_name": "Hospital Audit Internal Controls Source",
+ "module": "Hms Tz",
+ "timeseries": 0
+}

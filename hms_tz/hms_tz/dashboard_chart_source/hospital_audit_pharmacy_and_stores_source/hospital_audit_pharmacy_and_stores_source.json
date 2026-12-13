@@ -1,0 +1,7 @@
+{
+ "doctype": "Dashboard Chart Source",
+ "name": "Hospital Audit Pharmacy and Stores Source",
+ "source_name": "Hospital Audit Pharmacy and Stores Source",
+ "module": "Hms Tz",
+ "timeseries": 0
+}

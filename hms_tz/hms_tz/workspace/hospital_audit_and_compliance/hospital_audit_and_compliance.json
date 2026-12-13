@@ -1,0 +1,183 @@
+{
+ "doctype": "Workspace",
+ "name": "Hospital Audit and Compliance",
+ "label": "Hospital Audit and Compliance",
+ "title": "Hospital Audit and Compliance",
+ "module": "Hms Tz",
+ "public": 1,
+ "is_hidden": 0,
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Hospital Audit Manager"
+  },
+  {
+   "role": "Hospital Audit Viewer"
+  }
+ ],
+ "links": [
+  {
+   "type": "Card Break",
+   "label": "Audit reports",
+   "link_count": 13
+  },
+  {
+   "type": "Link",
+   "label": "Hospital Module Utilization",
+   "link_type": "Report",
+   "link_to": "Hospital Module Utilization",
+   "hidden": 0,
+   "is_query_report": 1
+  },
+  {
+   "type": "Link",
+   "label": "Hospital User Productivity",
+   "link_type": "Report",
+   "link_to": "Hospital User Productivity",
+   "hidden": 0,
+   "is_query_report": 1
+  },
+  {
+   "type": "Link",
+   "label": "Hospital Encounter Documentation",
+   "link_type": "Report",
+   "link_to": "Hospital Encounter Documentation",
+   "hidden": 0,
+   "is_query_report": 1
+  },
+  {
+   "type": "Link",
+   "label": "Hospital Clinical Results Status",
+   "link_type": "Report",
+   "link_to": "Hospital Clinical Results Status",
+   "hidden": 0,
+   "is_query_report": 1
+  },
+  {
+   "type": "Link",
+   "label": "Hospital Referral Status",
+   "link_type": "Report",
+   "link_to": "Hospital Referral Status",
+   "hidden": 0,
+   "is_query_report": 1
+  },
+  {
+   "type": "Link",
+   "label": "Hospital Billing Exceptions",
+   "link_type": "Report",
+   "link_to": "Hospital Billing Exceptions",
+   "hidden": 0,
+   "is_query_report": 1
+  },
+  {
+   "type": "Link",
+   "label": "Hospital NHIF Submission Status",
+   "link_type": "Report",
+   "link_to": "Hospital NHIF Submission Status",
+   "hidden": 0,
+   "is_query_report": 1
+  },
+  {
+   "type": "Link",
+   "label": "Hospital Dispensing Activity",
+   "link_type": "Report",
+   "link_to": "Hospital Dispensing Activity",
+   "hidden": 0,
+   "is_query_report": 1
+  },
+  {
+   "type": "Link",
+   "label": "Hospital Stock Activity",
+   "link_type": "Report",
+   "link_to": "Hospital Stock Activity",
+   "hidden": 0,
+   "is_query_report": 1
+  },
+  {
+   "type": "Link",
+   "label": "Hospital Procurement Status",
+   "link_type": "Report",
+   "link_to": "Hospital Procurement Status",
+   "hidden": 0,
+   "is_query_report": 1
+  },
+  {
+   "type": "Link",
+   "label": "Hospital Internal Controls",
+   "link_type": "Report",
+   "link_to": "Hospital Internal Controls",
+   "hidden": 0,
+   "is_query_report": 1
+  },
+  {
+   "type": "Link",
+   "label": "Hospital Master Reference Coverage",
+   "link_type": "Report",
+   "link_to": "Hospital Master Reference Coverage",
+   "hidden": 0,
+   "is_query_report": 1
+  },
+  {
+   "type": "Link",
+   "label": "Hospital Audit Settings",
+   "link_type": "DocType",
+   "link_to": "Hospital Audit Settings",
+   "hidden": 0
+  }
+ ],
+ "content": "[{\"id\":\"audit_header\",\"type\":\"header\",\"data\":{\"text\":\"<span class='h4'>Hospital Audit and Compliance (Preview)</span>\",\"col\":12}},{\"id\":\"audit_reports\",\"type\":\"card\",\"data\":{\"card_name\":\"Audit reports\",\"col\":12}},{\"id\":\"hospital_audit_adoption_card\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Hospital Audit Adoption 90 Days\",\"col\":4}},{\"id\":\"hospital_audit_adoption_chart\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Hospital Audit Adoption Trend\",\"col\":6}},{\"id\":\"hospital_audit_modules_card\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Hospital Audit Module Usage 90 Days\",\"col\":4}},{\"id\":\"hospital_audit_modules_chart\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Hospital Audit Module Usage Trend\",\"col\":6}},{\"id\":\"hospital_audit_encounters_card\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Hospital Audit Clinical Compliance 90 Days\",\"col\":4}},{\"id\":\"hospital_audit_encounters_chart\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Hospital Audit Clinical Compliance Trend\",\"col\":6}},{\"id\":\"hospital_audit_billing_card\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Hospital Audit Revenue Assurance 90 Days\",\"col\":4}},{\"id\":\"hospital_audit_billing_chart\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Hospital Audit Revenue Assurance Trend\",\"col\":6}},{\"id\":\"hospital_audit_dispensing_card\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Hospital Audit Pharmacy and Stores 90 Days\",\"col\":4}},{\"id\":\"hospital_audit_dispensing_chart\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Hospital Audit Pharmacy and Stores Trend\",\"col\":6}},{\"id\":\"hospital_audit_controls_card\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Hospital Audit Internal Controls 90 Days\",\"col\":4}},{\"id\":\"hospital_audit_controls_chart\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Hospital Audit Internal Controls Trend\",\"col\":6}}]",
+ "charts": [
+  {
+   "chart_name": "Hospital Audit Adoption Trend",
+   "label": "Hospital Audit Adoption Trend"
+  },
+  {
+   "chart_name": "Hospital Audit Module Usage Trend",
+   "label": "Hospital Audit Module Usage Trend"
+  },
+  {
+   "chart_name": "Hospital Audit Clinical Compliance Trend",
+   "label": "Hospital Audit Clinical Compliance Trend"
+  },
+  {
+   "chart_name": "Hospital Audit Revenue Assurance Trend",
+   "label": "Hospital Audit Revenue Assurance Trend"
+  },
+  {
+   "chart_name": "Hospital Audit Pharmacy and Stores Trend",
+   "label": "Hospital Audit Pharmacy and Stores Trend"
+  },
+  {
+   "chart_name": "Hospital Audit Internal Controls Trend",
+   "label": "Hospital Audit Internal Controls Trend"
+  }
+ ],
+ "number_cards": [
+  {
+   "number_card_name": "Hospital Audit Adoption 90 Days",
+   "label": "Hospital Audit Adoption 90 Days"
+  },
+  {
+   "number_card_name": "Hospital Audit Module Usage 90 Days",
+   "label": "Hospital Audit Module Usage 90 Days"
+  },
+  {
+   "number_card_name": "Hospital Audit Clinical Compliance 90 Days",
+   "label": "Hospital Audit Clinical Compliance 90 Days"
+  },
+  {
+   "number_card_name": "Hospital Audit Revenue Assurance 90 Days",
+   "label": "Hospital Audit Revenue Assurance 90 Days"
+  },
+  {
+   "number_card_name": "Hospital Audit Pharmacy and Stores 90 Days",
+   "label": "Hospital Audit Pharmacy and Stores 90 Days"
+  },
+  {
+   "number_card_name": "Hospital Audit Internal Controls 90 Days",
+   "label": "Hospital Audit Internal Controls 90 Days"
+  }
+ ]
+}
