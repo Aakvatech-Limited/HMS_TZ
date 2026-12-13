@@ -303,6 +303,47 @@ class TestNHIFApprovalStatus(FrappeTestCase):
 
 		self.assertIn("Approved quantity for <b>_Test AS Drug Item", self.msgprint.call_args_list[0].args[0])
 
+	def test_delivery_note_without_item_row_updates_its_items(self):
+		"""The background job passes the Delivery Note without an item row."""
+		insert_request("_Test AS PE 1", "PA-1", f"{DAY_2} 09:00:00", {"11107": 14})
+		insert(
+			"Drug Prescription",
+			"_Test AS Drug Row",
+			parent="_Test AS PE 1",
+			parenttype="Patient Encounter",
+			parentfield="drug_prescription",
+			drug_code="_Test AS Drug",
+			preapproval_no="PA-1",
+		)
+		insert("Delivery Note", "_Test AS DN", hms_tz_appointment_no=APPOINTMENT, company=COMPANY)
+		insert(
+			"Delivery Note Item",
+			"_Test AS DNI",
+			parent="_Test AS DN",
+			parenttype="Delivery Note",
+			parentfield="items",
+			item_code="_Test AS Drug Item",
+			qty=14,
+			is_restricted=1,
+			reference_doctype="Drug Prescription",
+			reference_name="_Test AS Drug Row",
+		)
+
+		result = self.update(
+			[approval_line("11107", "REF-M", DAY_2, f"{DAY_2}T10:00:00", 14, 14)],
+			doctype="Delivery Note",
+			name="_Test AS DN",
+		)
+
+		self.assertEqual(result, {"status": "success", "reference_no": None})
+		self.assertEqual(get_approval("Delivery Note Item", "_Test AS DNI").approval_number, "REF-M")
+
+	def test_reference_no_is_the_approval_number_of_the_service(self):
+		insert_procedures("_Test AS PE 1", "PA-1", "_Test AS Denture", 1, "_Test AS Procedure")
+		frappe.db.set_value("Clinical Procedure", "_Test AS Procedure 1", "approval_number", "REF-P")
+		doc = frappe._dict(doctype="Clinical Procedure", name="_Test AS Procedure 1")
+		self.assertEqual(approval_status.get_reference_no(doc), "REF-P")
+
 	def test_drug_preapproved_by_medication_change_request_gets_approval(self):
 		insert("Medication Change Request", "_Test AS MCR", patient_encounter="_Test AS PE 1")
 		insert_request(
