@@ -160,9 +160,9 @@
               Company
             </label>
             <FormControl
-              type="autocomplete"
+              type="combobox"
               :options="companyOptions"
-              v-model="companyModel"
+              v-model="store.company"
               placeholder="Select Company"
             />
           </div>
@@ -182,7 +182,7 @@
             </label>
             <DatePicker
               v-model="store.startDate"
-              :formatValue="(val) => formatDateDisplay(val)"
+              format="DD-MM-YYYY"
               placeholder="Select date"
             />
           </div>
@@ -192,7 +192,7 @@
             </label>
             <DatePicker
               :modelValue="store.endDate"
-              :formatValue="(val) => formatDateDisplay(val)"
+              format="DD-MM-YYYY"
               disabled
               class="bg-gray-50"
               placeholder="End date"
@@ -211,9 +211,9 @@
               Department
             </label>
             <FormControl
-              type="autocomplete"
+              type="combobox"
               :options="departmentOptions"
-              v-model="departmentModel"
+              v-model="store.department"
               placeholder="All"
             />
           </div>
@@ -222,9 +222,9 @@
               Designation
             </label>
             <FormControl
-              type="autocomplete"
+              type="combobox"
               :options="designationOptions"
-              v-model="designationModel"
+              v-model="store.designation"
               placeholder="All"
             />
           </div>
@@ -233,9 +233,9 @@
               Branch
             </label>
             <FormControl
-              type="autocomplete"
+              type="combobox"
               :options="branchOptions"
-              v-model="branchModel"
+              v-model="store.branch"
               placeholder="All"
             />
           </div>
@@ -409,21 +409,6 @@ const durationOptions = [
   { label: "Yearly", value: "Yearly" },
 ];
 
-// v-model computed for autocomplete: converts between option object and string
-const companyModel = computed({
-  get() {
-    if (!store.company) return null;
-    return { label: store.company, value: store.company };
-  },
-  set(option) {
-    if (option && typeof option === "object") {
-      store.company = option.value || option.label || "";
-    } else {
-      store.company = option || "";
-    }
-  },
-});
-
 // Department options (reactive to company, Department has a company field)
 const departmentOptions = ref([]);
 const departmentResource = createResource({
@@ -499,35 +484,9 @@ createResource({
   },
 });
 
-// v-model adapters for autocomplete filters
-function makeFilterModel(storeKey) {
-  return computed({
-    get() {
-      if (!store[storeKey]) return null;
-      return { label: store[storeKey], value: store[storeKey] };
-    },
-    set(option) {
-      if (option && typeof option === "object") {
-        store[storeKey] = option.value || option.label || "";
-      } else {
-        store[storeKey] = option || "";
-      }
-    },
-  });
-}
-
-const departmentModel = makeFilterModel("department");
-const designationModel = makeFilterModel("designation");
-const branchModel = makeFilterModel("branch");
-
 // Check if a date is in the past (before today)
 function isDatePast(dateStr) {
   return dayjs(dateStr).isBefore(dayjs(), "day");
-}
-
-function formatDateDisplay(val) {
-  if (!val) return "";
-  return dayjs(val).format("DD-MM-YYYY");
 }
 
 // Recalculate end date whenever startDate or duration changes
