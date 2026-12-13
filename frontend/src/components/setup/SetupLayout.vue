@@ -29,21 +29,27 @@
                 : 'text-gray-700 hover:bg-gray-200'
             "
           >
-            <FeatherIcon :name="screen.icon" class="h-4 w-4 shrink-0" />
+            <span
+              :class="screen.icon"
+              class="h-4 w-4 shrink-0"
+              aria-hidden="true"
+            />
             <span class="flex-1 truncate">{{ screen.label }}</span>
             <Badge
               v-if="screen.toReview"
               :label="String(screen.toReview)"
-              theme="orange"
+              theme="amber"
               variant="subtle"
             />
-            <FeatherIcon
+            <span
               v-else-if="screen.status"
-              :name="screen.status === 'done' ? 'check-circle' : 'circle'"
               class="h-3.5 w-3.5 shrink-0"
               :class="
-                screen.status === 'done' ? 'text-green-600' : 'text-gray-400'
+                screen.status === 'done'
+                  ? 'lucide-check-circle text-green-600'
+                  : 'lucide-circle text-gray-400'
               "
+              aria-hidden="true"
             />
           </router-link>
         </div>
@@ -56,7 +62,7 @@
         v-if="company"
         class="mt-3 w-full"
         variant="solid"
-        icon-left="play"
+        icon-left="lucide-play"
         :label="getRunLabel(navigation.data)"
         :route="{ name: 'SetupRun', query: { company } }"
       />

@@ -9,7 +9,7 @@ export const SETUP_GROUPS = [
       {
         label: "HMS TZ Setting",
         route: "Setup",
-        icon: "settings",
+        icon: "lucide-settings",
         step: "HMS TZ Setting",
       },
     ],
@@ -20,19 +20,19 @@ export const SETUP_GROUPS = [
       {
         label: "Rooms",
         route: "Rooms",
-        icon: "grid",
+        icon: "lucide-grid",
         step: "Healthcare Service Unit",
       },
       {
         label: "Doctors",
         route: "Doctors",
-        icon: "users",
+        icon: "lucide-users",
         step: "Healthcare Practitioner",
       },
       {
         label: "Visit types",
         route: "VisitTypes",
-        icon: "calendar",
+        icon: "lucide-calendar",
         step: "Appointment Type",
       },
     ],
@@ -43,19 +43,19 @@ export const SETUP_GROUPS = [
       {
         label: "Insurers",
         route: "InsuranceCompanies",
-        icon: "shield",
+        icon: "lucide-shield",
         step: "Healthcare Insurance Company",
       },
       {
         label: "Plans",
         route: "CoveragePlans",
-        icon: "file-text",
+        icon: "lucide-file-text",
         step: "Healthcare Insurance Coverage Plan",
       },
       {
         label: "Coverages",
         route: "Coverages",
-        icon: "check-square",
+        icon: "lucide-check-square",
         step: "Healthcare Service Insurance Coverage",
       },
     ],
@@ -63,21 +63,29 @@ export const SETUP_GROUPS = [
   {
     label: "NHIF",
     screens: [
-      { label: "NHIF schemes", route: "NHIFSchemes", icon: "layers" },
-      { label: "NHIF items", route: "NHIFItems", icon: "package" },
+      { label: "NHIF schemes", route: "NHIFSchemes", icon: "lucide-layers" },
+      { label: "NHIF items", route: "NHIFItems", icon: "lucide-package" },
       {
         label: "NHIF templates",
         route: "NHIFTemplates",
-        icon: "git-merge",
+        icon: "lucide-git-merge",
         reviewCount: "nhif_templates_to_review",
       },
-      { label: "NHIF updates", route: "NHIFUpdates", icon: "refresh-cw" },
+      {
+        label: "NHIF updates",
+        route: "NHIFUpdates",
+        icon: "lucide-refresh-cw",
+      },
     ],
   },
   {
     label: "Jubilee",
     screens: [
-      { label: "Jubilee updates", route: "JubileeUpdates", icon: "rotate-cw" },
+      {
+        label: "Jubilee updates",
+        route: "JubileeUpdates",
+        icon: "lucide-rotate-cw",
+      },
     ],
   },
   {
@@ -86,31 +94,31 @@ export const SETUP_GROUPS = [
       {
         label: "Lab templates",
         route: "LabTemplates",
-        icon: "droplet",
+        icon: "lucide-droplet",
         step: "Lab Test Template",
       },
       {
         label: "Radiology templates",
         route: "RadiologyTemplates",
-        icon: "aperture",
+        icon: "lucide-aperture",
         step: "Radiology Examination Template",
       },
       {
         label: "Procedure templates",
         route: "ProcedureTemplates",
-        icon: "scissors",
+        icon: "lucide-scissors",
         step: "Clinical Procedure Template",
       },
       {
         label: "Therapy types",
         route: "TherapyTypes",
-        icon: "heart",
+        icon: "lucide-heart",
         step: "Therapy Type",
       },
       {
         label: "Medications",
         route: "Medications",
-        icon: "thermometer",
+        icon: "lucide-thermometer",
         step: "Medication",
       },
     ],
