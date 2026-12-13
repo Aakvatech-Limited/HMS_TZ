@@ -24,7 +24,7 @@
             <button
               type="button"
               tabindex="-1"
-              class="rounded-full bg-gray-900 px-1.5 text-xs font-bold text-white"
+              class="rounded-full bg-gray-900 px-1.5 text-xs-bold text-white"
               :aria-label="`Show all ${appointments.length} appointments`"
               :aria-expanded="isListOpen"
               @click="isListOpen = !isListOpen"
@@ -44,7 +44,7 @@
                 <button
                   ref="listItems"
                   type="button"
-                  class="flex w-full rounded px-2 py-1 text-left text-sm hover:bg-gray-100 focus:bg-gray-100 focus:outline-none"
+                  class="flex w-full rounded-4 px-2 py-1 text-left text-sm hover:bg-gray-100 focus:bg-gray-100 focus:outline-none"
                   @click="viewFromList(appointment)"
                 >
                   {{ appointment.appointment_time }}
@@ -62,7 +62,7 @@
       class="break-slot"
       :title="timeSlot.breakLabel"
     >
-      <span class="text-xs font-bold text-orange-800">{{
+      <span class="text-xs-bold text-orange-800">{{
         timeSlot.breakLabel || "Break"
       }}</span>
     </div>
@@ -74,16 +74,16 @@
     >
       <span
         aria-hidden="true"
-        class="text-base font-bold leading-none text-gray-900 group-hover:text-blue-600"
+        class="text-base-bold leading-none text-gray-900 group-hover:text-blue-600"
         >+</span
       >
-      <span class="text-xs font-bold text-gray-900 group-hover:text-blue-600"
+      <span class="text-xs-bold text-gray-900 group-hover:text-blue-600"
         >Add</span
       >
     </div>
 
     <div v-else class="unavailable-slot" :title="unavailableReason">
-      <span class="text-xs font-bold text-gray-600">—</span>
+      <span class="text-xs-bold text-gray-600">—</span>
     </div>
   </div>
 </template>

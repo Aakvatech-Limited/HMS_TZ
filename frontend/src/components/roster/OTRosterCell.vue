@@ -6,7 +6,7 @@
     <!-- Day number header -->
     <div class="flex items-center justify-between px-2 py-1 shrink-0">
       <span
-        class="inline-flex h-5 min-w-[20px] items-center justify-center text-xs font-medium"
+        class="inline-flex h-5 min-w-[20px] items-center justify-center text-xs-medium"
         :class="[
           !cell.isCurrentMonth
             ? 'text-gray-300'
@@ -37,7 +37,7 @@
       <div
         v-for="schedule in cellSchedules"
         :key="schedule.name"
-        class="group rounded-md px-1.5 py-1 text-[10px] leading-tight cursor-pointer transition-all hover:shadow-sm"
+        class="group rounded-5 px-1.5 py-1 text-[10px] leading-tight cursor-pointer transition-all hover:shadow-sm"
         :class="cardClasses(schedule)"
         @click.stop="openViewDialog(schedule)"
         :title="cardTooltip(schedule)"
@@ -49,7 +49,7 @@
           }}</span>
           <span
             v-if="schedule.priority !== 'Elective'"
-            class="shrink-0 rounded px-1 text-[8px] font-bold uppercase leading-tight"
+            class="shrink-0 rounded-4 px-1 text-[8px] font-bold uppercase leading-tight"
             :class="{
               'bg-red-500 text-white': schedule.priority === 'Emergency',
               'bg-orange-400 text-white': schedule.priority === 'Urgent',
@@ -74,7 +74,7 @@
       <!-- Add button -->
       <button
         v-if="!cell.isPast"
-        class="flex w-full items-center justify-center rounded-md border border-dashed h-5 mt-0.5 transition-all text-[10px]"
+        class="flex w-full items-center justify-center rounded-5 border border-dashed h-5 mt-0.5 transition-all text-[10px]"
         :class="'border-gray-200 text-gray-300 hover:border-blue-400 hover:bg-blue-50 hover:text-blue-500'"
         @click="handleAddClick"
       >
@@ -108,7 +108,7 @@
           <!-- Status + priority badges -->
           <div class="flex items-center gap-2">
             <span
-              class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium"
+              class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs-medium"
               :class="{
                 'bg-blue-100 text-blue-800':
                   viewSchedule.status === 'Scheduled',
@@ -124,7 +124,7 @@
             >
             <span
               v-if="viewSchedule.priority !== 'Elective'"
-              class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium"
+              class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs-medium"
               :class="{
                 'bg-red-100 text-red-700':
                   viewSchedule.priority === 'Emergency',
@@ -137,7 +137,7 @@
 
           <!-- Details grid -->
           <div
-            class="grid grid-cols-2 gap-x-6 gap-y-2 rounded-lg bg-gray-50 p-4 text-sm"
+            class="grid grid-cols-2 gap-x-6 gap-y-2 rounded-6 bg-gray-50 p-4 text-sm"
           >
             <div>
               <span class="text-gray-500">Patient:</span
@@ -182,14 +182,12 @@
             v-if="viewSchedule.team && viewSchedule.team.length"
             class="mt-1"
           >
-            <div class="mb-2 text-sm font-medium text-gray-700">
-              Surgical Team
-            </div>
+            <div class="mb-2 text-sm-medium text-gray-700">Surgical Team</div>
             <div class="space-y-1">
               <div
                 v-for="(member, idx) in sortedTeam"
                 :key="idx"
-                class="flex items-center rounded bg-gray-50 px-3 py-1.5 text-sm"
+                class="flex items-center rounded-4 bg-gray-50 px-3 py-1.5 text-sm"
               >
                 <span class="shrink-0 text-gray-500" style="width: 140px">{{
                   member.role
@@ -268,7 +266,7 @@
         <div class="flex flex-col gap-4">
           <!-- Date context -->
           <div
-            class="rounded-lg bg-blue-50 px-3 py-2 text-sm font-medium text-blue-800"
+            class="rounded-6 bg-blue-50 px-3 py-2 text-sm-medium text-blue-800"
           >
             📅 {{ formatDateDisplay(cell.date) }}
           </div>
@@ -298,7 +296,7 @@
               <input
                 type="time"
                 v-model="newForm.start_time"
-                class="w-full rounded-md border border-gray-300 px-2.5 py-1.5 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+                class="w-full rounded-5 border border-gray-300 px-2.5 py-1.5 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
               />
             </div>
           </div>
@@ -327,7 +325,7 @@
                 v-model.number="newForm.duration_mins"
                 min="0"
                 placeholder="120"
-                class="w-full rounded-md border border-gray-300 px-2.5 py-1.5 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+                class="w-full rounded-5 border border-gray-300 px-2.5 py-1.5 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
               />
             </div>
           </div>
@@ -335,12 +333,12 @@
           <!-- Surgical Team -->
           <div>
             <div class="mb-2 flex items-center justify-between">
-              <label class="text-xs font-medium text-gray-700"
+              <label class="text-xs-medium text-gray-700"
                 >Surgical Team *</label
               >
               <button
                 type="button"
-                class="rounded-md bg-blue-50 px-2.5 py-0.5 text-xs font-medium text-blue-600 hover:bg-blue-100 transition-colors"
+                class="rounded-5 bg-blue-50 px-2.5 py-0.5 text-xs-medium text-blue-600 hover:bg-blue-100 transition-colors"
                 @click="addTeamMember"
               >
                 + Add Member
@@ -350,11 +348,11 @@
               <div
                 v-for="(member, idx) in newForm.team"
                 :key="idx"
-                class="flex items-center gap-2 rounded-md border border-gray-200 bg-gray-50/50 px-2 py-1.5"
+                class="flex items-center gap-2 rounded-5 border border-gray-200 bg-gray-50/50 px-2 py-1.5"
               >
                 <select
                   v-model="member.role"
-                  class="rounded-md border border-gray-300 px-2 py-1 text-sm flex-shrink-0 w-40 bg-white"
+                  class="rounded-5 border border-gray-300 px-2 py-1 text-sm flex-shrink-0 w-40 bg-white"
                 >
                   <option value="">Select Role</option>
                   <option value="Surgeon">Surgeon</option>
@@ -371,7 +369,7 @@
                 />
                 <button
                   type="button"
-                  class="shrink-0 rounded-md p-1 text-gray-400 hover:bg-red-50 hover:text-red-500 transition-colors"
+                  class="shrink-0 rounded-5 p-1 text-gray-400 hover:bg-red-50 hover:text-red-500 transition-colors"
                   @click="removeTeamMember(idx)"
                   title="Remove"
                 >
@@ -399,7 +397,7 @@
             <textarea
               v-model="newForm.notes"
               rows="2"
-              class="w-full rounded-md border border-gray-300 px-2.5 py-1.5 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+              class="w-full rounded-5 border border-gray-300 px-2.5 py-1.5 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
               placeholder="Additional notes..."
             ></textarea>
           </div>

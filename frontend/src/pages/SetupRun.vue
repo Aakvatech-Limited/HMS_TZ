@@ -1,7 +1,7 @@
 <template>
   <SetupLayout :company="company" @select-company="selectCompany">
     <header class="border-b bg-white px-6 py-4">
-      <h1 class="text-xl font-semibold text-gray-900">Run setup</h1>
+      <h1 class="text-2xl-semibold text-gray-900">Run setup</h1>
     </header>
 
     <main class="mx-auto max-w-5xl space-y-6 p-6">
@@ -13,7 +13,7 @@
 
       <template v-else>
         <section
-          class="flex flex-wrap items-center gap-x-6 gap-y-2 rounded-lg border bg-white px-6 py-4 text-base text-gray-900"
+          class="flex flex-wrap items-center gap-x-6 gap-y-2 rounded-6 border bg-white px-6 py-4 text-base text-gray-900"
         >
           <span
             v-for="item in banner"
@@ -33,12 +33,12 @@
           {{ lockReason }}
         </Alert>
 
-        <section class="rounded-lg border bg-white">
+        <section class="rounded-6 border bg-white">
           <div
             class="flex flex-wrap items-center justify-between gap-4 border-b px-6 py-4"
           >
             <div>
-              <h2 class="text-lg font-semibold text-gray-900">
+              <h2 class="text-lg-semibold text-gray-900">
                 Setting up {{ company }}
               </h2>
               <p class="text-sm text-gray-600">

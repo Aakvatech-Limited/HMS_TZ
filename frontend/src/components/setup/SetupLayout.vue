@@ -3,7 +3,7 @@
     <aside
       class="flex shrink-0 flex-col border-b bg-gray-100 px-3 py-4 md:sticky md:top-0 md:h-screen md:w-64 md:border-b-0 md:border-r"
     >
-      <h1 class="px-2 text-lg font-semibold text-gray-900">HMS TZ Setup</h1>
+      <h1 class="px-2 text-lg-semibold text-gray-900">HMS TZ Setup</h1>
       <div class="mt-3">
         <Link
           doctype="Company"
@@ -15,14 +15,14 @@
 
       <nav v-if="company" class="mt-1 flex-1 overflow-y-auto">
         <div v-for="group in groups" :key="group.label" class="mt-4">
-          <p class="px-2 pb-1 text-xs font-medium uppercase text-gray-500">
+          <p class="px-2 pb-1 text-xs-medium uppercase text-gray-500">
             {{ group.label }}
           </p>
           <router-link
             v-for="screen in group.screens"
             :key="screen.route"
             :to="{ name: screen.route, query: { company } }"
-            class="flex h-8 items-center gap-2 rounded px-2 text-base"
+            class="flex h-8 items-center gap-2 rounded-4 px-2 text-base"
             :class="
               route.name === screen.route
                 ? 'bg-white font-medium text-gray-900 shadow-sm'

@@ -17,7 +17,7 @@
       >
         <div class="grid gap-4 md:grid-cols-[1fr_1fr_1.3fr]">
           <section :class="CARD_CLASS">
-            <h3 class="text-sm font-semibold text-ink-gray-8">
+            <h3 class="text-sm-semibold text-ink-gray-8">
               Patient &amp; Payment
             </h3>
             <FormControl
@@ -45,7 +45,7 @@
             />
           </section>
           <section :class="CARD_CLASS">
-            <h3 class="text-sm font-semibold text-ink-gray-8">Visit</h3>
+            <h3 class="text-sm-semibold text-ink-gray-8">Visit</h3>
             <FormControl
               type="select"
               v-model="appointmentStore.filters.status"
@@ -71,7 +71,7 @@
             />
           </section>
           <section :class="CARD_CLASS">
-            <h3 class="text-sm font-semibold text-ink-gray-8">Practitioner</h3>
+            <h3 class="text-sm-semibold text-ink-gray-8">Practitioner</h3>
             <FormControl
               type="text"
               v-model="practitionerStore.filters.practitioner"
@@ -99,7 +99,7 @@
               <label
                 v-for="status in PRACTITIONER_STATUS_OPTIONS"
                 :key="status"
-                class="inline-flex select-none items-center gap-1 text-sm font-medium text-ink-gray-8"
+                class="inline-flex select-none items-center gap-1 text-sm-medium text-ink-gray-8"
               >
                 <input
                   v-model="practitionerStore.filters.practitioner_status"
@@ -147,7 +147,7 @@ const STATUS_OPTIONS = [
 ];
 const PAYMENT_FILTER_OPTIONS = [ANY, ...PAYMENT_OPTIONS];
 const CARD_CLASS =
-  "flex flex-col gap-3 rounded-lg border border-outline-gray-2 p-3";
+  "flex flex-col gap-3 rounded-6 border border-outline-gray-2 p-3";
 
 const appointmentStore = useAppointmentStore();
 const practitionerStore = usePractitionerStore();
