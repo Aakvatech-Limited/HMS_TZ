@@ -8,7 +8,7 @@
       <!-- Logo/Brand area -->
       <div class="flex items-center gap-2 border-b px-3 py-3">
         <div
-          class="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-blue-600 text-white"
+          class="flex h-7 w-7 shrink-0 items-center justify-center rounded-5 bg-blue-600 text-white"
         >
           <svg
             class="h-4 w-4"
@@ -26,7 +26,7 @@
         </div>
         <span
           v-if="!isSidebarCollapsed"
-          class="truncate text-sm font-semibold text-gray-800"
+          class="truncate text-sm-semibold text-gray-800"
         >
           HMS TZ
         </span>
@@ -35,7 +35,7 @@
       <!-- Nav links -->
       <nav class="flex flex-1 flex-col gap-0.5 p-2">
         <button
-          class="flex h-8 items-center gap-2 rounded-md bg-blue-100 px-2 text-sm font-medium text-blue-700"
+          class="flex h-8 items-center gap-2 rounded-5 bg-blue-100 px-2 text-sm-medium text-blue-700"
         >
           <svg
             class="h-4 w-4 shrink-0 text-blue-600"
@@ -53,7 +53,7 @@
           <span v-if="!isSidebarCollapsed">Nurse Roster</span>
         </button>
         <button
-          class="flex h-8 items-center gap-2 rounded-md px-2 text-sm font-medium text-gray-700 hover:bg-gray-200"
+          class="flex h-8 items-center gap-2 rounded-5 px-2 text-sm-medium text-gray-700 hover:bg-gray-200"
           @click="goTo('/frontend/ot-roster')"
         >
           <svg
@@ -72,7 +72,7 @@
           <span v-if="!isSidebarCollapsed">OT Roster</span>
         </button>
         <button
-          class="flex h-8 items-center gap-2 rounded-md px-2 text-sm font-medium text-gray-700 hover:bg-gray-200"
+          class="flex h-8 items-center gap-2 rounded-5 px-2 text-sm-medium text-gray-700 hover:bg-gray-200"
           @click="goTo('/app/nursing-schedule')"
         >
           <svg
@@ -91,7 +91,7 @@
           <span v-if="!isSidebarCollapsed">Nursing Schedule</span>
         </button>
         <button
-          class="flex h-8 items-center gap-2 rounded-md px-2 text-sm font-medium text-gray-700 hover:bg-gray-200"
+          class="flex h-8 items-center gap-2 rounded-5 px-2 text-sm-medium text-gray-700 hover:bg-gray-200"
           @click="goTo('/app/ot-schedule')"
         >
           <svg
@@ -114,7 +114,7 @@
       <!-- Collapse toggle -->
       <div class="border-t p-2">
         <button
-          class="flex h-8 w-full items-center gap-2 rounded-md px-2 text-sm text-gray-500 hover:bg-gray-200"
+          class="flex h-8 w-full items-center gap-2 rounded-5 px-2 text-sm text-gray-500 hover:bg-gray-200"
           @click="isSidebarCollapsed = !isSidebarCollapsed"
         >
           <svg
@@ -140,7 +140,7 @@
     <div class="flex flex-1 flex-col overflow-hidden">
       <!-- Header (centered) -->
       <div class="relative border-b bg-white px-6 py-4">
-        <h1 class="text-center text-xl font-semibold text-gray-900">
+        <h1 class="text-center text-2xl-semibold text-gray-900">
           Nurse Roster
         </h1>
         <p class="mt-1 text-center text-sm" style="color: #60a5fa">
@@ -156,7 +156,7 @@
       <div class="border-b bg-white px-6 py-4">
         <div class="flex flex-wrap items-end justify-center gap-4">
           <div class="w-52">
-            <label class="mb-1 block text-xs font-medium text-gray-600">
+            <label class="mb-1 block text-xs-medium text-gray-600">
               Company
             </label>
             <FormControl
@@ -167,7 +167,7 @@
             />
           </div>
           <div class="w-40">
-            <label class="mb-1 block text-xs font-medium text-gray-600">
+            <label class="mb-1 block text-xs-medium text-gray-600">
               Duration
             </label>
             <FormControl
@@ -177,7 +177,7 @@
             />
           </div>
           <div class="w-40">
-            <label class="mb-1 block text-xs font-medium text-gray-600">
+            <label class="mb-1 block text-xs-medium text-gray-600">
               Start Date
             </label>
             <DatePicker
@@ -187,7 +187,7 @@
             />
           </div>
           <div class="w-40">
-            <label class="mb-1 block text-xs font-medium text-gray-600">
+            <label class="mb-1 block text-xs-medium text-gray-600">
               End Date
             </label>
             <DatePicker
@@ -207,7 +207,7 @@
         <!-- Optional employee-based filters (second row) -->
         <div class="mt-3 flex flex-wrap items-end justify-center gap-4">
           <div class="w-44">
-            <label class="mb-1 block text-xs font-medium text-gray-400">
+            <label class="mb-1 block text-xs-medium text-gray-400">
               Department
             </label>
             <FormControl
@@ -218,7 +218,7 @@
             />
           </div>
           <div class="w-44">
-            <label class="mb-1 block text-xs font-medium text-gray-400">
+            <label class="mb-1 block text-xs-medium text-gray-400">
               Designation
             </label>
             <FormControl
@@ -229,7 +229,7 @@
             />
           </div>
           <div class="w-44">
-            <label class="mb-1 block text-xs font-medium text-gray-400">
+            <label class="mb-1 block text-xs-medium text-gray-400">
               Branch
             </label>
             <FormControl
@@ -246,19 +246,19 @@
       <div class="flex-1 overflow-auto">
         <!-- Grid -->
         <div class="p-6" v-if="store.nurses.length">
-          <div class="overflow-x-auto rounded-lg border bg-white shadow-sm">
+          <div class="overflow-x-auto rounded-6 border bg-white shadow-sm">
             <table class="w-full border-collapse">
               <thead>
                 <tr>
                   <th
-                    class="sticky left-0 z-10 min-w-[180px] border-b border-r bg-gray-50 px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-600"
+                    class="sticky left-0 z-10 min-w-[180px] border-b border-r bg-gray-50 px-4 py-3 text-left text-xs-semibold uppercase tracking-wider text-gray-600"
                   >
                     Nurse
                   </th>
                   <th
                     v-for="col in store.dateColumns"
                     :key="col.date"
-                    class="min-w-[150px] border-b px-2 py-3 text-center text-xs font-semibold uppercase tracking-wider"
+                    class="min-w-[150px] border-b px-2 py-3 text-center text-xs-semibold uppercase tracking-wider"
                     :class="
                       col.isWeekend
                         ? 'bg-orange-50 text-orange-700'
@@ -279,7 +279,7 @@
                   <td
                     class="sticky left-0 z-10 border-b border-r bg-white px-4 py-2 group-hover:bg-gray-50"
                   >
-                    <div class="text-sm font-medium text-gray-900">
+                    <div class="text-sm-medium text-gray-900">
                       {{ nurse.practitioner_name }}
                     </div>
                   </td>
@@ -326,9 +326,7 @@
                 d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
               />
             </svg>
-            <h3 class="mt-4 text-sm font-medium text-gray-900">
-              No roster loaded
-            </h3>
+            <h3 class="mt-4 text-sm-medium text-gray-900">No roster loaded</h3>
             <p class="mt-1 text-sm text-gray-500">
               Select company, start date and duration to load the roster
               automatically.

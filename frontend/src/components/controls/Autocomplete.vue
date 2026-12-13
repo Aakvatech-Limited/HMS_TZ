@@ -257,7 +257,7 @@ const inputClasses = computed(() => {
     sm: "text-base rounded-4 h-7",
     md: "text-base rounded-4 h-8",
     lg: "text-lg rounded-5 h-10",
-    xl: "text-3xl rounded-5 h-10",
+    xl: "text-4xl rounded-5 h-10",
   }[props.size];
 
   let paddingClasses = {

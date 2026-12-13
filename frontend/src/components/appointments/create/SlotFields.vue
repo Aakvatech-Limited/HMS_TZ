@@ -1,6 +1,6 @@
 <template>
   <div
-    class="grid grid-cols-2 gap-3 rounded-lg border border-gray-200 bg-gray-50 p-3 sm:grid-cols-[1.4fr_1.1fr_0.8fr_1.2fr]"
+    class="grid grid-cols-2 gap-3 rounded-6 border border-gray-200 bg-gray-50 p-3 sm:grid-cols-[1.4fr_1.1fr_0.8fr_1.2fr]"
   >
     <div>
       <FieldLabel label="Practitioner" required />
@@ -43,7 +43,7 @@
     </div>
     <div
       v-if="visitTypeDescription"
-      class="col-span-full rounded-lg border border-gray-200 bg-white px-2.5 py-1.5 text-sm italic text-blue-500"
+      class="col-span-full rounded-6 border border-gray-200 bg-white px-2.5 py-1.5 text-sm italic text-blue-500"
     >
       {{ visitTypeDescription }}
     </div>
