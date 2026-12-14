@@ -199,10 +199,10 @@
                 Edit Mode: You can modify selected fields
               </p>
               <p class="text-xs text-blue-600 mt-1">
-                Only practitioner, appointment time and, for insurance, the
-                authorization no, referral no and remarks can be edited. The
-                visit type can be changed until the appointment is authorized
-                or invoiced.
+                Only practitioner, appointment date (before authorization),
+                time and, for insurance, the authorization no, referral no and
+                remarks can be edited. The visit type can be changed until the
+                appointment is authorized or invoiced.
                 <template v-if="isInvoiced">
                   This appointment is invoiced, so its practitioner cannot
                   change.
@@ -829,6 +829,8 @@ const editableFields = computed(() => {
   const fields = EDITABLE_FIELDS.filter(
     (name) => name !== "practitioner" || !isInvoiced.value
   );
+  // An authorized visit is bound to its date; the server also refuses a started visit.
+  if (!authorizationNumberAtEdit.value) fields.push("appointment_date");
   return canChangeVisitType.value ? [...fields, "appointment_type"] : fields;
 });
 
@@ -1252,6 +1254,7 @@ const update_appointment_doc = createResource({
       appointment_id:
         props.appData.name || appointment["Patient Appointment"].name,
       practitioner: appointment["Patient Appointment"]["practitioner"],
+      appointment_date: appointment["Patient Appointment"]["appointment_date"],
       appointment_time: appointment["Patient Appointment"]["appointment_time"],
       appointment_type: appointment["Patient Appointment"]["appointment_type"],
       ...authorizationValues(),
