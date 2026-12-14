@@ -17,17 +17,17 @@ def get_reception_summary(company: str) -> dict:
 	return {
 		"currency": frappe.get_cached_value("Company", company, "default_currency"),
 		"cash_collected": get_cash_collected(company),
-		"can_collect_deposit": bool(frappe.has_permission("Payment Entry", "create")),
+		"can_make_deposit": bool(frappe.has_permission("Payment Entry", "create")),
 	}
 
 
 def get_cash_collected(company):
-	"""Paid POS invoices and deposits that the user submitted today."""
+	"""Cash kept from POS invoices (paid less change) and deposits that the user submitted today."""
 	user = frappe.session.user
 	invoice = frappe.qb.DocType("Sales Invoice")
 	invoiced = (
 		frappe.qb.from_(invoice)
-		.select(Coalesce(Sum(invoice.paid_amount), 0))
+		.select(Coalesce(Sum(invoice.base_paid_amount - invoice.base_change_amount), 0))
 		.where(
 			(invoice.owner == user)
 			& (invoice.company == company)
@@ -39,7 +39,7 @@ def get_cash_collected(company):
 	payment = frappe.qb.DocType("Payment Entry")
 	deposits = (
 		frappe.qb.from_(payment)
-		.select(Coalesce(Sum(payment.paid_amount), 0))
+		.select(Coalesce(Sum(payment.base_received_amount), 0))
 		.where(
 			(payment.owner == user)
 			& (payment.company == company)
@@ -52,7 +52,7 @@ def get_cash_collected(company):
 
 
 @frappe.whitelist(methods=["POST"])
-def collect_deposit(
+def make_deposit(
 	patient: str,
 	company: str,
 	amount: float,

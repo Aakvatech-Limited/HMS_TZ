@@ -22,15 +22,32 @@ class TestReception(FrappeTestCase):
 
 		self.assertEqual(summary["currency"], "TZS")
 		self.assertEqual(summary["cash_collected"], 0)
-		self.assertTrue(summary["can_collect_deposit"])
+		self.assertTrue(summary["can_make_deposit"])
 
 	def test_cash_collected_counts_only_todays_deposits_of_the_user(self):
 		deposit = {"company": COMPANY, "docstatus": 1, "payment_type": "Receive", "posting_date": today()}
-		insert("Payment Entry", "_Test Reception PE", paid_amount=5000, **deposit)
-		insert("Payment Entry", "_Test Reception PE Other", paid_amount=7000, **deposit)
+		insert("Payment Entry", "_Test Reception PE", base_received_amount=5000, **deposit)
+		insert("Payment Entry", "_Test Reception PE Other", base_received_amount=7000, **deposit)
 		frappe.db.set_value("Payment Entry", "_Test Reception PE Other", "owner", "someone@example.com")
 
 		self.assertEqual(flt(reception.get_cash_collected(COMPANY)), 5000)
+
+	def test_cash_collected_takes_change_off_pos_invoices_in_company_currency(self):
+		invoice = {"company": COMPANY, "docstatus": 1, "is_pos": 1, "posting_date": today()}
+		# Paid 50,000 for a 45,000 invoice: 5,000 went back as change.
+		insert(
+			"Sales Invoice",
+			"_Test Reception SI",
+			paid_amount=50000,
+			base_paid_amount=50000,
+			change_amount=5000,
+			base_change_amount=5000,
+			**invoice,
+		)
+		# 10 USD at 2,500: the company currency amount counts, not 10.
+		insert("Sales Invoice", "_Test Reception SI USD", paid_amount=10, base_paid_amount=25000, **invoice)
+
+		self.assertEqual(flt(reception.get_cash_collected(COMPANY)), 70000)
 
 	def test_my_invoices_refuses_an_unknown_status(self):
 		self.assertRaises(
@@ -50,5 +67,5 @@ class TestReception(FrappeTestCase):
 		frappe.set_user(NO_DEPOSIT_USER)
 
 		self.assertRaises(
-			frappe.PermissionError, reception.collect_deposit, "_Test Patient", COMPANY, 100, "Cash"
+			frappe.PermissionError, reception.make_deposit, "_Test Patient", COMPANY, 100, "Cash"
 		)
