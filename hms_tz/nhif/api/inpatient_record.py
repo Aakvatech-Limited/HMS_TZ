@@ -8,7 +8,7 @@ import frappe
 from erpnext.accounts.doctype.sales_invoice.sales_invoice import get_bank_cash_account
 from erpnext.accounts.party import get_party_account
 from frappe import _
-from frappe.utils import add_days, create_batch, date_diff, get_datetime, get_url_to_form, nowdate
+from frappe.utils import add_days, create_batch, date_diff, flt, get_datetime, get_url_to_form, nowdate
 
 from hms_tz.hms_tz.doctype.hospital_revenue_entry.hospital_revenue_entry import (
 	create_inpatient_revenue_entries,
@@ -256,7 +256,34 @@ def make_deposit(
 	reference_number=None,
 	reference_date=None,
 ):
-	if float(deposit_amount) <= 0:
+	validate_deposit(deposit_amount, mode_of_payment, reference_number, reference_date)
+	inpatient_record_doc = frappe.get_cached_doc("Inpatient Record", inpatient_record)
+	if inpatient_record_doc.insurance_subscription:
+		frappe.throw(_("You cannot make deposit for insurance patient"))
+
+	customer = frappe.get_cached_value("Patient", inpatient_record_doc.patient, "customer")
+
+	try:
+		payment = create_deposit(
+			customer,
+			inpatient_record_doc.company,
+			deposit_amount,
+			mode_of_payment,
+			reference_number,
+			reference_date,
+		)
+		url = get_url_to_form(payment.doctype, payment.name)
+		frappe.msgprint(
+			f"Payment Entry: <a href='{url}'>{frappe.bold(payment.name)}</a> for Deposit is created successful"
+		)
+		return payment.name
+	except Exception as e:
+		frappe.msgprint(_(f"Error: <b>{e}</b>"))
+		return False
+
+
+def validate_deposit(deposit_amount, mode_of_payment, reference_number=None, reference_date=None):
+	if flt(deposit_amount) <= 0:
 		frappe.throw(_("<b>Deposit amount cannot be less than or equal to zero</b>"))
 
 	if not mode_of_payment:
@@ -268,41 +295,41 @@ def make_deposit(
 		if not reference_date:
 			frappe.throw(_("The reference date is required, since the mode of payment is not cash"))
 
-	inpatient_record_doc = frappe.get_cached_doc("Inpatient Record", inpatient_record)
-	if inpatient_record_doc.insurance_subscription:
-		frappe.throw(_("You cannot make deposit for insurance patient"))
 
-	customer = frappe.get_cached_value("Patient", inpatient_record_doc.patient, "customer")
+def create_deposit(
+	customer,
+	company,
+	deposit_amount,
+	mode_of_payment,
+	reference_number=None,
+	reference_date=None,
+	ignore_permissions=False,
+):
+	"""Submit a Receive Payment Entry from the customer: an advance that later invoices use."""
+	validate_deposit(deposit_amount, mode_of_payment, reference_number, reference_date)
 
-	try:
-		payment = frappe.new_doc("Payment Entry")
-		payment.posting_date = nowdate()
-		payment.payment_type = "Receive"
-		payment.party_type = "Customer"
-		payment.party = customer
-		payment.company = inpatient_record_doc.company
-		payment.mode_of_payment = str(mode_of_payment)
-		payment.paid_from = get_party_account("Customer", customer, inpatient_record_doc.company)
-		payment.paid_to = get_bank_cash_account(mode_of_payment, inpatient_record_doc.company)["account"]
-		payment.paid_amount = float(deposit_amount)
-		payment.received_amount = float(deposit_amount)
-		payment.source_exchange_rate = 1
-		payment.target_exchange_rate = 1
-		payment.reference_no = reference_number
-		payment.reference_date = reference_date
-		payment.setup_party_account_field()
-		payment.set_missing_values()
-		payment.save()
-		payment.reload()
-		payment.submit()
-		url = get_url_to_form(payment.doctype, payment.name)
-		frappe.msgprint(
-			f"Payment Entry: <a href='{url}'>{frappe.bold(payment.name)}</a> for Deposit is created successful"
-		)
-		return payment.name
-	except Exception as e:
-		frappe.msgprint(_(f"Error: <b>{e}</b>"))
-		return False
+	payment = frappe.new_doc("Payment Entry")
+	payment.posting_date = nowdate()
+	payment.payment_type = "Receive"
+	payment.party_type = "Customer"
+	payment.party = customer
+	payment.company = company
+	payment.mode_of_payment = str(mode_of_payment)
+	payment.paid_from = get_party_account("Customer", customer, company)
+	payment.paid_to = get_bank_cash_account(mode_of_payment, company)["account"]
+	payment.paid_amount = flt(deposit_amount)
+	payment.received_amount = flt(deposit_amount)
+	payment.source_exchange_rate = 1
+	payment.target_exchange_rate = 1
+	payment.reference_no = reference_number
+	payment.reference_date = reference_date
+	payment.setup_party_account_field()
+	payment.set_missing_values()
+	payment.flags.ignore_permissions = ignore_permissions
+	payment.save()
+	payment.reload()
+	payment.submit()
+	return payment
 
 
 @frappe.whitelist()
