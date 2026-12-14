@@ -92,3 +92,13 @@ class TestClaims(FrappeTestCase):
 			),
 		)
 		self.assertTrue(claim.patient_name)
+
+	def test_search_returns_only_claimable_appointments(self):
+		appointment = get_claimable_appointment("NHIF")
+		if not appointment:
+			self.skipTest("No claimable NHIF appointment on this site")
+		card = frappe.db.get_value("Patient Appointment", appointment, "coverage_plan_card_number")
+		rows = claims.search_claim_appointments({"insurer": "NHIF"}, txt=appointment)
+		self.assertEqual([row.value for row in rows], [appointment])
+		self.assertEqual(rows[0].coverage_plan_card_number, card)
+		self.assertFalse(claims.search_claim_appointments({"insurer": "Jubilee"}, txt=appointment))
