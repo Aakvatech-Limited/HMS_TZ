@@ -39,6 +39,12 @@
         @click="openDialog('deposit')"
       />
       <Button
+        v-if="summary.data?.can_make_payments"
+        icon-left="lucide-banknote"
+        label="Make payments"
+        @click="openDialog('payments')"
+      />
+      <Button
         icon-left="lucide-receipt"
         label="My invoices"
         @click="openDialog('invoices')"
@@ -49,6 +55,12 @@
       v-model:open="showDeposit"
       :company="company"
       @collected="summary.reload()"
+    />
+    <MakePaymentsDialog
+      v-model:open="showPayments"
+      :company="company"
+      :currency="summary.data?.currency"
+      @paid="summary.reload()"
     />
     <MyInvoicesDialog
       v-model:open="showInvoices"
@@ -67,6 +79,7 @@ import { useAppointmentStore } from "@/data/appointment";
 import { useDateStore } from "@/data/date";
 import { isWaitingToPay } from "@/data/appointmentFilters";
 import DepositDialog from "./DepositDialog.vue";
+import MakePaymentsDialog from "./MakePaymentsDialog.vue";
 import MyInvoicesDialog from "./MyInvoicesDialog.vue";
 import { RECEPTION_SUMMARY_METHOD, formatAmount } from "./receptionApi";
 
@@ -88,9 +101,14 @@ const dayLabel = computed(() =>
 const isOpen = ref(false);
 const showDeposit = ref(false);
 const showInvoices = ref(false);
+const showPayments = ref(false);
 // A dialog moves the mouse off the panel; keep the buttons until it closes.
 const isExpanded = computed(
-  () => isOpen.value || showDeposit.value || showInvoices.value
+  () =>
+    isOpen.value ||
+    showDeposit.value ||
+    showInvoices.value ||
+    showPayments.value
 );
 
 const onFocusOut = (event) => {
@@ -111,6 +129,7 @@ useIntervalFn(loadSummary, SUMMARY_REFRESH_MS);
 const openDialog = (name) => {
   showDeposit.value = name === "deposit";
   showInvoices.value = name === "invoices";
+  showPayments.value = name === "payments";
 };
 
 const active = (appointments) =>

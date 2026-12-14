@@ -72,8 +72,10 @@ def update_dosage_details(doc):
 		if not item.si_detail:
 			continue
 
-		reference_dn = frappe.get_cached_value("Sales Invoice Item", item.si_detail, "reference_dn")
-		if not reference_dn:
+		reference_dt, reference_dn = frappe.get_cached_value(
+			"Sales Invoice Item", item.si_detail, ["reference_dt", "reference_dn"]
+		)
+		if reference_dt != "Drug Prescription" or not reference_dn:
 			continue
 
 		drug_doc = frappe.get_cached_doc("Drug Prescription", reference_dn)
