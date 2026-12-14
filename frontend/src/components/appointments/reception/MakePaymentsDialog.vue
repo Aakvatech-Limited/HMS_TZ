@@ -159,7 +159,7 @@
                   class="w-full justify-center"
                 />
                 <span class="truncate">
-                  {{ service.item_name || service.service }}
+                  {{ service.service }}
                 </span>
                 <span class="text-right tabular-nums">{{ service.qty }}</span>
                 <span class="text-right tabular-nums">
@@ -325,7 +325,7 @@ const selectedOrders = () => ({
   items: selectedServices.value.map((service) => ({
     reference_dn: service.reference_name,
     reference_dt: service.reference_type,
-    item_name: service.item_name || service.service,
+    item_name: service.service,
     amount: service.amount,
   })),
 });
