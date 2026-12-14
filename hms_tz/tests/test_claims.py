@@ -1,15 +1,17 @@
 from base64 import b64encode
 from io import BytesIO
+from unittest.mock import patch
 
 import frappe
 from frappe.tests.utils import FrappeTestCase
 from PIL import Image, ImageDraw
 
 from hms_tz.api import claims
+from hms_tz.signatures import resolve_signature
 
 
 def get_claimable_appointment(insurer):
-	"""An appointment the claim form accepts and whose claim builds, or None."""
+	"""An appointment the claim form accepts and whose claim builds with items, or None."""
 	appointments = frappe.get_all(
 		"Patient Appointment",
 		filters=claims.get_appointment_filters(insurer),
@@ -19,8 +21,8 @@ def get_claimable_appointment(insurer):
 	)
 	for appointment in appointments:
 		try:
-			claims.get_claim_preview(insurer, appointment)
-			return appointment
+			if claims.get_claim_preview(insurer, appointment)["items"]:
+				return appointment
 		except frappe.ValidationError:
 			continue
 
@@ -108,14 +110,26 @@ class TestClaims(FrappeTestCase):
 		self.assertFalse(claims.search_claim_appointments({"insurer": "Jubilee"}, txt=appointment))
 
 	def test_dot_signature_is_rejected(self):
-		appointment = get_claimable_appointment("Jubilee")
+		appointment = get_claimable_appointment("NHIF")
 		if not appointment:
-			self.skipTest("No claimable Jubilee appointment on this site")
+			self.skipTest("No claimable NHIF appointment on this site")
 		image = Image.new("RGBA", (500, 200))
 		ImageDraw.Draw(image).ellipse((250, 100, 254, 104), fill="black")
 		buffer = BytesIO()
 		image.save(buffer, "PNG")
 		dot = "data:image/png;base64," + b64encode(buffer.getvalue()).decode()
-		count = frappe.db.count("Jubilee Patient Claim")
-		self.assertRaises(frappe.ValidationError, claims.create_claim, "Jubilee", appointment, signature=dot)
-		self.assertEqual(frappe.db.count("Jubilee Patient Claim"), count)
+		count = frappe.db.count("NHIF Patient Claim")
+		self.assertRaises(frappe.ValidationError, claims.create_claim, "NHIF", appointment, signature=dot)
+		self.assertEqual(frappe.db.count("NHIF Patient Claim"), count)
+
+	def test_nhif_claim_is_kept_when_signing_fails(self):
+		appointment = get_claimable_appointment("NHIF")
+		signature = frappe.db.get_value(
+			"Jubilee Patient Claim", {"patient_signature": ["is", "set"]}, "patient_signature"
+		)
+		if not appointment or not signature:
+			self.skipTest("No claimable NHIF appointment or stored signature on this site")
+		with patch.object(claims, "sign_folio", side_effect=frappe.AuthenticationError):
+			result = claims.create_claim("NHIF", appointment, signature=resolve_signature(signature))
+		self.assertFalse(result["signed"])
+		self.assertTrue(frappe.db.get_value("NHIF Patient Claim", result["claim"], "patient_signature"))
