@@ -107,3 +107,26 @@ def get_my_invoices(company: str, from_date: str, to_date: str, status: str | No
 		order_by="creation desc",
 		limit_page_length=MY_INVOICES_LIMIT,
 	)
+
+
+@frappe.whitelist(methods=["GET"])
+def get_patient_advances(patient: str, company: str) -> float:
+	"""Unallocated deposits of the patient: what an invoice can take as advance."""
+	frappe.has_permission("Patient", "read", patient, throw=True)
+	frappe.has_permission("Company", "read", company, throw=True)
+	customer = frappe.db.get_value("Patient", patient, "customer")
+	if not customer:
+		return 0
+	payment = frappe.qb.DocType("Payment Entry")
+	advances = (
+		frappe.qb.from_(payment)
+		.select(Coalesce(Sum(payment.unallocated_amount), 0))
+		.where(
+			(payment.party_type == "Customer")
+			& (payment.party == customer)
+			& (payment.company == company)
+			& (payment.payment_type == "Receive")
+			& (payment.docstatus == 1)
+		)
+	).run()[0][0]
+	return flt(advances)
