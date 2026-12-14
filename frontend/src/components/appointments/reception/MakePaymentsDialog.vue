@@ -126,22 +126,29 @@
             >
           </div>
           <template v-else>
-            <label
-              class="flex cursor-pointer items-center gap-3 px-3 text-sm text-ink-gray-6"
-            >
-              <Checkbox
-                :model-value="allSelected"
-                @update:model-value="toggleAll"
-              />
-              Select all
-            </label>
             <div
-              class="max-h-[40vh] divide-y divide-outline-gray-1 overflow-y-auto rounded-6 border border-outline-gray-2"
+              class="max-h-[40vh] overflow-y-auto rounded-6 border border-outline-gray-2"
             >
+              <div
+                :class="ORDER_GRID"
+                class="sticky top-0 z-10 border-b border-outline-gray-2 bg-surface-gray-2 py-2 text-sm-medium text-ink-gray-6"
+              >
+                <Checkbox
+                  :model-value="allSelected"
+                  aria-label="Select all"
+                  @update:model-value="toggleAll"
+                />
+                <span>Type</span>
+                <span>Item</span>
+                <span class="text-right">Qty</span>
+                <span class="text-right">Rate</span>
+                <span class="text-right">Amount</span>
+              </div>
               <label
                 v-for="service in services.data"
                 :key="service.reference_name"
-                class="flex cursor-pointer items-center gap-3 px-3 py-2 hover:bg-surface-gray-1"
+                :class="ORDER_GRID"
+                class="cursor-pointer border-b border-outline-gray-1 py-2 text-base text-ink-gray-8 last:border-b-0 hover:bg-surface-gray-1"
               >
                 <Checkbox
                   :model-value="selected.has(service.reference_name)"
@@ -149,17 +156,16 @@
                 />
                 <Badge
                   :label="orderType(service.reference_type)"
-                  class="w-24 justify-center"
+                  class="w-full justify-center"
                 />
-                <span class="min-w-0 flex-1">
-                  <span class="block truncate text-base text-ink-gray-8">
-                    {{ service.item_name || service.service }}
-                  </span>
-                  <span class="block text-sm text-ink-gray-5">
-                    Qty {{ service.qty }}
-                  </span>
+                <span class="truncate">
+                  {{ service.item_name || service.service }}
                 </span>
-                <span class="tabular-nums text-base text-ink-gray-8">
+                <span class="text-right tabular-nums">{{ service.qty }}</span>
+                <span class="text-right tabular-nums">
+                  {{ formatAmount(service.rate, currency) }}
+                </span>
+                <span class="text-right tabular-nums">
                   {{ formatAmount(service.amount, currency) }}
                 </span>
               </label>
@@ -220,6 +226,9 @@ const props = defineProps({
   currency: { type: String, default: "" },
 });
 const emit = defineEmits(["update:open", "paid"]);
+
+const ORDER_GRID =
+  "grid grid-cols-[1rem_6rem_minmax(0,1fr)_3rem_7rem_7rem] items-center gap-3 px-3";
 
 const DISCOUNT_STATUS = {
   Pending: {
