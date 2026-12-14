@@ -41,32 +41,6 @@
           </div>
         </div>
 
-        <div
-          v-if="advancesResource.fetched"
-          class="flex items-center justify-between gap-4 rounded-6 border border-outline-gray-2 px-4 py-3"
-        >
-          <div>
-            <div class="text-base-medium text-ink-gray-8">
-              Pay from deposit
-            </div>
-            <div class="text-sm text-ink-gray-6">
-              Total advances {{ formatCurrency(totalAdvances) }}
-            </div>
-            <div
-              v-if="payFromDeposit && !advancesCover"
-              class="mt-1 text-sm text-ink-red-4"
-            >
-              Advances are
-              {{ formatCurrency(totalAmountToPay - totalAdvances) }} short of
-              the amount to pay
-            </div>
-          </div>
-          <Switch
-            v-model="payFromDeposit"
-            :disabled="!totalAdvances || isProcessingPayment"
-          />
-        </div>
-
         <template v-if="!payFromDeposit">
           <!-- Loading State for Mode of Payments -->
           <div
@@ -318,6 +292,32 @@
             </div>
           </div>
         </template>
+
+        <div
+          v-if="advancesResource.fetched"
+          class="flex items-center justify-between gap-4 rounded-6 border border-outline-gray-2 px-4 py-3"
+        >
+          <div>
+            <div class="text-base-medium text-ink-gray-8">
+              Pay from deposit
+            </div>
+            <div class="text-sm text-ink-gray-6">
+              Total advances {{ formatCurrency(totalAdvances) }}
+            </div>
+            <div
+              v-if="payFromDeposit && !advancesCover"
+              class="mt-1 text-sm text-ink-red-4"
+            >
+              Advances are
+              {{ formatCurrency(totalAmountToPay - totalAdvances) }} short of
+              the amount to pay
+            </div>
+          </div>
+          <Switch
+            v-model="payFromDeposit"
+            :disabled="!totalAdvances || isProcessingPayment"
+          />
+        </div>
       </div>
     </template>
 
