@@ -41,250 +41,282 @@
           </div>
         </div>
 
-        <!-- Loading State for Mode of Payments -->
-        <div
-          v-if="isLoadingModeOfPayments"
-          class="flex items-center justify-center py-8"
-        >
-          <div class="inline-flex items-center space-x-2 text-blue-600">
-            <div
-              class="animate-spin rounded-full h-5 w-5 border-b-2 border-blue-600"
-            ></div>
-            <span class="text-sm-medium">Loading payment methods...</span>
-          </div>
-        </div>
-
-        <!-- Error State for Mode of Payments -->
-        <div
-          v-else-if="paymentMethodsFailed"
-          class="bg-red-50 border border-red-200 rounded-6 p-4"
-        >
-          <div class="flex items-center space-x-3">
-            <div class="flex-shrink-0">
-              <span
-                class="lucide-circle-x h-4 w-4 text-red-600"
-                aria-hidden="true"
-              />
-            </div>
-            <p class="text-sm text-red-700">Error loading payment methods</p>
-          </div>
-          <div class="mt-4">
-            <Button
-              variant="subtle"
-              size="md"
-              theme="red"
-              @click="fetchModeOfPayments"
-            >
-              <template #prefix>
-                <span class="lucide-refresh-cw w-4 h-4" aria-hidden="true" />
-              </template>
-              Retry
-            </Button>
-          </div>
-        </div>
-
-        <!-- Mode of Payment Table -->
-        <div
-          v-else-if="modeOfPayments.length > 0"
-          class="bg-white border border-gray-200 rounded-6 overflow-hidden"
-        >
-          <div class="px-4 py-3 bg-gray-50 border-b border-gray-200">
-            <h3 class="text-lg-semibold text-gray-900 text-center">
-              Payment Methods
-            </h3>
-          </div>
-
-          <div class="overflow-x-auto">
-            <table class="min-w-full divide-y divide-gray-200">
-              <thead class="bg-gray-50">
-                <tr>
-                  <th
-                    class="px-4 py-3 text-left text-xs-medium text-gray-500 uppercase tracking-wider"
-                  >
-                    Payment Method
-                  </th>
-                  <th
-                    class="px-4 py-3 text-left text-xs-medium text-gray-500 uppercase tracking-wider"
-                  >
-                    Amount (TZS)
-                  </th>
-                  <th
-                    class="px-4 py-3 text-left text-xs-medium text-gray-500 uppercase tracking-wider"
-                  >
-                    Payment Reference
-                  </th>
-                </tr>
-              </thead>
-              <tbody class="bg-white divide-y divide-gray-200">
-                <tr
-                  v-for="(payment, index) in paymentEntries"
-                  :key="payment.mode_of_payment"
-                  class="hover:bg-gray-50"
-                >
-                  <!-- Payment Method -->
-                  <td class="px-4 py-4 whitespace-nowrap">
-                    <div class="flex items-center">
-                      <div class="flex-shrink-0">
-                        <div
-                          class="h-8 w-8 rounded-full bg-blue-100 flex items-center justify-center"
-                        >
-                          <svg
-                            v-if="isCashPayment(payment.mode_of_payment)"
-                            class="h-4 w-4 text-blue-600"
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                          >
-                            <path
-                              stroke-linecap="round"
-                              stroke-linejoin="round"
-                              stroke-width="2"
-                              d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"
-                            ></path>
-                          </svg>
-                          <svg
-                            v-else
-                            class="h-4 w-4 text-blue-600"
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                          >
-                            <path
-                              stroke-linecap="round"
-                              stroke-linejoin="round"
-                              stroke-width="2"
-                              d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"
-                            ></path>
-                          </svg>
-                        </div>
-                      </div>
-                      <div class="ml-4">
-                        <div class="text-sm-medium text-gray-900">
-                          {{ payment.mode_of_payment }}
-                        </div>
-                        <div class="text-sm text-gray-500">
-                          {{ payment.type }}
-                        </div>
-                      </div>
-                    </div>
-                  </td>
-
-                  <!-- Amount Input -->
-                  <td class="px-4 py-4 whitespace-nowrap">
-                    <div class="relative">
-                      <input
-                        v-model.number="payment.amount"
-                        type="number"
-                        step="0.01"
-                        min="0"
-                        :max="totalAmountToPay"
-                        class="block w-full min-w-[12rem] px-3 py-2 border border-gray-300 rounded-5 focus:ring-blue-500 focus:border-blue-500 text-lg-semibold"
-                        placeholder="0.00"
-                        :class="{
-                          'border-red-300 ring-red-500':
-                            errors[`amount_${index}`],
-                        }"
-                        @input="validatePaymentEntry(index)"
-                      />
-                      <p
-                        v-if="errors[`amount_${index}`]"
-                        class="mt-1 text-xs text-red-600"
-                      >
-                        {{ errors[`amount_${index}`] }}
-                      </p>
-                    </div>
-                  </td>
-
-                  <!-- Payment Reference -->
-                  <td class="px-4 py-4 whitespace-nowrap">
-                    <div class="relative">
-                      <input
-                        v-model="payment.payment_reference"
-                        type="text"
-                        class="block w-full px-3 py-2 border border-gray-300 rounded-5 focus:ring-blue-500 focus:border-blue-500 text-sm"
-                        :class="{
-                          'border-red-300 ring-red-500':
-                            errors[`payment_reference_${index}`],
-                        }"
-                        :required="
-                          !isCashPayment(payment.mode_of_payment) &&
-                          payment.amount > 0
-                        "
-                        @input="validatePaymentEntry(index)"
-                      />
-                      <p
-                        v-if="errors[`payment_reference_${index}`]"
-                        class="mt-1 text-xs text-red-600"
-                      >
-                        {{ errors[`payment_reference_${index}`] }}
-                      </p>
-                    </div>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <!-- Payment Summary -->
-          <div class="px-6 py-4 bg-gray-50 border-t border-gray-200">
-            <div class="flex justify-between items-center">
-              <div class="text-sm text-gray-600">
-                <span>Total Distributed: </span>
-                <span class="font-medium" :class="getTotalDistributedColor()">
-                  {{ formatCurrency(getTotalDistributed()) }}
-                </span>
-              </div>
-              <div class="text-sm text-gray-600">
-                <span>Remaining: </span>
-                <span class="font-medium" :class="getRemainingAmountColor()">
-                  {{ formatCurrency(getRemainingAmount()) }}
-                </span>
-              </div>
-            </div>
-            <div v-if="getRemainingAmount() !== 0" class="mt-2">
-              <div class="h-2 bg-gray-200 rounded-full overflow-hidden">
-                <div
-                  class="h-full transition-all duration-300"
-                  :class="
-                    getRemainingAmount() > 0 ? 'bg-yellow-400' : 'bg-red-400'
-                  "
-                  :style="{
-                    width: `${Math.min(
-                      100,
-                      (Math.abs(getRemainingAmount()) / totalAmountToPay) * 100
-                    )}%`,
-                  }"
-                ></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- No Payment Methods Found -->
-        <div
-          v-else
-          class="bg-yellow-50 border border-yellow-200 rounded-6 p-4"
-        >
-          <div class="flex items-center space-x-3">
-            <div class="flex-shrink-0">
+        <template v-if="!payFromDeposit">
+          <!-- Loading State for Mode of Payments -->
+          <div
+            v-if="isLoadingModeOfPayments"
+            class="flex items-center justify-center py-8"
+          >
+            <div class="inline-flex items-center space-x-2 text-blue-600">
               <div
-                class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-yellow-100"
-              >
+                class="animate-spin rounded-full h-5 w-5 border-b-2 border-blue-600"
+              ></div>
+              <span class="text-sm-medium">Loading payment methods...</span>
+            </div>
+          </div>
+
+          <!-- Error State for Mode of Payments -->
+          <div
+            v-else-if="paymentMethodsFailed"
+            class="bg-red-50 border border-red-200 rounded-6 p-4"
+          >
+            <div class="flex items-center space-x-3">
+              <div class="flex-shrink-0">
                 <span
-                  class="lucide-triangle-alert h-6 w-6 text-yellow-600"
+                  class="lucide-circle-x h-4 w-4 text-red-600"
                   aria-hidden="true"
                 />
               </div>
+              <p class="text-sm text-red-700">Error loading payment methods</p>
             </div>
-            <div>
-              <h3 class="text-sm-medium text-yellow-800">
-                No payment methods available
-              </h3>
-              <p class="text-sm text-yellow-700 mt-1">
-                Please contact your administrator to set up payment methods.
-              </p>
+            <div class="mt-4">
+              <Button
+                variant="subtle"
+                size="md"
+                theme="red"
+                @click="fetchModeOfPayments"
+              >
+                <template #prefix>
+                  <span class="lucide-refresh-cw w-4 h-4" aria-hidden="true" />
+                </template>
+                Retry
+              </Button>
             </div>
           </div>
+
+          <!-- Mode of Payment Table -->
+          <div
+            v-else-if="modeOfPayments.length > 0"
+            class="bg-white border border-gray-200 rounded-6 overflow-hidden"
+          >
+            <div class="px-4 py-3 bg-gray-50 border-b border-gray-200">
+              <h3 class="text-lg-semibold text-gray-900 text-center">
+                Payment Methods
+              </h3>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="min-w-full divide-y divide-gray-200">
+                <thead class="bg-gray-50">
+                  <tr>
+                    <th
+                      class="px-4 py-3 text-left text-xs-medium text-gray-500 uppercase tracking-wider"
+                    >
+                      Payment Method
+                    </th>
+                    <th
+                      class="px-4 py-3 text-left text-xs-medium text-gray-500 uppercase tracking-wider"
+                    >
+                      Amount (TZS)
+                    </th>
+                    <th
+                      class="px-4 py-3 text-left text-xs-medium text-gray-500 uppercase tracking-wider"
+                    >
+                      Payment Reference
+                    </th>
+                  </tr>
+                </thead>
+                <tbody class="bg-white divide-y divide-gray-200">
+                  <tr
+                    v-for="(payment, index) in paymentEntries"
+                    :key="payment.mode_of_payment"
+                    class="hover:bg-gray-50"
+                  >
+                    <!-- Payment Method -->
+                    <td class="px-4 py-4 whitespace-nowrap">
+                      <div class="flex items-center">
+                        <div class="flex-shrink-0">
+                          <div
+                            class="h-8 w-8 rounded-full bg-blue-100 flex items-center justify-center"
+                          >
+                            <svg
+                              v-if="isCashPayment(payment.mode_of_payment)"
+                              class="h-4 w-4 text-blue-600"
+                              fill="none"
+                              stroke="currentColor"
+                              viewBox="0 0 24 24"
+                            >
+                              <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"
+                              ></path>
+                            </svg>
+                            <svg
+                              v-else
+                              class="h-4 w-4 text-blue-600"
+                              fill="none"
+                              stroke="currentColor"
+                              viewBox="0 0 24 24"
+                            >
+                              <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"
+                              ></path>
+                            </svg>
+                          </div>
+                        </div>
+                        <div class="ml-4">
+                          <div class="text-sm-medium text-gray-900">
+                            {{ payment.mode_of_payment }}
+                          </div>
+                          <div class="text-sm text-gray-500">
+                            {{ payment.type }}
+                          </div>
+                        </div>
+                      </div>
+                    </td>
+
+                    <!-- Amount Input -->
+                    <td class="px-4 py-4 whitespace-nowrap">
+                      <div class="relative">
+                        <input
+                          v-model.number="payment.amount"
+                          type="number"
+                          step="0.01"
+                          min="0"
+                          :max="totalAmountToPay"
+                          class="block w-full min-w-[12rem] px-3 py-2 border border-gray-300 rounded-5 focus:ring-blue-500 focus:border-blue-500 text-lg-semibold"
+                          placeholder="0.00"
+                          :class="{
+                            'border-red-300 ring-red-500':
+                              errors[`amount_${index}`],
+                          }"
+                          @input="validatePaymentEntry(index)"
+                        />
+                        <p
+                          v-if="errors[`amount_${index}`]"
+                          class="mt-1 text-xs text-red-600"
+                        >
+                          {{ errors[`amount_${index}`] }}
+                        </p>
+                      </div>
+                    </td>
+
+                    <!-- Payment Reference -->
+                    <td class="px-4 py-4 whitespace-nowrap">
+                      <div class="relative">
+                        <input
+                          v-model="payment.payment_reference"
+                          type="text"
+                          class="block w-full px-3 py-2 border border-gray-300 rounded-5 focus:ring-blue-500 focus:border-blue-500 text-sm"
+                          :class="{
+                            'border-red-300 ring-red-500':
+                              errors[`payment_reference_${index}`],
+                          }"
+                          :required="
+                            !isCashPayment(payment.mode_of_payment) &&
+                            payment.amount > 0
+                          "
+                          @input="validatePaymentEntry(index)"
+                        />
+                        <p
+                          v-if="errors[`payment_reference_${index}`]"
+                          class="mt-1 text-xs text-red-600"
+                        >
+                          {{ errors[`payment_reference_${index}`] }}
+                        </p>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Payment Summary -->
+            <div class="px-6 py-4 bg-gray-50 border-t border-gray-200">
+              <div class="flex justify-between items-center">
+                <div class="text-sm text-gray-600">
+                  <span>Total Distributed: </span>
+                  <span
+                    class="font-medium"
+                    :class="getTotalDistributedColor()"
+                  >
+                    {{ formatCurrency(getTotalDistributed()) }}
+                  </span>
+                </div>
+                <div class="text-sm text-gray-600">
+                  <span>Remaining: </span>
+                  <span class="font-medium" :class="getRemainingAmountColor()">
+                    {{ formatCurrency(getRemainingAmount()) }}
+                  </span>
+                </div>
+              </div>
+              <div v-if="getRemainingAmount() !== 0" class="mt-2">
+                <div class="h-2 bg-gray-200 rounded-full overflow-hidden">
+                  <div
+                    class="h-full transition-all duration-300"
+                    :class="
+                      getRemainingAmount() > 0 ? 'bg-yellow-400' : 'bg-red-400'
+                    "
+                    :style="{
+                      width: `${Math.min(
+                        100,
+                        (Math.abs(getRemainingAmount()) / totalAmountToPay) *
+                          100
+                      )}%`,
+                    }"
+                  ></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- No Payment Methods Found -->
+          <div
+            v-else
+            class="bg-yellow-50 border border-yellow-200 rounded-6 p-4"
+          >
+            <div class="flex items-center space-x-3">
+              <div class="flex-shrink-0">
+                <div
+                  class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-yellow-100"
+                >
+                  <span
+                    class="lucide-triangle-alert h-6 w-6 text-yellow-600"
+                    aria-hidden="true"
+                  />
+                </div>
+              </div>
+              <div>
+                <h3 class="text-sm-medium text-yellow-800">
+                  No payment methods available
+                </h3>
+                <p class="text-sm text-yellow-700 mt-1">
+                  Please contact your administrator to set up payment methods.
+                </p>
+              </div>
+            </div>
+          </div>
+        </template>
+
+        <div
+          v-if="advancesResource.fetched"
+          class="flex items-center justify-between gap-4 rounded-6 border border-outline-gray-2 px-4 py-3"
+        >
+          <div>
+            <div class="text-base-medium text-ink-gray-8">
+              Pay from deposit
+            </div>
+            <div class="text-sm text-ink-gray-6">
+              Total advances {{ formatCurrency(totalAdvances) }}
+            </div>
+            <div
+              v-if="payFromDeposit && !advancesCover"
+              class="mt-1 text-sm text-ink-red-4"
+            >
+              Advances are
+              {{ formatCurrency(totalAmountToPay - totalAdvances) }} short of
+              the amount to pay
+            </div>
+          </div>
+          <Switch
+            v-model="payFromDeposit"
+            :disabled="!totalAdvances || isProcessingPayment"
+          />
         </div>
       </div>
     </template>
@@ -308,6 +340,7 @@
 
         <div class="flex gap-2">
           <Button
+            v-if="!payFromDeposit"
             variant="subtle"
             size="lg"
             theme="gray"
@@ -320,7 +353,7 @@
             Reset
           </Button>
 
-          <div v-if="getRemainingAmount() === 0">
+          <div v-if="payFromDeposit || getRemainingAmount() === 0">
             <Button
               variant="subtle"
               size="lg"
@@ -343,7 +376,7 @@
 
 <script setup>
 import { computed, reactive, watch, ref } from "vue";
-import { createResource } from "frappe-ui";
+import { Switch, createResource } from "frappe-ui";
 import { serverErrorText, useToast } from "@/composables/useToast";
 import { provideDialogError } from "@/composables/dialogError";
 import DialogErrorPanel from "@/components/appointments/DialogErrorPanel.vue";
@@ -378,6 +411,20 @@ const isLoadingModeOfPayments = ref(false);
 const isProcessingPayment = ref(false);
 const paymentMethodsFailed = ref(false);
 const errors = reactive({});
+const payFromDeposit = ref(false);
+
+const advancesResource = createResource({
+  url: "hms_tz.api.reception.get_patient_advances",
+  method: "GET",
+  makeParams: () => ({
+    patient: props.appointmentData.patient,
+    company: props.appointmentData.company,
+  }),
+});
+const totalAdvances = computed(() => Number(advancesResource.data) || 0);
+const advancesCover = computed(
+  () => totalAdvances.value >= totalAmountToPay.value
+);
 
 // Resource to fetch mode of payments
 const modeOfPaymentResource = createResource({
@@ -541,6 +588,9 @@ const validateAllPayments = () => {
 
 // Computed properties
 const canProcessPayment = computed(() => {
+  if (payFromDeposit.value) {
+    return !isProcessingPayment.value && advancesCover.value;
+  }
   return (
     !isProcessingPayment.value &&
     !isLoadingModeOfPayments.value &&
@@ -557,6 +607,15 @@ const closeDialog = () => {
 
 // Payment processing
 const processPayment = () => {
+  if (payFromDeposit.value) {
+    isProcessingPayment.value = true;
+    clearError();
+    salesInvoiceResource.submit({
+      name: props.appointmentData.name,
+      pay_from_deposit: true,
+    });
+    return;
+  }
   if (!validateAllPayments()) {
     notifications.error.generic(
       "Please fix the validation errors before proceeding"
@@ -597,11 +656,16 @@ const resetPayments = () => {
   clearErrors();
 };
 
+// Mode of payment errors do not apply to a deposit payment.
+watch(payFromDeposit, (isOn) => isOn && clearError());
+
 watch(
   () => props.showDialog,
   (isOpen) => {
     if (!isOpen) return;
     clearError();
+    payFromDeposit.value = false;
+    if (props.appointmentData.patient) advancesResource.reload();
     if (modeOfPayments.value.length) {
       resetPayments();
     } else {
