@@ -62,6 +62,7 @@ def collect_deposit(
 ) -> dict:
 	"""Take a patient deposit at reception as an advance Payment Entry."""
 	frappe.has_permission("Payment Entry", "create", throw=True)
+	frappe.has_permission("Company", "read", company, throw=True)
 	frappe.has_permission("Patient", "read", patient, throw=True)
 	customer = frappe.db.get_value("Patient", patient, "customer")
 	if not customer:
