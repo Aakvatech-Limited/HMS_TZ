@@ -5,10 +5,11 @@
 import json
 
 import frappe
+from erpnext.accounts.utils import get_balance_on
 from frappe import _
 from frappe.model.mapper import get_mapped_doc
 from frappe.realtime import get_doctype_room
-from frappe.utils import cint, date_diff, nowdate, nowtime
+from frappe.utils import cint, date_diff, flt, nowdate, nowtime
 from healthcare.healthcare.doctype.healthcare_settings.healthcare_settings import get_receivable_account
 
 from hms_tz.hms_tz.doctype.patient.patient import get_patient_customer
@@ -149,17 +150,20 @@ def get_cash_amount(
 	return get_mop_amount(billing_item, mop, company, patient)
 
 
-@frappe.whitelist()
-def invoice_appointment(name, mops=None):
+@frappe.whitelist(methods=["POST"])
+def invoice_appointment(name: str, mops: list | None = None, pay_from_deposit: bool = False):
 	"""create sales invoice for appointment
 
 	args:
 	    name (str): The name of the appointment.
 	    mops (list): List of mode of payments.
+	    pay_from_deposit (bool): Settle the invoice from the patient deposit instead of mops.
 	"""
 
 	if mops is None:
 		mops = []
+	if pay_from_deposit and any(flt(mop.get("amount")) > 0 for mop in mops):
+		frappe.throw(_("Pay either from the deposit or with modes of payment, not both"))
 	appointment_doc = frappe.get_cached_doc("Patient Appointment", name)
 	if appointment_doc.billing_item:
 		if appointment_doc.mode_of_payment:
@@ -217,7 +221,13 @@ def invoice_appointment(name, mops=None):
 
 		# Add payments if payment details are supplied else proceed to create
 		# invoice as Unpaid
-		if appointment_doc.mode_of_payment and appointment_doc.paid_amount:
+		if pay_from_deposit:
+			validate_deposit_covers(
+				sales_invoice.customer, sales_invoice.company, appointment_doc.paid_amount
+			)
+			sales_invoice.is_pos = 0
+			sales_invoice.allocate_advances_automatically = 1
+		elif appointment_doc.mode_of_payment and appointment_doc.paid_amount:
 			sales_invoice.is_pos = 1
 
 			if len(mops) > 0:
@@ -240,6 +250,12 @@ def invoice_appointment(name, mops=None):
 		sales_invoice.flags.ignore_mandatory = True
 		sales_invoice.save(ignore_permissions=True)
 		sales_invoice.calculate_taxes_and_totals()
+		if pay_from_deposit and flt(sales_invoice.outstanding_amount) > 0:
+			frappe.throw(
+				_("The deposit covers only part of this invoice; {0} is still outstanding").format(
+					frappe.format(sales_invoice.outstanding_amount, {"fieldtype": "Currency"})
+				)
+			)
 		sales_invoice.submit()
 		frappe.msgprint(_(f"Sales Invoice {sales_invoice.name} created"))
 
@@ -260,6 +276,22 @@ def invoice_appointment(name, mops=None):
 			return appointment_doc.as_dict()
 
 		return "true"
+
+
+def get_deposit_balance(customer, company):
+	"""Money the customer has paid in advance and not yet used: the credit balance of the party."""
+	return flt(-get_balance_on(party_type="Customer", party=customer, company=company))
+
+
+def validate_deposit_covers(customer, company, amount):
+	balance = get_deposit_balance(customer, company)
+	if balance < flt(amount):
+		frappe.throw(
+			_("The deposit balance {0} is less than the amount to pay {1}").format(
+				frappe.format(balance, {"fieldtype": "Currency"}),
+				frappe.format(amount, {"fieldtype": "Currency"}),
+			)
+		)
 
 
 @frappe.whitelist()
