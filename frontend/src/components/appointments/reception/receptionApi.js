@@ -1,7 +1,7 @@
 const RECEPTION_API = "hms_tz.api.reception";
 
 export const RECEPTION_SUMMARY_METHOD = `${RECEPTION_API}.get_reception_summary`;
-export const COLLECT_DEPOSIT_METHOD = `${RECEPTION_API}.collect_deposit`;
+export const MAKE_DEPOSIT_METHOD = `${RECEPTION_API}.make_deposit`;
 export const MY_INVOICES_METHOD = `${RECEPTION_API}.get_my_invoices`;
 
 export const formatAmount = (amount, currency) =>
