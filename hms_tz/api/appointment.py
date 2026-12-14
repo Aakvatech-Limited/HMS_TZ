@@ -270,12 +270,17 @@ def cancel_appointment(appointment_id):
 		event_doc.status = "Cancelled"
 		event_doc.save(ignore_permissions=True)
 
-	# cancel fee validity
-	fee_validity = frappe.db.get_value("Fee Validity", {"patient_appointment": appointment_doc.name})
+	cancel_fee_validity(appointment_doc.name)
+	return True
+
+
+def cancel_fee_validity(appointment):
+	"""Fee Validity on version 16 links its appointment through reference_dt and reference_dn."""
+	fee_validity = frappe.db.get_value(
+		"Fee Validity", {"reference_dt": "Patient Appointment", "reference_dn": appointment}
+	)
 	if fee_validity:
 		frappe.db.set_value("Fee Validity", fee_validity, "status", "Cancelled")
-
-	return True
 
 
 @frappe.whitelist()
