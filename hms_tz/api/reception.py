@@ -3,6 +3,7 @@ from frappe import _
 from frappe.query_builder.functions import Coalesce, Sum
 from frappe.utils import flt, getdate, today
 
+from hms_tz.api.claims import get_claim_insurers
 from hms_tz.nhif.api.inpatient_record import create_deposit
 
 INVOICE_STATUSES = {"Draft": 0, "Submitted": 1}
@@ -19,6 +20,7 @@ def get_reception_summary(company: str) -> dict:
 		"cash_collected": get_cash_collected(company),
 		"can_make_deposit": bool(frappe.has_permission("Payment Entry", "create")),
 		"can_make_payments": bool(frappe.has_permission("Sales Invoice", "create")),
+		"claim_insurers": get_claim_insurers(),
 	}
 
 
