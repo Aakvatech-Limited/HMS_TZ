@@ -105,7 +105,8 @@
             v-if="isNhif"
             class="w-fit"
             :options="SIGN_OPTIONS"
-            v-model="signMethod"
+            :model-value="signMethod"
+            @update:model-value="setSignMethod"
           />
           <div
             v-if="isNhif && signMethod === 'signature'"
@@ -124,10 +125,24 @@
             :key="appointment"
             v-model="signature"
           />
-          <p v-else class="text-sm text-ink-gray-6">
-            The patient signs the folio with a fingerprint when you create the
-            claim.
-          </p>
+          <div v-else class="flex items-center gap-3">
+            <span
+              v-if="fingerprint"
+              class="flex items-center gap-1 text-sm text-ink-green-6"
+            >
+              <span class="lucide-circle-check size-4" aria-hidden="true" />
+              Fingerprint captured
+            </span>
+            <span v-else class="text-sm text-ink-gray-6">
+              No fingerprint captured yet
+            </span>
+            <Button
+              size="sm"
+              icon-left="lucide-fingerprint"
+              :label="fingerprint ? 'Recapture' : 'Capture fingerprint'"
+              @click="showCapture = true"
+            />
+          </div>
         </section>
       </template>
     </div>
@@ -226,6 +241,7 @@ const signature = ref("");
 const signer = reactive({ name: "", relation: "PATIENT" });
 const creating = ref(false);
 const showCapture = ref(false);
+const fingerprint = ref(null);
 // Items stay folded to keep the dialog short; open them when the patient wants to check
 const showItems = ref(false);
 
@@ -249,12 +265,13 @@ const errorText = computed(() =>
 
 const canCreate = computed(() => {
   if (!claim.value?.items.length || creating.value) return false;
-  if (signMethod.value === "fingerprint") return true;
+  if (signMethod.value === "fingerprint") return Boolean(fingerprint.value);
   return Boolean(signature.value) && (!isNhif.value || signer.name.trim());
 });
 
 const reset = () => {
   signature.value = "";
+  fingerprint.value = null;
   signMethod.value = "signature";
   signer.relation = "PATIENT";
   showItems.value = false;
@@ -302,25 +319,29 @@ const submit = async (params) => {
   }
 };
 
-const createClaim = () => {
-  if (signMethod.value === "fingerprint") {
-    showCapture.value = true;
-    return;
-  }
-  submit({
-    signature_method: "signature",
-    signature: signature.value,
-    signed_by: signer.relation,
-    signed_by_name: signer.name,
-  });
+const setSignMethod = (value) => {
+  signMethod.value = value;
+  if (value === "fingerprint" && !fingerprint.value) showCapture.value = true;
 };
 
+// The claim is created first; the server then signs its folio with NHIF
+const createClaim = () =>
+  submit(
+    signMethod.value === "fingerprint"
+      ? {
+          signature_method: "fingerprint",
+          fingerprint: fingerprint.value.Data,
+          fpcode: fingerprint.value.fpCode,
+        }
+      : {
+          signature_method: "signature",
+          signature: signature.value,
+          signed_by: signer.relation,
+          signed_by_name: signer.name,
+        }
+  );
+
 const onCaptured = (capture) => {
-  if (!capture) return;
-  submit({
-    signature_method: "fingerprint",
-    fingerprint: capture.Data,
-    fpcode: capture.fpCode,
-  });
+  if (capture) fingerprint.value = capture;
 };
 </script>
