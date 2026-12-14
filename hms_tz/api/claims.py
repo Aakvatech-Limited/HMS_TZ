@@ -1,6 +1,7 @@
 import frappe
 from frappe import _
 from frappe.model.utils import get_fetch_values
+from frappe.utils import cint
 
 from hms_tz.nhif.nhif_api.patient_claim import sign_folio
 
@@ -15,6 +16,17 @@ INSURERS = {
 }
 PREVIEW_SAVEPOINT = "claim_preview"
 # Links whose fetch_from fields the claim form fills, in the order the form fetches them
+# What the receptionist reads to pick the right appointment
+APPOINTMENT_FIELDS = [
+	"name",
+	"patient",
+	"patient_name",
+	"patient_sex",
+	"appointment_date",
+	"coverage_plan_card_number",
+	"authorization_number",
+]
+MAX_SEARCH_ROWS = 50
 FETCHED_LINKS = ("patient_appointment", "patient", "visit_type")
 
 
@@ -38,6 +50,34 @@ def get_claim_insurers():
 	return [
 		insurer for insurer, config in INSURERS.items() if frappe.has_permission(config["doctype"], "create")
 	]
+
+
+@frappe.whitelist(methods=["POST"])
+def search_claim_appointments(filters: dict, txt: str = "", page_length: int = 20) -> list:
+	"""Appointments the insurer's claim form accepts, matching txt on ID, patient, card or authorization no.
+
+	The Link control sends the insurer in `filters`; the appointment filters themselves are set here.
+	"""
+	insurer = (filters or {}).get("insurer")
+	frappe.has_permission(get_insurer(insurer)["doctype"], "create", throw=True)
+	pattern = f"%{txt}%"
+	return frappe.get_list(
+		"Patient Appointment",
+		fields=["name as value", *APPOINTMENT_FIELDS[1:]],
+		filters=get_appointment_filters(insurer),
+		or_filters=[
+			[field, "like", pattern]
+			for field in (
+				"name",
+				"patient",
+				"patient_name",
+				"coverage_plan_card_number",
+				"authorization_number",
+			)
+		],
+		order_by="appointment_date desc, creation desc",
+		limit=min(cint(page_length) or 20, MAX_SEARCH_ROWS),
+	)
 
 
 def get_claim(insurer, appointment):
@@ -79,8 +119,9 @@ def get_claim_preview(insurer: str, appointment: str) -> dict:
 	try:
 		claim.insert()
 		return {
-			"patient": claim.patient,
-			"patient_name": claim.patient_name,
+			"appointment": frappe.db.get_value(
+				"Patient Appointment", appointment, APPOINTMENT_FIELDS, as_dict=True
+			),
 			"total_amount": claim.total_amount,
 			"currency": frappe.get_cached_value("Company", claim.company, "default_currency"),
 			"items": get_claim_items(claim),
@@ -102,14 +143,15 @@ def create_claim(
 ) -> dict:
 	"""Create the claim for the appointment once the patient signed: NHIF signs its folio, Jubilee keeps the drawing."""
 	claim = get_claim(insurer, appointment)
-	if insurer == "Jubilee":
-		if signature_method != "signature" or not signature:
-			frappe.throw(_("Jubilee claims need the patient's drawn signature"))
+	if insurer == "Jubilee" and (signature_method != "signature" or not signature):
+		frappe.throw(_("Jubilee claims need the patient's drawn signature"))
+	# A drawn signature stays on the claim whatever NHIF answers
+	if signature_method == "signature":
 		claim.patient_signature = signature
-		claim.insert()
+	claim.insert()
+	if insurer == "Jubilee":
 		return {"claim": claim.name, "doctype": claim.doctype, "signed": True}
 
-	claim.insert()
 	signed = sign_folio(
 		claim.doctype,
 		claim.name,
