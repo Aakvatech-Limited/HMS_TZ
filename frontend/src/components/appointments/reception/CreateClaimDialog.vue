@@ -138,7 +138,7 @@
                 "
                 :label="`${showItems ? 'Hide' : 'Show'} ${
                   claim.items.length
-                } items`"
+                } ${claim.items.length === 1 ? 'item' : 'items'}`"
                 @click="showItems = !showItems"
               />
               <span class="ml-auto text-sm text-ink-gray-6">Total</span>
