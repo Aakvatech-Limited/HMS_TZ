@@ -1,42 +1,41 @@
 <template>
   <div
-    ref="panel"
     class="flex-shrink-0 border-t border-outline-gray-2 bg-surface-white"
+    @mouseenter="isOpen = true"
+    @mouseleave="isOpen = false"
+    @focusin="isOpen = true"
+    @focusout="onFocusOut"
   >
-    <div class="flex h-11 items-center gap-2 px-6">
+    <div class="flex h-11 items-center justify-center gap-2 px-6">
       <span class="mr-1 text-sm-semibold text-ink-gray-7">{{ dayLabel }}</span>
       <Button
         v-for="count in counts"
         :key="count.key"
         size="sm"
         :variant="count.active ? 'subtle' : 'ghost'"
-        :disabled="!count.onClick"
-        @click="count.onClick?.()"
+        @click="count.onClick()"
       >
+        <template #prefix>
+          <span
+            :class="[count.icon, count.color, 'size-4']"
+            aria-hidden="true"
+          />
+        </template>
         <span class="text-ink-gray-6">{{ count.label }}</span>
         <span class="ml-1.5 text-sm-semibold tabular-nums text-ink-gray-9">
           {{ count.value }}
         </span>
       </Button>
-      <div class="ml-auto">
-        <Button
-          size="sm"
-          variant="ghost"
-          :icon-right="isOpen ? 'lucide-chevron-down' : 'lucide-chevron-up'"
-          label="Actions"
-          @click="isOpen = !isOpen"
-        />
-      </div>
     </div>
 
     <div
-      v-if="isOpen"
-      class="flex items-center gap-2 border-t border-outline-gray-1 px-6 py-2.5"
+      v-if="isExpanded"
+      class="flex items-center justify-center gap-2 pb-2.5"
     >
       <Button
         v-if="summary.data?.can_collect_deposit"
         icon-left="lucide-wallet"
-        label="Collect deposit"
+        label="Make deposit"
         @click="openDialog('deposit')"
       />
       <Button
@@ -63,7 +62,7 @@
 import { computed, ref, watch } from "vue";
 import dayjs from "dayjs";
 import { Button, createResource } from "frappe-ui";
-import { onClickOutside, useIntervalFn } from "@vueuse/core";
+import { useIntervalFn } from "@vueuse/core";
 import { useAppointmentStore } from "@/data/appointment";
 import { useDateStore } from "@/data/date";
 import { isWaitingToPay } from "@/data/appointmentFilters";
@@ -75,26 +74,28 @@ const props = defineProps({
   company: { type: String, default: "" },
 });
 
-// Cash and claims change outside this page, so they refresh on a timer too.
+// Cash changes outside this page, so it refreshes on a timer too.
 const SUMMARY_REFRESH_MS = 60_000;
 
 const appointmentStore = useAppointmentStore();
 const dateStore = useDateStore();
-// The counts follow the grid's day; cash and claims are always today's.
+// The counts follow the grid's day; cash is always today's.
 const dayLabel = computed(() =>
   dateStore.selectedDate === dayjs().format("YYYY-MM-DD")
     ? "Today"
     : dayjs(dateStore.selectedDate).format("D MMM")
 );
-const panel = ref(null);
 const isOpen = ref(false);
 const showDeposit = ref(false);
 const showInvoices = ref(false);
+// A dialog moves the mouse off the panel; keep the buttons until it closes.
+const isExpanded = computed(
+  () => isOpen.value || showDeposit.value || showInvoices.value
+);
 
-// The panel closes by itself when the user works on the grid again.
-onClickOutside(panel, () => {
-  if (!showDeposit.value && !showInvoices.value) isOpen.value = false;
-});
+const onFocusOut = (event) => {
+  if (!event.currentTarget.contains(event.relatedTarget)) isOpen.value = false;
+};
 
 const summary = createResource({
   url: RECEPTION_SUMMARY_METHOD,
@@ -124,10 +125,12 @@ const toggleFilter = (key, value) => {
 const counts = computed(() => {
   const appointments = active(appointmentStore.appointments);
   const filters = appointmentStore.filters;
-  const items = [
+  return [
     {
       key: "waiting",
       label: "Waiting for doctor",
+      icon: "lucide-clock",
+      color: "text-ink-amber-6",
       value: appointments.filter(({ status }) => status === "open").length,
       active: filters.status === "open",
       onClick: () => toggleFilter("status", "open"),
@@ -135,6 +138,8 @@ const counts = computed(() => {
     {
       key: "unpaid",
       label: "Waiting to pay",
+      icon: "lucide-banknote",
+      color: "text-ink-red-6",
       value: appointments.filter(isWaitingToPay).length,
       active: filters.waiting_to_pay,
       onClick: () => (filters.waiting_to_pay = !filters.waiting_to_pay),
@@ -142,6 +147,8 @@ const counts = computed(() => {
     {
       key: "seen",
       label: "Seen",
+      icon: "lucide-circle-check",
+      color: "text-ink-green-6",
       value: appointments.filter(({ status }) => status === "closed").length,
       active: filters.status === "closed",
       onClick: () => toggleFilter("status", "closed"),
@@ -149,6 +156,8 @@ const counts = computed(() => {
     {
       key: "cash",
       label: "Cash collected today",
+      icon: "lucide-wallet",
+      color: "text-ink-blue-6",
       value: formatAmount(
         summary.data?.cash_collected,
         summary.data?.currency
@@ -156,15 +165,5 @@ const counts = computed(() => {
       onClick: () => openDialog("invoices"),
     },
   ];
-  if (summary.data?.claims_to_review != null) {
-    items.push({
-      key: "claims",
-      label: "Claims to review",
-      value: summary.data.claims_to_review,
-      onClick: () =>
-        window.open("/app/nhif-patient-claim?docstatus=0", "_blank"),
-    });
-  }
-  return items;
 });
 </script>
