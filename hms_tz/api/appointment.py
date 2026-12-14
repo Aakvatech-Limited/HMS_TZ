@@ -2,7 +2,7 @@ import frappe
 from frappe import _
 from frappe.core.doctype.user_permission.user_permission import get_user_permissions
 from frappe.query_builder import DocType
-from frappe.utils import cint, get_datetime, get_time, getdate, now_datetime
+from frappe.utils import add_days, cint, date_diff, get_datetime, get_time, getdate, now_datetime
 
 from hms_tz.api.appointment_insurance import link_jubilee_benefits
 from hms_tz.nhif.api.patient_appointment import (
@@ -137,16 +137,17 @@ def get_cash_mode_of_payment():
 	return next((mop for mop in mops if mop.type == "Cash"), mops[0]).mode_of_payment
 
 
-@frappe.whitelist()
+@frappe.whitelist(methods=["POST"])
 def update_appointment(
-	appointment_id,
-	practitioner,
-	appointment_time,
-	appointment_type,
-	authorization_number=None,
-	referral_no=None,
-	remarks=None,
-	biometric_method=None,
+	appointment_id: str,
+	practitioner: str,
+	appointment_time: str,
+	appointment_type: str,
+	authorization_number: str | None = None,
+	referral_no: str | None = None,
+	remarks: str | None = None,
+	biometric_method: str | None = None,
+	appointment_date: str | None = None,
 ):
 	"""Save the changed values of an open or scheduled appointment; a blank authorization no keeps the saved one."""
 	appointment_doc = frappe.get_doc("Patient Appointment", appointment_id)
@@ -177,9 +178,14 @@ def update_appointment(
 	if "authorization_number" in changes and not appointment_doc.insurance_subscription:
 		frappe.throw(_("Appointment {0} is not an insurance appointment").format(appointment_doc.name))
 
+	new_appointment_date = getdate(appointment_date or appointment_doc.appointment_date)
+	if new_appointment_date != getdate(appointment_doc.appointment_date):
+		validate_date_changeable(appointment_doc)
+		changes["appointment_date"] = new_appointment_date
+
 	new_appointment_time = get_time(appointment_time)
-	if get_time(appointment_doc.appointment_time) != new_appointment_time:
-		validate_not_in_past(appointment_doc.appointment_date, new_appointment_time)
+	if "appointment_date" in changes or get_time(appointment_doc.appointment_time) != new_appointment_time:
+		validate_not_in_past(new_appointment_date, new_appointment_time)
 		changes["appointment_time"] = new_appointment_time
 
 	# Checked against the saved appointment, before a typed authorization no is applied.
@@ -191,7 +197,27 @@ def update_appointment(
 	if changes:
 		appointment_doc.update(changes)
 		appointment_doc.save(ignore_permissions=True)
+	if "appointment_date" in changes:
+		move_fee_validity(appointment_doc.name, new_appointment_date)
 	return True
+
+
+def move_fee_validity(appointment, new_date):
+	"""A paid fee follows its moved appointment, keeping the same number of valid days."""
+	fee_validity = frappe.db.get_value(
+		"Fee Validity",
+		{"patient_appointment": appointment, "status": ["!=", "Cancelled"]},
+		["name", "start_date", "valid_till"],
+		as_dict=True,
+	)
+	if not fee_validity:
+		return
+	valid_days = date_diff(fee_validity.valid_till, fee_validity.start_date)
+	frappe.db.set_value(
+		"Fee Validity",
+		fee_validity.name,
+		{"start_date": new_date, "valid_till": add_days(new_date, valid_days)},
+	)
 
 
 def validate_practitioner_changeable(appointment_doc):
@@ -201,6 +227,22 @@ def validate_practitioner_changeable(appointment_doc):
 			_(
 				"Appointment {0} is invoiced in {1}, so its practitioner cannot change. The time can still change."
 			).format(appointment_doc.name, appointment_doc.ref_sales_invoice)
+		)
+
+
+def validate_date_changeable(appointment_doc):
+	"""Moving to another day replaces refund and rebooking, so it is refused once the visit is authorized or started."""
+	if appointment_doc.authorization_number:
+		frappe.throw(
+			_(
+				"Appointment {0} is authorized for its date, so it cannot move to another day. Cancel it and book a new appointment."
+			).format(appointment_doc.name)
+		)
+	if frappe.db.exists("Patient Encounter", {"appointment": appointment_doc.name, "docstatus": ["<", 2]}):
+		frappe.throw(
+			_("Appointment {0} has a Patient Encounter, so it cannot move to another day.").format(
+				appointment_doc.name
+			)
 		)
 
 
