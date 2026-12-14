@@ -7,38 +7,52 @@
     @update:open="emit('update:open', $event)"
   >
     <div class="flex flex-col gap-6">
-      <TabButtons
-        class="self-center"
-        :options="insurerOptions"
-        :model-value="insurer"
-        @update:model-value="setInsurer"
-      />
-      <Link
-        :key="insurer"
-        label="Appointment"
-        :value="appointment"
-        doctype="Patient Appointment"
-        :search-method="CLAIM_APPOINTMENTS_METHOD"
-        :filters="{ insurer }"
-        :page-length="20"
-        placeholder="Search by appointment, patient, card or authorization no"
-        @change="(value) => (appointment = value || '')"
-      >
-        <template #item-label="{ option }">
-          <div class="flex min-w-0 flex-col">
-            <span class="truncate text-ink-gray-8">
-              {{ option.patient_name }}
-              <span class="text-ink-gray-5">· {{ option.value }}</span>
-            </span>
-            <span class="truncate text-sm text-ink-gray-5">
-              {{ appointmentDetails(option).join(" · ") }}
-            </span>
-          </div>
-        </template>
-      </Link>
+      <div class="flex justify-center gap-2">
+        <Button
+          v-for="option in insurerOptions"
+          :key="option.value"
+          size="md"
+          class="min-w-24"
+          :variant="insurer === option.value ? 'solid' : 'outline'"
+          :icon-left="insurer === option.value ? 'lucide-check' : undefined"
+          :theme="insurer === option.value ? 'blue' : 'gray'"
+          :label="option.label"
+          @click="setInsurer(option.value)"
+        />
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <Link
+          :key="insurer"
+          label="Appointment"
+          :value="appointment"
+          doctype="Patient Appointment"
+          :search-method="CLAIM_APPOINTMENTS_METHOD"
+          :filters="{ insurer }"
+          :page-length="20"
+          placeholder="Search by appointment, patient, card or authorization no"
+          @change="(value) => (appointment = value || '')"
+        >
+          <template #item-label="{ option }">
+            <div class="flex min-w-0 flex-col">
+              <span class="truncate text-ink-gray-8">
+                {{ option.patient_name }}
+                <span class="text-ink-gray-5">· {{ option.value }}</span>
+              </span>
+              <span class="truncate text-sm text-ink-gray-5">
+                {{ appointmentDetails(option).join(" · ") }}
+              </span>
+            </div>
+          </template>
+        </Link>
+        <FormControl
+          label="Company"
+          :model-value="claim?.appointment.company || ''"
+          disabled
+        />
+      </div>
 
       <template v-if="appointment">
-        <ErrorMessage :message="errorText" />
+        <ErrorMessage :message="errorText || createError" />
         <div
           v-if="preview.loading"
           class="flex items-center gap-2 text-sm text-ink-gray-6"
@@ -200,7 +214,6 @@ import {
   ErrorMessage,
   FormControl,
   LoadingIndicator,
-  TabButtons,
   call,
   createResource,
 } from "frappe-ui";
@@ -253,7 +266,9 @@ const RELATION_OPTIONS = [
   label: value.charAt(0) + value.slice(1).toLowerCase(),
 }));
 
-const { showSuccess, showError } = useToast();
+// Results come after the dialog closes, so they go to a toast, not a dialog panel
+const { showSuccess, showError } = useToast(null);
+const createError = ref("");
 const insurer = ref("NHIF");
 const appointment = ref("");
 const signMethod = ref("signature");
@@ -309,6 +324,7 @@ const canCreate = computed(() => {
 
 const reset = () => {
   signature.value = "";
+  createError.value = "";
   signMethod.value = "signature";
   signer.relation = "PATIENT";
   showItems.value = false;
@@ -334,6 +350,7 @@ watch(appointment, (value) => {
 
 const submit = async (params) => {
   creating.value = true;
+  createError.value = "";
   try {
     const result = await call(CREATE_CLAIM_METHOD, {
       insurer: insurer.value,
@@ -350,7 +367,7 @@ const submit = async (params) => {
     appointment.value = "";
     emit("update:open", false);
   } catch (error) {
-    showError(serverErrorText(error));
+    createError.value = serverErrorText(error);
   } finally {
     creating.value = false;
   }
