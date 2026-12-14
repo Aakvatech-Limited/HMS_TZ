@@ -50,22 +50,24 @@ class TestReception(FrappeTestCase):
 		self.assertEqual(flt(reception.get_cash_collected(COMPANY)), 70000)
 
 	def test_patient_advances_are_unallocated_deposits(self):
-		patient = frappe.db.get_value(
-			"Patient", {"customer": ["is", "set"]}, ["name", "customer"], as_dict=True
-		)
+		insert("Patient", "_Test Reception Patient", customer="_Test Reception Customer")
 		advance = {"company": COMPANY, "docstatus": 1, "payment_type": "Receive", "party_type": "Customer"}
 		insert(
-			"Payment Entry", "_Test Reception Adv", party=patient.customer, unallocated_amount=8000, **advance
+			"Payment Entry",
+			"_Test Reception Adv",
+			party="_Test Reception Customer",
+			unallocated_amount=8000,
+			**advance,
 		)
 		insert(
 			"Payment Entry",
 			"_Test Reception Adv Used",
-			party=patient.customer,
+			party="_Test Reception Customer",
 			unallocated_amount=0,
 			**advance,
 		)
 
-		self.assertEqual(reception.get_patient_advances(patient.name, COMPANY), 8000)
+		self.assertEqual(reception.get_patient_advances("_Test Reception Patient", COMPANY), 8000)
 
 	def test_my_invoices_refuses_an_unknown_status(self):
 		self.assertRaises(
