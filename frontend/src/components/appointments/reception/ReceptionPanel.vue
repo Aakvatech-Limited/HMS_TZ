@@ -33,7 +33,7 @@
       class="flex items-center justify-center gap-2 pb-2.5"
     >
       <Button
-        v-if="summary.data?.can_collect_deposit"
+        v-if="summary.data?.can_make_deposit"
         icon-left="lucide-wallet"
         label="Make deposit"
         @click="openDialog('deposit')"
