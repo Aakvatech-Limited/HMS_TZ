@@ -213,7 +213,7 @@ def move_fee_validity(appointment, new_date):
 	"""A paid fee follows its moved appointment, keeping the same number of valid days."""
 	fee_validity = frappe.db.get_value(
 		"Fee Validity",
-		{"patient_appointment": appointment, "status": ["!=", "Cancelled"]},
+		{"reference_dt": "Patient Appointment", "reference_dn": appointment, "status": ["!=", "Cancelled"]},
 		["name", "start_date", "valid_till"],
 		as_dict=True,
 	)

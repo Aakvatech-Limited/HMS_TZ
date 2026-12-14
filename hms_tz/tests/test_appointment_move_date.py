@@ -54,8 +54,8 @@ class TestAppointmentMoveDate(FrappeTestCase):
 	def test_fee_validity_follows_the_moved_appointment(self):
 		fee_validity = frappe.get_all(
 			"Fee Validity",
-			filters={"patient_appointment": ["is", "set"], "status": ["!=", "Cancelled"]},
-			fields=["name", "patient_appointment", "start_date", "valid_till"],
+			filters={"reference_dt": "Patient Appointment", "status": ["!=", "Cancelled"]},
+			fields=["name", "reference_dn", "start_date", "valid_till"],
 			limit=1,
 		)
 		if not fee_validity:
@@ -63,7 +63,7 @@ class TestAppointmentMoveDate(FrappeTestCase):
 		fee_validity = fee_validity[0]
 		valid_days = date_diff(fee_validity.valid_till, fee_validity.start_date)
 
-		move_fee_validity(fee_validity.patient_appointment, "2030-01-10")
+		move_fee_validity(fee_validity.reference_dn, "2030-01-10")
 
 		moved = frappe.db.get_value(
 			"Fee Validity", fee_validity.name, ["start_date", "valid_till"], as_dict=True
