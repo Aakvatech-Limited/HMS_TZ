@@ -30,25 +30,29 @@
 
     <div
       v-if="isExpanded"
-      class="flex items-center justify-center gap-2 pb-2.5"
+      class="flex items-center justify-center divide-x divide-outline-gray-3 pb-2.5"
     >
-      <Button
-        v-if="summary.data?.can_make_deposit"
-        icon-left="lucide-wallet"
-        label="Make deposit"
-        @click="openDialog('deposit')"
-      />
-      <Button
-        v-if="summary.data?.can_make_payments"
-        icon-left="lucide-banknote"
-        label="Make payments"
-        @click="openDialog('payments')"
-      />
-      <Button
-        icon-left="lucide-receipt"
-        label="My invoices"
-        @click="openDialog('invoices')"
-      />
+      <div class="px-2">
+        <Button
+          icon-left="lucide-receipt"
+          label="My invoices"
+          @click="openDialog('invoices')"
+        />
+      </div>
+      <div v-if="summary.data?.can_make_payments" class="px-2">
+        <Button
+          icon-left="lucide-banknote"
+          label="Make payments"
+          @click="openDialog('payments')"
+        />
+      </div>
+      <div v-if="summary.data?.can_make_deposit" class="px-2">
+        <Button
+          icon-left="lucide-wallet"
+          label="Make deposit"
+          @click="openDialog('deposit')"
+        />
+      </div>
     </div>
 
     <DepositDialog
