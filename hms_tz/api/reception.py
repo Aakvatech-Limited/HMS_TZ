@@ -12,15 +12,11 @@ MY_INVOICES_LIMIT = 200
 
 @frappe.whitelist(methods=["GET"])
 def get_reception_summary(company: str) -> dict:
-	"""Today's cash taken by the user, claims to review, and the panel actions the user may run."""
+	"""Today's cash taken by the user and the panel actions the user may run."""
 	frappe.has_permission("Company", "read", company, throw=True)
-	can_review_claims = frappe.has_permission("NHIF Patient Claim", "read")
 	return {
 		"currency": frappe.get_cached_value("Company", company, "default_currency"),
 		"cash_collected": get_cash_collected(company),
-		"claims_to_review": frappe.db.count("NHIF Patient Claim", {"company": company, "docstatus": 0})
-		if can_review_claims
-		else None,
 		"can_collect_deposit": bool(frappe.has_permission("Payment Entry", "create")),
 	}
 
