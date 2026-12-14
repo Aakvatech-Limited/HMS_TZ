@@ -150,8 +150,7 @@
         </section>
 
         <section v-if="claim?.items.length" class="flex flex-col gap-4">
-          <h3 class="text-base-semibold text-ink-gray-8">Signature</h3>
-          <div v-if="isNhif" class="flex gap-3">
+          <div v-if="isNhif" class="flex justify-center gap-3">
             <button
               v-for="option in SIGN_OPTIONS"
               :key="option.value"
