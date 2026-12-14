@@ -80,7 +80,6 @@
                 showItems && 'border-t border-outline-gray-2',
               ]"
             >
-              <span class="text-sm text-ink-gray-6">Total</span>
               <Button
                 size="sm"
                 variant="ghost"
@@ -92,9 +91,8 @@
                 } items`"
                 @click="showItems = !showItems"
               />
-              <span
-                class="ml-auto text-base-semibold tabular-nums text-ink-gray-9"
-              >
+              <span class="ml-auto text-sm text-ink-gray-6">Total</span>
+              <span class="text-base-semibold tabular-nums text-ink-gray-9">
                 {{ formatAmount(claim.total_amount, claim.currency) }}
               </span>
             </div>
