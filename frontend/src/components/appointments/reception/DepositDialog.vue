@@ -1,7 +1,7 @@
 <template>
   <Dialog
     :open="open"
-    title="Collect deposit"
+    title="Make deposit"
     icon="lucide-wallet"
     size="lg"
     @update:open="emit('update:open', $event)"
@@ -68,7 +68,7 @@
         <Button label="Cancel" @click="emit('update:open', false)" />
         <Button
           variant="solid"
-          label="Collect"
+          label="Make deposit"
           :loading="deposit.loading"
           :disabled="!canSubmit"
           @click="submit"
