@@ -39,44 +39,62 @@
             <span class="text-ink-gray-5">· {{ claim.patient }}</span>
           </h3>
           <div class="rounded-6 border border-outline-gray-2">
+            <template v-if="showItems">
+              <div
+                :class="[
+                  ITEM_GRID,
+                  'border-b border-outline-gray-2 py-2 text-sm text-ink-gray-5',
+                ]"
+              >
+                <span>Type</span>
+                <span>Item</span>
+                <span class="text-right">Qty</span>
+                <span class="text-right">Rate</span>
+                <span class="text-right">Amount</span>
+              </div>
+              <div class="max-h-64 overflow-y-auto">
+                <div
+                  v-for="(item, index) in claim.items"
+                  :key="index"
+                  :class="[ITEM_GRID, 'py-1.5 text-sm text-ink-gray-7']"
+                >
+                  <Badge :label="orderType(item.ref_doctype)" size="sm" />
+                  <span class="truncate" :title="item.item_name">
+                    {{ item.item_name || item.item_code }}
+                  </span>
+                  <span class="text-right tabular-nums">
+                    {{ item.item_quantity }}
+                  </span>
+                  <span class="text-right tabular-nums">
+                    {{ formatAmount(item.unit_price) }}
+                  </span>
+                  <span class="text-right tabular-nums">
+                    {{ formatAmount(item.amount_claimed) }}
+                  </span>
+                </div>
+              </div>
+            </template>
             <div
               :class="[
-                ITEM_GRID,
-                'border-b border-outline-gray-2 py-2 text-sm text-ink-gray-5',
+                'flex items-center gap-3 px-3 py-2',
+                showItems && 'border-t border-outline-gray-2',
               ]"
             >
-              <span>Type</span>
-              <span>Item</span>
-              <span class="text-right">Qty</span>
-              <span class="text-right">Rate</span>
-              <span class="text-right">Amount</span>
-            </div>
-            <div class="max-h-64 overflow-y-auto">
-              <div
-                v-for="(item, index) in claim.items"
-                :key="index"
-                :class="[ITEM_GRID, 'py-1.5 text-sm text-ink-gray-7']"
-              >
-                <Badge :label="orderType(item.ref_doctype)" size="sm" />
-                <span class="truncate" :title="item.item_name">
-                  {{ item.item_name || item.item_code }}
-                </span>
-                <span class="text-right tabular-nums">
-                  {{ item.item_quantity }}
-                </span>
-                <span class="text-right tabular-nums">
-                  {{ formatAmount(item.unit_price) }}
-                </span>
-                <span class="text-right tabular-nums">
-                  {{ formatAmount(item.amount_claimed) }}
-                </span>
-              </div>
-            </div>
-            <div
-              class="flex items-center justify-between border-t border-outline-gray-2 px-3 py-2"
-            >
               <span class="text-sm text-ink-gray-6">Total</span>
-              <span class="text-base-semibold tabular-nums text-ink-gray-9">
+              <Button
+                size="sm"
+                variant="ghost"
+                :icon-left="
+                  showItems ? 'lucide-chevron-up' : 'lucide-chevron-down'
+                "
+                :label="`${showItems ? 'Hide' : 'Show'} ${
+                  claim.items.length
+                } items`"
+                @click="showItems = !showItems"
+              />
+              <span
+                class="ml-auto text-base-semibold tabular-nums text-ink-gray-9"
+              >
                 {{ formatAmount(claim.total_amount, claim.currency) }}
               </span>
             </div>
@@ -210,6 +228,8 @@ const signature = ref("");
 const signer = reactive({ name: "", relation: "PATIENT" });
 const creating = ref(false);
 const showCapture = ref(false);
+// Items stay folded to keep the dialog short; open them when the patient wants to check
+const showItems = ref(false);
 
 const isNhif = computed(() => insurer.value === "NHIF");
 const insurerOptions = computed(() =>
@@ -239,6 +259,7 @@ const reset = () => {
   signature.value = "";
   signMethod.value = "signature";
   signer.relation = "PATIENT";
+  showItems.value = false;
   preview.reset();
 };
 
