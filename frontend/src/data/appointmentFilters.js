@@ -8,6 +8,7 @@ export const EMPTY_APPOINTMENT_FILTERS = Object.freeze({
   appointment_type: "",
   follow_up: false,
   apply_fasttrack_charge: false,
+  waiting_to_pay: false,
 });
 
 /** Practitioner filters pick grid columns, so a column keeps all its cards. */
@@ -52,6 +53,10 @@ const equals = (value, selected) => !selected || value === selected;
 
 const isTicked = (value, ticked) => !ticked || Boolean(value);
 
+/** A cash appointment that is not invoiced yet. */
+export const isWaitingToPay = (appointment) =>
+  appointment.payment === "Cash" && !appointment.invoiced;
+
 export const matchesAppointment = (appointment, filters) =>
   contains(appointment.patient_name, filters.patient_name) &&
   equals(appointment.status, filters.status) &&
@@ -60,7 +65,11 @@ export const matchesAppointment = (appointment, filters) =>
   contains(appointment.billing_item, filters.billing_item) &&
   contains(appointment.appointment_type, filters.appointment_type) &&
   isTicked(appointment.follow_up, filters.follow_up) &&
-  isTicked(appointment.apply_fasttrack_charge, filters.apply_fasttrack_charge);
+  isTicked(
+    appointment.apply_fasttrack_charge,
+    filters.apply_fasttrack_charge
+  ) &&
+  (!filters.waiting_to_pay || isWaitingToPay(appointment));
 
 export const matchesPractitioner = (practitioner, filters) =>
   contains(practitioner.name, filters.practitioner) &&
