@@ -180,6 +180,8 @@
       </div>
     </div>
 
+    <ReceptionPanel :company="selectedCompany" />
+
     <AppointmentDialog
       v-model:show-dialog="showAppointmentDialog"
       :time-slot="selectedTimeSlot"
@@ -218,6 +220,7 @@ import SlotCell from "./SlotCell.vue";
 import DefaultViewControls from "./DefaultViewControls.vue";
 import { APPOINTMENT_STATUSES } from "./appointmentStatus";
 import AppointmentDialog from "./AppointmentDialog.vue";
+import ReceptionPanel from "./reception/ReceptionPanel.vue";
 import AppointmentFilters from "./AppointmentFilters.vue";
 import DeskSearchBar from "@/components/DeskSearchBar.vue";
 import { getMatchedGrid } from "@/data/appointmentFilters";
