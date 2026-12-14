@@ -41,7 +41,6 @@ def get_unpaid_services(patient: str, company: str) -> list[dict]:
 		for service in get_healthcare_services_to_invoice(encounter=encounter):
 			if service["reference_name"] in on_draft:
 				continue
-			service["item_name"] = frappe.get_cached_value("Item", service["service"], "item_name")
 			service["amount"] = flt(service["rate"]) * flt(service["qty"])
 			services.append(service)
 	return services
