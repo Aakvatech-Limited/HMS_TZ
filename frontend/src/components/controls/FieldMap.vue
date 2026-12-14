@@ -8,7 +8,7 @@
     >
       <div
         v-if="!section.hideLabel"
-        class="flex h-7 mb-3 text-2xl-bold text-blue-700 font-mono"
+        class="flex h-7 mb-3 text-3xl-bold text-blue-700 font-mono"
       >
         {{ section.label }}
       </div>
