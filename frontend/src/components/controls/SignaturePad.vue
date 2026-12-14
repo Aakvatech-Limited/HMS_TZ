@@ -83,9 +83,9 @@ const stop = () => {
   emit("update:modelValue", canvas.value.toDataURL("image/png"));
 };
 
+// Transparent like Frappe's Signature control: the server counts opaque pixels as ink
 const clear = () => {
-  context.fillStyle = "#fff";
-  context.fillRect(0, 0, canvas.value.width, canvas.value.height);
+  context.clearRect(0, 0, canvas.value.width, canvas.value.height);
   context.fillStyle = "#000";
   emit("update:modelValue", "");
 };
