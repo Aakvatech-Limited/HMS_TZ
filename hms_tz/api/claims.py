@@ -1,7 +1,7 @@
 import frappe
 from frappe import _
 from frappe.model.utils import get_fetch_values
-from frappe.utils import cint
+from frappe.utils import cint, strip_html
 
 from hms_tz.nhif.nhif_api.patient_claim import sign_folio
 from hms_tz.signatures import validate_drawn_signature
@@ -113,6 +113,17 @@ def get_claim_items(claim):
 	]
 
 
+def pop_messages():
+	"""Plain text of what the claim code msgprinted (such as Release or Hold Patient Card), once each."""
+	messages = []
+	for entry in frappe.local.message_log:
+		text = strip_html(entry.get("message", "") if isinstance(entry, dict) else str(entry)).strip()
+		if text and text not in messages:
+			messages.append(text)
+	frappe.local.message_log = []
+	return messages
+
+
 @frappe.whitelist(methods=["POST"])
 def get_claim_preview(insurer: str, appointment: str) -> dict:
 	"""Items and total of the claim for the appointment, built as the claim form builds it, then rolled back."""
@@ -121,6 +132,7 @@ def get_claim_preview(insurer: str, appointment: str) -> dict:
 	try:
 		claim.insert()
 		return {
+			"notices": pop_messages(),
 			"appointment": frappe.db.get_value(
 				"Patient Appointment", appointment, APPOINTMENT_FIELDS, as_dict=True
 			),
@@ -156,14 +168,23 @@ def create_claim(
 	if insurer == "Jubilee":
 		return {"claim": claim.name, "doctype": claim.doctype, "signed": True}
 
-	signed = sign_folio(
-		claim.doctype,
-		claim.name,
-		signature_method=signature_method,
-		signature=signature,
-		fingerprint=fingerprint,
-		fpcode=fpcode,
-		signed_by=signed_by,
-		signed_by_name=signed_by_name,
-	)
+	try:
+		signed = sign_folio(
+			claim.doctype,
+			claim.name,
+			signature_method=signature_method,
+			signature=signature,
+			fingerprint=fingerprint,
+			fpcode=fpcode,
+			signed_by=signed_by,
+			signed_by_name=signed_by_name,
+		)
+	except Exception:
+		# NHIF unreachable or refusing the token: the claim stays, unsigned, to sign from its form
+		frappe.log_error(
+			title="NHIF SignFolio failed from reception",
+			reference_doctype=claim.doctype,
+			reference_name=claim.name,
+		)
+		signed = False
 	return {"claim": claim.name, "doctype": claim.doctype, "signed": signed is True}
