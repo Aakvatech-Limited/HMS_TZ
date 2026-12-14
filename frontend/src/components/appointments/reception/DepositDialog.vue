@@ -90,7 +90,7 @@ import {
 import Link from "@/components/controls/Link.vue";
 import { SEARCH_PATIENTS_METHOD } from "@/data/insurance";
 import { serverErrorText, useToast } from "@/composables/useToast";
-import { COLLECT_DEPOSIT_METHOD, formatAmount } from "./receptionApi";
+import { MAKE_DEPOSIT_METHOD, formatAmount } from "./receptionApi";
 
 const props = defineProps({
   open: { type: Boolean, default: false },
@@ -140,11 +140,11 @@ const canSubmit = computed(
 );
 
 const deposit = createResource({
-  url: COLLECT_DEPOSIT_METHOD,
+  url: MAKE_DEPOSIT_METHOD,
   method: "POST",
   onSuccess: (payment) => {
     showSuccess(
-      `Deposit ${payment.name} of ${formatAmount(payment.amount)} collected`
+      `Deposit ${payment.name} of ${formatAmount(payment.amount)} made`
     );
     emit("collected", payment);
     emit("update:open", false);
