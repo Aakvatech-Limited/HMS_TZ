@@ -318,6 +318,24 @@
             :disabled="!totalAdvances || isProcessingPayment"
           />
         </div>
+
+        <template v-if="invoice && !invoice.discount">
+          <DiscountForm
+            v-if="showDiscount"
+            :target="invoice"
+            :currency="invoice.currency"
+            @cancel="showDiscount = false"
+            @requested="discountRequested"
+          />
+          <div v-else class="flex justify-end">
+            <Button
+              label="Request discount"
+              icon-left="lucide-badge-percent"
+              :disabled="isProcessingPayment"
+              @click="showDiscount = true"
+            />
+          </div>
+        </template>
       </div>
     </template>
 
@@ -332,9 +350,13 @@
             @click="closeDialog()"
           >
             <template #prefix>
-              <span class="lucide-x w-4 h-4" aria-hidden="true" />
+              <span
+                :class="invoice ? 'lucide-arrow-left' : 'lucide-x'"
+                class="w-4 h-4"
+                aria-hidden="true"
+              />
             </template>
-            Close
+            {{ invoice ? "Back" : "Close" }}
           </Button>
         </div>
 
@@ -365,7 +387,13 @@
               <template v-if="!isProcessingPayment" #prefix>
                 <span class="lucide-credit-card w-4 h-4" aria-hidden="true" />
               </template>
-              {{ isProcessingPayment ? "Processing..." : "Create Invoice" }}
+              {{
+                isProcessingPayment
+                  ? "Processing..."
+                  : invoice
+                  ? "Pay"
+                  : "Create Invoice"
+              }}
             </Button>
           </div>
         </div>
@@ -380,6 +408,7 @@ import { Switch, createResource } from "frappe-ui";
 import { serverErrorText, useToast } from "@/composables/useToast";
 import { provideDialogError } from "@/composables/dialogError";
 import DialogErrorPanel from "@/components/appointments/DialogErrorPanel.vue";
+import DiscountForm from "@/components/appointments/reception/DiscountForm.vue";
 
 // Props
 const props = defineProps({
@@ -391,10 +420,19 @@ const props = defineProps({
     type: Object,
     default: () => ({}),
   },
+  // Pay a draft Sales Invoice { name, ... } or chosen orders { references, ... } instead of an appointment.
+  invoice: {
+    type: Object,
+    default: null,
+  },
 });
 
 // Emits
-const emit = defineEmits(["update:showDialog", "paymentCompleted"]);
+const emit = defineEmits([
+  "update:showDialog",
+  "paymentCompleted",
+  "discountRequested",
+]);
 
 // Composables
 const dialogError = provideDialogError();
@@ -404,8 +442,14 @@ const { notifications, showErrorReply, handleResourceError, clearError } =
 // Reactive state
 const modeOfPayments = ref([]);
 const paymentEntries = ref([]);
+const payer = computed(() => props.invoice || props.appointmentData || {});
 const totalAmountToPay = computed(
-  () => Number.parseFloat(props.appointmentData?.paid_amount) || 0
+  () =>
+    Number.parseFloat(
+      props.invoice
+        ? props.invoice.amount_to_pay
+        : props.appointmentData?.paid_amount
+    ) || 0
 );
 const isLoadingModeOfPayments = ref(false);
 const isProcessingPayment = ref(false);
@@ -417,8 +461,8 @@ const advancesResource = createResource({
   url: "hms_tz.api.reception.get_patient_advances",
   method: "GET",
   makeParams: () => ({
-    patient: props.appointmentData.patient,
-    company: props.appointmentData.company,
+    patient: payer.value.patient,
+    company: payer.value.company,
   }),
 });
 const totalAdvances = computed(() => Number(advancesResource.data) || 0);
@@ -448,11 +492,7 @@ const modeOfPaymentResource = createResource({
   },
 });
 
-// Resource to create invoice with payments
-const salesInvoiceResource = createResource({
-  url: "hms_tz.nhif.api.patient_appointment.invoice_appointment",
-  method: "POST",
-  auto: false,
+const paymentCallbacks = {
   onSuccess: (data) => {
     notifications.success.generic("Payment processed successfully!");
     emit("paymentCompleted", { paymentData: data });
@@ -464,7 +504,28 @@ const salesInvoiceResource = createResource({
     handleResourceError(error);
     isProcessingPayment.value = false;
   },
+};
+const appointmentPayment = createResource({
+  url: "hms_tz.nhif.api.patient_appointment.invoice_appointment",
+  method: "POST",
+  ...paymentCallbacks,
 });
+const invoicePayment = createResource({
+  url: "hms_tz.api.make_payments.pay_invoice",
+  method: "POST",
+  ...paymentCallbacks,
+});
+const invoiceTarget = () => {
+  const { name, patient, company, references } = props.invoice;
+  return name ? { invoice: name } : { patient, company, references };
+};
+const submitPayment = (params) =>
+  props.invoice
+    ? invoicePayment.submit({ ...invoiceTarget(), ...params })
+    : appointmentPayment.submit({
+        name: props.appointmentData.name,
+        ...params,
+      });
 
 const initializePaymentEntries = () => {
   paymentEntries.value = modeOfPayments.value.map((mop) => ({
@@ -605,15 +666,18 @@ const closeDialog = () => {
   emit("update:showDialog", false);
 };
 
+const showDiscount = ref(false);
+const discountRequested = (result) => {
+  emit("discountRequested", result);
+  closeDialog();
+};
+
 // Payment processing
 const processPayment = () => {
   if (payFromDeposit.value) {
     isProcessingPayment.value = true;
     clearError();
-    salesInvoiceResource.submit({
-      name: props.appointmentData.name,
-      pay_from_deposit: true,
-    });
+    submitPayment({ pay_from_deposit: true });
     return;
   }
   if (!validateAllPayments()) {
@@ -638,10 +702,7 @@ const processPayment = () => {
   }));
 
   // Call the API to create
-  salesInvoiceResource.submit({
-    name: props.appointmentData.name,
-    mops: paymentMethods,
-  });
+  submitPayment({ mops: paymentMethods });
 };
 
 // Put the full amount on the first cash method so the cashier only confirms
@@ -665,7 +726,8 @@ watch(
     if (!isOpen) return;
     clearError();
     payFromDeposit.value = false;
-    if (props.appointmentData.patient) advancesResource.reload();
+    showDiscount.value = false;
+    if (payer.value.patient) advancesResource.reload();
     if (modeOfPayments.value.length) {
       resetPayments();
     } else {
