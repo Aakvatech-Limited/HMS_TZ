@@ -7,6 +7,11 @@
     @update:open="emit('update:open', $event)"
   >
     <div class="flex flex-col gap-6">
+      <DialogErrorPanel
+        v-if="dialogError"
+        :error="dialogError"
+        @close="dialogError = null"
+      />
       <div class="flex justify-center gap-2">
         <Button
           v-for="option in insurerOptions"
@@ -52,7 +57,20 @@
       </div>
 
       <template v-if="appointment">
-        <ErrorMessage :message="errorText || createError" />
+        <div
+          v-for="notice in claim?.notices || []"
+          :key="notice"
+          :class="[
+            'flex items-start gap-2 rounded-6 border px-3 py-2 text-base',
+            cardNotice(notice).classes,
+          ]"
+        >
+          <span
+            :class="[cardNotice(notice).icon, 'mt-0.5 size-4 shrink-0']"
+            aria-hidden="true"
+          />
+          <span class="whitespace-pre-line">{{ notice }}</span>
+        </div>
         <div
           v-if="preview.loading"
           class="flex items-center gap-2 text-sm text-ink-gray-6"
@@ -211,7 +229,6 @@ import {
   Badge,
   Button,
   Dialog,
-  ErrorMessage,
   FormControl,
   LoadingIndicator,
   call,
@@ -221,6 +238,8 @@ import Link from "@/components/controls/Link.vue";
 import SignaturePad from "@/components/controls/SignaturePad.vue";
 import BiometricCaptureDialog from "@/components/appointments/create/BiometricCaptureDialog.vue";
 import { serverErrorText, useToast } from "@/composables/useToast";
+import { provideDialogError } from "@/composables/dialogError";
+import DialogErrorPanel from "@/components/appointments/DialogErrorPanel.vue";
 import {
   CLAIM_APPOINTMENTS_METHOD,
   CLAIM_PREVIEW_METHOD,
@@ -266,9 +285,34 @@ const RELATION_OPTIONS = [
   label: value.charAt(0) + value.slice(1).toLowerCase(),
 }));
 
-// Results come after the dialog closes, so they go to a toast, not a dialog panel
+const dialogError = provideDialogError();
+const { showErrorReply } = useToast(dialogError);
+// Results come after the dialog closes, so they go to a toast, not the dialog panel
 const { showSuccess, showError } = useToast(null);
-const createError = ref("");
+
+// Release lets the patient take the card; Hold keeps it for the claims of other appointments
+const CARD_NOTICES = {
+  release: {
+    classes: "border-outline-green-2 bg-surface-green-1 text-ink-green-7",
+    icon: "lucide-circle-check",
+  },
+  hold: {
+    classes: "border-outline-red-2 bg-surface-red-1 text-ink-red-7",
+    icon: "lucide-hand",
+  },
+  other: {
+    classes: "border-outline-gray-2 bg-surface-gray-1 text-ink-gray-7",
+    icon: "lucide-info",
+  },
+};
+const cardNotice = (text) =>
+  CARD_NOTICES[
+    /release patient card/i.test(text)
+      ? "release"
+      : /hold/i.test(text)
+      ? "hold"
+      : "other"
+  ];
 const insurer = ref("NHIF");
 const appointment = ref("");
 const signMethod = ref("signature");
@@ -291,6 +335,8 @@ const preview = createResource({
     appointment: appointment.value,
   }),
   onSuccess: (data) => (signer.name = data.appointment.patient_name || ""),
+  onError: (error) =>
+    showErrorReply({ title: "Error", message: serverErrorText(error) }),
 });
 const claim = computed(() => preview.data);
 
@@ -313,9 +359,6 @@ const details = computed(() => {
     { label: "Authorization no", value: row.authorization_number },
   ];
 });
-const errorText = computed(() =>
-  preview.error ? serverErrorText(preview.error) : ""
-);
 
 const canCreate = computed(() => {
   if (!claim.value?.items.length || creating.value) return false;
@@ -324,7 +367,7 @@ const canCreate = computed(() => {
 
 const reset = () => {
   signature.value = "";
-  createError.value = "";
+  dialogError.value = null;
   signMethod.value = "signature";
   signer.relation = "PATIENT";
   showItems.value = false;
@@ -350,7 +393,7 @@ watch(appointment, (value) => {
 
 const submit = async (params) => {
   creating.value = true;
-  createError.value = "";
+  dialogError.value = null;
   try {
     const result = await call(CREATE_CLAIM_METHOD, {
       insurer: insurer.value,
@@ -367,7 +410,7 @@ const submit = async (params) => {
     appointment.value = "";
     emit("update:open", false);
   } catch (error) {
-    createError.value = serverErrorText(error);
+    showErrorReply({ title: "Error", message: serverErrorText(error) });
   } finally {
     creating.value = false;
   }
