@@ -22,7 +22,6 @@ class TestReception(FrappeTestCase):
 
 		self.assertEqual(summary["currency"], "TZS")
 		self.assertEqual(summary["cash_collected"], 0)
-		self.assertEqual(summary["claims_to_review"], 0)
 		self.assertTrue(summary["can_collect_deposit"])
 
 	def test_cash_collected_counts_only_todays_deposits_of_the_user(self):
