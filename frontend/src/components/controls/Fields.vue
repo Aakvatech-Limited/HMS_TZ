@@ -5,7 +5,7 @@
       class="mb-2 text-base-semibold text-gray-900"
     >
       {{ field.label }}
-      <span v-if="field.reqd" class="text-red-500 text-2xl">*</span>
+      <span v-if="field.reqd" class="text-red-500 text-3xl">*</span>
     </div>
     <FormControl
       v-if="field.read_only && field.type !== 'Check'"

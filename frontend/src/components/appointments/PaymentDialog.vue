@@ -34,7 +34,7 @@
               </div>
             </div>
             <div class="text-right">
-              <div class="text-3xl-bold text-blue-900">
+              <div class="text-4xl-bold text-blue-900">
                 {{ formatCurrency(totalAmountToPay) }}
               </div>
             </div>
