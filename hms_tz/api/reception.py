@@ -18,6 +18,7 @@ def get_reception_summary(company: str) -> dict:
 		"currency": frappe.get_cached_value("Company", company, "default_currency"),
 		"cash_collected": get_cash_collected(company),
 		"can_make_deposit": bool(frappe.has_permission("Payment Entry", "create")),
+		"can_make_payments": bool(frappe.has_permission("Sales Invoice", "create")),
 	}
 
 
