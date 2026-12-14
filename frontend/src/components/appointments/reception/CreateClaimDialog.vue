@@ -8,7 +8,7 @@
   >
     <div class="flex flex-col gap-6">
       <TabButtons
-        class="w-fit"
+        class="self-center"
         :options="insurerOptions"
         :model-value="insurer"
         @update:model-value="setInsurer"
@@ -18,10 +18,24 @@
         label="Appointment"
         :value="appointment"
         doctype="Patient Appointment"
-        :filters="APPOINTMENT_FILTERS[insurer]"
-        placeholder="Search by appointment or patient"
+        :search-method="CLAIM_APPOINTMENTS_METHOD"
+        :filters="{ insurer }"
+        :page-length="20"
+        placeholder="Search by appointment, patient, card or authorization no"
         @change="(value) => (appointment = value || '')"
-      />
+      >
+        <template #item-label="{ option }">
+          <div class="flex min-w-0 flex-col">
+            <span class="truncate text-ink-gray-8">
+              {{ option.patient_name }}
+              <span class="text-ink-gray-5">· {{ option.value }}</span>
+            </span>
+            <span class="truncate text-sm text-ink-gray-5">
+              {{ appointmentDetails(option).join(" · ") }}
+            </span>
+          </div>
+        </template>
+      </Link>
 
       <template v-if="appointment">
         <ErrorMessage :message="errorText" />
@@ -34,10 +48,14 @@
         </div>
 
         <section v-else-if="claim" class="flex flex-col gap-2">
-          <h3 class="text-base-semibold text-ink-gray-8">
-            {{ claim.patient_name }}
-            <span class="text-ink-gray-5">· {{ claim.patient }}</span>
-          </h3>
+          <dl class="grid grid-cols-3 gap-x-4 gap-y-3">
+            <div v-for="detail in details" :key="detail.label" class="min-w-0">
+              <dt class="text-xs text-ink-gray-5">{{ detail.label }}</dt>
+              <dd class="truncate text-base text-ink-gray-8">
+                {{ detail.value || "-" }}
+              </dd>
+            </div>
+          </dl>
           <div class="rounded-6 border border-outline-gray-2">
             <template v-if="showItems">
               <div
@@ -100,14 +118,27 @@
         </section>
 
         <section v-if="claim?.items.length" class="flex flex-col gap-4">
-          <h3 class="text-base-semibold text-ink-gray-8">Patient signature</h3>
-          <TabButtons
-            v-if="isNhif"
-            class="w-fit"
-            :options="SIGN_OPTIONS"
-            :model-value="signMethod"
-            @update:model-value="setSignMethod"
-          />
+          <h3 class="text-base-semibold text-ink-gray-8">Signature</h3>
+          <div v-if="isNhif" class="flex gap-3">
+            <button
+              v-for="option in SIGN_OPTIONS"
+              :key="option.value"
+              type="button"
+              :class="[
+                'flex w-36 flex-col items-center gap-1 rounded-6 border p-3 text-center',
+                signMethod === option.value
+                  ? 'border-outline-gray-4 bg-surface-gray-2'
+                  : 'border-outline-gray-2 hover:bg-surface-gray-1',
+              ]"
+              @click="setSignMethod(option.value)"
+            >
+              <span :class="[option.icon, 'size-7']" aria-hidden="true" />
+              <span class="text-base-semibold text-ink-gray-8">
+                {{ option.label }}
+              </span>
+              <span class="text-xs text-ink-gray-6">{{ option.hint }}</span>
+            </button>
+          </div>
           <div
             v-if="isNhif && signMethod === 'signature'"
             class="grid grid-cols-2 gap-4"
@@ -126,20 +157,14 @@
             v-model="signature"
           />
           <div v-else class="flex items-center gap-3">
-            <span
-              v-if="fingerprint"
-              class="flex items-center gap-1 text-sm text-ink-green-6"
-            >
-              <span class="lucide-circle-check size-4" aria-hidden="true" />
-              Fingerprint captured
-            </span>
-            <span v-else class="text-sm text-ink-gray-6">
-              No fingerprint captured yet
+            <span class="text-sm text-ink-gray-6">
+              The claim is created as soon as the fingerprint is scanned.
             </span>
             <Button
               size="sm"
               icon-left="lucide-fingerprint"
-              :label="fingerprint ? 'Recapture' : 'Capture fingerprint'"
+              label="Scan fingerprint"
+              :loading="creating"
               @click="showCapture = true"
             />
           </div>
@@ -151,6 +176,7 @@
       <div class="flex justify-end gap-2">
         <Button label="Cancel" @click="emit('update:open', false)" />
         <Button
+          v-if="signMethod === 'signature'"
           variant="solid"
           label="Create claim"
           :disabled="!canCreate"
@@ -186,6 +212,7 @@ import SignaturePad from "@/components/controls/SignaturePad.vue";
 import BiometricCaptureDialog from "@/components/appointments/create/BiometricCaptureDialog.vue";
 import { serverErrorText, useToast } from "@/composables/useToast";
 import {
+  CLAIM_APPOINTMENTS_METHOD,
   CLAIM_PREVIEW_METHOD,
   CREATE_CLAIM_METHOD,
   formatAmount,
@@ -201,22 +228,20 @@ const emit = defineEmits(["update:open"]);
 
 const ITEM_GRID =
   "grid grid-cols-[6rem_minmax(0,1fr)_3rem_7rem_7rem] items-center gap-3 px-3";
-// Same as the patient_appointment queries of the NHIF and Jubilee claim forms
-const APPOINTMENT_FILTERS = {
-  NHIF: {
-    nhif_patient_claim: ["in", ["", "None"]],
-    insurance_company: ["like", "NHIF%"],
-    insurance_subscription: ["not in", ["", "None"]],
-  },
-  Jubilee: {
-    jubilee_patient_claim: ["in", ["", "None"]],
-    insurance_company: ["like", "%Jubilee%"],
-    insurance_subscription: ["not in", ["", "None"]],
-  },
-};
+// Same icons and colours as the sign folio choice on the NHIF claim form
 const SIGN_OPTIONS = [
-  { label: "Draw signature", value: "signature" },
-  { label: "Fingerprint", value: "fingerprint" },
+  {
+    value: "signature",
+    label: "Signature",
+    hint: "Draw signature with pen",
+    icon: "lucide-pen text-ink-blue-5",
+  },
+  {
+    value: "fingerprint",
+    label: "Fingerprint",
+    hint: "Use fingerprint device",
+    icon: "lucide-hand text-ink-green-6",
+  },
 ];
 const RELATION_OPTIONS = [
   "PATIENT",
@@ -241,7 +266,6 @@ const signature = ref("");
 const signer = reactive({ name: "", relation: "PATIENT" });
 const creating = ref(false);
 const showCapture = ref(false);
-const fingerprint = ref(null);
 // Items stay folded to keep the dialog short; open them when the patient wants to check
 const showItems = ref(false);
 
@@ -256,22 +280,40 @@ const preview = createResource({
     insurer: insurer.value,
     appointment: appointment.value,
   }),
-  onSuccess: (data) => (signer.name = data.patient_name || ""),
+  onSuccess: (data) => (signer.name = data.appointment.patient_name || ""),
 });
 const claim = computed(() => preview.data);
+
+const appointmentDetails = (row) =>
+  [
+    row.patient_sex,
+    row.appointment_date,
+    row.coverage_plan_card_number && `Card ${row.coverage_plan_card_number}`,
+    row.authorization_number && `Auth ${row.authorization_number}`,
+  ].filter(Boolean);
+
+const details = computed(() => {
+  const row = claim.value?.appointment || {};
+  return [
+    { label: "Patient", value: row.patient_name },
+    { label: "Patient ID", value: row.patient },
+    { label: "Gender", value: row.patient_sex },
+    { label: "Appointment date", value: row.appointment_date },
+    { label: "Card no", value: row.coverage_plan_card_number },
+    { label: "Authorization no", value: row.authorization_number },
+  ];
+});
 const errorText = computed(() =>
   preview.error ? serverErrorText(preview.error) : ""
 );
 
 const canCreate = computed(() => {
   if (!claim.value?.items.length || creating.value) return false;
-  if (signMethod.value === "fingerprint") return Boolean(fingerprint.value);
   return Boolean(signature.value) && (!isNhif.value || signer.name.trim());
 });
 
 const reset = () => {
   signature.value = "";
-  fingerprint.value = null;
   signMethod.value = "signature";
   signer.relation = "PATIENT";
   showItems.value = false;
@@ -321,27 +363,25 @@ const submit = async (params) => {
 
 const setSignMethod = (value) => {
   signMethod.value = value;
-  if (value === "fingerprint" && !fingerprint.value) showCapture.value = true;
+  if (value === "fingerprint") showCapture.value = true;
 };
 
 // The claim is created first; the server then signs its folio with NHIF
 const createClaim = () =>
-  submit(
-    signMethod.value === "fingerprint"
-      ? {
-          signature_method: "fingerprint",
-          fingerprint: fingerprint.value.Data,
-          fpcode: fingerprint.value.fpCode,
-        }
-      : {
-          signature_method: "signature",
-          signature: signature.value,
-          signed_by: signer.relation,
-          signed_by_name: signer.name,
-        }
-  );
+  submit({
+    signature_method: "signature",
+    signature: signature.value,
+    signed_by: signer.relation,
+    signed_by_name: signer.name,
+  });
 
 const onCaptured = (capture) => {
-  if (capture) fingerprint.value = capture;
+  // No recapture: the reception cannot judge a scan, so the first one is sent to NHIF
+  if (!capture) return;
+  submit({
+    signature_method: "fingerprint",
+    fingerprint: capture.Data,
+    fpcode: capture.fpCode,
+  });
 };
 </script>
