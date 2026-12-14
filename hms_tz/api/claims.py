@@ -4,6 +4,7 @@ from frappe.model.utils import get_fetch_values
 from frappe.utils import cint
 
 from hms_tz.nhif.nhif_api.patient_claim import sign_folio
+from hms_tz.signatures import validate_drawn_signature
 
 # The appointment filters of the claim forms' patient_appointment field
 INSURERS = {
@@ -25,6 +26,7 @@ APPOINTMENT_FIELDS = [
 	"appointment_date",
 	"coverage_plan_card_number",
 	"authorization_number",
+	"company",
 ]
 MAX_SEARCH_ROWS = 50
 FETCHED_LINKS = ("patient_appointment", "patient", "visit_type")
@@ -147,6 +149,8 @@ def create_claim(
 		frappe.throw(_("Jubilee claims need the patient's drawn signature"))
 	# A drawn signature stays on the claim whatever NHIF answers
 	if signature_method == "signature":
+		# Rejects a dot or a stroke too short to be a signature, before any claim is made
+		validate_drawn_signature(signature)
 		claim.patient_signature = signature
 	claim.insert()
 	if insurer == "Jubilee":
