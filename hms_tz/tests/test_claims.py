@@ -1,5 +1,9 @@
+from base64 import b64encode
+from io import BytesIO
+
 import frappe
 from frappe.tests.utils import FrappeTestCase
+from PIL import Image, ImageDraw
 
 from hms_tz.api import claims
 
@@ -102,3 +106,16 @@ class TestClaims(FrappeTestCase):
 		self.assertEqual([row.value for row in rows], [appointment])
 		self.assertEqual(rows[0].coverage_plan_card_number, card)
 		self.assertFalse(claims.search_claim_appointments({"insurer": "Jubilee"}, txt=appointment))
+
+	def test_dot_signature_is_rejected(self):
+		appointment = get_claimable_appointment("Jubilee")
+		if not appointment:
+			self.skipTest("No claimable Jubilee appointment on this site")
+		image = Image.new("RGBA", (500, 200))
+		ImageDraw.Draw(image).ellipse((250, 100, 254, 104), fill="black")
+		buffer = BytesIO()
+		image.save(buffer, "PNG")
+		dot = "data:image/png;base64," + b64encode(buffer.getvalue()).decode()
+		count = frappe.db.count("Jubilee Patient Claim")
+		self.assertRaises(frappe.ValidationError, claims.create_claim, "Jubilee", appointment, signature=dot)
+		self.assertEqual(frappe.db.count("Jubilee Patient Claim"), count)
