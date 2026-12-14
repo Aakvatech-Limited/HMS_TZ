@@ -7,9 +7,13 @@
     @update:open="emit('update:open', $event)"
   >
     <div class="flex flex-col gap-4">
-      <div class="grid grid-cols-3 gap-3">
-        <FormControl v-model="filters.from_date" type="date" label="From" />
-        <FormControl v-model="filters.to_date" type="date" label="To" />
+      <div class="grid grid-cols-2 gap-3">
+        <FormControl
+          v-model="filters.period"
+          type="select"
+          label="Period"
+          :options="Object.keys(PERIODS)"
+        />
         <FormControl
           v-model="filters.status"
           type="select"
@@ -97,18 +101,32 @@ const STATUS_OPTIONS = [
   { label: "Draft", value: "Draft" },
   { label: "Submitted", value: "Submitted" },
 ];
-const today = dayjs().format("YYYY-MM-DD");
-const filters = reactive({ from_date: today, to_date: today, status: "" });
+const range = (unit, offset = 0) => {
+  const day = dayjs().add(offset, unit);
+  return [day.startOf(unit), day.endOf(unit)];
+};
+const PERIODS = {
+  Today: () => range("day"),
+  Yesterday: () => range("day", -1),
+  "This week": () => range("week"),
+  "Last week": () => range("week", -1),
+  "This month": () => range("month"),
+  "Last month": () => range("month", -1),
+};
+const filters = reactive({ period: "Today", status: "" });
 
 const invoices = createResource({
   url: MY_INVOICES_METHOD,
   method: "GET",
-  makeParams: () => ({
-    company: props.company,
-    from_date: filters.from_date || today,
-    to_date: filters.to_date || today,
-    ...(filters.status && { status: filters.status }),
-  }),
+  makeParams: () => {
+    const [from, to] = PERIODS[filters.period]();
+    return {
+      company: props.company,
+      from_date: from.format("YYYY-MM-DD"),
+      to_date: to.format("YYYY-MM-DD"),
+      ...(filters.status && { status: filters.status }),
+    };
+  },
 });
 
 watch(
