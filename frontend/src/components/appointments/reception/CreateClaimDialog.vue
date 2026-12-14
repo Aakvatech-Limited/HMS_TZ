@@ -125,18 +125,15 @@
               :key="option.value"
               type="button"
               :class="[
-                'flex w-36 flex-col items-center gap-1 rounded-6 border p-3 text-center',
+                'flex items-center gap-2 rounded-6 border px-3 py-1.5',
                 signMethod === option.value
                   ? 'border-outline-gray-4 bg-surface-gray-2'
                   : 'border-outline-gray-2 hover:bg-surface-gray-1',
               ]"
               @click="setSignMethod(option.value)"
             >
-              <span :class="[option.icon, 'size-7']" aria-hidden="true" />
-              <span class="text-base-semibold text-ink-gray-8">
-                {{ option.label }}
-              </span>
-              <span class="text-xs text-ink-gray-6">{{ option.hint }}</span>
+              <span :class="[option.icon, 'size-4']" aria-hidden="true" />
+              <span class="text-sm text-ink-gray-8">{{ option.label }}</span>
             </button>
           </div>
           <div
@@ -233,13 +230,11 @@ const SIGN_OPTIONS = [
   {
     value: "signature",
     label: "Signature",
-    hint: "Draw signature with pen",
     icon: "lucide-pen text-ink-blue-5",
   },
   {
     value: "fingerprint",
     label: "Fingerprint",
-    hint: "Use fingerprint device",
     icon: "lucide-hand text-ink-green-6",
   },
 ];
