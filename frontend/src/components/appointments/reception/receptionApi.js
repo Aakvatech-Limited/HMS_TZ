@@ -10,6 +10,7 @@ export const DRAFT_INVOICES_METHOD = `${MAKE_PAYMENTS_API}.get_draft_invoices`;
 export const REQUEST_DISCOUNT_METHOD = `${MAKE_PAYMENTS_API}.request_discount`;
 
 const CLAIMS_API = "hms_tz.api.claims";
+export const CLAIM_APPOINTMENTS_METHOD = `${CLAIMS_API}.search_claim_appointments`;
 export const CLAIM_PREVIEW_METHOD = `${CLAIMS_API}.get_claim_preview`;
 export const CREATE_CLAIM_METHOD = `${CLAIMS_API}.create_claim`;
 
