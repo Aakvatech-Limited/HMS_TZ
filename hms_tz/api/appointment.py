@@ -16,6 +16,8 @@ from hms_tz.nhif.api.patient_appointment import (
 )
 
 DEFAULT_SLOT_DURATION = 10
+# Marks the comment of a date move; has_moved counts on it, so keep it untranslated.
+MOVED_FROM = "Moved from"
 
 
 @frappe.whitelist()
@@ -178,6 +180,7 @@ def update_appointment(
 	if "authorization_number" in changes and not appointment_doc.insurance_subscription:
 		frappe.throw(_("Appointment {0} is not an insurance appointment").format(appointment_doc.name))
 
+	moved_from = f"{appointment_doc.appointment_date} {appointment_doc.appointment_time}"
 	new_appointment_date = getdate(appointment_date or appointment_doc.appointment_date)
 	if new_appointment_date != getdate(appointment_doc.appointment_date):
 		validate_date_changeable(appointment_doc)
@@ -199,6 +202,10 @@ def update_appointment(
 		appointment_doc.save(ignore_permissions=True)
 	if "appointment_date" in changes:
 		move_fee_validity(appointment_doc.name, new_appointment_date)
+		appointment_doc.add_comment(
+			"Info",
+			f"{MOVED_FROM} {moved_from} to {new_appointment_date} {new_appointment_time}",
+		)
 	return True
 
 
@@ -232,6 +239,18 @@ def validate_practitioner_changeable(appointment_doc):
 
 def validate_date_changeable(appointment_doc):
 	"""Moving to another day replaces refund and rebooking, so it is refused once the visit is authorized or started."""
+	if getdate(appointment_doc.appointment_date) < getdate():
+		frappe.throw(
+			_(
+				"Appointment {0} is in the past, so it cannot move to another day. Book a new appointment."
+			).format(appointment_doc.name)
+		)
+	if appointment_doc.ref_sales_invoice and has_moved(appointment_doc.name):
+		frappe.throw(
+			_(
+				"Appointment {0} is paid and has already moved once, so it cannot move again. Book a new appointment."
+			).format(appointment_doc.name)
+		)
 	if appointment_doc.authorization_number:
 		frappe.throw(
 			_(
@@ -244,6 +263,18 @@ def validate_date_changeable(appointment_doc):
 				appointment_doc.name
 			)
 		)
+
+
+def has_moved(appointment):
+	return frappe.db.exists(
+		"Comment",
+		{
+			"reference_doctype": "Patient Appointment",
+			"reference_name": appointment,
+			"comment_type": "Info",
+			"content": ["like", f"{MOVED_FROM}%"],
+		},
+	)
 
 
 def set_department_of_practitioner(appointment_doc, practitioner):
