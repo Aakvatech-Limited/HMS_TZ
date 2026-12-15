@@ -264,3 +264,17 @@ class TestSalesOrders(FrappeTestCase):
 		page = sales_orders.get_sales_orders(COMPANY, today(), today())
 
 		self.assertEqual(page["default_price_list"], "_Test SO Dialog Cash")
+
+	def test_item_tax_template_adds_its_tax_rows(self):
+		frappe.db.set_single_value("Accounts Settings", "add_taxes_from_item_tax_template", 1)
+		order = frappe.new_doc("Sales Order")
+		order.append(
+			"items", {"item_code": "_Test SO Dialog Drug", "item_tax_rate": '{"_Test VAT - _TSOD": 0}'}
+		)
+		order.append(
+			"items", {"item_code": "_Test SO Dialog Drug", "item_tax_rate": '{"_Test VAT - _TSOD": 0}'}
+		)
+
+		sales_orders.add_item_taxes(order)
+
+		self.assertEqual([tax.account_head for tax in order.taxes], ["_Test VAT - _TSOD"])
