@@ -1,4 +1,5 @@
 import frappe
+from erpnext.controllers.accounts_controller import add_taxes_from_tax_template
 from erpnext.selling.doctype.sales_order.sales_order import make_sales_invoice
 from erpnext.stock.get_item_details import get_item_tax_map
 from frappe import _
@@ -206,7 +207,23 @@ def save_sales_order(
 	Rows carry their name when they are already on the order. An order from a doctor's
 	prescription may only move its rows to other warehouses."""
 	doc = get_draft_order(sales_order)
-	set_order_items(doc, items)
+	locked = (
+		_("Sales Order {0} comes from a doctor's prescription; request a medication change instead").format(
+			doc.name
+		)
+		if doc.patient_encounter
+		else None
+	)
+	apply_draft_edits(doc, price_list, items, item_tax_template, patient_name, locked)
+	doc.save()
+	return get_sales_order(doc.name)
+
+
+def apply_draft_edits(doc, price_list, items, item_tax_template, patient_name, locked=None):
+	"""Apply a receptionist's edits to a draft Sales Order or Sales Invoice; the caller saves.
+
+	When `locked` is a message, the rows must keep their items and quantities."""
+	set_order_items(doc, items, locked)
 	if price_list != doc.selling_price_list:
 		doc.selling_price_list = price_list
 		for row in doc.items:
@@ -217,13 +234,12 @@ def save_sales_order(
 	doc.set_missing_values()
 	if item_tax_template:
 		apply_item_tax_template(doc, item_tax_template)
+	add_item_taxes(doc)
 	check_prices(doc)
-	doc.save()
-	return get_sales_order(doc.name)
 
 
-def set_order_items(doc, items):
-	"""Update, add and drop rows as sent; prescription rows keep their items and quantities."""
+def set_order_items(doc, items, locked=None):
+	"""Update, add and drop rows as sent; locked rows keep their items and quantities."""
 	current = {row.name: row for row in doc.items}
 	sent = {item.get("name") for item in items if item.get("name")}
 	is_unchanged = (
@@ -231,14 +247,10 @@ def set_order_items(doc, items):
 		and len(items) == len(current)
 		and all(flt(item.get("qty")) == flt(current[item["name"]].qty) for item in items)
 	)
-	if doc.patient_encounter and not is_unchanged:
-		frappe.throw(
-			_(
-				"Sales Order {0} comes from a doctor's prescription; request a medication change instead"
-			).format(doc.name)
-		)
+	if locked and not is_unchanged:
+		frappe.throw(locked)
 	if not items:
-		frappe.throw(_("A sales order needs at least one item"))
+		frappe.throw(_("{0} needs at least one item").format(_(doc.doctype)))
 	for warehouse in {item.get("warehouse") for item in items}:
 		frappe.has_permission("Warehouse", "select", warehouse, throw=True)
 	rows = []
@@ -249,7 +261,7 @@ def set_order_items(doc, items):
 		if not row:
 			if not frappe.get_cached_value("Item", item.get("item_code"), "is_stock_item"):
 				frappe.throw(_("Only stock items can be sold here: {0}").format(item.get("item_code")))
-			row = frappe.new_doc("Sales Order Item", parent_doc=doc, parentfield="items")
+			row = frappe.new_doc(doc.meta.get_field("items").options, parent_doc=doc, parentfield="items")
 			row.item_code = item.get("item_code")
 		row.qty = flt(item.get("qty"))
 		row.warehouse = item.get("warehouse")
@@ -273,6 +285,12 @@ def apply_item_tax_template(doc, item_tax_template):
 	for row in doc.items:
 		row.item_tax_template = item_tax_template
 		row.item_tax_rate = item_tax_rate
+
+
+def add_item_taxes(doc):
+	"""Add the tax rows the items' templates name, as the form does; VFD refuses an invoice without them."""
+	for row in doc.items:
+		add_taxes_from_tax_template(row, doc, db_insert=False)
 
 
 @frappe.whitelist(methods=["POST"])
@@ -398,6 +416,7 @@ def create_sales_order(
 	doc.set_missing_values()
 	if item_tax_template:
 		apply_item_tax_template(doc, item_tax_template)
+	add_item_taxes(doc)
 	not_stock = frappe.get_all(
 		"Item",
 		filters={"name": ["in", [row.item_code for row in doc.items]], "is_stock_item": 0},
