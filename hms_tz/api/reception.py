@@ -1,14 +1,10 @@
 import frappe
 from frappe import _
 from frappe.query_builder.functions import Coalesce, Sum
-from frappe.utils import flt, getdate, today
+from frappe.utils import flt, today
 
 from hms_tz.api.claims import get_claim_insurers
 from hms_tz.nhif.api.inpatient_record import create_deposit
-
-INVOICE_STATUSES = {"Draft": 0, "Submitted": 1}
-# A day of invoices for one user fits; the dialog is not a report.
-MY_INVOICES_LIMIT = 200
 
 
 @frappe.whitelist(methods=["GET"])
@@ -83,34 +79,6 @@ def make_deposit(
 		ignore_permissions=True,
 	)
 	return {"name": payment.name, "amount": payment.paid_amount}
-
-
-@frappe.whitelist(methods=["GET"])
-def get_my_invoices(company: str, from_date: str, to_date: str, status: str | None = None) -> list[dict]:
-	"""Sales Invoices that the user made between two dates, newest first."""
-	if status and status not in INVOICE_STATUSES:
-		frappe.throw(_("Status must be one of {0}").format(", ".join(INVOICE_STATUSES)))
-	filters = {
-		"owner": frappe.session.user,
-		"company": company,
-		"posting_date": ["between", [getdate(from_date), getdate(to_date)]],
-		"docstatus": ["in", [INVOICE_STATUSES[status]] if status else list(INVOICE_STATUSES.values())],
-	}
-	return frappe.get_list(
-		"Sales Invoice",
-		filters=filters,
-		fields=[
-			"name",
-			"patient_name",
-			"customer_name",
-			"posting_date",
-			"grand_total",
-			"outstanding_amount",
-			"docstatus",
-		],
-		order_by="creation desc",
-		limit_page_length=MY_INVOICES_LIMIT,
-	)
 
 
 @frappe.whitelist(methods=["GET"])
