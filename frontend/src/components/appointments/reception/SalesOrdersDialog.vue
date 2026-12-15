@@ -1,11 +1,17 @@
 <template>
   <Dialog
     :open="open"
-    :title="selected ? selected : 'Sales orders'"
+    :title="selected || (creating ? 'New sales order' : 'Sales orders')"
     icon="lucide-clipboard-list"
     size="6xl"
     @update:open="emit('update:open', $event)"
   >
+    <DialogErrorPanel
+      v-if="dialogError"
+      class="mb-4"
+      :error="dialogError"
+      @close="dialogError = null"
+    />
     <SalesOrderDetail
       v-if="selected"
       :name="selected"
@@ -13,7 +19,24 @@
       @back="closeOrder"
       @paid="emit('paid')"
     />
+    <NewSalesOrder
+      v-else-if="creating"
+      :company="filters.company"
+      :default-price-list="page.default_price_list"
+      :currency="currency"
+      @back="closeNew"
+      @created="openCreated"
+    />
     <div v-else class="flex flex-col gap-10">
+      <div v-if="page.can_create" class="-mb-7 flex justify-end">
+        <Button
+          variant="solid"
+          label="Make Order"
+          icon-left="plus"
+          :disabled="!filters.company"
+          @click="creating = true"
+        />
+      </div>
       <div
         class="grid grid-cols-3 gap-3 rounded-8 border border-outline-gray-2 p-3"
       >
@@ -70,12 +93,8 @@
         </Link>
       </div>
 
-      <ErrorMessage
-        v-if="orders.error"
-        :message="serverErrorText(orders.error)"
-      />
       <div
-        v-else-if="orders.loading && !rows.length"
+        v-if="orders.loading && !rows.length"
         class="py-8 text-center text-sm text-ink-gray-5"
       >
         Loading sales orders…
@@ -87,10 +106,6 @@
         <span class="lucide-clipboard-list size-6" aria-hidden="true" />
         <span class="text-sm">No sales orders for these filters</span>
       </div>
-      <ErrorMessage
-        v-if="submitOrder.error"
-        :message="serverErrorText(submitOrder.error)"
-      />
       <div
         v-if="rows.length"
         class="max-h-[55vh] overflow-y-auto rounded-8 border border-outline-gray-2"
@@ -185,19 +200,15 @@
 
 <script setup>
 import Link from "@/components/controls/Link.vue";
-import { serverErrorText } from "@/composables/useToast";
+import DialogErrorPanel from "@/components/appointments/DialogErrorPanel.vue";
+import { provideDialogError } from "@/composables/dialogError";
+import { serverErrorText, useToast } from "@/composables/useToast";
 import { SEARCH_PATIENTS_METHOD } from "@/data/insurance";
 import dayjs from "dayjs";
-import {
-  Badge,
-  Button,
-  Dialog,
-  ErrorMessage,
-  FormControl,
-  createResource,
-} from "frappe-ui";
+import { Badge, Button, Dialog, FormControl, createResource } from "frappe-ui";
 import { reactive, ref, watch } from "vue";
 import BillOrderButton from "./BillOrderButton.vue";
+import NewSalesOrder from "./NewSalesOrder.vue";
 import SalesOrderDetail from "./SalesOrderDetail.vue";
 import {
   SALES_ORDERS_METHOD,
@@ -217,6 +228,7 @@ const ROW_GRID =
 // Submitted orders that still need an invoice.
 const BILLABLE = ["To Bill", "To Deliver and Bill"];
 const STATUS_OPTIONS = [
+  { label: "", value: "" },
   { label: "Draft", value: "Draft" },
   { label: "Submitted, not invoiced", value: "Submitted" },
 ];
@@ -243,13 +255,14 @@ const filters = reactive({
   period: "Today",
   from_date: today,
   to_date: today,
-  status: "Draft",
+  status: "",
   company: props.company,
   customer: "",
   patient: "",
   warehouse: "",
 });
 const selected = ref("");
+const creating = ref(false);
 const rows = ref([]);
 const hasMore = ref(false);
 const page = ref({});
@@ -259,6 +272,11 @@ const dateRange = () => {
   if (filters.period === "Custom") return [filters.from_date, filters.to_date];
   return PERIODS[filters.period]().map((day) => day.format("YYYY-MM-DD"));
 };
+
+// Errors of this dialog and the components inside it stay in one panel until closed.
+const dialogError = provideDialogError();
+const { showError } = useToast(dialogError);
+const showServerError = (error) => showError(serverErrorText(error));
 
 const orders = createResource({
   url: SALES_ORDERS_METHOD,
@@ -270,13 +288,14 @@ const orders = createResource({
       company,
       from_date,
       to_date,
-      status,
+      ...(status && { status }),
       ...(customer && { customer }),
       ...(patient && { patient }),
       ...(warehouse && { warehouse }),
       start: rows.value.length,
     };
   },
+  onError: showServerError,
   onSuccess: (result) => {
     rows.value = [...rows.value, ...result.orders];
     hasMore.value = result.has_more;
@@ -286,7 +305,14 @@ const orders = createResource({
 
 const load = () => {
   const [from, to] = dateRange();
-  if (props.open && !selected.value && filters.company && from && to) {
+  if (
+    props.open &&
+    !selected.value &&
+    !creating.value &&
+    filters.company &&
+    from &&
+    to
+  ) {
     rows.value = [];
     hasMore.value = false;
     orders.reload();
@@ -304,10 +330,31 @@ const closeOrder = () => {
   load();
 };
 
+// Closing the dialog drops the open order, so it opens on the list next time.
+watch(
+  () => props.open,
+  (open) => {
+    if (open) return;
+    selected.value = "";
+    creating.value = false;
+    dialogError.value = null;
+  }
+);
+
+const closeNew = () => {
+  creating.value = false;
+  load();
+};
+const openCreated = (name) => {
+  creating.value = false;
+  selected.value = name;
+};
+
 const submitOrder = createResource({
   url: SUBMIT_SALES_ORDER_METHOD,
   method: "POST",
   onSuccess: () => load(),
+  onError: showServerError,
 });
 const submit = (order) => {
   submitting.value = order.name;
