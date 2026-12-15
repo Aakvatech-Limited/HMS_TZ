@@ -47,6 +47,7 @@ class TestSalesOrders(FrappeTestCase):
 		frappe.db.rollback()
 
 	def list_orders(self, **filters):
+		filters.setdefault("status", "Draft")
 		return sales_orders.get_sales_orders(COMPANY, today(), today(), **filters)["orders"]
 
 	def test_lists_draft_orders_of_the_period_with_items_count(self):
@@ -94,6 +95,14 @@ class TestSalesOrders(FrappeTestCase):
 		self.assertEqual(len(self.list_orders(warehouse=STORE)), 2)
 		self.assertEqual(self.list_orders(warehouse="_Test Unused Store"), [])
 
+	def test_no_status_lists_drafts_and_orders_still_to_invoice(self):
+		insert_order("_Test SO Dialog To Bill", docstatus=1, per_billed=0, status="To Bill")
+		insert_order("_Test SO Dialog Billed", docstatus=1, per_billed=100, status="Completed")
+
+		names = {order.name for order in self.list_orders(status="")}
+
+		self.assertEqual(names, {ORDER, "_Test SO Dialog To Bill"})
+
 	def test_unknown_status_is_refused(self):
 		self.assertRaises(frappe.ValidationError, self.list_orders, status="Cancelled")
 
@@ -106,15 +115,57 @@ class TestSalesOrders(FrappeTestCase):
 		self.assertFalse(order["can_invoice"])
 		self.assertIsNone(order["draft_invoice"])
 
-	def test_warehouse_of_submitted_order_cannot_change(self):
+	def save(self, order, items, price_list="_Test SO Dialog Cash"):
+		return sales_orders.save_sales_order(order, price_list, items)
+
+	def row(self, order, index=0, **values):
+		return {
+			"name": f"{order} item {index}",
+			"item_code": "_Test SO Dialog Drug",
+			"qty": 1,
+			"warehouse": STORE,
+			**values,
+		}
+
+	def test_submitted_order_cannot_change(self):
 		insert_order("_Test SO Dialog Submitted", docstatus=1)
-		self.assertRaises(
-			frappe.ValidationError,
-			sales_orders.set_item_warehouse,
-			"_Test SO Dialog Submitted",
-			"_Test SO Dialog Submitted item 0",
-			STORE,
-		)
+
+		with self.assertRaisesRegex(frappe.ValidationError, "is not a draft"):
+			self.save("_Test SO Dialog Submitted", [self.row("_Test SO Dialog Submitted")])
+
+	def test_only_stock_items_are_added_to_a_draft(self):
+		insert_order("_Test SO Dialog Direct", patient_encounter=None)
+		insert("Item", "_Test SO Dialog Service", item_name="Service", stock_uom="Nos", is_stock_item=0)
+		new_row = {"item_code": "_Test SO Dialog Service", "qty": 1, "warehouse": STORE}
+
+		with self.assertRaisesRegex(frappe.ValidationError, "Only stock items"):
+			self.save("_Test SO Dialog Direct", [self.row("_Test SO Dialog Direct"), new_row])
+
+	def test_prescription_items_change_only_by_request(self):
+		rows = [self.row(ORDER, 0), self.row(ORDER, 1)]
+		new_row = {"item_code": "_Test SO Dialog Drug", "qty": 1, "warehouse": STORE}
+		for items in ([self.row(ORDER, 0, qty=5), rows[1]], [rows[0]], [*rows, new_row]):
+			with self.assertRaisesRegex(frappe.ValidationError, "request a medication change"):
+				self.save(ORDER, items)
+		self.assertFalse(sales_orders.get_sales_order(ORDER)["can_edit_items"])
+
+	def test_walk_in_order_keeps_an_item(self):
+		insert_order("_Test SO Dialog Direct", patient_encounter=None)
+
+		with self.assertRaisesRegex(frappe.ValidationError, "at least one item"):
+			self.save("_Test SO Dialog Direct", [])
+
+	def test_items_without_a_price_are_refused(self):
+		order = frappe.get_doc("Sales Order", ORDER)
+		order.selling_price_list = "_Test SO Dialog Cash"
+
+		with self.assertRaisesRegex(frappe.ValidationError, "No price on _Test SO Dialog Cash"):
+			sales_orders.check_prices(order)
+
+	def test_order_shows_the_tax_template_its_items_share(self):
+		frappe.db.set_value("Sales Order Item", {"parent": ORDER}, "item_tax_template", "_Test SO Dialog Tax")
+
+		self.assertEqual(sales_orders.get_sales_order(ORDER)["item_tax_template"], "_Test SO Dialog Tax")
 
 	def test_medication_change_needs_an_order_that_allows_it(self):
 		self.assertRaises(frappe.ValidationError, sales_orders.request_medication_change, ORDER, "Change it")
@@ -174,3 +225,42 @@ class TestSalesOrders(FrappeTestCase):
 		self.assertIsNone(sales_orders.get_item(drug)["available_qty"])
 		self.assertTrue(sales_orders.get_item(drug)["is_short"])
 		self.assertFalse(sales_orders.get_item(lab)["is_short"])
+
+	def test_new_order_items_are_stock_items_with_their_price(self):
+		insert("Item", "_Test SO Dialog Syrup", item_name="Syrup", stock_uom="Nos", is_stock_item=1)
+		insert("Item", "_Test SO Dialog Service", item_name="Service", stock_uom="Nos", is_stock_item=0)
+		insert(
+			"Item Price",
+			"_Test SO Dialog Syrup price",
+			item_code="_Test SO Dialog Syrup",
+			price_list="_Test SO Dialog Cash",
+			price_list_rate=2500,
+			selling=1,
+		)
+
+		items = sales_orders.get_sales_items(
+			"_Test SO Dialog Cash", STORE, '["_Test SO Dialog Syrup", "_Test SO Dialog Service"]'
+		)
+
+		self.assertEqual(list(items), ["_Test SO Dialog Syrup"])
+		self.assertEqual(
+			(items["_Test SO Dialog Syrup"]["rate"], items["_Test SO Dialog Syrup"]["available_qty"]),
+			(2500, 0),
+		)
+
+	def test_new_order_needs_a_quantity(self):
+		with self.assertRaisesRegex(frappe.ValidationError, "at least one item"):
+			sales_orders.create_sales_order(
+				COMPANY,
+				"_Test SO Dialog Customer",
+				"_Test SO Dialog Cash",
+				STORE,
+				[{"item_code": "_Test SO Dialog Drug", "qty": 0}],
+			)
+
+	def test_list_offers_the_company_price_list(self):
+		frappe.db.set_value("Company", COMPANY, "default_price_list", "_Test SO Dialog Cash")
+
+		page = sales_orders.get_sales_orders(COMPANY, today(), today())
+
+		self.assertEqual(page["default_price_list"], "_Test SO Dialog Cash")
