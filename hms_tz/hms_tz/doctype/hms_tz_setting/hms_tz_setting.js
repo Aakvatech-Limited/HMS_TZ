@@ -116,7 +116,11 @@ frappe.ui.form.on("HMS TZ Setting", {
       return;
     }
     frappe
-      .call("hms_tz.jubilee.api.healthcare_utils.enqueue_auto_create_jubilee_patient_claims")
+      .call({
+        method:
+          "hms_tz.jubilee.api.healthcare_utils.enqueue_auto_create_jubilee_patient_claims",
+        type: "POST",
+      })
       .then(() => {
         frappe.show_alert({
           message: __("Jubilee claims creation has been enqueued."),
