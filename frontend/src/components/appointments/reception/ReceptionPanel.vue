@@ -30,7 +30,7 @@
 
     <div
       v-if="isExpanded"
-      class="flex items-center justify-center divide-x divide-outline-gray-3 pb-2.5"
+      class="flex items-center justify-center divide-x divide-outline-gray-4 pb-2.5"
     >
       <div class="px-2">
         <Button
