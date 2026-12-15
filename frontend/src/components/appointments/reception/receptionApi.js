@@ -38,7 +38,9 @@ export const orderType = (doctype) =>
 const SALES_ORDERS_API = "hms_tz.api.sales_orders";
 export const SALES_ORDERS_METHOD = `${SALES_ORDERS_API}.get_sales_orders`;
 export const SALES_ORDER_METHOD = `${SALES_ORDERS_API}.get_sales_order`;
-export const SET_ITEM_WAREHOUSE_METHOD = `${SALES_ORDERS_API}.set_item_warehouse`;
 export const SUBMIT_SALES_ORDER_METHOD = `${SALES_ORDERS_API}.submit_sales_order`;
 export const MEDICATION_CHANGE_METHOD = `${SALES_ORDERS_API}.request_medication_change`;
 export const CREATE_ORDER_INVOICE_METHOD = `${SALES_ORDERS_API}.create_invoice`;
+export const SALES_ITEMS_METHOD = `${SALES_ORDERS_API}.get_sales_items`;
+export const CREATE_SALES_ORDER_METHOD = `${SALES_ORDERS_API}.create_sales_order`;
+export const SAVE_SALES_ORDER_METHOD = `${SALES_ORDERS_API}.save_sales_order`;
