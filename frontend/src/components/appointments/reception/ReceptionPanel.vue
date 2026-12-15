@@ -53,6 +53,13 @@
           @click="openDialog('deposit')"
         />
       </div>
+      <div v-if="summary.data?.claim_insurers?.length" class="px-2">
+        <Button
+          icon-left="lucide-file-check"
+          label="Create claim"
+          @click="openDialog('claim')"
+        />
+      </div>
     </div>
 
     <DepositDialog
@@ -65,6 +72,10 @@
       :company="company"
       :currency="summary.data?.currency"
       @paid="summary.reload()"
+    />
+    <CreateClaimDialog
+      v-model:open="showClaim"
+      :insurers="summary.data?.claim_insurers || []"
     />
     <MyInvoicesDialog
       v-model:open="showInvoices"
@@ -82,6 +93,7 @@ import { useIntervalFn } from "@vueuse/core";
 import { useAppointmentStore } from "@/data/appointment";
 import { useDateStore } from "@/data/date";
 import { isWaitingToPay } from "@/data/appointmentFilters";
+import CreateClaimDialog from "./CreateClaimDialog.vue";
 import DepositDialog from "./DepositDialog.vue";
 import MakePaymentsDialog from "./MakePaymentsDialog.vue";
 import MyInvoicesDialog from "./MyInvoicesDialog.vue";
@@ -106,13 +118,15 @@ const isOpen = ref(false);
 const showDeposit = ref(false);
 const showInvoices = ref(false);
 const showPayments = ref(false);
+const showClaim = ref(false);
 // A dialog moves the mouse off the panel; keep the buttons until it closes.
 const isExpanded = computed(
   () =>
     isOpen.value ||
     showDeposit.value ||
     showInvoices.value ||
-    showPayments.value
+    showPayments.value ||
+    showClaim.value
 );
 
 const onFocusOut = (event) => {
@@ -134,6 +148,7 @@ const openDialog = (name) => {
   showDeposit.value = name === "deposit";
   showInvoices.value = name === "invoices";
   showPayments.value = name === "payments";
+  showClaim.value = name === "claim";
 };
 
 const active = (appointments) =>
