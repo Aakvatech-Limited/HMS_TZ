@@ -33,6 +33,7 @@ declare module 'vue' {
     Link: typeof import('./src/components/controls/Link.vue')['default']
     MakePaymentsDialog: typeof import('./src/components/appointments/reception/MakePaymentsDialog.vue')['default']
     MyInvoicesDialog: typeof import('./src/components/appointments/reception/MyInvoicesDialog.vue')['default']
+    NewSalesOrder: typeof import('./src/components/appointments/reception/NewSalesOrder.vue')['default']
     NhifVerificationSection: typeof import('./src/components/appointments/create/NhifVerificationSection.vue')['default']
     OTRosterCell: typeof import('./src/components/roster/OTRosterCell.vue')['default']
     PatientSection: typeof import('./src/components/appointments/create/PatientSection.vue')['default']
