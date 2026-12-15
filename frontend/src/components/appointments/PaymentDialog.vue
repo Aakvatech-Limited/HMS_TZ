@@ -306,7 +306,7 @@
             </div>
             <div
               v-if="payFromDeposit && !advancesCover"
-              class="mt-1 text-sm text-ink-red-4"
+              class="mt-1 text-sm-medium text-ink-red-7"
             >
               Advances are
               {{ formatCurrency(totalAmountToPay - totalAdvances) }} short of
@@ -347,7 +347,7 @@
             size="lg"
             theme="gray"
             :disabled="isProcessingPayment"
-            @click="closeDialog()"
+            @click="goBack()"
           >
             <template #prefix>
               <span
@@ -664,6 +664,12 @@ const canProcessPayment = computed(() => {
 
 const closeDialog = () => {
   emit("update:showDialog", false);
+};
+
+// Back leaves the deposit option for the modes of payment before it leaves the dialog.
+const goBack = () => {
+  if (payFromDeposit.value) payFromDeposit.value = false;
+  else closeDialog();
 };
 
 const showDiscount = ref(false);
