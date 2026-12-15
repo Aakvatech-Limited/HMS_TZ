@@ -53,6 +53,13 @@
           @click="openDialog('deposit')"
         />
       </div>
+      <div v-if="summary.data?.can_view_sales_orders" class="px-2">
+        <Button
+          icon-left="lucide-clipboard-list"
+          label="Sales orders"
+          @click="openDialog('orders')"
+        />
+      </div>
       <div v-if="summary.data?.claim_insurers?.length" class="px-2">
         <Button
           icon-left="lucide-file-check"
@@ -77,6 +84,12 @@
       v-model:open="showClaim"
       :insurers="summary.data?.claim_insurers || []"
     />
+    <SalesOrdersDialog
+      v-model:open="showOrders"
+      :company="company"
+      :currency="summary.data?.currency"
+      @paid="summary.reload()"
+    />
     <MyInvoicesDialog
       v-model:open="showInvoices"
       :company="company"
@@ -97,6 +110,7 @@ import CreateClaimDialog from "./CreateClaimDialog.vue";
 import DepositDialog from "./DepositDialog.vue";
 import MakePaymentsDialog from "./MakePaymentsDialog.vue";
 import MyInvoicesDialog from "./MyInvoicesDialog.vue";
+import SalesOrdersDialog from "./SalesOrdersDialog.vue";
 import { RECEPTION_SUMMARY_METHOD, formatAmount } from "./receptionApi";
 
 const props = defineProps({
@@ -119,6 +133,7 @@ const showDeposit = ref(false);
 const showInvoices = ref(false);
 const showPayments = ref(false);
 const showClaim = ref(false);
+const showOrders = ref(false);
 // A dialog moves the mouse off the panel; keep the buttons until it closes.
 const isExpanded = computed(
   () =>
@@ -126,7 +141,8 @@ const isExpanded = computed(
     showDeposit.value ||
     showInvoices.value ||
     showPayments.value ||
-    showClaim.value
+    showClaim.value ||
+    showOrders.value
 );
 
 const onFocusOut = (event) => {
@@ -149,6 +165,7 @@ const openDialog = (name) => {
   showInvoices.value = name === "invoices";
   showPayments.value = name === "payments";
   showClaim.value = name === "claim";
+  showOrders.value = name === "orders";
 };
 
 const active = (appointments) =>
