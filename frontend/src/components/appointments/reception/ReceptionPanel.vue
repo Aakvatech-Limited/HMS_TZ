@@ -94,6 +94,7 @@
       v-model:open="showInvoices"
       :company="company"
       :currency="summary.data?.currency"
+      @paid="summary.reload()"
     />
   </div>
 </template>
