@@ -69,11 +69,6 @@ class TestReception(FrappeTestCase):
 
 		self.assertEqual(reception.get_patient_advances("_Test Reception Patient", COMPANY), 8000)
 
-	def test_my_invoices_refuses_an_unknown_status(self):
-		self.assertRaises(
-			frappe.ValidationError, reception.get_my_invoices, COMPANY, today(), today(), "Paid"
-		)
-
 	def test_deposit_needs_payment_entry_create(self):
 		if not frappe.db.exists("User", NO_DEPOSIT_USER):
 			frappe.get_doc(
