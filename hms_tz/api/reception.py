@@ -21,6 +21,7 @@ def get_reception_summary(company: str) -> dict:
 		"can_make_deposit": bool(frappe.has_permission("Payment Entry", "create")),
 		"can_make_payments": bool(frappe.has_permission("Sales Invoice", "create")),
 		"claim_insurers": get_claim_insurers(),
+		"can_view_sales_orders": bool(frappe.has_permission("Sales Order", "read")),
 	}
 
 
