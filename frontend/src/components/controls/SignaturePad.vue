@@ -23,10 +23,10 @@
 </template>
 
 <script setup>
-import { onMounted, ref } from "vue";
+import { onMounted, ref, watch } from "vue";
 import { Button } from "frappe-ui";
 
-defineProps({
+const props = defineProps({
   modelValue: { type: String, default: "" },
   width: { type: Number, default: 500 },
   height: { type: Number, default: 200 },
@@ -84,11 +84,20 @@ const stop = () => {
 };
 
 // Transparent like Frappe's Signature control: the server counts opaque pixels as ink
-const clear = () => {
+const wipe = () => {
   context.clearRect(0, 0, canvas.value.width, canvas.value.height);
   context.fillStyle = "#000";
+};
+const clear = () => {
+  wipe();
   emit("update:modelValue", "");
 };
+
+// The parent resetting its form must not leave a drawing that is no longer saved
+watch(
+  () => props.modelValue,
+  (value) => !value && context && wipe()
+);
 
 onMounted(() => {
   context = canvas.value.getContext("2d");
