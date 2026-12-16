@@ -105,9 +105,12 @@ export const useAppointmentStore = defineStore("appointments", {
   getters: {
     hasFilters: (state) => countActiveFilters(state.filters) > 0,
 
-    /** Slot time to practitioner to the filtered appointments, with each time floored to its slot. */
+    /** Slot time to column (practitioner, or department when booking by department) to the filtered appointments, with each time floored to its slot. */
     appointmentsBySlot: (state) => {
       const { slotDuration } = useDateStore();
+      const columnKey = usePractitionerStore().byDepartment
+        ? "department"
+        : "practitioner";
       const bySlot = new Map();
       for (const appointment of state.appointments) {
         if (!matchesAppointment(appointment, state.filters)) continue;
@@ -116,10 +119,10 @@ export const useAppointmentStore = defineStore("appointments", {
           slotDuration
         );
         if (!bySlot.has(slotTime)) bySlot.set(slotTime, new Map());
-        const byPractitioner = bySlot.get(slotTime);
-        if (!byPractitioner.has(appointment.practitioner))
-          byPractitioner.set(appointment.practitioner, []);
-        byPractitioner.get(appointment.practitioner).push(appointment);
+        const byColumn = bySlot.get(slotTime);
+        const column = appointment[columnKey];
+        if (!byColumn.has(column)) byColumn.set(column, []);
+        byColumn.get(column).push(appointment);
       }
       return bySlot;
     },
