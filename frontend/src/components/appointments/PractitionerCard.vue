@@ -5,7 +5,15 @@
     >
       <!-- Avatar on top -->
       <div class="mb-1 flex-shrink-0">
+        <span
+          v-if="practitioner.is_department"
+          class="flex h-8 w-8 items-center justify-center rounded-full bg-gray-100 text-gray-800 ring-2 ring-blue-400"
+          :title="practitioner.name"
+        >
+          <span :class="[departmentIcon, 'h-4 w-4']" aria-hidden="true" />
+        </span>
         <Avatar
+          v-else
           :label="practitioner.avatar"
           :image="practitioner.image"
           size="sm"
@@ -26,6 +34,7 @@
           {{ practitioner.name }}
         </h3>
         <p
+          v-if="!practitioner.is_department"
           class="text-xs-semibold text-gray-700 truncate leading-tight"
           :title="isDisabled ? 'Disabled: appointments are read only' : ''"
         >
@@ -51,5 +60,9 @@ const props = defineProps({
   },
 });
 
+// The Medical Department icon; the build safelists every option of the field.
+const departmentIcon = computed(
+  () => `lucide-${props.practitioner.icon || "stethoscope"}`
+);
 const isDisabled = computed(() => props.practitioner.status === "Disabled");
 </script>
