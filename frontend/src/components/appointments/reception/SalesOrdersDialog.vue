@@ -199,13 +199,14 @@
 </template>
 
 <script setup>
+import { useMethod } from "@/data/api";
 import Link from "@/components/controls/Link.vue";
 import DialogErrorPanel from "@/components/appointments/DialogErrorPanel.vue";
 import { provideDialogError } from "@/composables/dialogError";
 import { serverErrorText, useToast } from "@/composables/useToast";
 import { SEARCH_PATIENTS_METHOD } from "@/data/insurance";
 import dayjs from "dayjs";
-import { Badge, Button, Dialog, FormControl, createResource } from "frappe-ui";
+import { Badge, Button, Dialog, FormControl } from "frappe-ui";
 import { reactive, ref, watch } from "vue";
 import BillOrderButton from "./BillOrderButton.vue";
 import NewSalesOrder from "./NewSalesOrder.vue";
@@ -278,10 +279,9 @@ const dialogError = provideDialogError();
 const { showError } = useToast(dialogError);
 const showServerError = (error) => showError(serverErrorText(error));
 
-const orders = createResource({
-  url: SALES_ORDERS_METHOD,
+const orders = useMethod(SALES_ORDERS_METHOD, {
   method: "GET",
-  makeParams: () => {
+  params: () => {
     const [from_date, to_date] = dateRange();
     const { company, status, customer, patient, warehouse } = filters;
     return {
@@ -350,8 +350,7 @@ const openCreated = (name) => {
   selected.value = name;
 };
 
-const submitOrder = createResource({
-  url: SUBMIT_SALES_ORDER_METHOD,
+const submitOrder = useMethod(SUBMIT_SALES_ORDER_METHOD, {
   method: "POST",
   onSuccess: () => load(),
   onError: showServerError,
