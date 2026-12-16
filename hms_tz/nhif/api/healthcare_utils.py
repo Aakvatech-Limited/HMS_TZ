@@ -2682,20 +2682,68 @@ def enqueue_auto_create_nhif_patient_claims():
 
 
 def auto_create_nhif_patient_claims():
-	"""Create NHIF Patient Claims for each company with auto create of claims enabled; runs every 12 hours."""
+	"""Create insurance patient claims for all companies with auto create enabled; runs every 12 hours."""
 	to_date = add_to_date(now_datetime(), hours=-12)
 	# include the previous month so its last hours are claimed even after a missed run
 	from_date = get_first_day(add_months(to_date, -1))
 	companies = frappe.get_all(
 		"HMS TZ Setting",
-		filters={"enable_nhif_api": 1, "enable_auto_create_of_claims": 1},
+		or_filters={
+			"enable_auto_create_of_claims": 1,
+			"enable_auto_create_of_jubilee_claims": 1,
+		},
 		pluck="company",
 	)
 	for company in companies:
-		closed_appointments = set(get_unclaimed_nhif_appointments(company, from_date, to_date))
-		ongoing_inpatients = set(get_ongoing_nhif_inpatient_appointments(company, to_date))
-		discharged_inpatients = set(get_discharged_nhif_inpatient_appointments(company, from_date, to_date))
-		create_nhif_patient_claims((closed_appointments - ongoing_inpatients) | discharged_inpatients)
+		setting = frappe.get_cached_value(
+			"HMS TZ Setting",
+			company,
+			[
+				"enable_nhif_api",
+				"enable_auto_create_of_claims",
+				"enable_jubilee_api",
+				"enable_auto_create_of_jubilee_claims",
+			],
+			as_dict=True,
+		)
+
+		if setting.enable_nhif_api and setting.enable_auto_create_of_claims:
+			nhif = set(
+				get_unclaimed_appointments(
+					company, from_date, to_date, "NHIF%", get_unclaimed_appointment_condition
+				)
+			)
+			nhif -= set(get_ongoing_inpatient_appointments(company, to_date, get_nhif_inpatient_condition))
+			nhif |= set(
+				get_discharged_inpatient_appointments(
+					company,
+					from_date,
+					to_date,
+					get_nhif_inpatient_condition,
+					get_unclaimed_appointment_condition,
+				)
+			)
+			create_patient_claims(nhif, "NHIF Patient Claim")
+
+		if setting.enable_jubilee_api and setting.enable_auto_create_of_jubilee_claims:
+			jubilee = set(
+				get_unclaimed_appointments(
+					company, from_date, to_date, "%Jubilee%", get_jubilee_unclaimed_condition
+				)
+			)
+			jubilee -= set(
+				get_ongoing_inpatient_appointments(company, to_date, get_jubilee_inpatient_condition)
+			)
+			jubilee |= set(
+				get_discharged_inpatient_appointments(
+					company,
+					from_date,
+					to_date,
+					get_jubilee_inpatient_condition,
+					get_jubilee_unclaimed_condition,
+				)
+			)
+			create_patient_claims(jubilee, "Jubilee Patient Claim")
 
 
 def get_unclaimed_appointment_condition(pa, pe):
@@ -2713,7 +2761,7 @@ def get_nhif_inpatient_condition(ip, company):
 	)
 
 
-def get_unclaimed_nhif_appointments(company, from_date, to_date):
+def get_unclaimed_appointments(company, from_date, to_date, insurance_pattern, unclaimed_condition_fn):
 	pa = DocType("Patient Appointment")
 	pe = DocType("Patient Encounter")
 	return (
@@ -2722,28 +2770,30 @@ def get_unclaimed_nhif_appointments(company, from_date, to_date):
 		.on(pa.name == pe.appointment)
 		.select(pa.name)
 		.where(
-			get_unclaimed_appointment_condition(pa, pe)
-			& (pa.insurance_company.like("NHIF%"))
+			unclaimed_condition_fn(pa, pe)
+			& (pa.insurance_company.like(insurance_pattern))
 			& (pa.company == company)
 			& (pa.appointment_datetime.between(from_date, to_date))
 		)
 	).run(pluck=True)
 
 
-def get_ongoing_nhif_inpatient_appointments(company, to_date):
+def get_ongoing_inpatient_appointments(company, to_date, inpatient_condition_fn):
 	"""Return appointments of inpatients not discharged by the to_date day."""
 	ip = DocType("Inpatient Record")
 	return (
 		frappe.qb.from_(ip)
 		.select(ip.patient_appointment)
 		.where(
-			get_nhif_inpatient_condition(ip, company)
+			inpatient_condition_fn(ip, company)
 			& ((ip.status != "Discharged") | (ip.discharge_date > to_date.date()))
 		)
 	).run(pluck=True)
 
 
-def get_discharged_nhif_inpatient_appointments(company, from_date, to_date):
+def get_discharged_inpatient_appointments(
+	company, from_date, to_date, inpatient_condition_fn, unclaimed_condition_fn
+):
 	ip = DocType("Inpatient Record")
 	pa = DocType("Patient Appointment")
 	pe = DocType("Patient Encounter")
@@ -2755,23 +2805,40 @@ def get_discharged_nhif_inpatient_appointments(company, from_date, to_date):
 		.on(ip.patient_appointment == pe.appointment)
 		.select(ip.patient_appointment)
 		.where(
-			get_nhif_inpatient_condition(ip, company)
-			& get_unclaimed_appointment_condition(pa, pe)
+			inpatient_condition_fn(ip, company)
+			& unclaimed_condition_fn(pa, pe)
 			& (ip.status == "Discharged")
 			& (ip.discharge_date.between(from_date, to_date.date()))
 		)
 	).run(pluck=True)
 
 
-def create_nhif_patient_claims(appointments):
+def create_patient_claims(appointments, doctype):
 	for appointment in appointments:
 		try:
-			doc = frappe.new_doc("NHIF Patient Claim")
+			doc = frappe.new_doc(doctype)
 			doc.patient_appointment = appointment
 			doc.save(ignore_permissions=True)
 		except Exception:
 			frappe.log_error(
-				title=f"Error in creating NHIF Patient Claim for appointment: {appointment}",
+				title=f"Error in creating {doctype} for appointment: {appointment}",
 				reference_doctype="Patient Appointment",
 				reference_name=appointment,
 			)
+
+
+def get_jubilee_unclaimed_condition(pa, pe):
+	return (
+		(pa.status == "Closed")
+		& (pa.jubilee_patient_claim.isnull() | (pa.jubilee_patient_claim == ""))
+		& (pe.docstatus == 1)
+		& (pe.duplicated == 0)
+	)
+
+
+def get_jubilee_inpatient_condition(ip, company):
+	return (
+		(ip.insurance_company.like("%Jubilee%"))
+		& (ip.company == company)
+		& (ip.patient_appointment.isnotnull())
+	)
