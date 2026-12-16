@@ -79,14 +79,9 @@
 </template>
 
 <script setup>
+import { useMethod } from "@/data/api";
 import { computed, reactive, ref, watch } from "vue";
-import {
-  Button,
-  Dialog,
-  ErrorMessage,
-  FormControl,
-  createResource,
-} from "frappe-ui";
+import { Button, Dialog, ErrorMessage, FormControl } from "frappe-ui";
 import Link from "@/components/controls/Link.vue";
 import { SEARCH_PATIENTS_METHOD } from "@/data/insurance";
 import { serverErrorText, useToast } from "@/composables/useToast";
@@ -109,10 +104,12 @@ const EMPTY_FORM = {
 const form = reactive({ ...EMPTY_FORM });
 const error = ref("");
 
-const modesOfPayment = createResource({
-  url: "hms_tz.api.appointment.get_mode_of_payment",
-  method: "GET",
-});
+const modesOfPayment = useMethod(
+  "hms_tz.api.appointment.get_mode_of_payment",
+  {
+    method: "GET",
+  }
+);
 
 watch(
   () => props.open,
@@ -139,8 +136,7 @@ const canSubmit = computed(
     (!needsReference.value || (form.reference_number && form.reference_date))
 );
 
-const deposit = createResource({
-  url: MAKE_DEPOSIT_METHOD,
+const deposit = useMethod(MAKE_DEPOSIT_METHOD, {
   method: "POST",
   onSuccess: (payment) => {
     showSuccess(
