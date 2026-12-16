@@ -8,8 +8,9 @@ import frappe
 from erpnext.accounts.utils import get_balance_on
 from frappe import _
 from frappe.model.mapper import get_mapped_doc
+from frappe.query_builder import DocType
 from frappe.realtime import get_doctype_room
-from frappe.utils import cint, date_diff, flt, nowdate, nowtime
+from frappe.utils import cint, date_diff, flt, getdate, nowdate, nowtime
 from healthcare.healthcare.doctype.healthcare_settings.healthcare_settings import get_receivable_account
 
 from hms_tz.hms_tz.doctype.patient.patient import get_patient_customer
@@ -294,6 +295,77 @@ def validate_deposit_covers(customer, company, amount):
 		)
 
 
+# NHIF follow-up and fast-track items of an Appointment Type per level; "Super Specialist" comes before
+# "Specialist" because the level is found by the text in the consulting charge item.
+LEVEL_VISIT_TYPE_ITEM_FIELDS = {
+	"Assistant Medical Officer": ("assistant_md_followup_item", "assistant_md_fasttrack_item"),
+	"General Practitioner": ("gp_followup_item", "gp_fasttrack_item"),
+	"Super Specialist": ("super_specialist_followup_item", "super_specialist_fasttrack_item"),
+	"Specialist": ("specialist_followup_item", "specialist_fasttrack_item"),
+}
+VISIT_TYPE_LEVEL_ITEM_FIELDS = [field for fields in LEVEL_VISIT_TYPE_ITEM_FIELDS.values() for field in fields]
+
+
+def get_level_visit_type_items(visit_type, consulting_item):
+	"""The visit type's follow-up and fast-track items for the level of a consulting charge item."""
+	level = next((name for name in LEVEL_VISIT_TYPE_ITEM_FIELDS if name in (consulting_item or "")), None)
+	if not level:
+		return None, None
+	follow_up_field, fasttrack_field = LEVEL_VISIT_TYPE_ITEM_FIELDS[level]
+	return visit_type.get(follow_up_field), visit_type.get(fasttrack_field)
+
+
+def is_booking_by_department(company):
+	"""Whether the Appointments page of the company books by medical department instead of practitioner."""
+	return bool(
+		company and cint(frappe.db.get_value("HMS TZ Setting", company, "book_appointment_by_department"))
+	)
+
+
+def get_practitioner_level_items(practitioner, appointment_type=None):
+	"""Billing items that a practitioner's level covers: the OP consulting item and its visit type items."""
+	consulting_item = frappe.db.get_value(
+		"Healthcare Practitioner", practitioner, "op_consulting_charge_item"
+	)
+	items = {consulting_item}
+	if appointment_type:
+		items.update(get_level_visit_type_items(get_visit_type_details(appointment_type), consulting_item))
+	items.discard(None)
+	return items
+
+
+def validate_practitioner_for_appointment(practitioner, appointment):
+	"""Refuse a practitioner outside the appointment's department or level."""
+	department = frappe.db.get_value("Healthcare Practitioner", practitioner, "department")
+	if appointment.department and department != appointment.department:
+		frappe.throw(
+			_("This encounter is for department {0}. Practitioner {1} is not in this department.").format(
+				frappe.bold(appointment.department), frappe.bold(practitioner)
+			),
+			title=_("Wrong Department"),
+		)
+	billing_item = appointment.billing_item
+	if billing_item and billing_item not in get_practitioner_level_items(
+		practitioner, appointment.appointment_type
+	):
+		frappe.throw(
+			_("This encounter is for practitioner level {0}. Practitioner {1} is not of this level.").format(
+				frappe.bold(billing_item), frappe.bold(practitioner)
+			),
+			title=_("Wrong Practitioner Level"),
+		)
+
+
+def validate_practitioner_or_department(doc, method):
+	"""A practitioner is required, except on an appointment booked by department, which needs the department."""
+	if doc.practitioner:
+		return
+	if not is_booking_by_department(doc.company):
+		frappe.throw(_("Healthcare Practitioner is required"), title=_("Missing Practitioner"))
+	if not doc.department:
+		frappe.throw(_("Medical Department is required"), title=_("Missing Department"))
+
+
 @frappe.whitelist()
 def get_consulting_charge_item(
 	appointment_type,
@@ -310,34 +382,21 @@ def get_consulting_charge_item(
 	cons_item = frappe.get_cached_value("Healthcare Practitioner", practitioner, field_name)
 
 	charge_item = cons_item
+	follow_up_item, fasttrack_item = get_level_visit_type_items(app_type_details, cons_item)
 
 	if insurance_company and "NHIF" in insurance_company:
 		if validate_schemes_for_fasttrack_and_followups(
 			insurance_subscription,
 			appointment_type,
 		):
-			if "Assistant Medical Officer" in cons_item:
-				charge_item = app_type_details.get("assistant_md_followup_item")
-			elif "General Practitioner" in cons_item:
-				charge_item = app_type_details.get("gp_followup_item")
-			elif "Super Specialist" in cons_item:
-				charge_item = app_type_details.get("super_specialist_followup_item")
-			elif "Specialist" in cons_item:
-				charge_item = app_type_details.get("specialist_followup_item")
+			charge_item = follow_up_item or charge_item
 
 		elif validate_schemes_for_fasttrack_and_followups(
 			insurance_subscription,
 			appointment_type,
 			apply_fasttrack_charge=apply_fasttrack_charge,
 		):
-			if "Assistant Medical Officer" in cons_item:
-				charge_item = app_type_details.get("assistant_md_fasttrack_item")
-			elif "General Practitioner" in cons_item:
-				charge_item = app_type_details.get("gp_fasttrack_item")
-			elif "Super Specialist" in cons_item:
-				charge_item = app_type_details.get("super_specialist_fasttrack_item")
-			elif "Specialist" in cons_item:
-				charge_item = app_type_details.get("specialist_fasttrack_item")
+			charge_item = fasttrack_item or charge_item
 
 	return charge_item
 
@@ -910,3 +969,109 @@ def get_visit_type_details(appointment_type):
 	type_doc = frappe.get_cached_doc("Appointment Type", appointment_type)
 
 	return type_doc.as_dict()
+
+
+def enqueue_department_appointment_sync(doc, method):
+	"""On submit of the first encounter of an appointment booked by department, write its practitioner back."""
+	if not doc.appointment:
+		return
+	appointment = frappe.db.get_value(
+		"Patient Appointment", doc.appointment, ["practitioner", "company"], as_dict=True
+	)
+	if appointment and not appointment.practitioner and is_booking_by_department(appointment.company):
+		frappe.enqueue(
+			"hms_tz.nhif.api.patient_appointment.sync_department_appointment",
+			encounter=doc.name,
+			enqueue_after_commit=True,
+		)
+
+
+def sync_department_appointment(encounter):
+	"""Write the encounter's practitioner, department and service unit to its appointment, the appointment's
+	Hospital Revenue Entries and its submitted Sales Invoice; saving the invoice reposts its ledger.
+
+	Runs as Administrator, because the repost needs rights that practitioners do not have. A failure never
+	reaches the practitioner: it is logged and noted on the appointment.
+	"""
+	frappe.set_user("Administrator")
+	encounter_doc = frappe.get_doc("Patient Encounter", encounter)
+	appointment = encounter_doc.appointment
+	frappe.db.savepoint("department_appointment_sync")
+	try:
+		values = {
+			"practitioner": encounter_doc.practitioner,
+			"practitioner_name": encounter_doc.practitioner_name,
+			"department": encounter_doc.medical_department,
+			"service_unit": get_practitioner_service_unit(
+				encounter_doc.practitioner, encounter_doc.encounter_date
+			),
+		}
+		# department and service_unit are set only once on the form, so they are written directly.
+		frappe.db.set_value("Patient Appointment", appointment, values)
+		update_appointment_revenue_entries(appointment, values, encounter_doc)
+		update_appointment_invoice(appointment, values)
+	except Exception:
+		frappe.db.rollback(save_point="department_appointment_sync")
+		frappe.log_error(
+			title=f"Practitioner of appointment {appointment} not updated from encounter {encounter}",
+			message=frappe.get_traceback(),
+			reference_doctype="Patient Appointment",
+			reference_name=appointment,
+		)
+		frappe.get_doc("Patient Appointment", appointment).add_comment(
+			"Comment",
+			_(
+				"Practitioner {0} from encounter {1} was not written to this appointment, its revenue entries and invoice. See the Error Log."
+			).format(encounter_doc.practitioner, encounter),
+		)
+
+
+def get_practitioner_service_unit(practitioner, date):
+	"""The service unit of the practitioner on the date, from the sources the appointment uses: a present
+	Practitioner Availability event, else the practitioner's schedule row for the weekday."""
+	from hms_tz.hms_tz.doctype.patient_appointment.patient_appointment import get_present_event
+
+	date = getdate(date)
+	for event in get_present_event(practitioner, date):
+		if event.service_unit:
+			return event.service_unit
+	weekday = date.strftime("%A")
+	for row in frappe.get_cached_doc("Healthcare Practitioner", practitioner).practitioner_schedules:
+		if row.service_unit and row.schedule:
+			time_slots = frappe.get_cached_doc("Practitioner Schedule", row.schedule).time_slots
+			if any(slot.day == weekday for slot in time_slots):
+				return row.service_unit
+	return None
+
+
+def update_appointment_revenue_entries(appointment, values, encounter_doc):
+	hre = DocType("Hospital Revenue Entry")
+	(
+		frappe.qb.update(hre)
+		.set(hre.healthcare_practitioner, values["practitioner"])
+		.set(hre.healthcare_service_unit, values["service_unit"])
+		.set(hre.department, values["department"])
+		.set(hre.updated_from_doctype, encounter_doc.doctype)
+		.set(hre.updated_from_docname, encounter_doc.name)
+		.set(hre.updated_by, encounter_doc.modified_by)
+		.where((hre.appointment == appointment) & (hre.source_doctype == "Patient Appointment"))
+	).run()
+
+
+def update_appointment_invoice(appointment, values):
+	"""Set the practitioner dimensions on the appointment's submitted invoice; ERPNext reposts the ledger."""
+	from healthcare.healthcare.doctype.healthcare_settings.healthcare_settings import get_income_account
+
+	invoice = frappe.db.get_value("Patient Appointment", appointment, "ref_sales_invoice")
+	if not invoice or frappe.db.get_value("Sales Invoice", invoice, "docstatus") != 1:
+		return
+	invoice_doc = frappe.get_doc("Sales Invoice", invoice)
+	invoice_doc.healthcare_practitioner = values["practitioner"]
+	invoice_doc.healthcare_service_unit = values["service_unit"]
+	for item in invoice_doc.items:
+		if item.reference_dt == "Patient Appointment" and item.reference_dn == appointment:
+			item.healthcare_practitioner = values["practitioner"]
+			item.healthcare_service_unit = values["service_unit"]
+			item.income_account = get_income_account(values["practitioner"], invoice_doc.company)
+	invoice_doc.flags.ignore_permissions = True
+	invoice_doc.save()

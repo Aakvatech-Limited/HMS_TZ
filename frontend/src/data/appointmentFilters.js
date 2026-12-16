@@ -27,11 +27,12 @@ const FILTER_DEFAULTS = {
   ...EMPTY_PRACTITIONER_FILTERS,
 };
 
-/** A practitioner's level is its consulting charge item, as validate_practitioner_level compares them. */
-const getLevels = (practitioner) => [
-  practitioner.billing_item,
-  practitioner.inpatient_billing_item,
-];
+/** A practitioner's level is its consulting charge item, as validate_practitioner_level compares them; a department column lists its doctors' levels. */
+const getLevels = (practitioner) =>
+  practitioner.levels || [
+    practitioner.billing_item,
+    practitioner.inpatient_billing_item,
+  ];
 
 /** The distinct levels of the practitioners, in alphabetical order. */
 export const getPractitionerLevels = (practitioners) =>
