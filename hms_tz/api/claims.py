@@ -1,18 +1,27 @@
 import frappe
 from frappe import _
 from frappe.model.utils import get_fetch_values
-from frappe.utils import cint, strip_html
+from frappe.query_builder import DocType
+from frappe.utils import add_months, add_to_date, cint, get_first_day, now_datetime, strip_html
 
 from hms_tz.nhif.nhif_api.patient_claim import sign_folio
 from hms_tz.signatures import validate_drawn_signature
 
-# The appointment filters of the claim forms' patient_appointment field
+# Each insurer's claim doctype, appointment link, company pattern and HMS TZ Setting switches
 INSURERS = {
-	"NHIF": {"doctype": "NHIF Patient Claim", "link_field": "nhif_patient_claim", "company": "NHIF%"},
+	"NHIF": {
+		"doctype": "NHIF Patient Claim",
+		"link_field": "nhif_patient_claim",
+		"company": "NHIF%",
+		"api_field": "enable_nhif_api",
+		"auto_create_field": "enable_auto_create_of_nhif_claims",
+	},
 	"Jubilee": {
 		"doctype": "Jubilee Patient Claim",
 		"link_field": "jubilee_patient_claim",
 		"company": "%Jubilee%",
+		"api_field": "enable_jubilee_api",
+		"auto_create_field": "enable_auto_create_of_jubilee_claims",
 	},
 }
 PREVIEW_SAVEPOINT = "claim_preview"
@@ -188,3 +197,119 @@ def create_claim(
 		)
 		signed = False
 	return {"claim": claim.name, "doctype": claim.doctype, "signed": signed is True}
+
+
+def enqueue_auto_create_insurance_patient_claims():
+	frappe.enqueue(
+		method=auto_create_insurance_patient_claims,
+		job_id="auto_create_insurance_patient_claims",
+		deduplicate=True,
+		queue="default",
+		timeout=100000,
+		is_async=True,
+	)
+
+
+def auto_create_insurance_patient_claims():
+	"""Create the forgotten claims of every insurer that a company's HMS TZ Setting enables; runs every 12 hours."""
+	to_date = add_to_date(now_datetime(), hours=-12)
+	# include the previous month so its last hours are claimed even after a missed run
+	from_date = get_first_day(add_months(to_date, -1))
+	switches = [
+		field for config in INSURERS.values() for field in (config["api_field"], config["auto_create_field"])
+	]
+	for setting in frappe.get_all("HMS TZ Setting", fields=["company", *switches]):
+		for config in INSURERS.values():
+			if setting[config["api_field"]] and setting[config["auto_create_field"]]:
+				create_patient_claims(
+					get_appointments_to_claim(config, setting.company, from_date, to_date), config["doctype"]
+				)
+
+
+def get_appointments_to_claim(config, company, from_date, to_date):
+	"""Closed unclaimed appointments, less inpatients still admitted, plus inpatients discharged in the window."""
+	unclaimed = set(get_unclaimed_appointments(config, company, from_date, to_date))
+	ongoing = set(get_ongoing_inpatient_appointments(config, company, to_date))
+	discharged = set(get_discharged_inpatient_appointments(config, company, from_date, to_date))
+	return (unclaimed - ongoing) | discharged
+
+
+def get_unclaimed_condition(config, pa, pe):
+	return (
+		(pa.status == "Closed")
+		& (pa[config["link_field"]].isnull() | (pa[config["link_field"]] == ""))
+		& (pe.docstatus == 1)
+		& (pe.duplicated == 0)
+	)
+
+
+def get_inpatient_condition(config, ip, company):
+	return (
+		(ip.insurance_company.like(config["company"]))
+		& (ip.company == company)
+		& (ip.patient_appointment.isnotnull())
+	)
+
+
+def get_unclaimed_appointments(config, company, from_date, to_date):
+	pa = DocType("Patient Appointment")
+	pe = DocType("Patient Encounter")
+	return (
+		frappe.qb.from_(pa)
+		.inner_join(pe)
+		.on(pa.name == pe.appointment)
+		.select(pa.name)
+		.where(
+			get_unclaimed_condition(config, pa, pe)
+			& (pa.insurance_company.like(config["company"]))
+			& (pa.company == company)
+			& (pa.appointment_datetime.between(from_date, to_date))
+		)
+	).run(pluck=True)
+
+
+def get_ongoing_inpatient_appointments(config, company, to_date):
+	"""Return appointments of inpatients not discharged by the to_date day."""
+	ip = DocType("Inpatient Record")
+	return (
+		frappe.qb.from_(ip)
+		.select(ip.patient_appointment)
+		.where(
+			get_inpatient_condition(config, ip, company)
+			& ((ip.status != "Discharged") | (ip.discharge_date > to_date.date()))
+		)
+	).run(pluck=True)
+
+
+def get_discharged_inpatient_appointments(config, company, from_date, to_date):
+	ip = DocType("Inpatient Record")
+	pa = DocType("Patient Appointment")
+	pe = DocType("Patient Encounter")
+	return (
+		frappe.qb.from_(ip)
+		.inner_join(pa)
+		.on(ip.patient_appointment == pa.name)
+		.inner_join(pe)
+		.on(ip.patient_appointment == pe.appointment)
+		.select(ip.patient_appointment)
+		.where(
+			get_inpatient_condition(config, ip, company)
+			& get_unclaimed_condition(config, pa, pe)
+			& (ip.status == "Discharged")
+			& (ip.discharge_date.between(from_date, to_date.date()))
+		)
+	).run(pluck=True)
+
+
+def create_patient_claims(appointments, doctype):
+	for appointment in appointments:
+		try:
+			doc = frappe.new_doc(doctype)
+			doc.patient_appointment = appointment
+			doc.save(ignore_permissions=True)
+		except Exception:
+			frappe.log_error(
+				title=f"Error in creating {doctype} for appointment: {appointment}",
+				reference_doctype="Patient Appointment",
+				reference_name=appointment,
+			)
