@@ -10,7 +10,7 @@
         <Avatar
           :label="user.doc?.full_name || session.user"
           :image="user.doc?.user_image"
-          size="md"
+          size="2xl"
         />
         <span class="max-w-40 truncate text-sm-medium text-ink-gray-8">
           {{ user.doc?.full_name || session.user }}
