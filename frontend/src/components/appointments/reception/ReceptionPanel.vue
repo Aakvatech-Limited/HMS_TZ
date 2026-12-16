@@ -1,12 +1,7 @@
 <template>
   <div
     class="relative flex-shrink-0 border-t border-outline-gray-2 bg-surface-white"
-    @mouseenter="isOpen = true"
-    @mouseleave="isOpen = false"
-    @focusin="isOpen = true"
-    @focusout="onFocusOut"
   >
-    <!-- Anchored to the panel bottom, so it stays put when the panel grows on hover. -->
     <div class="absolute bottom-1.5 left-4 z-10">
       <UserMenu />
     </div>
@@ -33,7 +28,6 @@
     </div>
 
     <div
-      v-if="isExpanded"
       class="flex items-center justify-center divide-x divide-outline-gray-4 pb-2.5"
     >
       <div class="px-2">
@@ -135,26 +129,11 @@ const dayLabel = computed(() =>
     ? "Today"
     : dayjs(dateStore.selectedDate).format("D MMM")
 );
-const isOpen = ref(false);
 const showDeposit = ref(false);
 const showInvoices = ref(false);
 const showPayments = ref(false);
 const showClaim = ref(false);
 const showOrders = ref(false);
-// A dialog moves the mouse off the panel; keep the buttons until it closes.
-const isExpanded = computed(
-  () =>
-    isOpen.value ||
-    showDeposit.value ||
-    showInvoices.value ||
-    showPayments.value ||
-    showClaim.value ||
-    showOrders.value
-);
-
-const onFocusOut = (event) => {
-  if (!event.currentTarget.contains(event.relatedTarget)) isOpen.value = false;
-};
 
 const summary = useMethod(RECEPTION_SUMMARY_METHOD, {
   method: "GET",
