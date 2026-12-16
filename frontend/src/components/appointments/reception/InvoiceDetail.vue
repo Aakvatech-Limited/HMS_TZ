@@ -198,9 +198,10 @@
 </template>
 
 <script setup>
+import { callMethod, useMethod } from "@/data/api";
 import Link from "@/components/controls/Link.vue";
 import { serverErrorText, useToast } from "@/composables/useToast";
-import { Badge, Button, FormControl, createResource } from "frappe-ui";
+import { Badge, Button, FormControl } from "frappe-ui";
 import { computed, reactive, watch } from "vue";
 import PayInvoiceButton from "./PayInvoiceButton.vue";
 import {
@@ -226,15 +227,17 @@ const ITEM_KEYS = ["name", "item_code", "qty", "warehouse"];
 const { showSuccess, showError, clearError } = useToast();
 const showServerError = (error) => showError(serverErrorText(error));
 
-const invoice = createResource({
-  url: INVOICE_METHOD,
+// Save and submit reply with the saved invoice, so the shown invoice lives here, not in the request.
+const invoice = reactive({ data: null });
+const loadInvoice = useMethod(INVOICE_METHOD, {
   method: "GET",
-  makeParams: () => ({ name: props.name }),
+  params: () => ({ name: props.name }),
+  onSuccess: (data) => (invoice.data = data),
   onError: showServerError,
 });
 watch(
   () => props.name,
-  () => invoice.reload(),
+  () => loadInvoice.reload(),
   { immediate: true }
 );
 
@@ -274,17 +277,20 @@ const total = computed(() =>
     : invoice.data.amount_to_pay
 );
 
-const items = createResource({
-  url: SALES_ITEMS_METHOD,
-  method: "GET",
-  onError: showServerError,
-});
+// Each call has its own request, so lookups made together all finish.
 // Rate on the form's price list and stock in the warehouse, for stock items only.
 const fetchItems = (codes, warehouse) =>
-  items.fetch({
-    price_list: form.price_list,
-    warehouse,
-    item_codes: JSON.stringify(codes),
+  callMethod(
+    SALES_ITEMS_METHOD,
+    {
+      price_list: form.price_list,
+      warehouse,
+      item_codes: JSON.stringify(codes),
+    },
+    "GET"
+  ).catch((error) => {
+    showServerError(error);
+    throw error;
   });
 
 // A new row gets qty 1 and the first row's warehouse.
@@ -315,12 +321,11 @@ const setPriceList = async (priceList) => {
   });
 };
 
-const saveInvoice = createResource({
-  url: SAVE_INVOICE_METHOD,
+const saveInvoice = useMethod(SAVE_INVOICE_METHOD, {
   method: "POST",
   onSuccess: (data) => {
     clearError();
-    invoice.setData(data);
+    invoice.data = data;
     showSuccess(`Invoice ${props.name} saved`);
   },
   onError: showServerError,
@@ -379,18 +384,17 @@ const stockClass = (item) => {
     : "text-ink-green-6";
 };
 
-const generateVfd = createResource({
-  url: GENERATE_VFD_METHOD,
+const generateVfd = useMethod(GENERATE_VFD_METHOD, {
   method: "POST",
   onSuccess: (data) => {
-    invoice.setData(data);
+    invoice.data = data;
     showSuccess(`Invoice ${props.name} sent to TRA`);
   },
   onError: showServerError,
 });
 
 const paid = () => {
-  invoice.reload();
+  loadInvoice.reload();
   emit("paid");
 };
 </script>
