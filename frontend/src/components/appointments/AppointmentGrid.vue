@@ -199,7 +199,8 @@
 
 <script setup>
 import { onMounted, onUnmounted, computed, ref, nextTick, watch } from "vue";
-import { call } from "frappe-ui";
+import { useMethod } from "@/data/api";
+import { session } from "@/data/session";
 import { useSocket } from "@/socket";
 // All Frappe UI components are now globally available from main.js
 import { useAppointmentStore } from "@/data/appointment";
@@ -451,21 +452,28 @@ const goToNextDay = () => {
 };
 
 // The server lists companies from user permissions, so no Company read access is needed.
+// The browser keeps the last reply per user, so on the next visit the day loads before the reply comes.
+const userCompanies = useMethod("hms_tz.api.appointment.get_user_companies", {
+  cacheKey: ["hms_tz", "user_companies", session.user],
+});
+
+const applyCompanies = (reply) => {
+  if (!reply) return;
+  const { companies: permitted, default_company, slot_durations } = reply;
+  companies.value = permitted;
+  slotDurations.value = slot_durations;
+  if (!default_company) {
+    companyError.value = "No company is permitted for your user.";
+  } else if (!selectedCompany.value) {
+    selectedCompany.value = default_company;
+  }
+};
+watch(() => userCompanies.data, applyCompanies);
+
 const fetchUserCompanies = async () => {
   companyError.value = null;
   try {
-    const {
-      companies: permitted,
-      default_company,
-      slot_durations,
-    } = await call("hms_tz.api.appointment.get_user_companies");
-    companies.value = permitted;
-    slotDurations.value = slot_durations;
-    if (!default_company) {
-      companyError.value = "No company is permitted for your user.";
-    } else if (!selectedCompany.value) {
-      selectedCompany.value = default_company;
-    }
+    await userCompanies.submit();
   } catch (error) {
     companyError.value = serverErrorText(error);
   }

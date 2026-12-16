@@ -6,13 +6,14 @@
     size="lg"
     @update:open="emit('update:open', $event)"
   >
-    <form class="flex flex-col gap-4" @submit.prevent="submit">
+    <form class="flex flex-col gap-4" novalidate @submit.prevent="submit">
       <Link
         label="Patient"
         :value="form.patient"
         doctype="Patient"
         :search-method="SEARCH_PATIENTS_METHOD"
         :page-length="20"
+        required
         placeholder="Search by name, ID, mobile or card no"
         @change="(value) => (form.patient = value || '')"
       >
@@ -70,7 +71,6 @@
           variant="solid"
           label="Make deposit"
           :loading="deposit.loading"
-          :disabled="!canSubmit"
           @click="submit"
         />
       </div>
@@ -79,14 +79,9 @@
 </template>
 
 <script setup>
+import { useMethod } from "@/data/api";
 import { computed, reactive, ref, watch } from "vue";
-import {
-  Button,
-  Dialog,
-  ErrorMessage,
-  FormControl,
-  createResource,
-} from "frappe-ui";
+import { Button, Dialog, ErrorMessage, FormControl } from "frappe-ui";
 import Link from "@/components/controls/Link.vue";
 import { SEARCH_PATIENTS_METHOD } from "@/data/insurance";
 import { serverErrorText, useToast } from "@/composables/useToast";
@@ -109,10 +104,12 @@ const EMPTY_FORM = {
 const form = reactive({ ...EMPTY_FORM });
 const error = ref("");
 
-const modesOfPayment = createResource({
-  url: "hms_tz.api.appointment.get_mode_of_payment",
-  method: "GET",
-});
+const modesOfPayment = useMethod(
+  "hms_tz.api.appointment.get_mode_of_payment",
+  {
+    method: "GET",
+  }
+);
 
 watch(
   () => props.open,
@@ -131,16 +128,17 @@ const needsReference = computed(() => {
   return Boolean(mode) && mode.type !== "Cash";
 });
 
-const canSubmit = computed(
-  () =>
-    form.patient &&
-    Number(form.amount) > 0 &&
-    form.mode_of_payment &&
-    (!needsReference.value || (form.reference_number && form.reference_date))
+const missingFields = computed(() =>
+  [
+    !form.patient && "Patient",
+    !(Number(form.amount) > 0) && "Amount",
+    !form.mode_of_payment && "Mode of payment",
+    needsReference.value && !form.reference_number && "Reference no",
+    needsReference.value && !form.reference_date && "Reference date",
+  ].filter(Boolean)
 );
 
-const deposit = createResource({
-  url: MAKE_DEPOSIT_METHOD,
+const deposit = useMethod(MAKE_DEPOSIT_METHOD, {
   method: "POST",
   onSuccess: (payment) => {
     showSuccess(
@@ -153,7 +151,11 @@ const deposit = createResource({
 });
 
 const submit = () => {
-  if (!canSubmit.value || deposit.loading) return;
+  if (deposit.loading) return;
+  if (missingFields.value.length) {
+    error.value = `Fill in ${missingFields.value.join(", ")}`;
+    return;
+  }
   error.value = "";
   deposit.submit({
     ...form,

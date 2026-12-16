@@ -169,7 +169,6 @@
    "label": "Healthcare Practitioner",
    "options": "Healthcare Practitioner",
    "read_only": 1,
-   "reqd": 1,
    "search_index": 1,
    "set_only_once": 1
   },
@@ -517,7 +516,7 @@
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2020-10-26 22:50:24.984924",
+ "modified": "2026-12-15 18:15:46.326280",
  "modified_by": "Administrator",
  "module": "Hms Tz",
  "name": "Patient Appointment",

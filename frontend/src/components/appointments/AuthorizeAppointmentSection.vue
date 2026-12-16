@@ -64,7 +64,7 @@
 
 <script setup>
 import { computed, onMounted, reactive, ref, watch } from "vue";
-import { call } from "frappe-ui";
+import { unlessAborted, useMethod } from "@/data/api";
 import { useToast } from "@/composables/useToast";
 import {
   authorizeJubileeAppointment,
@@ -188,12 +188,18 @@ const done = (number) => {
   emit("authorized");
 };
 
+const visitTypeRules = useMethod("frappe.client.get_value");
+
 const loadVisitType = async () => {
-  const visitType = await call("frappe.client.get_value", {
-    doctype: "Appointment Type",
-    filters: props.appointment.appointment_type,
-    fieldname: ["requires_remarks", "requires_referral_no"],
-  });
+  // A newer visit type aborts this lookup and sets the rules itself.
+  const visitType = await unlessAborted(
+    visitTypeRules.submit({
+      doctype: "Appointment Type",
+      filters: props.appointment.appointment_type,
+      fieldname: ["requires_remarks", "requires_referral_no"],
+    })
+  );
+  if (!visitType) return;
   form.visitType = {
     requires_remarks: visitType?.requires_remarks || 0,
     requires_referral_no: visitType?.requires_referral_no || 0,

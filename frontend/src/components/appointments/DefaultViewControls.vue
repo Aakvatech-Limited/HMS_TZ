@@ -17,7 +17,8 @@
 
 <script setup>
 import { onMounted, ref } from "vue";
-import { Switch, call } from "frappe-ui";
+import { Switch } from "frappe-ui";
+import { callMethod, useMethod } from "@/data/api";
 import {
   APPOINTMENT_DOCTYPE,
   LIST_VIEW_URL,
@@ -31,16 +32,17 @@ import { serverErrorText, useToast } from "@/composables/useToast";
 const openByDefault = ref(false);
 const isSaving = ref(false);
 const { showError } = useToast();
+const saveSettings = useMethod("frappe.model.utils.user_settings.save");
+const userSettings = useMethod("frappe.model.utils.user_settings.get");
 
 onMounted(async () => {
-  call("frappe.model.utils.user_settings.save", {
+  // Its own request, so a quick toggle does not abort it.
+  callMethod("frappe.model.utils.user_settings.save", {
     doctype: APPOINTMENT_DOCTYPE,
     user_settings: PAGE_TRIED_SETTINGS,
   });
   openByDefault.value = isOpenByDefault(
-    await call("frappe.model.utils.user_settings.get", {
-      doctype: APPOINTMENT_DOCTYPE,
-    })
+    await userSettings.submit({ doctype: APPOINTMENT_DOCTYPE })
   );
 });
 
@@ -49,7 +51,7 @@ const openListView = () => window.location.assign(LIST_VIEW_URL);
 const saveOpenByDefault = async (value) => {
   isSaving.value = true;
   try {
-    await call("frappe.model.utils.user_settings.save", {
+    await saveSettings.submit({
       doctype: APPOINTMENT_DOCTYPE,
       user_settings: toUserSettings(value),
     });

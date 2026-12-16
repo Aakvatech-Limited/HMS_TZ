@@ -1,11 +1,10 @@
 <template>
   <div
-    class="flex-shrink-0 border-t border-outline-gray-2 bg-surface-white"
-    @mouseenter="isOpen = true"
-    @mouseleave="isOpen = false"
-    @focusin="isOpen = true"
-    @focusout="onFocusOut"
+    class="relative flex-shrink-0 border-t border-outline-gray-2 bg-surface-white"
   >
+    <div class="absolute bottom-1.5 left-4 z-10">
+      <UserMenu />
+    </div>
     <div class="flex h-11 items-center justify-center gap-2 px-6">
       <span class="mr-1 text-sm-semibold text-ink-gray-7">{{ dayLabel }}</span>
       <Button
@@ -29,7 +28,6 @@
     </div>
 
     <div
-      v-if="isExpanded"
       class="flex items-center justify-center divide-x divide-outline-gray-4 pb-2.5"
     >
       <div class="px-2">
@@ -100,9 +98,10 @@
 </template>
 
 <script setup>
+import { useMethod } from "@/data/api";
 import { computed, ref, watch } from "vue";
 import dayjs from "dayjs";
-import { Button, createResource } from "frappe-ui";
+import { Button } from "frappe-ui";
 import { useIntervalFn } from "@vueuse/core";
 import { useAppointmentStore } from "@/data/appointment";
 import { useDateStore } from "@/data/date";
@@ -112,6 +111,7 @@ import DepositDialog from "./DepositDialog.vue";
 import MakePaymentsDialog from "./MakePaymentsDialog.vue";
 import MyInvoicesDialog from "./MyInvoicesDialog.vue";
 import SalesOrdersDialog from "./SalesOrdersDialog.vue";
+import UserMenu from "./UserMenu.vue";
 import { RECEPTION_SUMMARY_METHOD, formatAmount } from "./receptionApi";
 
 const props = defineProps({
@@ -129,31 +129,15 @@ const dayLabel = computed(() =>
     ? "Today"
     : dayjs(dateStore.selectedDate).format("D MMM")
 );
-const isOpen = ref(false);
 const showDeposit = ref(false);
 const showInvoices = ref(false);
 const showPayments = ref(false);
 const showClaim = ref(false);
 const showOrders = ref(false);
-// A dialog moves the mouse off the panel; keep the buttons until it closes.
-const isExpanded = computed(
-  () =>
-    isOpen.value ||
-    showDeposit.value ||
-    showInvoices.value ||
-    showPayments.value ||
-    showClaim.value ||
-    showOrders.value
-);
 
-const onFocusOut = (event) => {
-  if (!event.currentTarget.contains(event.relatedTarget)) isOpen.value = false;
-};
-
-const summary = createResource({
-  url: RECEPTION_SUMMARY_METHOD,
+const summary = useMethod(RECEPTION_SUMMARY_METHOD, {
   method: "GET",
-  makeParams: () => ({ company: props.company }),
+  params: () => ({ company: props.company }),
 });
 
 const loadSummary = () => props.company && summary.reload();

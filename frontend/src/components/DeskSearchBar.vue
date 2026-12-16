@@ -104,7 +104,9 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from "vue";
 import { useRouter } from "vue-router";
-import { call, createResource } from "frappe-ui";
+import { unlessAborted, useMethod } from "@/data/api";
+import { session } from "@/data/session";
+import { serverErrorText } from "@/composables/useToast";
 import {
   matchPages,
   toOtherRecordResults,
@@ -139,29 +141,26 @@ const CUSTOM_PAGES = [
   },
 ];
 
-// Module-level cache: loaded once, shared across all component instances
-const pages = ref([...CUSTOM_PAGES]);
-let pagesLoaded = false;
+// The browser keeps the doctypes per user, so search has them at once on the next visit.
+const permittedDoctypes = useMethod(
+  "hms_tz.api.search.get_permitted_doctypes",
+  {
+    immediate: true,
+    cacheKey: ["hms_tz", "permitted_doctypes", session.user],
+    onError: (error) =>
+      console.warn("Failed to load permitted doctypes:", error),
+  }
+);
+const pages = computed(() => [
+  ...(permittedDoctypes.data || []),
+  ...CUSTOM_PAGES,
+]);
 
-// Resource to load permitted doctypes (called once on mount)
-const permittedDoctypesResource = createResource({
-  url: "hms_tz.api.search.get_permitted_doctypes",
-  auto: false,
-  onSuccess(data) {
-    if (data) {
-      pages.value = [...data, ...CUSTOM_PAGES];
-      pagesLoaded = true;
-    }
-  },
-  onError(e) {
-    console.warn("Failed to load permitted doctypes:", e);
-  },
-});
-
-async function loadPermittedDoctypes() {
-  if (pagesLoaded) return;
-  permittedDoctypesResource.fetch();
-}
+// A new search aborts the one before it.
+const patientsAndAppointments = useMethod(
+  "hms_tz.api.search.search_patients_and_appointments"
+);
+const otherRecords = useMethod("frappe.utils.global_search.search");
 
 // Global search fills this many rows before Patient and Patient Appointment rows are dropped.
 const OTHER_RECORD_ROWS = 12;
@@ -220,23 +219,22 @@ async function search() {
   isSearching.value = true;
   searchError.value = "";
   try {
-    const [records, otherRecords] = await Promise.all([
-      call("hms_tz.api.search.search_patients_and_appointments", { txt: q }),
-      call("frappe.utils.global_search.search", {
-        text: q,
-        start: 0,
-        limit: OTHER_RECORD_ROWS,
-      }),
+    const [records, others] = await Promise.all([
+      unlessAborted(patientsAndAppointments.submit({ txt: q })),
+      unlessAborted(
+        otherRecords.submit({ text: q, start: 0, limit: OTHER_RECORD_ROWS })
+      ),
     ]);
-    if (q !== query.value.trim()) return;
+    // A newer search replaced this one.
+    if (!records || !others || q !== query.value.trim()) return;
     results.value = [
       ...matchPages(pages.value, q),
       ...toRecordResults(records),
-      ...toOtherRecordResults(otherRecords),
+      ...toOtherRecordResults(others),
     ];
   } catch (error) {
     results.value = [];
-    searchError.value = error.messages?.[0] || error.message;
+    searchError.value = serverErrorText(error);
   } finally {
     isSearching.value = false;
   }
@@ -285,7 +283,6 @@ function handleClickOutside(e) {
 onMounted(() => {
   document.addEventListener("keydown", handleKeydown);
   document.addEventListener("click", handleClickOutside);
-  loadPermittedDoctypes();
 });
 
 onUnmounted(() => {

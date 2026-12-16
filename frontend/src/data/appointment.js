@@ -1,7 +1,6 @@
 import { defineStore } from "pinia";
-import { call, createResource } from "frappe-ui";
 import dayjs from "dayjs";
-import { useToast } from "../composables/useToast";
+import { serverErrorText, useToast } from "../composables/useToast";
 import {
   EMPTY_APPOINTMENT_FILTERS,
   countActiveFilters,
@@ -9,6 +8,7 @@ import {
   matchesAppointment,
 } from "./appointmentFilters";
 import { getSlotTime, useDateStore } from "./date";
+import { useMethod } from "./api";
 import { fetchLatest } from "./latestRequest";
 import { usePractitionerStore } from "./practitioner";
 
@@ -46,6 +46,11 @@ const APPOINTMENT_FIELDS = [
   "fpcode",
   "follow_up",
 ];
+
+// get_list, not useList: the v2 list API turns limit 0 into 20 rows, and a day needs all of them.
+// One request at a time: a new day aborts the load of the day before.
+const appointmentList = useMethod("frappe.client.get_list");
+const userRoles = useMethod("hms_tz.api.appointment.get_user_roles");
 
 const toAppointment = (appointment) => ({
   id: appointment.name,
@@ -105,9 +110,12 @@ export const useAppointmentStore = defineStore("appointments", {
   getters: {
     hasFilters: (state) => countActiveFilters(state.filters) > 0,
 
-    /** Slot time to practitioner to the filtered appointments, with each time floored to its slot. */
+    /** Slot time to column (practitioner, or department when booking by department) to the filtered appointments, with each time floored to its slot. */
     appointmentsBySlot: (state) => {
       const { slotDuration } = useDateStore();
+      const columnKey = usePractitionerStore().byDepartment
+        ? "department"
+        : "practitioner";
       const bySlot = new Map();
       for (const appointment of state.appointments) {
         if (!matchesAppointment(appointment, state.filters)) continue;
@@ -116,10 +124,10 @@ export const useAppointmentStore = defineStore("appointments", {
           slotDuration
         );
         if (!bySlot.has(slotTime)) bySlot.set(slotTime, new Map());
-        const byPractitioner = bySlot.get(slotTime);
-        if (!byPractitioner.has(appointment.practitioner))
-          byPractitioner.set(appointment.practitioner, []);
-        byPractitioner.get(appointment.practitioner).push(appointment);
+        const byColumn = bySlot.get(slotTime);
+        const column = appointment[columnKey];
+        if (!byColumn.has(column)) byColumn.set(column, []);
+        byColumn.get(column).push(appointment);
       }
       return bySlot;
     },
@@ -156,7 +164,7 @@ export const useAppointmentStore = defineStore("appointments", {
         this,
         () =>
           company
-            ? call("frappe.client.get_list", {
+            ? appointmentList.submit({
                 doctype: "Patient Appointment",
                 fields: APPOINTMENT_FIELDS,
                 filters: { appointment_date: date, company },
@@ -175,21 +183,16 @@ export const useAppointmentStore = defineStore("appointments", {
       this.error = null;
 
       try {
-        const userRolesResource = createResource({
-          url: "hms_tz.api.appointment.get_user_roles",
-          auto: false,
-        });
-
-        const roles = await userRolesResource.fetch();
+        const roles = await userRoles.submit();
         this.userRoles = roles || [];
 
         return { success: true, roles: this.userRoles };
       } catch (error) {
-        this.error = error.message || "Failed to fetch user roles";
+        this.error = serverErrorText(error);
         const { notifications } = useToast();
-        notifications.error.dataLoadFailed(error.message || "user roles");
+        notifications.error.dataLoadFailed(this.error);
         this.userRoles = [];
-        return { success: false, error: error.message };
+        return { success: false, error: this.error };
       } finally {
         this.rolesLoading = false;
       }

@@ -1,4 +1,5 @@
-import { call } from "frappe-ui";
+import { useDoctype } from "frappe-ui";
+import { callMethod } from "./api";
 
 const INSURANCE_API = "hms_tz.api.appointment_insurance";
 
@@ -16,10 +17,10 @@ export const NHIF_WAIT_MESSAGE =
 export const SEARCH_PATIENTS_METHOD = `${INSURANCE_API}.search_patients`;
 
 export const getInsuranceApiSettings = (company) =>
-  call(`${INSURANCE_API}.get_insurance_api_settings`, { company });
+  callMethod(`${INSURANCE_API}.get_insurance_api_settings`, { company });
 
 export const checkCard = (company, provider, card_no, card_type) =>
-  call(`${INSURANCE_API}.check_card`, {
+  callMethod(`${INSURANCE_API}.check_card`, {
     company,
     provider,
     card_no,
@@ -27,42 +28,49 @@ export const checkCard = (company, provider, card_no, card_type) =>
   });
 
 export const getCardTypes = () =>
-  call("hms_tz.nhif.api.patient.get_card_verifier");
+  callMethod("hms_tz.nhif.api.patient.get_card_verifier");
 
 export const searchSubscriptions = (provider, txt, patient) =>
-  call(`${INSURANCE_API}.search_subscriptions`, { provider, txt, patient });
+  callMethod(`${INSURANCE_API}.search_subscriptions`, {
+    provider,
+    txt,
+    patient,
+  });
 
 export const getSubscription = (name) =>
-  call(`${INSURANCE_API}.get_subscription`, { name });
+  callMethod(`${INSURANCE_API}.get_subscription`, { name });
 
 export const getPatient = (name) =>
-  call(`${INSURANCE_API}.get_patient`, { name });
+  callMethod(`${INSURANCE_API}.get_patient`, { name });
 
-export const createPatient = (patient) =>
-  call("frappe.client.insert", { doc: { doctype: "Patient", ...patient } });
+const patients = useDoctype("Patient");
+
+export const createPatient = (patient) => patients.insert.submit(patient);
 
 export const createSubscription = (subscription_data) =>
-  call(`${INSURANCE_API}.create_insurance_subscription`, {
+  callMethod(`${INSURANCE_API}.create_insurance_subscription`, {
     subscription_data,
   });
 
 export const authorizeNhifPatient = (args) =>
-  call(`${INSURANCE_API}.authorize_nhif_patient`, args);
+  callMethod(`${INSURANCE_API}.authorize_nhif_patient`, args);
 
 export const authorizeJubileePatient = (args) =>
-  call(`${INSURANCE_API}.authorize_jubilee_patient`, args);
+  callMethod(`${INSURANCE_API}.authorize_jubilee_patient`, args);
 
 export const validateNewPatientCashBooking = (args) =>
-  call("hms_tz.api.appointment.validate_new_patient_cash_booking", args);
+  callMethod("hms_tz.api.appointment.validate_new_patient_cash_booking", args);
 
 export const checkPatientCanBook = (patient) =>
-  call("hms_tz.api.appointment.check_patient_can_book", { patient });
+  callMethod("hms_tz.api.appointment.check_patient_can_book", { patient });
 
 export const createAppointment = (appointment_data) =>
-  call("hms_tz.api.appointment.create_appointment", { appointment_data });
+  callMethod("hms_tz.api.appointment.create_appointment", {
+    appointment_data,
+  });
 
 export const authorizeJubileeAppointment = (args) =>
-  call(`${INSURANCE_API}.authorize_jubilee_appointment`, args);
+  callMethod(`${INSURANCE_API}.authorize_jubilee_appointment`, args);
 
 export const authorizeNhifAppointment = (args) =>
-  call(`${INSURANCE_API}.authorize_nhif_appointment`, args);
+  callMethod(`${INSURANCE_API}.authorize_nhif_appointment`, args);
