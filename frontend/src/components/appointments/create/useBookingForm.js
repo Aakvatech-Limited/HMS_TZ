@@ -45,6 +45,7 @@ const emptyPatient = () => ({
   next_to_kin_name: "",
   next_to_kin_mobile_no: "",
   next_to_kin_relationship: "",
+  patient_signature: "",
 });
 
 const emptySubscription = () => ({
