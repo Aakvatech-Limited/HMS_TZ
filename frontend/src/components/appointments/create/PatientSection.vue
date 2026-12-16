@@ -83,6 +83,14 @@
             @change="(value) => (form.newPatient[field.name] = value)"
           />
         </div>
+        <div>
+          <FieldLabel label="Patient signature" />
+          <SignaturePad
+            v-model="form.newPatient.patient_signature"
+            :width="300"
+            :height="90"
+          />
+        </div>
       </div>
       <details class="text-sm text-gray-600">
         <summary class="cursor-pointer font-medium">
@@ -104,6 +112,7 @@ import { computed } from "vue";
 import dayjs from "dayjs";
 import { TabButtons } from "frappe-ui";
 import Link from "@/components/controls/Link.vue";
+import SignaturePad from "@/components/controls/SignaturePad.vue";
 import FieldLabel from "./FieldLabel.vue";
 import { patientSummary } from "./useBookingForm";
 import { SEARCH_PATIENTS_METHOD } from "@/data/insurance";
