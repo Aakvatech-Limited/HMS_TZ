@@ -1,5 +1,6 @@
 <template>
-  <Dropdown :options="options" side="top" align="start">
+  <!-- Opens beside the avatar, so releasing the click never lands on an item. -->
+  <Dropdown :options="options" side="right" align="end" :offset="8">
     <template #default>
       <button
         type="button"
