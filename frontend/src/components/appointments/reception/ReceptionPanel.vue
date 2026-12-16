@@ -104,9 +104,10 @@
 </template>
 
 <script setup>
+import { useMethod } from "@/data/api";
 import { computed, ref, watch } from "vue";
 import dayjs from "dayjs";
-import { Button, createResource } from "frappe-ui";
+import { Button } from "frappe-ui";
 import { useIntervalFn } from "@vueuse/core";
 import { useAppointmentStore } from "@/data/appointment";
 import { useDateStore } from "@/data/date";
@@ -155,10 +156,9 @@ const onFocusOut = (event) => {
   if (!event.currentTarget.contains(event.relatedTarget)) isOpen.value = false;
 };
 
-const summary = createResource({
-  url: RECEPTION_SUMMARY_METHOD,
+const summary = useMethod(RECEPTION_SUMMARY_METHOD, {
   method: "GET",
-  makeParams: () => ({ company: props.company }),
+  params: () => ({ company: props.company }),
 });
 
 const loadSummary = () => props.company && summary.reload();
