@@ -32,9 +32,8 @@ export const session = reactive({
   logout: createResource({
     url: "logout",
     onSuccess() {
-      userResource.reset();
-      session.user = sessionUser();
-      router.replace({ name: "Login" });
+      // A full load of the website login page, not the frappe-ui one.
+      window.location.href = "/login";
     },
   }),
   user: sessionUser(),
