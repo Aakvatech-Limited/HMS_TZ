@@ -47,6 +47,9 @@ class PatientEncounter(Document):
 
 
 def insert_encounter_to_medical_record(doc):
+	# The record needs a practitioner; a queued encounter of an appointment booked by department gets it on pick-up.
+	if not doc.practitioner:
+		return
 	subject = set_subject_field(doc)
 	medical_record = frappe.new_doc("Patient Medical Record")
 	medical_record.patient = doc.patient
