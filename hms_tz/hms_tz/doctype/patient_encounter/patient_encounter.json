@@ -142,8 +142,7 @@
    "fieldtype": "Link",
    "in_standard_filter": 1,
    "label": "Healthcare Practitioner",
-   "options": "Healthcare Practitioner",
-   "reqd": 1
+   "options": "Healthcare Practitioner"
   },
   {
    "default": "Today",
@@ -482,7 +481,7 @@
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-11-03 22:00:00.000000",
+ "modified": "2026-12-15 18:15:46.329337",
  "modified_by": "Administrator",
  "module": "Hms Tz",
  "name": "Patient Encounter",
