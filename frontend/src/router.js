@@ -38,7 +38,7 @@ const router = createRouter({
 router.beforeEach(async (to, from, next) => {
   let isLoggedIn = session.isLoggedIn;
   try {
-    await userResource.promise;
+    if (userResource.loading) await userResource.promise;
   } catch (error) {
     isLoggedIn = false;
   }
