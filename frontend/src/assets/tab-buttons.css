@@ -3,9 +3,11 @@
   @apply bg-surface-base font-semibold text-ink-gray-9 shadow-lg ring-1 ring-outline-gray-7;
 }
 
-[role="radiogroup"] [role="radio"][aria-checked="true"]::before {
+[role="radiogroup"]
+  [role="radio"][aria-checked="true"]
+  > [data-state="active"]::before {
   content: "✓";
-  @apply font-bold leading-none;
+  @apply mr-1 font-bold leading-none;
 }
 
 [role="radiogroup"] [role="radio"][aria-checked="false"] {
