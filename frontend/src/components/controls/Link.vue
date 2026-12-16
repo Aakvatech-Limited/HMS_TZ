@@ -66,7 +66,7 @@
 import Autocomplete from "./Autocomplete.vue";
 import { splitPage } from "@/data/search";
 import { watchDebounced } from "@vueuse/core";
-import { createResource } from "frappe-ui";
+import { unlessAborted, useMethod } from "@/data/api";
 import { useAttrs, computed, ref, watch } from "vue";
 
 const props = defineProps({
@@ -138,17 +138,8 @@ watchDebounced(
 const filtersKey = computed(() => JSON.stringify(props.filters));
 watch(filtersKey, () => reload(text.value));
 
-const options = createResource({
-  url: props.searchMethod,
-  cache: [
-    props.searchMethod,
-    props.doctype,
-    text.value,
-    props.hideMe,
-    filtersKey.value,
-  ],
-  method: "POST",
-  params: searchParams(text.value),
+// A new search aborts the one before it, so fast typing never shows an older reply.
+const options = useMethod(props.searchMethod, {
   transform: (data) => {
     let allData = data.map((option) => {
       return {
@@ -176,8 +167,7 @@ function reload(val) {
   )
     return;
 
-  options.update({ params: searchParams(val) });
-  options.reload();
+  unlessAborted(options.submit(searchParams(val)));
 }
 
 function searchParams(txt) {
