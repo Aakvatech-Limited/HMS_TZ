@@ -5,15 +5,15 @@
       <button
         type="button"
         class="flex items-center gap-2 rounded-6 px-1.5 py-1 hover:bg-surface-gray-2"
-        :title="user.data?.full_name || session.user"
+        :title="user.doc?.full_name || session.user"
       >
         <Avatar
-          :label="user.data?.full_name || session.user"
-          :image="user.data?.user_image"
+          :label="user.doc?.full_name || session.user"
+          :image="user.doc?.user_image"
           size="md"
         />
         <span class="max-w-40 truncate text-sm-medium text-ink-gray-8">
-          {{ user.data?.full_name || session.user }}
+          {{ user.doc?.full_name || session.user }}
         </span>
       </button>
     </template>
@@ -22,22 +22,14 @@
 
 <script setup>
 import { computed } from "vue";
-import { Avatar, Dropdown, createResource } from "frappe-ui";
+import { Avatar, Dropdown, useDoc } from "frappe-ui";
 import { session } from "@/data/session";
 
-const user = createResource({
-  url: "frappe.client.get_value",
-  params: {
-    doctype: "User",
-    filters: session.user,
-    fieldname: ["full_name", "user_image"],
-  },
-  auto: true,
-});
+const user = useDoc({ doctype: "User", name: session.user });
 
 const options = computed(() => [
   {
-    group: user.data?.full_name || session.user || "",
+    group: user.doc?.full_name || session.user || "",
     options: [
       { label: session.user || "", icon: "lucide-mail", disabled: true },
       {

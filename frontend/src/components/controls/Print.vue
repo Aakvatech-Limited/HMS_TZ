@@ -20,7 +20,7 @@
 
 <script setup>
 import { ref, computed } from "vue";
-import { call, createResource } from "frappe-ui";
+import { callMethod } from "@/data/api";
 import { useToast } from "@/composables/useToast";
 
 // Props
@@ -121,7 +121,7 @@ const fallbackPrintFormat = () =>
 
 /** The default print format set in the desk; the fallback only when none is set. */
 const fetchDefaultPrintFormat = async () => {
-  const printFormat = await call(
+  const printFormat = await callMethod(
     "hms_tz.api.appointment.get_default_print_format",
     { doctype: props.doctype }
   );
@@ -146,41 +146,6 @@ const handlePrint = async () => {
     // Fetch print format if not already fetched
     if (!formatFetched.value) {
       await fetchDefaultPrintFormat();
-    }
-
-    let letter_head = 0; // Default to no letterhead
-
-    // For Sales Invoice, get the letter_head from the document
-    if (props.doctype === "Sales Invoice") {
-      try {
-        const getSalesInvoice = createResource({
-          url: "frappe.client.get",
-          method: "GET",
-          auto: false,
-          makeParams() {
-            return {
-              doctype: "Sales Invoice",
-              name: props.docname,
-            };
-          },
-        });
-
-        const salesInvoiceData = await getSalesInvoice.submit();
-        if (salesInvoiceData && salesInvoiceData.letter_head) {
-          letter_head = 0; // If letter_head exists, set no_letterhead to 0
-        } else {
-          letter_head = 1; // If no letter_head, set no_letterhead to 1
-        }
-      } catch (error) {
-        console.warn(
-          "Failed to get letter_head from Sales Invoice, using default:",
-          error
-        );
-        letter_head = 1;
-      }
-    } else {
-      // For other doctypes, use the letterhead prop
-      letter_head = props.noLetterhead;
     }
 
     const print_format = defaultPrintFormat.value;
