@@ -988,7 +988,7 @@ def enqueue_department_appointment_sync(doc, method):
 
 def sync_department_appointment(encounter):
 	"""Write the encounter's practitioner, department and service unit to its appointment, the appointment's
-	Hospital Revenue Entries and its submitted Sales Invoice; saving the invoice reposts its ledger.
+	Vital Signs, Hospital Revenue Entries and its submitted Sales Invoice; saving the invoice reposts its ledger.
 
 	Runs as Administrator, because the repost needs rights that practitioners do not have. A failure never
 	reaches the practitioner: it is logged and noted on the appointment.
@@ -1008,6 +1008,7 @@ def sync_department_appointment(encounter):
 		}
 		# department and service_unit are set only once on the form, so they are written directly.
 		frappe.db.set_value("Patient Appointment", appointment, values)
+		update_appointment_vital_signs(appointment, values)
 		update_appointment_revenue_entries(appointment, values, encounter_doc)
 		update_appointment_invoice(appointment, values)
 	except Exception:
@@ -1021,7 +1022,7 @@ def sync_department_appointment(encounter):
 		frappe.get_doc("Patient Appointment", appointment).add_comment(
 			"Comment",
 			_(
-				"Practitioner {0} from encounter {1} was not written to this appointment, its revenue entries and invoice. See the Error Log."
+				"Practitioner {0} from encounter {1} was not written to this appointment, its vital signs, revenue entries and invoice. See the Error Log."
 			).format(encounter_doc.practitioner, encounter),
 		)
 
@@ -1042,6 +1043,17 @@ def get_practitioner_service_unit(practitioner, date):
 			if any(slot.day == weekday for slot in time_slots):
 				return row.service_unit
 	return None
+
+
+def update_appointment_vital_signs(appointment, values):
+	"""Set the practitioner name and department on the appointment's Vital Signs, submitted ones included."""
+	vital_signs = DocType("Vital Signs")
+	(
+		frappe.qb.update(vital_signs)
+		.set(vital_signs.healthcare_practitioner, values["practitioner_name"])
+		.set(vital_signs.medical_department, values["department"])
+		.where((vital_signs.appointment == appointment) & (vital_signs.docstatus < 2))
+	).run()
 
 
 def update_appointment_revenue_entries(appointment, values, encounter_doc):
