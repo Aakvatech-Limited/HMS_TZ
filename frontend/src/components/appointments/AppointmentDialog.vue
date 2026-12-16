@@ -3,7 +3,7 @@
     :model-value="localShowDialog"
     @update:model-value="updateDialogState"
     :title="dialogTitle"
-    size="4xl"
+    :size="isCreateMode && practitionerStore.byDepartment ? '5xl' : '4xl'"
     icon="lucide-book"
     :dismissible="false"
     class="appointment-dialog-overlay z-[1050]"
@@ -225,7 +225,16 @@
               v-if="isCreateMode && localShowDialog"
               ref="createForm"
               :company="props.company"
-              :practitioner="props.practitionerData?.name"
+              :practitioner="
+                practitionerStore.byDepartment
+                  ? ''
+                  : props.practitionerData?.name
+              "
+              :department="
+                practitionerStore.byDepartment
+                  ? props.practitionerData?.name
+                  : ''
+              "
               :appointment-date="dateStore.selectedDate"
               :appointment-time="props.timeSlot"
               @progress="onProgress"
@@ -825,9 +834,14 @@ const canChangeVisitType = computed(
 const isInvoiced = computed(() =>
   Boolean(appointment["Patient Appointment"].ref_sales_invoice)
 );
+// An appointment booked by department gets its practitioner from the first encounter, not from Edit.
+const isBookedByLevel = computed(
+  () => !appointment["Patient Appointment"].practitioner
+);
 const editableFields = computed(() => {
   const fields = EDITABLE_FIELDS.filter(
-    (name) => name !== "practitioner" || !isInvoiced.value
+    (name) =>
+      name !== "practitioner" || !(isInvoiced.value || isBookedByLevel.value)
   );
   // An authorized visit is bound to its date; the server also refuses a started visit.
   if (!authorizationNumberAtEdit.value) fields.push("appointment_date");
@@ -911,8 +925,15 @@ const sections = computed(() => {
         field("patient_sex", "Gender", "Data"),
         field("practitioner", "Practitioner", "Link", {
           options: "Healthcare Practitioner",
-          reqd: true,
+          reqd: !practitionerStore.byDepartment,
         }),
+        ...(practitionerStore.byDepartment
+          ? [
+              field("billing_item", "Practitioner Level", "Link", {
+                options: "Item",
+              }),
+            ]
+          : []),
         field("department", "Department", "Link", {
           options: "Medical Department",
         }),
@@ -1189,7 +1210,7 @@ const loadAppointmentData = (appointmentData) => {
 const validateForm = () => {
   const appointmentData = appointment["Patient Appointment"];
   const validationErrors = [];
-  if (!appointmentData.practitioner) {
+  if (!appointmentData.practitioner && !practitionerStore.byDepartment) {
     validationErrors.push("Practitioner is required");
   }
   if (!appointmentData.appointment_time) {
