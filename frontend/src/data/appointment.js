@@ -1,7 +1,6 @@
 import { defineStore } from "pinia";
-import { call, createResource } from "frappe-ui";
 import dayjs from "dayjs";
-import { useToast } from "../composables/useToast";
+import { serverErrorText, useToast } from "../composables/useToast";
 import {
   EMPTY_APPOINTMENT_FILTERS,
   countActiveFilters,
@@ -9,6 +8,7 @@ import {
   matchesAppointment,
 } from "./appointmentFilters";
 import { getSlotTime, useDateStore } from "./date";
+import { useMethod } from "./api";
 import { fetchLatest } from "./latestRequest";
 import { usePractitionerStore } from "./practitioner";
 
@@ -46,6 +46,11 @@ const APPOINTMENT_FIELDS = [
   "fpcode",
   "follow_up",
 ];
+
+// get_list, not useList: the v2 list API turns limit 0 into 20 rows, and a day needs all of them.
+// One request at a time: a new day aborts the load of the day before.
+const appointmentList = useMethod("frappe.client.get_list");
+const userRoles = useMethod("hms_tz.api.appointment.get_user_roles");
 
 const toAppointment = (appointment) => ({
   id: appointment.name,
@@ -159,7 +164,7 @@ export const useAppointmentStore = defineStore("appointments", {
         this,
         () =>
           company
-            ? call("frappe.client.get_list", {
+            ? appointmentList.submit({
                 doctype: "Patient Appointment",
                 fields: APPOINTMENT_FIELDS,
                 filters: { appointment_date: date, company },
@@ -178,21 +183,16 @@ export const useAppointmentStore = defineStore("appointments", {
       this.error = null;
 
       try {
-        const userRolesResource = createResource({
-          url: "hms_tz.api.appointment.get_user_roles",
-          auto: false,
-        });
-
-        const roles = await userRolesResource.fetch();
+        const roles = await userRoles.submit();
         this.userRoles = roles || [];
 
         return { success: true, roles: this.userRoles };
       } catch (error) {
-        this.error = error.message || "Failed to fetch user roles";
+        this.error = serverErrorText(error);
         const { notifications } = useToast();
-        notifications.error.dataLoadFailed(error.message || "user roles");
+        notifications.error.dataLoadFailed(this.error);
         this.userRoles = [];
-        return { success: false, error: error.message };
+        return { success: false, error: this.error };
       } finally {
         this.rolesLoading = false;
       }

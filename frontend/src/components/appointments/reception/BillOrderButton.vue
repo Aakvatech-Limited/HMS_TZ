@@ -16,8 +16,9 @@
 </template>
 
 <script setup>
+import { useMethod } from "@/data/api";
 import { ref } from "vue";
-import { Button, createResource } from "frappe-ui";
+import { Button } from "frappe-ui";
 import PaymentDialog from "@/components/appointments/PaymentDialog.vue";
 import { serverErrorText, useToast } from "@/composables/useToast";
 import { CREATE_ORDER_INVOICE_METHOD } from "./receptionApi";
@@ -34,8 +35,7 @@ const emit = defineEmits(["paid"]);
 const { showError } = useToast(null);
 const invoice = ref(null);
 
-const createInvoice = createResource({
-  url: CREATE_ORDER_INVOICE_METHOD,
+const createInvoice = useMethod(CREATE_ORDER_INVOICE_METHOD, {
   method: "POST",
   onSuccess: (data) => {
     invoice.value = {

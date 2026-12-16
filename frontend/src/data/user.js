@@ -1,11 +1,11 @@
 import router from "@/router";
-import { createResource } from "frappe-ui";
+import { errorType } from "@/composables/dialogError";
+import { useMethod } from "./api";
 
-export const userResource = createResource({
-  url: "frappe.auth.get_logged_user",
-  cache: "User",
+export const userResource = useMethod("frappe.auth.get_logged_user", {
+  method: "GET",
   onError(error) {
-    if (error && error.exc_type === "AuthenticationError") {
+    if (errorType(error) === "AuthenticationError") {
       console.error("Authentication error:", error);
       router.push({ name: "LoginPage" });
     }

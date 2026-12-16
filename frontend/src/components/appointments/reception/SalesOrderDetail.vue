@@ -223,9 +223,10 @@
 </template>
 
 <script setup>
+import { callMethod, useMethod } from "@/data/api";
 import Link from "@/components/controls/Link.vue";
 import { serverErrorText, useToast } from "@/composables/useToast";
-import { Badge, Button, FormControl, createResource } from "frappe-ui";
+import { Badge, Button, FormControl } from "frappe-ui";
 import { computed, reactive, ref, watch } from "vue";
 import BillOrderButton from "./BillOrderButton.vue";
 import {
@@ -252,18 +253,20 @@ const { showSuccess, showError, clearError } = useToast();
 const showServerError = (error) => showError(serverErrorText(error));
 const changeComment = ref("");
 
-const order = createResource({
-  url: SALES_ORDER_METHOD,
+// Save and submit reply with the saved order, so the shown order lives here, not in the request.
+const order = reactive({ data: null });
+const loadOrder = useMethod(SALES_ORDER_METHOD, {
   method: "GET",
-  makeParams: () => ({ name: props.name }),
+  params: () => ({ name: props.name }),
+  onSuccess: (data) => (order.data = data),
   onError: showServerError,
 });
 watch(
   () => props.name,
-  () => order.reload(),
+  () => loadOrder.reload(),
   { immediate: true }
 );
-const showOrder = (data) => order.setData(data);
+const showOrder = (data) => (order.data = data);
 
 // Edits stay on screen until Save; the saved order is the one in order.data.
 const form = reactive({
@@ -300,17 +303,20 @@ const total = computed(() =>
     : order.data.amount_to_pay
 );
 
-const items = createResource({
-  url: SALES_ITEMS_METHOD,
-  method: "GET",
-  onError: showServerError,
-});
+// Each call has its own request, so lookups made together all finish.
 // Rate on the form's price list and stock in the warehouse, for stock items only.
 const fetchItems = (codes, warehouse) =>
-  items.fetch({
-    price_list: form.price_list,
-    warehouse,
-    item_codes: JSON.stringify(codes),
+  callMethod(
+    SALES_ITEMS_METHOD,
+    {
+      price_list: form.price_list,
+      warehouse,
+      item_codes: JSON.stringify(codes),
+    },
+    "GET"
+  ).catch((error) => {
+    showServerError(error);
+    throw error;
   });
 
 // A new row gets qty 1 and the order's warehouse, else the first row's.
@@ -341,8 +347,7 @@ const setPriceList = async (priceList) => {
   });
 };
 
-const saveOrder = createResource({
-  url: SAVE_SALES_ORDER_METHOD,
+const saveOrder = useMethod(SAVE_SALES_ORDER_METHOD, {
   method: "POST",
   onSuccess: (data) => {
     clearError();
@@ -368,8 +373,7 @@ const itemType = (item) =>
     ? orderType(item.reference_dt)
     : "Medication";
 
-const submitOrder = createResource({
-  url: SUBMIT_SALES_ORDER_METHOD,
+const submitOrder = useMethod(SUBMIT_SALES_ORDER_METHOD, {
   method: "POST",
   onSuccess: (data) => {
     showOrder(data);
@@ -377,8 +381,7 @@ const submitOrder = createResource({
   },
   onError: showServerError,
 });
-const medicationChange = createResource({
-  url: MEDICATION_CHANGE_METHOD,
+const medicationChange = useMethod(MEDICATION_CHANGE_METHOD, {
   method: "POST",
   onSuccess: (data) => {
     showOrder(data.sales_order);
@@ -436,7 +439,7 @@ const stockClass = (item) => {
 };
 
 const paid = () => {
-  order.reload();
+  loadOrder.reload();
   emit("paid");
 };
 </script>
