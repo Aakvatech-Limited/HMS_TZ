@@ -89,7 +89,7 @@
 
 <script setup>
 import { ref, watch } from "vue";
-import { call } from "frappe-ui";
+import { unlessAborted, useMethod } from "@/data/api";
 import dayjs from "dayjs";
 import Link from "@/components/controls/Link.vue";
 import FieldLabel from "./FieldLabel.vue";
@@ -109,17 +109,22 @@ const practitionerDetails = (option) =>
     .join(" · ");
 
 const levelOptions = ref([]);
+// One request each: a new department or visit type aborts the lookup of the one before.
+const departmentLevels = useMethod(
+  "hms_tz.api.appointment.get_department_levels"
+);
+const visitTypeRules = useMethod("frappe.client.get_value");
 
 // Only the levels of the department's doctors, so a doctor of the department can pick the encounter.
 watch(
   () => props.form.department,
   async (department) => {
     const levels = department
-      ? await call("hms_tz.api.appointment.get_department_levels", {
-          company: props.form.company,
-          department,
-        })
+      ? await unlessAborted(
+          departmentLevels.submit({ company: props.form.company, department })
+        )
       : [];
+    if (!levels) return;
     levelOptions.value = levels.map((level) => ({
       label: level,
       value: level,
@@ -135,15 +140,17 @@ watch(
   () => props.form.appointment_type,
   async (name) => {
     const visitType = name
-      ? await call("frappe.client.get_value", {
-          doctype: "Appointment Type",
-          filters: name,
-          fieldname: [
-            "description",
-            "requires_remarks",
-            "requires_referral_no",
-          ],
-        })
+      ? await unlessAborted(
+          visitTypeRules.submit({
+            doctype: "Appointment Type",
+            filters: name,
+            fieldname: [
+              "description",
+              "requires_remarks",
+              "requires_referral_no",
+            ],
+          })
+        )
       : null;
     if (name !== props.form.appointment_type) return;
     visitTypeDescription.value = visitType?.description || "";
