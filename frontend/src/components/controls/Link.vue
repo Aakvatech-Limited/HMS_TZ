@@ -1,8 +1,10 @@
 <template>
   <div class="space-y-1.5 link-field-container" v-if="!attrs.disabled">
-    <label class="block" :class="labelClasses" v-if="attrs.label">
-      {{ attrs.label }}
-    </label>
+    <FormLabel
+      v-if="attrs.label"
+      :label="attrs.label"
+      :required="attrs.required !== undefined && attrs.required !== false"
+    />
     <Autocomplete
       ref="autocomplete"
       :options="page.rows"
@@ -68,6 +70,7 @@ import { splitPage } from "@/data/search";
 import { watchDebounced } from "@vueuse/core";
 import { unlessAborted, useMethod } from "@/data/api";
 import { useAttrs, computed, ref, watch } from "vue";
+import { FormLabel } from "frappe-ui";
 
 const props = defineProps({
   doctype: {
@@ -185,16 +188,6 @@ function clearValue(close) {
   emit(valuePropPassed.value ? "change" : "update:modelValue", "");
   close();
 }
-
-const labelClasses = computed(() => {
-  return [
-    {
-      sm: "text-xs",
-      md: "text-base",
-    }[attrs.size || "sm"],
-    "text-gray-600",
-  ];
-});
 </script>
 
 <style scoped>
