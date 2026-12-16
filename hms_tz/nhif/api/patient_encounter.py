@@ -37,7 +37,10 @@ from hms_tz.hms_tz.doctype.hospital_revenue_entry.hospital_revenue_entry import 
 from hms_tz.nhif.api.patient_appointment import (
 	calculate_patient_age,
 	get_cancelled_appointment_message,
+	get_practitioner_service_unit,
+	is_booking_by_department,
 	validate_appointment_not_cancelled,
+	validate_practitioner_for_appointment,
 )
 from hms_tz.nhif.doctype.nhif_stg.nhif_stg import validate_moh_stg
 from hms_tz.nhif.nhif_api.pre_approval import get_service_rows
@@ -191,7 +194,67 @@ def set_patient_age(doc, method):
 	doc.patient_age = calculate_patient_age(doc.patient, warn_if_no_dob=doc.is_new())
 
 
-# regency rock: 95
+def set_department_practitioner(doc, method):
+	"""An encounter needs a practitioner, except the first one of an appointment booked by department while in
+	draft: the logged-in practitioner picks it up, with their service unit for the day."""
+	appointment = get_department_appointment(doc)
+	# Created for the queue when the appointment is paid or authorized: no practitioner until one saves it.
+	doc.flags.is_department_queue_entry = bool(appointment and doc.is_new())
+	if doc.flags.is_department_queue_entry:
+		doc.practitioner = None
+		return
+	if appointment and not doc.practitioner and doc.docstatus == 0:
+		# The same practitioner that set_practitioner_name sets on save.
+		doc.practitioner = frappe.db.get_value(
+			"Healthcare Practitioner", {"user_id": frappe.session.user, "hms_tz_company": doc.company}
+		)
+	if not doc.practitioner and not (appointment and doc.docstatus == 0):
+		frappe.throw(_("Healthcare Practitioner is required"), title=_("Missing Practitioner"))
+	if appointment and doc.practitioner:
+		validate_department_practitioner(doc, method)
+		doc.medical_department = frappe.get_cached_value(
+			"Healthcare Practitioner", doc.practitioner, "department"
+		)
+		if not doc.healthcare_service_unit:
+			doc.healthcare_service_unit = get_practitioner_service_unit(doc.practitioner, doc.encounter_date)
+
+
+def validate_department_practitioner(doc, method):
+	"""Refuse a practitioner of another department or level on the first encounter of an appointment booked by
+	department; runs again on save after set_practitioner_name puts in the logged-in practitioner."""
+	appointment = get_department_appointment(doc)
+	if appointment and doc.practitioner and not doc.flags.is_department_queue_entry:
+		validate_practitioner_for_appointment(doc.practitioner, appointment)
+
+
+def get_department_appointment(doc):
+	"""The appointment booked by department whose practitioner this Initial encounter sets: no practitioner yet
+	and no other encounter."""
+	if not doc.appointment or doc.encounter_type != "Initial":
+		return None
+	appointment = frappe.db.get_value(
+		"Patient Appointment",
+		doc.appointment,
+		[
+			"practitioner",
+			"company",
+			"department",
+			"billing_item",
+			"appointment_type",
+			"ref_patient_encounter",
+		],
+		as_dict=True,
+	)
+	if (
+		not appointment
+		or appointment.practitioner
+		or appointment.ref_patient_encounter not in (None, "", doc.name)
+		or not is_booking_by_department(appointment.company)
+	):
+		return None
+	return appointment
+
+
 def set_new_encounter_values(doc, method):
 	"""Defaults of a new encounter, set before its first save so it isn't saved twice."""
 	if not doc.is_new():
@@ -287,11 +350,14 @@ def on_submit_validation(doc, method):
 	validate_medical_code(doc, method)
 
 	# shm rock: 151
-	set_practitioner_name(doc, method)
+	if not doc.flags.is_department_queue_entry:
+		set_practitioner_name(doc, method)
 
 	if (
 		not doc.healthcare_service_unit
 		and not doc.healthcare_package_order
+		# A draft of an appointment booked by department has no practitioner until one picks it up.
+		and doc.practitioner
 		and "Direct Cash" not in doc.practitioner
 	):
 		frappe.throw(_("Healthcare Service Unit not set"))
