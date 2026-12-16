@@ -223,6 +223,7 @@
 </template>
 
 <script setup>
+import { callMethod, useMethod } from "@/data/api";
 import { computed, reactive, ref, watch } from "vue";
 import {
   Badge,
@@ -230,8 +231,6 @@ import {
   Dialog,
   FormControl,
   LoadingIndicator,
-  call,
-  createResource,
 } from "frappe-ui";
 import Link from "@/components/controls/Link.vue";
 import SignaturePad from "@/components/controls/SignaturePad.vue";
@@ -327,9 +326,8 @@ const insurerOptions = computed(() =>
   props.insurers.map((value) => ({ label: value, value }))
 );
 
-const preview = createResource({
-  url: CLAIM_PREVIEW_METHOD,
-  makeParams: () => ({
+const preview = useMethod(CLAIM_PREVIEW_METHOD, {
+  params: () => ({
     insurer: insurer.value,
     appointment: appointment.value,
   }),
@@ -337,7 +335,10 @@ const preview = createResource({
   onError: (error) =>
     showErrorReply({ title: "Error", message: serverErrorText(error) }),
 });
-const claim = computed(() => preview.data);
+// The preview of another appointment, or of a failed load, is never shown.
+const claim = computed(() =>
+  appointment.value && !preview.error ? preview.data : null
+);
 
 const appointmentDetails = (row) =>
   [
@@ -370,7 +371,6 @@ const reset = () => {
   signMethod.value = "signature";
   signer.relation = "PATIENT";
   showItems.value = false;
-  preview.reset();
 };
 
 const setInsurer = (value) => {
@@ -394,7 +394,7 @@ const submit = async (params) => {
   creating.value = true;
   dialogError.value = null;
   try {
-    const result = await call(CREATE_CLAIM_METHOD, {
+    const result = await callMethod(CREATE_CLAIM_METHOD, {
       insurer: insurer.value,
       appointment: appointment.value,
       ...params,
