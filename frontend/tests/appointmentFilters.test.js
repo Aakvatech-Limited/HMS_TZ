@@ -147,6 +147,44 @@ describe("matchesPractitioner", () => {
   });
 });
 
+describe("department column", () => {
+  const cardiology = {
+    name: "Cardiology",
+    is_department: true,
+    levels: ["Specialist", "Super Specialist"],
+  };
+
+  test("department filter matches the department name", () => {
+    assert.ok(
+      matchesPractitioner(cardiology, withFilters({ department: "cardio" }))
+    );
+    assert.ok(
+      !matchesPractitioner(cardiology, withFilters({ department: "Dental" }))
+    );
+  });
+
+  test("practitioner name filter does not hide a department", () => {
+    assert.ok(
+      matchesPractitioner(cardiology, withFilters({ practitioner: "Dr Asha" }))
+    );
+  });
+
+  test("level filter matches a level of the department", () => {
+    assert.ok(
+      matchesPractitioner(
+        cardiology,
+        withFilters({ level: "Super Specialist" })
+      )
+    );
+    assert.ok(
+      !matchesPractitioner(
+        cardiology,
+        withFilters({ level: "General Practitioner (GP)" })
+      )
+    );
+  });
+});
+
 describe("practitioner level", () => {
   const specialist = {
     name: "Dr Juma",
