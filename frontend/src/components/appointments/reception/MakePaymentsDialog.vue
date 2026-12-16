@@ -30,7 +30,7 @@
         </Link>
         <FormControl
           label="Patient name"
-          :model-value="patientName.data?.patient_name || ''"
+          :model-value="(patient && patientName.data?.patient_name) || ''"
           disabled
         />
       </div>
@@ -199,6 +199,7 @@
 </template>
 
 <script setup>
+import { useMethod } from "@/data/api";
 import { computed, ref, watch } from "vue";
 import {
   Badge,
@@ -207,7 +208,6 @@ import {
   Dialog,
   ErrorMessage,
   FormControl,
-  createResource,
 } from "frappe-ui";
 import Link from "@/components/controls/Link.vue";
 import PaymentDialog from "@/components/appointments/PaymentDialog.vue";
@@ -253,23 +253,21 @@ const selected = ref(new Set());
 const payingInvoice = ref(null);
 
 const params = () => ({ patient: patient.value, company: props.company });
-const services = createResource({
-  url: UNPAID_SERVICES_METHOD,
+const services = useMethod(UNPAID_SERVICES_METHOD, {
   method: "GET",
-  makeParams: params,
+  params,
 });
-const patientName = createResource({
-  url: "frappe.client.get_value",
-  makeParams: () => ({
+// Not useDoc: it refetches when the patient is cleared, and Patient with no name is the patient list.
+const patientName = useMethod("frappe.client.get_value", {
+  params: () => ({
     doctype: "Patient",
     filters: patient.value,
     fieldname: "patient_name",
   }),
 });
-const drafts = createResource({
-  url: DRAFT_INVOICES_METHOD,
+const drafts = useMethod(DRAFT_INVOICES_METHOD, {
   method: "GET",
-  makeParams: params,
+  params,
 });
 
 const loadError = computed(() => {
@@ -279,7 +277,7 @@ const loadError = computed(() => {
 
 const reload = () => {
   selected.value = new Set();
-  if (!patient.value) return patientName.reset();
+  if (!patient.value) return;
   patientName.reload();
   services.reload();
   drafts.reload();
