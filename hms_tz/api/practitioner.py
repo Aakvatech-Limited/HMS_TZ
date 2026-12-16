@@ -3,6 +3,8 @@ from erpnext.setup.doctype.employee.employee import is_holiday
 from frappe import _
 from frappe.utils import get_abbr, getdate, nowdate
 
+from hms_tz.nhif.api.patient_appointment import is_booking_by_department
+
 # Only doctors take appointments; nurses, lab technicians and claim reviewers are practitioners too.
 APPOINTMENT_PRACTITIONER_ROLE = "Doctor"
 
@@ -20,6 +22,8 @@ def get_practioner_list(company, date=None, status="Active"):
 	only for their records.
 	"""
 	date = getdate(date or nowdate())
+	if is_booking_by_department(company):
+		return get_department_list(company, date)
 	booked = get_booked_practitioners(company, date)
 	doctors = get_practitioners(company, status)
 	listed = {doctor.name for doctor in doctors}
@@ -40,6 +44,56 @@ def get_practioner_list(company, date=None, status="Active"):
 		"total_count": len(columns),
 		"date": date,
 		"company": company,
+	}
+
+
+def get_department_list(company, date):
+	"""Grid columns per medical department of the company's active doctors, with each department's levels.
+
+	Doctors without a department are left out. The Practitioner Status filter does not apply to departments.
+	"""
+	levels = get_department_levels_map(company)
+	icons = dict(
+		frappe.get_all(
+			"Medical Department",
+			filters={"name": ["in", list(levels)]},
+			fields=["name", "icon"],
+			as_list=True,
+		)
+	)
+	columns = [
+		get_department_column(department, levels[department], icons.get(department))
+		for department in sorted(levels)
+	]
+	return {
+		"practitioners": columns,
+		"total_count": len(columns),
+		"date": date,
+		"company": company,
+		"by_department": True,
+	}
+
+
+def get_department_levels_map(company):
+	"""Department to the sorted OP consulting charge items of its active doctors."""
+	levels = {}
+	for doctor in get_practitioners(company):
+		if doctor.department:
+			department_levels = levels.setdefault(doctor.department, set())
+			if doctor.op_consulting_charge_item:
+				department_levels.add(doctor.op_consulting_charge_item)
+	return {department: sorted(items) for department, items in levels.items()}
+
+
+def get_department_column(department, levels, icon):
+	return {
+		"name": department,
+		"levels": levels,
+		"icon": icon,
+		"avatar": get_abbr(department) or "D",
+		"status": "Active",
+		"is_available": bool(levels),
+		"is_department": True,
 	}
 
 
