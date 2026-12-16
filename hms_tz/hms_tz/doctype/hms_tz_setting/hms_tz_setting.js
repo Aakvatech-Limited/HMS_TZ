@@ -107,28 +107,6 @@ frappe.ui.form.on("HMS TZ Setting", {
     );
   },
 
-  auto_create_jubilee_patient_claims: (frm) => {
-    if (frm.is_dirty()) {
-      frm.save();
-    }
-    if (frm.doc.enable_jubilee_api === 0) {
-      frappe.msgprint(__("Please Enable Jubilee API to proceed.."));
-      return;
-    }
-    frappe
-      .call({
-        method:
-          "hms_tz.jubilee.api.healthcare_utils.enqueue_auto_create_jubilee_patient_claims",
-        type: "POST",
-      })
-      .then(() => {
-        frappe.show_alert({
-          message: __("Jubilee claims creation has been enqueued."),
-          indicator: "green",
-        });
-      });
-  },
-
   auto_submit_patient_claim: (frm) => {
     if (!frm.doc.submit_claim_year || !frm.doc.submit_claim_month) {
       frappe.msgprint("Please set submit claim year or submit claim month");

@@ -104,7 +104,6 @@
   "column_break_ubwd",
   "enable_jubilee_api",
   "enable_auto_create_of_jubilee_claims",
-  "auto_create_jubilee_patient_claims",
   "get_jubilee_token",
   "jubilee_token_expiry",
   "section_break_jifg",
@@ -553,12 +552,6 @@
    "fieldname": "enable_auto_create_of_jubilee_claims",
    "fieldtype": "Check",
    "label": "Enable Auto Create of Jubilee Claims"
-  },
-  {
-   "depends_on": "eval: doc.enable_jubilee_api == 1 && doc.enable_auto_create_of_jubilee_claims == 1",
-   "fieldname": "auto_create_jubilee_patient_claims",
-   "fieldtype": "Button",
-   "label": "Auto Create Jubilee Patient Claims"
   },
   {
    "fieldname": "column_break_pspm",
