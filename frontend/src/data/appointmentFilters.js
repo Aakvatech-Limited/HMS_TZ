@@ -72,10 +72,15 @@ export const matchesAppointment = (appointment, filters) =>
   ) &&
   (!filters.waiting_to_pay || isWaitingToPay(appointment));
 
+/** A department column is matched by its name; the practitioner name filter does not apply to it. */
 export const matchesPractitioner = (practitioner, filters) =>
-  contains(practitioner.name, filters.practitioner) &&
+  (practitioner.is_department ||
+    contains(practitioner.name, filters.practitioner)) &&
   (!filters.level || getLevels(practitioner).includes(filters.level)) &&
-  contains(practitioner.department, filters.department);
+  contains(
+    practitioner.is_department ? practitioner.name : practitioner.department,
+    filters.department
+  );
 
 /** Filters set away from their default; a blank text counts as unset. */
 export const countActiveFilters = (filters) =>
