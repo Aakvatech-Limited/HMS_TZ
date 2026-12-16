@@ -179,13 +179,14 @@
 </template>
 
 <script setup>
+import { useMethod } from "@/data/api";
 import Link from "@/components/controls/Link.vue";
 import DialogErrorPanel from "@/components/appointments/DialogErrorPanel.vue";
 import { provideDialogError } from "@/composables/dialogError";
 import { serverErrorText, useToast } from "@/composables/useToast";
 import { SEARCH_PATIENTS_METHOD } from "@/data/insurance";
 import dayjs from "dayjs";
-import { Badge, Button, Dialog, FormControl, createResource } from "frappe-ui";
+import { Badge, Button, Dialog, FormControl } from "frappe-ui";
 import { computed, reactive, ref, watch } from "vue";
 import InvoiceDetail from "./InvoiceDetail.vue";
 import PayInvoiceButton from "./PayInvoiceButton.vue";
@@ -243,10 +244,9 @@ const dateRange = () => {
 const dialogError = provideDialogError();
 const { showError, showSuccess } = useToast(dialogError);
 
-const invoices = createResource({
-  url: MY_INVOICES_METHOD,
+const invoices = useMethod(MY_INVOICES_METHOD, {
   method: "GET",
-  makeParams: () => {
+  params: () => {
     const [from_date, to_date] = dateRange();
     const { status, customer, patient, vfd_status } = filters;
     return {
@@ -294,8 +294,7 @@ watch(
 );
 
 const sending = ref("");
-const generateVfd = createResource({
-  url: GENERATE_VFD_METHOD,
+const generateVfd = useMethod(GENERATE_VFD_METHOD, {
   method: "POST",
   onError: (error) => showError(serverErrorText(error)),
 });
