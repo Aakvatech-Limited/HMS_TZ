@@ -294,7 +294,7 @@
         </template>
 
         <div
-          v-if="advancesResource.fetched"
+          v-if="advancesResource.data != null"
           class="flex items-center justify-between gap-4 rounded-6 border border-outline-gray-2 px-4 py-3"
         >
           <div>
@@ -403,8 +403,9 @@
 </template>
 
 <script setup>
+import { useMethod } from "@/data/api";
 import { computed, reactive, watch, ref } from "vue";
-import { Switch, createResource } from "frappe-ui";
+import { Switch } from "frappe-ui";
 import { serverErrorText, useToast } from "@/composables/useToast";
 import { provideDialogError } from "@/composables/dialogError";
 import DialogErrorPanel from "@/components/appointments/DialogErrorPanel.vue";
@@ -457,40 +458,43 @@ const paymentMethodsFailed = ref(false);
 const errors = reactive({});
 const payFromDeposit = ref(false);
 
-const advancesResource = createResource({
-  url: "hms_tz.api.reception.get_patient_advances",
-  method: "GET",
-  makeParams: () => ({
-    patient: payer.value.patient,
-    company: payer.value.company,
-  }),
-});
+const advancesResource = useMethod(
+  "hms_tz.api.reception.get_patient_advances",
+  {
+    method: "GET",
+    params: () => ({
+      patient: payer.value.patient,
+      company: payer.value.company,
+    }),
+  }
+);
 const totalAdvances = computed(() => Number(advancesResource.data) || 0);
 const advancesCover = computed(
   () => totalAdvances.value >= totalAmountToPay.value
 );
 
 // Resource to fetch mode of payments
-const modeOfPaymentResource = createResource({
-  url: "hms_tz.api.appointment.get_mode_of_payment",
-  method: "GET",
-  auto: false,
-  onSuccess: (data) => {
-    modeOfPayments.value = data || [];
-    initializePaymentEntries();
-    isLoadingModeOfPayments.value = false;
-    paymentMethodsFailed.value = false;
-  },
-  onError: (error) => {
-    showErrorReply({
-      title: "Error loading payment methods",
-      message: serverErrorText(error),
-    });
-    paymentMethodsFailed.value = true;
-    isLoadingModeOfPayments.value = false;
-    modeOfPayments.value = [];
-  },
-});
+const modeOfPaymentResource = useMethod(
+  "hms_tz.api.appointment.get_mode_of_payment",
+  {
+    method: "GET",
+    onSuccess: (data) => {
+      modeOfPayments.value = data || [];
+      initializePaymentEntries();
+      isLoadingModeOfPayments.value = false;
+      paymentMethodsFailed.value = false;
+    },
+    onError: (error) => {
+      showErrorReply({
+        title: "Error loading payment methods",
+        message: serverErrorText(error),
+      });
+      paymentMethodsFailed.value = true;
+      isLoadingModeOfPayments.value = false;
+      modeOfPayments.value = [];
+    },
+  }
+);
 
 const paymentCallbacks = {
   onSuccess: (data) => {
@@ -505,13 +509,14 @@ const paymentCallbacks = {
     isProcessingPayment.value = false;
   },
 };
-const appointmentPayment = createResource({
-  url: "hms_tz.nhif.api.patient_appointment.invoice_appointment",
-  method: "POST",
-  ...paymentCallbacks,
-});
-const invoicePayment = createResource({
-  url: "hms_tz.api.make_payments.pay_invoice",
+const appointmentPayment = useMethod(
+  "hms_tz.nhif.api.patient_appointment.invoice_appointment",
+  {
+    method: "POST",
+    ...paymentCallbacks,
+  }
+);
+const invoicePayment = useMethod("hms_tz.api.make_payments.pay_invoice", {
   method: "POST",
   ...paymentCallbacks,
 });
@@ -540,7 +545,7 @@ const fetchModeOfPayments = () => {
   isLoadingModeOfPayments.value = true;
   paymentMethodsFailed.value = false;
   clearError();
-  modeOfPaymentResource.fetch();
+  modeOfPaymentResource.reload();
 };
 
 // Helper functions
