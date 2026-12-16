@@ -167,3 +167,31 @@ class TestMedicalDepartmentIcons(FrappeTestCase):
 			department_icons.WORD_ICONS.values()
 		)
 		self.assertLessEqual(matched | {"stethoscope"}, icons)
+
+
+class TestVitalSignsSync(FrappeTestCase):
+	def test_sync_writes_practitioner_to_vital_signs(self):
+		vital_signs = frappe.get_doc(
+			{
+				"doctype": "Vital Signs",
+				"patient": frappe.get_all("Patient", limit=1, pluck="name")[0],
+				"appointment": "_Test Department Appointment",
+				"signs_date": frappe.utils.nowdate(),
+			}
+		)
+		vital_signs.flags.ignore_links = True
+		vital_signs.flags.ignore_mandatory = True
+		vital_signs.flags.ignore_validate = True
+		vital_signs.db_insert()
+
+		nhif_appointment.update_appointment_vital_signs(
+			"_Test Department Appointment",
+			{"practitioner_name": "Dr Test", "department": "Cardiology"},
+		)
+
+		self.assertEqual(
+			frappe.db.get_value(
+				"Vital Signs", vital_signs.name, ["healthcare_practitioner", "medical_department"]
+			),
+			("Dr Test", "Cardiology"),
+		)
