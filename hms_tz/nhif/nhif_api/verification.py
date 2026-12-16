@@ -617,7 +617,7 @@ def get_poc_reference_no(
 
 	point_of_care_id = get_point_of_care_id(point_of_care)
 
-	if not practitioner_no:
+	if not practitioner_no and practitioner:
 		practitioner_no = frappe.get_cached_value("Healthcare Practitioner", practitioner, "tz_mct_code")
 
 	if not authorization_no and appointment_id:
