@@ -14,6 +14,8 @@
   "cancel_appointment_after",
   "column_break_eulo",
   "appointment_slot_duration",
+  "column_break_romk",
+  "book_appointment_by_department",
   "hms_tz_settings_section",
   "auto_finalize_patient_encounter",
   "valid_days_to_auto_finalize_encounter",
@@ -699,6 +701,13 @@
    "non_negative": 1
   },
   {
+   "default": "0",
+   "description": "On the Appointments page, book by medical department. The practitioner level is selected when the appointment is made.",
+   "fieldname": "book_appointment_by_department",
+   "fieldtype": "Check",
+   "label": "Book Appointment by Department"
+  },
+  {
    "collapsible": 1,
    "fieldname": "delivery_note_conf_section",
    "fieldtype": "Section Break",
@@ -753,11 +762,15 @@
   {
    "fieldname": "column_break_eulo",
    "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_romk",
+   "fieldtype": "Column Break"
   }
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-12-01 17:30:30.067358",
+ "modified": "2026-12-15 18:16:57.259777",
  "modified_by": "Administrator",
  "module": "Hms Tz",
  "name": "HMS TZ Setting",
