@@ -1,15 +1,16 @@
 <template>
   <div
-    class="flex-shrink-0 border-t border-outline-gray-2 bg-surface-white"
+    class="relative flex-shrink-0 border-t border-outline-gray-2 bg-surface-white"
     @mouseenter="isOpen = true"
     @mouseleave="isOpen = false"
     @focusin="isOpen = true"
     @focusout="onFocusOut"
   >
-    <div class="relative flex h-11 items-center justify-center gap-2 px-6">
-      <div class="absolute left-4 top-1/2 -translate-y-1/2">
-        <UserMenu />
-      </div>
+    <!-- Anchored to the panel bottom, so it stays put when the panel grows on hover. -->
+    <div class="absolute bottom-1.5 left-4 z-10">
+      <UserMenu />
+    </div>
+    <div class="flex h-11 items-center justify-center gap-2 px-6">
       <span class="mr-1 text-sm-semibold text-ink-gray-7">{{ dayLabel }}</span>
       <Button
         v-for="count in counts"
