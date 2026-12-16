@@ -113,6 +113,8 @@ const kind = computed(() => {
 
 const unavailableReason = computed(() => {
   if (props.practitioner.status === "Disabled") return "Practitioner disabled";
+  if (props.practitioner.is_department && !props.practitioner.is_available)
+    return "No practitioner level in this department";
   return props.isPast ? "Past time slot" : "Practitioner unavailable";
 });
 
