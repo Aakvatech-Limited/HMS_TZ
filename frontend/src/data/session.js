@@ -1,7 +1,8 @@
 import router from "@/router";
-import { createResource } from "frappe-ui";
+import { useCall } from "frappe-ui";
 import { computed, reactive } from "vue";
 
+import { useMethod } from "./api";
 import { userResource } from "./user";
 
 export function sessionUser() {
@@ -14,23 +15,19 @@ export function sessionUser() {
 }
 
 export const session = reactive({
-  login: createResource({
-    url: "login",
-    makeParams({ email, password }) {
-      return {
-        usr: email,
-        pwd: password,
-      };
-    },
+  // Frappe logs in only on the v1 path, which has no `data` in its reply.
+  login: useCall({
+    url: "/api/method/login",
+    method: "POST",
+    immediate: false,
     onSuccess(data) {
       userResource.reload();
       session.user = sessionUser();
       session.login.reset();
-      router.replace(data.default_route || "/");
+      router.replace(data?.default_route || "/");
     },
   }),
-  logout: createResource({
-    url: "logout",
+  logout: useMethod("logout", {
     onSuccess() {
       // A full load of the website login page, not the frappe-ui one.
       window.location.href = "/login";
