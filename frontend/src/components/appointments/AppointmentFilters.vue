@@ -68,8 +68,11 @@
             />
           </section>
           <section :class="CARD_CLASS">
-            <h3 class="text-sm-semibold text-ink-gray-8">Practitioner</h3>
+            <h3 class="text-sm-semibold text-ink-gray-8">
+              {{ byDepartment ? "Department" : "Practitioner" }}
+            </h3>
             <FormControl
+              v-if="!byDepartment"
               type="text"
               v-model="practitionerStore.filters.practitioner"
               label="Practitioner Name"
@@ -88,6 +91,7 @@
               placeholder="Department contains"
             />
             <div
+              v-if="!byDepartment"
               role="radiogroup"
               aria-label="Practitioner Status"
               class="flex items-center gap-x-2.5 whitespace-nowrap"
@@ -122,7 +126,7 @@
 </template>
 
 <script setup>
-import { computed } from "vue";
+import { computed, watch } from "vue";
 import { useAppointmentStore } from "@/data/appointment";
 import { usePractitionerStore } from "@/data/practitioner";
 import {
@@ -148,6 +152,13 @@ const CARD_CLASS =
 
 const appointmentStore = useAppointmentStore();
 const practitionerStore = usePractitionerStore();
+// Booking by department lists departments, so practitioner name and status do not apply.
+const byDepartment = computed(() => practitionerStore.byDepartment);
+watch(byDepartment, (isOn) => {
+  if (!isOn) return;
+  practitionerStore.filters.practitioner = "";
+  practitionerStore.filters.practitioner_status = "Active";
+});
 const levelOptions = computed(() => [
   ANY,
   ...getPractitionerLevels(practitionerStore.practitioners).map((level) => ({
