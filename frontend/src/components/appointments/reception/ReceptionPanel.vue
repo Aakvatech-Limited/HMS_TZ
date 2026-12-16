@@ -6,7 +6,10 @@
     @focusin="isOpen = true"
     @focusout="onFocusOut"
   >
-    <div class="flex h-11 items-center justify-center gap-2 px-6">
+    <div class="relative flex h-11 items-center justify-center gap-2 px-6">
+      <div class="absolute left-4 top-1/2 -translate-y-1/2">
+        <UserMenu />
+      </div>
       <span class="mr-1 text-sm-semibold text-ink-gray-7">{{ dayLabel }}</span>
       <Button
         v-for="count in counts"
@@ -112,6 +115,7 @@ import DepositDialog from "./DepositDialog.vue";
 import MakePaymentsDialog from "./MakePaymentsDialog.vue";
 import MyInvoicesDialog from "./MyInvoicesDialog.vue";
 import SalesOrdersDialog from "./SalesOrdersDialog.vue";
+import UserMenu from "./UserMenu.vue";
 import { RECEPTION_SUMMARY_METHOD, formatAmount } from "./receptionApi";
 
 const props = defineProps({
