@@ -4,7 +4,7 @@ import frappe
 from frappe.tests.utils import FrappeTestCase
 from frappe.utils import get_datetime
 
-from hms_tz.nhif.api import healthcare_utils
+from hms_tz.api import claims
 
 ENABLED = "_Test NHIF Enabled Company"
 DISABLED = "_Test NHIF Disabled Company"
@@ -20,7 +20,7 @@ YESTERDAY = "2026-01-14"
 def make_setting(
 	company,
 	enable_nhif_api,
-	enable_auto_create_of_claims=1,
+	enable_auto_create_of_nhif_claims=1,
 	enable_jubilee_api=0,
 	enable_auto_create_of_jubilee_claims=0,
 ):
@@ -29,7 +29,7 @@ def make_setting(
 		name=company,
 		company=company,
 		enable_nhif_api=enable_nhif_api,
-		enable_auto_create_of_claims=enable_auto_create_of_claims,
+		enable_auto_create_of_nhif_claims=enable_auto_create_of_nhif_claims,
 		enable_jubilee_api=enable_jubilee_api,
 		enable_auto_create_of_jubilee_claims=enable_auto_create_of_jubilee_claims,
 	).db_insert()
@@ -64,24 +64,24 @@ def make_inpatient(company, appointment, status, insurance_company="NHIF", disch
 	).db_insert()
 
 
-class TestAutoCreateNHIFPatientClaims(FrappeTestCase):
+class TestAutoCreateInsurancePatientClaims(FrappeTestCase):
 	def setUp(self):
 		frappe.db.delete("HMS TZ Setting", {"enable_nhif_api": 1})
 		frappe.db.delete("HMS TZ Setting", {"enable_jubilee_api": 1})
 		make_setting(ENABLED, 1)
 		make_setting(DISABLED, 0)
-		make_setting(AUTO_CREATE_DISABLED, 1, enable_auto_create_of_claims=0)
+		make_setting(AUTO_CREATE_DISABLED, 1, enable_auto_create_of_nhif_claims=0)
 		make_setting(
 			JUBILEE_ENABLED,
 			0,
-			enable_auto_create_of_claims=0,
+			enable_auto_create_of_nhif_claims=0,
 			enable_jubilee_api=1,
 			enable_auto_create_of_jubilee_claims=1,
 		)
 		make_setting(
 			JUBILEE_AUTO_DISABLED,
 			0,
-			enable_auto_create_of_claims=0,
+			enable_auto_create_of_nhif_claims=0,
 			enable_jubilee_api=1,
 			enable_auto_create_of_jubilee_claims=0,
 		)
@@ -91,10 +91,10 @@ class TestAutoCreateNHIFPatientClaims(FrappeTestCase):
 
 	def _run_and_capture(self, now=NOW):
 		with (
-			patch.object(healthcare_utils, "now_datetime", return_value=now),
-			patch.object(healthcare_utils, "create_patient_claims") as create_claims,
+			patch.object(claims, "now_datetime", return_value=now),
+			patch.object(claims, "create_patient_claims") as create_claims,
 		):
-			healthcare_utils.auto_create_nhif_patient_claims()
+			claims.auto_create_insurance_patient_claims()
 		return create_claims.call_args_list
 
 	def get_claimed_appointments(self, now=NOW):
@@ -147,10 +147,10 @@ class TestAutoCreateNHIFPatientClaims(FrappeTestCase):
 		self.assertEqual(self.get_claimed_appointments(get_datetime("2026-01-16 01:30:00")), {on_to_date_day})
 
 	def test_enqueue_skips_when_previous_run_is_still_queued(self):
-		with patch.object(healthcare_utils.frappe, "enqueue") as enqueue:
-			healthcare_utils.enqueue_auto_create_nhif_patient_claims()
+		with patch.object(claims.frappe, "enqueue") as enqueue:
+			claims.enqueue_auto_create_insurance_patient_claims()
 
-		self.assertEqual(enqueue.call_args.kwargs["job_id"], "auto_create_nhif_patient_claims")
+		self.assertEqual(enqueue.call_args.kwargs["job_id"], "auto_create_insurance_patient_claims")
 		self.assertTrue(enqueue.call_args.kwargs["deduplicate"])
 
 	def test_jubilee_claims_only_companies_with_jubilee_api_and_auto_create_enabled(self):
