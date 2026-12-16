@@ -1,5 +1,11 @@
 import { useToast as useVueToastification } from "vue-toastification";
-import { injectDialogError, providerReplyOf } from "./dialogError";
+import {
+  errorType,
+  injectDialogError,
+  isFrappeResponseError,
+  providerReplyOf,
+  serverMessage,
+} from "./dialogError";
 
 /** Plain text with line breaks kept: tags and entities removed. */
 export const toPlainText = (text) => {
@@ -26,13 +32,16 @@ export const htmlToText = (html) =>
  * Frappe sends the raised error last, so it is moved first; a MandatoryError keeps the field order.
  */
 export const serverErrors = (error) => {
-  const messages = (error?.messages || []).map(htmlToText).filter(Boolean);
+  const replies = isFrappeResponseError(error)
+    ? [serverMessage(error)]
+    : error?.messages || [];
+  const messages = replies.map(htmlToText).filter(Boolean);
   if (!messages.length) {
     return [
       htmlToText(error?.message) || "The request failed. Please try again.",
     ];
   }
-  if (error.exc_type !== "MandatoryError") messages.unshift(messages.pop());
+  if (errorType(error) !== "MandatoryError") messages.unshift(messages.pop());
   return [...new Set(messages)];
 };
 
