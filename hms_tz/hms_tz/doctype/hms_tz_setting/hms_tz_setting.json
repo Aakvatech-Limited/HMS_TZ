@@ -67,7 +67,7 @@
   "column_break_mlpi",
   "enable_nhif_api",
   "check_patient_info_on_his",
-  "enable_auto_create_of_claims",
+  "enable_auto_create_of_nhif_claims",
   "enable_auto_submit_of_claims",
   "auto_submit_patient_claim",
   "section_break_5",
@@ -103,6 +103,7 @@
   "jubilee_customer_name",
   "column_break_ubwd",
   "enable_jubilee_api",
+  "enable_auto_create_of_jubilee_claims",
   "get_jubilee_token",
   "jubilee_token_expiry",
   "section_break_jifg",
@@ -184,9 +185,9 @@
   {
    "default": "1",
    "depends_on": "eval: doc.enable_nhif_api == 1",
-   "fieldname": "enable_auto_create_of_claims",
+   "fieldname": "enable_auto_create_of_nhif_claims",
    "fieldtype": "Check",
-   "label": "Enable Auto Create of Claims"
+   "label": "Enable Auto Create of NHIF Claims"
   },
   {
    "default": "0",
@@ -550,6 +551,13 @@
    "label": "Enable Jubilee API"
   },
   {
+   "default": "0",
+   "depends_on": "eval: doc.enable_jubilee_api == 1",
+   "fieldname": "enable_auto_create_of_jubilee_claims",
+   "fieldtype": "Check",
+   "label": "Enable Auto Create of Jubilee Claims"
+  },
+  {
    "fieldname": "column_break_pspm",
    "fieldtype": "Column Break"
   },
@@ -777,7 +785,7 @@
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-12-15 18:16:57.259777",
+ "modified": "2026-12-16 18:00:00.000000",
  "modified_by": "Administrator",
  "module": "Hms Tz",
  "name": "HMS TZ Setting",
