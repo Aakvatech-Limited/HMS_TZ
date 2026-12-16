@@ -80,6 +80,9 @@ export function useBookingForm(initial) {
   const form = reactive({
     company: initial.company,
     practitioner: initial.practitioner,
+    // Set when the company books by department; the practitioner stays empty and the level is chosen.
+    department: initial.department,
+    level: "",
     appointment_date: initial.appointment_date,
     appointment_time: initial.appointment_time,
     appointment_type: "",
@@ -455,6 +458,8 @@ export function useBookingForm(initial) {
   const appointmentPayload = () => ({
     company: form.company,
     practitioner: form.practitioner,
+    department: form.department,
+    billing_item: form.level,
     appointment_date: form.appointment_date,
     appointment_time: form.appointment_time,
     appointment_type: form.appointment_type,
@@ -479,6 +484,8 @@ export function useBookingForm(initial) {
           practitioner: form.practitioner,
           appointment_type: form.appointment_type,
           company: form.company,
+          level: form.level,
+          department: form.department,
         });
       await ensurePatient();
       await ensureSubscription();
@@ -488,7 +495,9 @@ export function useBookingForm(initial) {
 
   const validationErrors = ({ forAuthorization }) => {
     const errors = [];
-    if (!form.practitioner) errors.push("Practitioner is required");
+    if (form.department) {
+      if (!form.level) errors.push("Practitioner level is required");
+    } else if (!form.practitioner) errors.push("Practitioner is required");
     if (!form.appointment_date) errors.push("Date is required");
     // A typed date skips the picker's min, and the server checks the date only after a new patient is saved.
     else if (form.appointment_date < dayjs().format("YYYY-MM-DD"))

@@ -1676,7 +1676,7 @@ def execute():
 				"label": "History of the Symptoms and Examination Details",
 				"fieldname": "examination_detail",
 				"insert_after": "system_and_symptoms",
-				"mandatory_depends_on": "eval:!doc.practitioner.includes ('Direct')",
+				"mandatory_depends_on": "eval:!(doc.practitioner || '').includes('Direct')",
 				"translatable": 1,
 				"permlevel": 1,
 			},

@@ -166,3 +166,17 @@ def set_practitioner(doc):
 				if practitioner:
 					doc.practitioner = practitioner
 					break
+	allow_appointment_without_practitioner(doc)
+
+
+def allow_appointment_without_practitioner(doc):
+	"""Records of an appointment booked by department are kept before a practitioner picks the patient up."""
+	if (
+		doc.practitioner
+		or not doc.reference_doctype
+		or not frappe.get_meta(doc.reference_doctype).get_field("appointment")
+	):
+		return
+	appointment = frappe.get_cached_value(doc.reference_doctype, doc.reference_name, "appointment")
+	if appointment and not frappe.db.get_value("Patient Appointment", appointment, "practitioner"):
+		doc.flags.ignore_mandatory = True

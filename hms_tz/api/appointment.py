@@ -10,6 +10,7 @@ from hms_tz.nhif.api.patient_appointment import (
 	change_visit_type,
 	get_cash_amount,
 	get_consulting_charge_item,
+	is_booking_by_department,
 	validate_cancellable,
 	validate_cash_billing,
 	validate_patient_can_book,
@@ -80,10 +81,12 @@ def create_appointment(appointment_data):
 	# Checks the role and the user's company permission before ignore_permissions saves.
 	appointment_doc.check_permission("create")
 	validate_not_in_past(appointment_doc.appointment_date, appointment_doc.appointment_time)
-	validate_active_practitioner(appointment_doc.practitioner)
-
-	appointment_doc.billing_item = get_consulting_charge_item(
-		appointment_doc.appointment_type, appointment_doc.practitioner
+	appointment_doc.billing_item = get_booking_charge_item(
+		appointment_doc.company,
+		appointment_doc.appointment_type,
+		appointment_doc.practitioner,
+		appointment_doc.billing_item,
+		appointment_doc.department,
 	)
 	if appointment_doc.payment_mode == "Cash":
 		appointment_doc.mode_of_payment = get_cash_mode_of_payment()
@@ -109,8 +112,34 @@ def create_appointment(appointment_data):
 	return appointment_doc.as_dict()
 
 
+def get_booking_charge_item(company, appointment_type, practitioner=None, level=None, department=None):
+	"""The billing item of a new booking: the practitioner's, or the chosen level of the department when the
+	company books by department."""
+	if practitioner:
+		validate_active_practitioner(practitioner)
+		return get_consulting_charge_item(appointment_type, practitioner)
+	if not is_booking_by_department(company):
+		frappe.throw(_("Healthcare Practitioner is required"), title=_("Missing Practitioner"))
+	if level not in get_department_levels(company, department):
+		frappe.throw(
+			_("{0} is not a practitioner level of department {1}").format(
+				frappe.bold(level), frappe.bold(department)
+			),
+			title=_("Unknown Practitioner Level"),
+		)
+	return level
+
+
 @frappe.whitelist()
-def validate_new_patient_cash_booking(practitioner, appointment_type, company):
+def get_department_levels(company, department):
+	"""The OP consulting charge items of the department's active doctors, the levels the page books."""
+	from hms_tz.api.practitioner import get_department_levels_map
+
+	return get_department_levels_map(company).get(department, [])
+
+
+@frappe.whitelist()
+def validate_new_patient_cash_booking(practitioner, appointment_type, company, level=None, department=None):
 	"""Refuses a cash booking that cannot be billed before the dialog creates a new patient.
 
 	A new patient has no earlier visit, so only a visit type without cash charges makes the booking free.
@@ -118,7 +147,7 @@ def validate_new_patient_cash_booking(practitioner, appointment_type, company):
 	frappe.has_permission("Patient Appointment", "create", throw=True)
 	booking = frappe._dict(
 		practitioner=practitioner,
-		billing_item=get_consulting_charge_item(appointment_type, practitioner),
+		billing_item=get_booking_charge_item(company, appointment_type, practitioner, level, department),
 		invoiced=cint(
 			frappe.get_cached_value(
 				"Appointment Type", appointment_type, "has_no_consultation_charges_for_cash"
@@ -142,7 +171,7 @@ def get_cash_mode_of_payment():
 @frappe.whitelist(methods=["POST"])
 def update_appointment(
 	appointment_id: str,
-	practitioner: str,
+	practitioner: str | None,
 	appointment_time: str,
 	appointment_type: str,
 	authorization_number: str | None = None,
@@ -155,7 +184,8 @@ def update_appointment(
 	appointment_doc = frappe.get_doc("Patient Appointment", appointment_id)
 	appointment_doc.check_permission("write")
 	validate_editable(appointment_doc)
-	validate_active_practitioner(appointment_doc.practitioner)
+	if appointment_doc.practitioner:
+		validate_active_practitioner(appointment_doc.practitioner)
 
 	values = {
 		"practitioner": practitioner,
@@ -172,6 +202,12 @@ def update_appointment(
 	}
 	if "practitioner" in changes:
 		validate_practitioner_changeable(appointment_doc)
+		if not appointment_doc.practitioner:
+			frappe.throw(
+				_(
+					"Appointment {0} is booked by department; its practitioner comes from the first encounter"
+				).format(appointment_doc.name)
+			)
 		validate_active_practitioner(practitioner)
 		validate_practitioner_level(
 			appointment_doc.practitioner, practitioner, appointment_doc.inpatient_record
