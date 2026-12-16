@@ -38,8 +38,8 @@ const password = ref("");
 
 function submit() {
   session.login.submit({
-    email: email.value,
-    password: password.value,
+    usr: email.value,
+    pwd: password.value,
   });
 }
 </script>
