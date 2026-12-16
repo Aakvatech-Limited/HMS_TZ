@@ -74,15 +74,9 @@
 </template>
 
 <script setup>
+import { useMethod } from "@/data/api";
 import { computed, reactive } from "vue";
-import {
-  Badge,
-  Button,
-  Checkbox,
-  ErrorMessage,
-  FormControl,
-  createResource,
-} from "frappe-ui";
+import { Badge, Button, Checkbox, ErrorMessage, FormControl } from "frappe-ui";
 import { serverErrorText, useToast } from "@/composables/useToast";
 import {
   REQUEST_DISCOUNT_METHOD,
@@ -122,8 +116,7 @@ const canSubmit = computed(
     (form.apply_discount_on !== "Single Items" || form.items.size > 0)
 );
 
-const request = createResource({
-  url: REQUEST_DISCOUNT_METHOD,
+const request = useMethod(REQUEST_DISCOUNT_METHOD, {
   method: "POST",
   onSuccess: (result) => {
     showSuccess(

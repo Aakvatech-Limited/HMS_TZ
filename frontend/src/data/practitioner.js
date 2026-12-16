@@ -1,10 +1,15 @@
 import { defineStore } from "pinia";
-import { call } from "frappe-ui";
 import {
   EMPTY_PRACTITIONER_FILTERS,
   matchesPractitioner,
 } from "./appointmentFilters";
+import { useMethod } from "./api";
 import { fetchLatest } from "./latestRequest";
+
+// One request at a time: a new day aborts the load of the day before.
+const practitionerList = useMethod(
+  "hms_tz.api.practitioner.get_practioner_list"
+);
 
 export const usePractitionerStore = defineStore("practitioners", {
   state: () => ({
@@ -34,7 +39,7 @@ export const usePractitionerStore = defineStore("practitioners", {
         this,
         () =>
           company
-            ? call("hms_tz.api.practitioner.get_practioner_list", {
+            ? practitionerList.submit({
                 company,
                 date,
                 status: this.filters.practitioner_status,

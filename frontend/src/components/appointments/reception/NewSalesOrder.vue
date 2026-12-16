@@ -130,9 +130,10 @@
 </template>
 
 <script setup>
+import { callMethod, useMethod } from "@/data/api";
 import Link from "@/components/controls/Link.vue";
 import { serverErrorText, useToast } from "@/composables/useToast";
-import { Button, FormControl, createResource } from "frappe-ui";
+import { Button, FormControl } from "frappe-ui";
 import { computed, reactive, ref } from "vue";
 import {
   CREATE_SALES_ORDER_METHOD,
@@ -178,16 +179,18 @@ const canCreate = computed(
 const { showError } = useToast();
 const showServerError = (error) => showError(serverErrorText(error));
 
-const items = createResource({
-  url: SALES_ITEMS_METHOD,
-  method: "GET",
-  onError: showServerError,
-});
 const fetchItems = (codes, warehouse) =>
-  items.fetch({
-    price_list: form.price_list,
-    warehouse,
-    item_codes: JSON.stringify(codes),
+  callMethod(
+    SALES_ITEMS_METHOD,
+    {
+      price_list: form.price_list,
+      warehouse,
+      item_codes: JSON.stringify(codes),
+    },
+    "GET"
+  ).catch((error) => {
+    showServerError(error);
+    throw error;
   });
 
 const addItem = async (code) => {
@@ -220,8 +223,7 @@ const setPriceList = async (priceList) => {
   rows.value.forEach((row) => (row.rate = details[row.item_code].rate));
 };
 
-const createOrder = createResource({
-  url: CREATE_SALES_ORDER_METHOD,
+const createOrder = useMethod(CREATE_SALES_ORDER_METHOD, {
   method: "POST",
   onSuccess: (order) => emit("created", order.name),
   onError: showServerError,

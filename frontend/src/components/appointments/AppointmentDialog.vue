@@ -560,6 +560,7 @@
 </template>
 
 <script setup>
+import { useMethod } from "@/data/api";
 import {
   computed,
   reactive,
@@ -569,7 +570,6 @@ import {
   onUnmounted,
   onMounted,
 } from "vue";
-import { createResource } from "frappe-ui";
 import { useAppointmentStore } from "@/data/appointment";
 import { usePractitionerStore } from "@/data/practitioner";
 import { useDateStore } from "@/data/date";
@@ -1229,37 +1229,32 @@ const validateForm = () => {
 };
 
 // Create resource for fetching latest appointment details
-const get_appointment_details_doc = createResource({
-  url: "hms_tz.api.appointment.get_appointment_details",
-  method: "GET",
-  makeParams() {
-    return {
-      appointment_id:
-        props.appData?.name || appointment["Patient Appointment"]?.name,
-    };
-  },
-  onSuccess: (data) => {
-    // Load the latest appointment data
-    loadAppointmentData(data);
-    // Emit event to refresh parent component data
-    emit("appointmentCreated", data);
-  },
-  onError: (err) => {
-    console.error("Error fetching latest appointment data:", err);
-    // Don't show toast notification for this as it's a background operation
-    // handleResourceError(err)
-  },
-});
+const get_appointment_details_doc = useMethod(
+  "hms_tz.api.appointment.get_appointment_details",
+  {
+    method: "GET",
+    onSuccess: (data) => {
+      // Load the latest appointment data
+      loadAppointmentData(data);
+      // Emit event to refresh parent component data
+      emit("appointmentCreated", data);
+    },
+    onError: (err) => {
+      console.error("Error fetching latest appointment data:", err);
+      // Don't show toast notification for this as it's a background operation
+      // handleResourceError(err)
+    },
+  }
+);
 
 // Function to fetch latest appointment data
 const fetchLatestAppointmentData = async (appointmentId) => {
   try {
     if (!appointmentId) return;
 
-    // Update the appointment ID in the resource params
-    get_appointment_details_doc.params = { appointment_id: appointmentId };
-
-    await get_appointment_details_doc.submit();
+    await get_appointment_details_doc.submit({
+      appointment_id: appointmentId,
+    });
   } catch (error) {
     console.error("Error fetching latest appointment data:", error);
     // Don't show error notification here as it's handled by the resource onError
@@ -1267,58 +1262,62 @@ const fetchLatestAppointmentData = async (appointmentId) => {
 };
 
 // Create resource for updating appointment
-const update_appointment_doc = createResource({
-  url: "hms_tz.api.appointment.update_appointment",
-  method: "POST",
-  makeParams() {
-    return {
-      appointment_id:
-        props.appData.name || appointment["Patient Appointment"].name,
-      practitioner: appointment["Patient Appointment"]["practitioner"],
-      appointment_date: appointment["Patient Appointment"]["appointment_date"],
-      appointment_time: appointment["Patient Appointment"]["appointment_time"],
-      appointment_type: appointment["Patient Appointment"]["appointment_type"],
-      ...authorizationValues(),
-    };
-  },
-  onSuccess: async (data) => {
-    if (data) {
-      notifications.success.appointmentUpdated();
-    } else {
-      showInfo("No changes to save");
-    }
+// Read when sent, not when the dialog is set up.
+const update_appointment_doc_params = () => {
+  return {
+    appointment_id:
+      props.appData.name || appointment["Patient Appointment"].name,
+    practitioner: appointment["Patient Appointment"]["practitioner"],
+    appointment_date: appointment["Patient Appointment"]["appointment_date"],
+    appointment_time: appointment["Patient Appointment"]["appointment_time"],
+    appointment_type: appointment["Patient Appointment"]["appointment_type"],
+    ...authorizationValues(),
+  };
+};
 
-    // Reset loading state
-    isCreating.value = false;
-    statusMessage.value = "";
-    loadingProgress.value = 0;
+const update_appointment_doc = useMethod(
+  "hms_tz.api.appointment.update_appointment",
+  {
+    method: "POST",
+    onSuccess: async (data) => {
+      if (data) {
+        notifications.success.appointmentUpdated();
+      } else {
+        showInfo("No changes to save");
+      }
 
-    // Fetch latest appointment data after successful update
-    const appointmentId =
-      props.appData.name || appointment["Patient Appointment"].name;
-    if (appointmentId) {
-      await fetchLatestAppointmentData(appointmentId);
-    }
+      // Reset loading state
+      isCreating.value = false;
+      statusMessage.value = "";
+      loadingProgress.value = 0;
 
-    // Switch back to view mode with updated appointment data
-    setTimeout(() => {
-      emit("modeChanged", "view", {
-        "Patient Appointment": appointment["Patient Appointment"],
-        Patient: appointment["Patient"],
-        "Healthcare Insurance Subscription":
-          appointment["Healthcare Insurance Subscription"],
-      });
-    }, 300);
-  },
-  onError: (err) => {
-    handleResourceError(err);
+      // Fetch latest appointment data after successful update
+      const appointmentId =
+        props.appData.name || appointment["Patient Appointment"].name;
+      if (appointmentId) {
+        await fetchLatestAppointmentData(appointmentId);
+      }
 
-    // Reset loading state on error
-    isCreating.value = false;
-    statusMessage.value = "";
-    loadingProgress.value = 0;
-  },
-});
+      // Switch back to view mode with updated appointment data
+      setTimeout(() => {
+        emit("modeChanged", "view", {
+          "Patient Appointment": appointment["Patient Appointment"],
+          Patient: appointment["Patient"],
+          "Healthcare Insurance Subscription":
+            appointment["Healthcare Insurance Subscription"],
+        });
+      }, 300);
+    },
+    onError: (err) => {
+      handleResourceError(err);
+
+      // Reset loading state on error
+      isCreating.value = false;
+      statusMessage.value = "";
+      loadingProgress.value = 0;
+    },
+  }
+);
 
 const handleSubmit = async () => {
   error.value = "";
@@ -1383,7 +1382,7 @@ async function update_appointment() {
     statusMessage.value = "Updating appointment...";
     loadingProgress.value = 50;
 
-    await update_appointment_doc.submit();
+    await update_appointment_doc.submit(update_appointment_doc_params());
   } catch (err) {
     error.value = "Error while updating appointment";
     statusMessage.value = "An error occurred. Please try again.";
@@ -1425,34 +1424,38 @@ const closeDialog = () => {
 };
 
 // Create resource for cancelling appointment
-const cancel_appointment_doc = createResource({
-  url: "hms_tz.api.appointment.cancel_appointment",
-  method: "POST",
-  makeParams() {
-    return {
-      appointment_id:
-        props.appData?.name ||
-        props.appData?.id ||
-        appointment["Patient Appointment"]["name"],
-    };
-  },
-  onSuccess: (data) => {
-    // Show success notification
-    notifications.success.appointmentCancelled();
+// Read when sent, not when the dialog is set up.
+const cancel_appointment_doc_params = () => {
+  return {
+    appointment_id:
+      props.appData?.name ||
+      props.appData?.id ||
+      appointment["Patient Appointment"]["name"],
+  };
+};
 
-    // Update local appointment status to match frontend format
-    if (appointment["Patient Appointment"]) {
-      appointment["Patient Appointment"]["status"] = "cancelled"; // Use lowercase for consistency
-    }
+const cancel_appointment_doc = useMethod(
+  "hms_tz.api.appointment.cancel_appointment",
+  {
+    method: "POST",
+    onSuccess: (data) => {
+      // Show success notification
+      notifications.success.appointmentCancelled();
 
-    // Emit event to refresh parent data
-    emit("appointmentCreated", { status: "cancelled" });
+      // Update local appointment status to match frontend format
+      if (appointment["Patient Appointment"]) {
+        appointment["Patient Appointment"]["status"] = "cancelled"; // Use lowercase for consistency
+      }
 
-    // Close dialog automatically
-    closeDialog();
-  },
-  onError: handleResourceError,
-});
+      // Emit event to refresh parent data
+      emit("appointmentCreated", { status: "cancelled" });
+
+      // Close dialog automatically
+      closeDialog();
+    },
+    onError: handleResourceError,
+  }
+);
 
 const cancelAppointment = async () => {
   showCancelConfirmation.value = true;
@@ -1462,7 +1465,7 @@ const confirmCancelAppointment = async () => {
   showCancelConfirmation.value = false;
   clearError();
   try {
-    await cancel_appointment_doc.submit();
+    await cancel_appointment_doc.submit(cancel_appointment_doc_params());
   } catch (error) {
     // Error handling is already done in the resource onError callback
     console.error("Error cancelling appointment:", error);
