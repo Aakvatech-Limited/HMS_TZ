@@ -66,6 +66,7 @@ import { useBookingForm } from "./useBookingForm";
 const props = defineProps({
   company: { type: String, default: "" },
   practitioner: { type: String, default: "" },
+  department: { type: String, default: "" },
   appointmentDate: { type: String, default: "" },
   appointmentTime: { type: String, default: "" },
 });
@@ -97,6 +98,7 @@ const {
 } = useBookingForm({
   company: props.company,
   practitioner: props.practitioner,
+  department: props.department,
   appointment_date: props.appointmentDate,
   appointment_time: props.appointmentTime,
 });

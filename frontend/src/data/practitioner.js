@@ -9,6 +9,8 @@ import { fetchLatest } from "./latestRequest";
 export const usePractitionerStore = defineStore("practitioners", {
   state: () => ({
     practitioners: [],
+    // Columns are medical departments when the company books by department.
+    byDepartment: false,
     isFetching: false,
     loadError: null,
     filters: { ...EMPTY_PRACTITIONER_FILTERS },
@@ -40,6 +42,7 @@ export const usePractitionerStore = defineStore("practitioners", {
             : [],
         (data) => {
           this.practitioners = data?.practitioners || data || [];
+          this.byDepartment = Boolean(data?.by_department);
         }
       );
     },

@@ -151,7 +151,10 @@ doc_events = {
 	"Patient Appointment": {
 		"onload": "hms_tz.nhif.api.patient_appointment.onload",
 		"before_insert": "hms_tz.nhif.api.patient_appointment.before_insert",
-		"validate": "hms_tz.nhif.api.patient_appointment.make_next_doc",
+		"validate": [
+			"hms_tz.nhif.api.patient_appointment.validate_practitioner_or_department",
+			"hms_tz.nhif.api.patient_appointment.make_next_doc",
+		],
 		"on_update": "hms_tz.nhif.api.patient_appointment.publish_grid_update",
 	},
 	"Vital Signs": {
@@ -174,6 +177,7 @@ doc_events = {
 		"before_validate": [
 			"hms_tz.nhif.api.patient_encounter.keep_saved_previous_details",
 			"hms_tz.nhif.api.patient_encounter.set_patient_age",
+			"hms_tz.nhif.api.patient_encounter.set_department_practitioner",
 		],
 		"before_update_after_submit": "hms_tz.nhif.api.patient_encounter.keep_saved_previous_details",
 		"before_submit": "hms_tz.nhif.api.patient_encounter.before_submit",
@@ -181,11 +185,13 @@ doc_events = {
 			"hms_tz.nhif.api.patient_encounter.set_new_encounter_values",
 			"hms_tz.nhif.api.patient_encounter.set_auto_pharmacy",
 			"hms_tz.nhif.api.patient_encounter.on_submit_validation",
+			"hms_tz.nhif.api.patient_encounter.validate_department_practitioner",
 		],
 		"on_trash": "hms_tz.nhif.api.patient_encounter.on_trash",
 		"on_submit": [
 			"hms_tz.nhif.api.patient_encounter.on_submit",
 			"hms_tz.nhif.api.sales_order.create_sales_order",
+			"hms_tz.nhif.api.patient_appointment.enqueue_department_appointment_sync",
 		],
 		"before_insert": "hms_tz.nhif.api.patient_encounter.before_insert",
 		"after_insert": "hms_tz.nhif.api.patient_encounter.after_insert",

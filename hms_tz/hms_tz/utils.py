@@ -716,6 +716,9 @@ def check_fee_validity(appointment):
 
 
 def manage_fee_validity(appointment):
+	# Fee validity is per practitioner; an appointment booked by department has none until its encounter.
+	if not appointment.practitioner:
+		return None
 	fee_validity = check_fee_validity(appointment)
 
 	if fee_validity:
