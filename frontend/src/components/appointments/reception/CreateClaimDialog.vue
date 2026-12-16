@@ -12,19 +12,12 @@
         :error="dialogError"
         @close="dialogError = null"
       />
-      <div class="flex justify-center gap-2">
-        <Button
-          v-for="option in insurerOptions"
-          :key="option.value"
-          size="md"
-          class="min-w-24"
-          :variant="insurer === option.value ? 'solid' : 'outline'"
-          :icon-left="insurer === option.value ? 'lucide-check' : undefined"
-          :theme="insurer === option.value ? 'blue' : 'gray'"
-          :label="option.label"
-          @click="setInsurer(option.value)"
-        />
-      </div>
+      <TabButtons
+        class="w-fit self-center"
+        :options="insurerOptions"
+        :model-value="insurer"
+        @update:model-value="setInsurer"
+      />
       <div class="grid grid-cols-2 gap-4">
         <Link
           :key="insurer"
@@ -231,6 +224,7 @@ import {
   Dialog,
   FormControl,
   LoadingIndicator,
+  TabButtons,
 } from "frappe-ui";
 import Link from "@/components/controls/Link.vue";
 import SignaturePad from "@/components/controls/SignaturePad.vue";
