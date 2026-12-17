@@ -2166,18 +2166,31 @@ def validate_nhif_pre_approval(doc):
 			or row.get("is_not_available_inhouse")
 			or row.get("is_cancelled")
 			# or row.get("is_restricted")
-			or row.get("preapproval_status") in ["Accepted", "REJECTED"]
+			or row.get("preapproval_status") in ["Accepted", "REJECTED", "WAIT_APPROVAL"]
 			or row.get("preapproval_no")
 		):
 			continue
 
-		eligible_pre_approval_services.append(template_name)
+		eligible_pre_approval_services.append(get_pre_approval_service_label(row, template_name))
 
-	if len(eligible_pre_approval_services) > 0:
+	if eligible_pre_approval_services:
+		services = "".join(f"<li>{service}</li>" for service in eligible_pre_approval_services)
 		frappe.throw(
-			f"Pre-Approval is required for the <b>{len(eligible_pre_approval_services)}</b> service(s)\
-              before submitting this encounter <br>Please request pre-approval"
+			f"Pre-Approval is required for the <b>{len(eligible_pre_approval_services)}</b> service(s)"
+			f" before submitting this encounter:<ul>{services}</ul>Please request pre-approval"
 		)
+
+
+def get_pre_approval_service_label(row, template_name):
+	if row.get("service_unit"):
+		service_unit = frappe.bold(row.service_unit)
+		if not template_name:
+			return f"Bed {service_unit}: has no Service Unit Type, so no NHIF item code"
+		return f"Bed {service_unit} ({template_name})"
+
+	if not template_name:
+		return f"Row {row.idx} of {row.parentfield}: no service selected"
+	return f"Row {row.idx}: {frappe.bold(template_name)}"
 
 
 def validate_jubilee_pre_approval(doc):
