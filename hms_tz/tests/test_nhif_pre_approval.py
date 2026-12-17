@@ -1,6 +1,7 @@
 # Copyright (c) 2026, Aakvatech and Contributors
 # See license.txt
 import json
+import re
 from unittest.mock import MagicMock, patch
 
 import frappe
@@ -326,3 +327,27 @@ class TestNHIFPreApprovalBeds(FrappeTestCase):
 		frappe.db.set_value("Inpatient Occupancy", "_Test PA Today Bed", "preapproval_status", "REJECTED")
 
 		validate_nhif_pre_approval(self.make_encounter())
+
+	def test_beds_waiting_for_approval_pass(self):
+		frappe.db.set_value("Inpatient Occupancy", "_Test PA Transfer Bed", "preapproval_no", "PA-6")
+		frappe.db.set_value(
+			"Inpatient Occupancy", "_Test PA Today Bed", "preapproval_status", "WAIT_APPROVAL"
+		)
+
+		validate_nhif_pre_approval(self.make_encounter())
+
+	def test_blocking_message_names_each_bed(self):
+		frappe.db.set_value("Inpatient Occupancy", "_Test PA Transfer Bed", "preapproval_no", "PA-7")
+		expected = re.escape(f"Bed <strong>{SERVICE_UNIT}</strong> ({SERVICE_UNIT_TYPE})")
+
+		with self.assertRaisesRegex(frappe.ValidationError, expected):
+			validate_nhif_pre_approval(self.make_encounter())
+
+	def test_blocking_message_names_bed_without_service_unit_type(self):
+		frappe.db.set_value("Inpatient Occupancy", "_Test PA Transfer Bed", "preapproval_no", "PA-8")
+		frappe.db.set_value("Healthcare Service Unit", SERVICE_UNIT, "service_unit_type", None)
+		frappe.clear_document_cache("Healthcare Service Unit", SERVICE_UNIT)
+		self.addCleanup(frappe.clear_document_cache, "Healthcare Service Unit", SERVICE_UNIT)
+
+		with self.assertRaisesRegex(frappe.ValidationError, "has no Service Unit Type"):
+			validate_nhif_pre_approval(self.make_encounter())
