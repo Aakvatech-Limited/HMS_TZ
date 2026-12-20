@@ -1,0 +1,872 @@
+{
+ "doctype": "Sidebar",
+ "name": "Hms Tz",
+ "title": "Hms Tz",
+ "module": "Hms Tz",
+ "app": "hms_tz",
+ "standard": 1,
+ "header_icon": "hospital",
+ "modified": "2026-12-20 18:00:00.000000",
+ "items": [
+  {
+   "type": "Section Break",
+   "label": "Front Office",
+   "icon": "users",
+   "collapsible": 1,
+   "keep_closed": 0,
+   "indent": 1,
+   "child": 0
+  },
+  {
+   "type": "Link",
+   "label": "Patient",
+   "link_type": "DocType",
+   "link_to": "Patient",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Patient Appointment",
+   "link_type": "DocType",
+   "link_to": "Patient Appointment",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Sales Invoice",
+   "link_type": "DocType",
+   "link_to": "Sales Invoice",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Practitioner Availability",
+   "link_type": "DocType",
+   "link_to": "Practitioner Availability",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Healthcare Referral",
+   "link_type": "DocType",
+   "link_to": "Healthcare Referral",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Patient Referral",
+   "link_type": "DocType",
+   "link_to": "Patient Referral",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Section Break",
+   "label": "Consultation",
+   "icon": "stethoscope",
+   "collapsible": 1,
+   "keep_closed": 0,
+   "indent": 1,
+   "child": 0
+  },
+  {
+   "type": "Link",
+   "label": "Patient Encounter",
+   "link_type": "DocType",
+   "link_to": "Patient Encounter",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Healthcare Service Request",
+   "link_type": "DocType",
+   "link_to": "Healthcare Service Request",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Insurance Coverage Request",
+   "link_type": "DocType",
+   "link_to": "Insurance Coverage Request",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Limit Change Request",
+   "link_type": "DocType",
+   "link_to": "Limit Change Request",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "tz-patient-history",
+   "link_type": "Page",
+   "link_to": "tz-patient-history",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Section Break",
+   "label": "Laboratory",
+   "icon": "flask-conical",
+   "collapsible": 1,
+   "keep_closed": 0,
+   "indent": 1,
+   "child": 0
+  },
+  {
+   "type": "Link",
+   "label": "Lab Test",
+   "link_type": "DocType",
+   "link_to": "Lab Test",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Lab Machine Message",
+   "link_type": "DocType",
+   "link_to": "Lab Machine Message",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "lab-report",
+   "link_type": "Page",
+   "link_to": "lab-report",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Section Break",
+   "label": "Radiology and Therapy",
+   "icon": "scan-line",
+   "collapsible": 1,
+   "keep_closed": 0,
+   "indent": 1,
+   "child": 0
+  },
+  {
+   "type": "Link",
+   "label": "Radiology Examination",
+   "link_type": "DocType",
+   "link_to": "Radiology Examination",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Therapy Session",
+   "link_type": "DocType",
+   "link_to": "Therapy Session",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Section Break",
+   "label": "Theatre and Procedures",
+   "icon": "scissors",
+   "collapsible": 1,
+   "keep_closed": 1,
+   "indent": 1,
+   "child": 0
+  },
+  {
+   "type": "Link",
+   "label": "Preoperative Assessment",
+   "link_type": "DocType",
+   "link_to": "Preoperative Assessment",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "OT Schedule",
+   "link_type": "DocType",
+   "link_to": "OT Schedule",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Anesthesia Record",
+   "link_type": "DocType",
+   "link_to": "Anesthesia Record",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Surgical Specimen",
+   "link_type": "DocType",
+   "link_to": "Surgical Specimen",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Implant Registry",
+   "link_type": "DocType",
+   "link_to": "Implant Registry",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Consumable Record",
+   "link_type": "DocType",
+   "link_to": "Consumable Record",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Postoperative Recovery",
+   "link_type": "DocType",
+   "link_to": "Postoperative Recovery",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Surgical Handover",
+   "link_type": "DocType",
+   "link_to": "Surgical Handover",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Section Break",
+   "label": "Inpatient and Nursing",
+   "icon": "bed-double",
+   "collapsible": 1,
+   "keep_closed": 0,
+   "indent": 1,
+   "child": 0
+  },
+  {
+   "type": "Link",
+   "label": "Inpatient Record",
+   "link_type": "DocType",
+   "link_to": "Inpatient Record",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Nurse Record",
+   "link_type": "DocType",
+   "link_to": "Nurse Record",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Nursing Schedule",
+   "link_type": "DocType",
+   "link_to": "Nursing Schedule",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Section Break",
+   "label": "Pharmacy",
+   "icon": "pill",
+   "collapsible": 1,
+   "keep_closed": 0,
+   "indent": 1,
+   "child": 0
+  },
+  {
+   "type": "Link",
+   "label": "Dispensed Medication",
+   "link_type": "DocType",
+   "link_to": "Dispensed Medication",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Delivery Note",
+   "link_type": "DocType",
+   "link_to": "Delivery Note",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Sales Order",
+   "link_type": "DocType",
+   "link_to": "Sales Order",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Stock Entry",
+   "link_type": "DocType",
+   "link_to": "Stock Entry",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Stock Reconciliation",
+   "link_type": "DocType",
+   "link_to": "Stock Reconciliation",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Section Break",
+   "label": "Billing and Insurance",
+   "icon": "receipt-text",
+   "collapsible": 1,
+   "keep_closed": 0,
+   "indent": 1,
+   "child": 0
+  },
+  {
+   "type": "Link",
+   "label": "Hospital Revenue Entry",
+   "link_type": "DocType",
+   "link_to": "Hospital Revenue Entry",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "LRPMT Returns",
+   "link_type": "DocType",
+   "link_to": "LRPMT Returns",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Healthcare Insurance Subscription",
+   "link_type": "DocType",
+   "link_to": "Healthcare Insurance Subscription",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Healthcare Insurance Contract",
+   "link_type": "DocType",
+   "link_to": "Healthcare Insurance Contract",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Healthcare Insurance Company",
+   "link_type": "DocType",
+   "link_to": "Healthcare Insurance Company",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Healthcare Insurance Coverage Plan",
+   "link_type": "DocType",
+   "link_to": "Healthcare Insurance Coverage Plan",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Healthcare Service Insurance Coverage",
+   "link_type": "DocType",
+   "link_to": "Healthcare Service Insurance Coverage",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Section Break",
+   "label": "Reports",
+   "icon": "table",
+   "collapsible": 1,
+   "keep_closed": 0,
+   "indent": 1,
+   "child": 0
+  },
+  {
+   "type": "Link",
+   "label": "Itemized Bill Report",
+   "link_type": "Report",
+   "link_to": "Itemized Bill Report",
+   "icon": "table",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Itemized Bill Sample",
+   "link_type": "Report",
+   "link_to": "Itemized Bill Sample",
+   "icon": "table",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "IPD Billing Report",
+   "link_type": "Report",
+   "link_to": "IPD Billing Report",
+   "icon": "table",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Patient Time Report",
+   "link_type": "Report",
+   "link_to": "Patient Time Report",
+   "icon": "table",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "VC Payment Report",
+   "link_type": "Report",
+   "link_to": "VC Payment Report",
+   "icon": "table",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Visiting Consultant Charges Report",
+   "link_type": "Report",
+   "link_to": "Visiting Consultant Charges Report",
+   "icon": "table",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "LRPMT returns",
+   "link_type": "Report",
+   "link_to": "LRPMT returns",
+   "icon": "table",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Lab Report Chart",
+   "link_type": "Report",
+   "link_to": "Lab Report Chart",
+   "icon": "table",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Item Price by Price List",
+   "link_type": "Report",
+   "link_to": "Item Price by Price List",
+   "icon": "table",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Healthcare Service Unit Occupancy Chart",
+   "link_type": "Report",
+   "link_to": "Healthcare Service Unit Occupancy Chart",
+   "icon": "table",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Claim Auto Submission Status",
+   "link_type": "Report",
+   "link_to": "Claim Auto Submission Status",
+   "icon": "table",
+   "child": 1
+  },
+  {
+   "type": "Section Break",
+   "label": "Clinical Master Data",
+   "icon": "book-open",
+   "collapsible": 1,
+   "keep_closed": 1,
+   "indent": 1,
+   "child": 0
+  },
+  {
+   "type": "Link",
+   "label": "Healthcare Practitioner",
+   "link_type": "DocType",
+   "link_to": "Healthcare Practitioner",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Practitioner Availability Type",
+   "link_type": "DocType",
+   "link_to": "Practitioner Availability Type",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Medical Department",
+   "link_type": "DocType",
+   "link_to": "Medical Department",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Diagnosis",
+   "link_type": "DocType",
+   "link_to": "Diagnosis",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Allergy",
+   "link_type": "DocType",
+   "link_to": "Allergy",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Medication",
+   "link_type": "DocType",
+   "link_to": "Medication",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Medication Category",
+   "link_type": "DocType",
+   "link_to": "Medication Category",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Medication Class",
+   "link_type": "DocType",
+   "link_to": "Medication Class",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Medication Condition",
+   "link_type": "DocType",
+   "link_to": "Medication Condition",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Mediciation Override Reason Code",
+   "link_type": "DocType",
+   "link_to": "Mediciation Override Reason Code",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Lab Test Template",
+   "link_type": "DocType",
+   "link_to": "Lab Test Template",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Lab Bundle",
+   "link_type": "DocType",
+   "link_to": "Lab Bundle",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Lab Machine Profile",
+   "link_type": "DocType",
+   "link_to": "Lab Machine Profile",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Result Component",
+   "link_type": "DocType",
+   "link_to": "Result Component",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Result Component Option",
+   "link_type": "DocType",
+   "link_to": "Result Component Option",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Radiology Examination Template",
+   "link_type": "DocType",
+   "link_to": "Radiology Examination Template",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Modality Type",
+   "link_type": "DocType",
+   "link_to": "Modality Type",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Therapy Type",
+   "link_type": "DocType",
+   "link_to": "Therapy Type",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Clinical Procedure Template",
+   "link_type": "DocType",
+   "link_to": "Clinical Procedure Template",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Clinical Procedure Check List Template",
+   "link_type": "DocType",
+   "link_to": "Clinical Procedure Check List Template",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Clinical Procedure Check List",
+   "link_type": "DocType",
+   "link_to": "Clinical Procedure Check List",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Healthcare Notes Template",
+   "link_type": "DocType",
+   "link_to": "Healthcare Notes Template",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Section Break",
+   "label": "Facility Master Data",
+   "icon": "database",
+   "collapsible": 1,
+   "keep_closed": 1,
+   "indent": 1,
+   "child": 0
+  },
+  {
+   "type": "Link",
+   "label": "Healthcare Facility",
+   "link_type": "DocType",
+   "link_to": "Healthcare Facility",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Healthcare Service Unit",
+   "link_type": "DocType",
+   "link_to": "Healthcare Service Unit",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Healthcare Service Unit Type",
+   "link_type": "DocType",
+   "link_to": "Healthcare Service Unit Type",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Healthcare Room Type",
+   "link_type": "DocType",
+   "link_to": "Healthcare Room Type",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Healthcare Ward Type",
+   "link_type": "DocType",
+   "link_to": "Healthcare Ward Type",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Healthcare Admission Type",
+   "link_type": "DocType",
+   "link_to": "Healthcare Admission Type",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Healthcare Discharge Type",
+   "link_type": "DocType",
+   "link_to": "Healthcare Discharge Type",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Healthcare Return Reason",
+   "link_type": "DocType",
+   "link_to": "Healthcare Return Reason",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Healthcare Service Order Category",
+   "link_type": "DocType",
+   "link_to": "Healthcare Service Order Category",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Healthcare Service Order Priority",
+   "link_type": "DocType",
+   "link_to": "Healthcare Service Order Priority",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Healthcare Service Order Reason",
+   "link_type": "DocType",
+   "link_to": "Healthcare Service Order Reason",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Encounter Category",
+   "link_type": "DocType",
+   "link_to": "Encounter Category",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Patient Care Type",
+   "link_type": "DocType",
+   "link_to": "Patient Care Type",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Referring Reason",
+   "link_type": "DocType",
+   "link_to": "Referring Reason",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Demography",
+   "link_type": "DocType",
+   "link_to": "Demography",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Ethnicity",
+   "link_type": "DocType",
+   "link_to": "Ethnicity",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Occupation",
+   "link_type": "DocType",
+   "link_to": "Occupation",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "MTUHA",
+   "link_type": "DocType",
+   "link_to": "MTUHA",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Section Break",
+   "label": "Settings",
+   "icon": "settings",
+   "collapsible": 1,
+   "keep_closed": 1,
+   "indent": 1,
+   "child": 0
+  },
+  {
+   "type": "Link",
+   "label": "HMS TZ Setting",
+   "link_type": "DocType",
+   "link_to": "HMS TZ Setting",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Setup Status",
+   "link_type": "DocType",
+   "link_to": "Setup Status",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Insurance Service Frequency",
+   "link_type": "DocType",
+   "link_to": "Insurance Service Frequency",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Insurance Folio Counter",
+   "link_type": "DocType",
+   "link_to": "Insurance Folio Counter",
+   "icon": "file-text",
+   "child": 1
+  }
+ ]
+}

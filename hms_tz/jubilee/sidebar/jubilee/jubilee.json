@@ -1,0 +1,86 @@
+{
+ "doctype": "Sidebar",
+ "name": "Jubilee",
+ "title": "Jubilee",
+ "module": "Jubilee",
+ "app": "hms_tz",
+ "standard": 1,
+ "header_icon": "heart-pulse",
+ "modified": "2026-12-20 18:00:00.000000",
+ "items": [
+  {
+   "type": "Section Break",
+   "label": "Claims",
+   "icon": "receipt-text",
+   "collapsible": 1,
+   "keep_closed": 0,
+   "indent": 1,
+   "child": 0
+  },
+  {
+   "type": "Link",
+   "label": "Jubilee Patient Claim",
+   "link_type": "DocType",
+   "link_to": "Jubilee Patient Claim",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Jubilee Approval Request",
+   "link_type": "DocType",
+   "link_to": "Jubilee Approval Request",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Jubilee Response Log",
+   "link_type": "DocType",
+   "link_to": "Jubilee Response Log",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Jubilee Update",
+   "link_type": "DocType",
+   "link_to": "Jubilee Update",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Section Break",
+   "label": "Master Data",
+   "icon": "database",
+   "collapsible": 1,
+   "keep_closed": 1,
+   "indent": 1,
+   "child": 0
+  },
+  {
+   "type": "Link",
+   "label": "Jubilee Benefit",
+   "link_type": "DocType",
+   "link_to": "Jubilee Benefit",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Jubilee Price Package",
+   "link_type": "DocType",
+   "link_to": "Jubilee Price Package",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Jubilee Procedure",
+   "link_type": "DocType",
+   "link_to": "Jubilee Procedure",
+   "icon": "file-text",
+   "child": 1
+  }
+ ]
+}
