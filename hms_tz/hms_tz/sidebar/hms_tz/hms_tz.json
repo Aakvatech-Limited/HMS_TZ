@@ -6,7 +6,7 @@
  "app": "hms_tz",
  "standard": 1,
  "header_icon": "hospital",
- "modified": "2026-12-20 10:00:00.000000",
+ "modified": "2026-12-20 12:00:00.000000",
  "items": [
   {
    "type": "Section Break",
@@ -43,14 +43,6 @@
   },
   {
    "type": "Link",
-   "label": "Triage",
-   "link_type": "DocType",
-   "link_to": "Triage",
-   "icon": "file-text",
-   "child": 1
-  },
-  {
-   "type": "Link",
    "label": "Healthcare Referral",
    "link_type": "DocType",
    "link_to": "Healthcare Referral",
@@ -62,14 +54,6 @@
    "label": "Patient Referral",
    "link_type": "DocType",
    "link_to": "Patient Referral",
-   "icon": "file-text",
-   "child": 1
-  },
-  {
-   "type": "Link",
-   "label": "Episode of Care",
-   "link_type": "DocType",
-   "link_to": "Episode of Care",
    "icon": "file-text",
    "child": 1
   },
@@ -87,14 +71,6 @@
    "label": "Patient Encounter",
    "link_type": "DocType",
    "link_to": "Patient Encounter",
-   "icon": "file-text",
-   "child": 1
-  },
-  {
-   "type": "Link",
-   "label": "Healthcare Service Order",
-   "link_type": "DocType",
-   "link_to": "Healthcare Service Order",
    "icon": "file-text",
    "child": 1
   },
@@ -316,6 +292,22 @@
    "label": "Dispensed Medication",
    "link_type": "DocType",
    "link_to": "Dispensed Medication",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Delivery Note",
+   "link_type": "DocType",
+   "link_to": "Delivery Note",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Sales Order",
+   "link_type": "DocType",
+   "link_to": "Sales Order",
    "icon": "file-text",
    "child": 1
   },
