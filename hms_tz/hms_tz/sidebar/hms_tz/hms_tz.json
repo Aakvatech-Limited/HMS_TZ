@@ -6,7 +6,7 @@
  "app": "hms_tz",
  "standard": 1,
  "header_icon": "hospital",
- "modified": "2026-12-20 12:00:00.000000",
+ "modified": "2026-12-20 14:00:00.000000",
  "items": [
   {
    "type": "Section Break",
@@ -256,14 +256,6 @@
   },
   {
    "type": "Link",
-   "label": "Healthcare Nursing Task",
-   "link_type": "DocType",
-   "link_to": "Healthcare Nursing Task",
-   "icon": "file-text",
-   "child": 1
-  },
-  {
-   "type": "Link",
    "label": "Nurse Record",
    "link_type": "DocType",
    "link_to": "Nurse Record",
@@ -333,22 +325,6 @@
    "label": "LRPMT Returns",
    "link_type": "DocType",
    "link_to": "LRPMT Returns",
-   "icon": "file-text",
-   "child": 1
-  },
-  {
-   "type": "Link",
-   "label": "Healthcare Insurance Claim",
-   "link_type": "DocType",
-   "link_to": "Healthcare Insurance Claim",
-   "icon": "file-text",
-   "child": 1
-  },
-  {
-   "type": "Link",
-   "label": "Healthcare Insurance Payment Request",
-   "link_type": "DocType",
-   "link_to": "Healthcare Insurance Payment Request",
    "icon": "file-text",
    "child": 1
   },
