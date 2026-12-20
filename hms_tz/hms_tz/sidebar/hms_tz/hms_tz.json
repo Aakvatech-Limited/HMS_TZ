@@ -6,7 +6,7 @@
  "app": "hms_tz",
  "standard": 1,
  "header_icon": "hospital",
- "modified": "2026-12-20 16:00:00.000000",
+ "modified": "2026-12-20 18:00:00.000000",
  "items": [
   {
    "type": "Section Break",
@@ -308,6 +308,22 @@
    "label": "Sales Order",
    "link_type": "DocType",
    "link_to": "Sales Order",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Stock Entry",
+   "link_type": "DocType",
+   "link_to": "Stock Entry",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Stock Reconciliation",
+   "link_type": "DocType",
+   "link_to": "Stock Reconciliation",
    "icon": "file-text",
    "child": 1
   },
