@@ -1,0 +1,34 @@
+{
+ "doctype": "Dock",
+ "name": "hms_tz",
+ "app": "hms_tz",
+ "standard": 1,
+ "user": "",
+ "modified": "2026-12-20 10:00:00.000000",
+ "items": [
+  {
+   "link_type": "Sidebar",
+   "link_to": "Hms Tz",
+   "title": "HMS TZ",
+   "icon": "hospital",
+   "added": 0,
+   "hidden": 0
+  },
+  {
+   "link_type": "Sidebar",
+   "link_to": "NHIF",
+   "title": "NHIF",
+   "icon": "shield-plus",
+   "added": 0,
+   "hidden": 0
+  },
+  {
+   "link_type": "Sidebar",
+   "link_to": "Jubilee",
+   "title": "Jubilee",
+   "icon": "heart-pulse",
+   "added": 0,
+   "hidden": 0
+  }
+ ]
+}

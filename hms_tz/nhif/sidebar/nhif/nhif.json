@@ -1,0 +1,386 @@
+{
+ "doctype": "Sidebar",
+ "name": "NHIF",
+ "title": "NHIF",
+ "module": "NHIF",
+ "app": "hms_tz",
+ "standard": 1,
+ "header_icon": "shield-plus",
+ "modified": "2026-12-20 10:00:00.000000",
+ "items": [
+  {
+   "type": "Section Break",
+   "label": "Claims",
+   "icon": "receipt-text",
+   "collapsible": 1,
+   "keep_closed": 0,
+   "indent": 1,
+   "child": 0
+  },
+  {
+   "type": "Link",
+   "label": "NHIF Patient Claim",
+   "link_type": "DocType",
+   "link_to": "NHIF Patient Claim",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "NHIF Monthly Claim",
+   "link_type": "DocType",
+   "link_to": "NHIF Monthly Claim",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "NHIF Claim Reconciliation",
+   "link_type": "DocType",
+   "link_to": "NHIF Claim Reconciliation",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "NHIF Tracking Claim Change",
+   "link_type": "DocType",
+   "link_to": "NHIF Tracking Claim Change",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Section Break",
+   "label": "Authorization",
+   "icon": "shield-check",
+   "collapsible": 1,
+   "keep_closed": 0,
+   "indent": 1,
+   "child": 0
+  },
+  {
+   "type": "Link",
+   "label": "Healthcare Card Verifier",
+   "link_type": "DocType",
+   "link_to": "Healthcare Card Verifier",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Insurance Approval Log",
+   "link_type": "DocType",
+   "link_to": "Insurance Approval Log",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "NHIF Response Log",
+   "link_type": "DocType",
+   "link_to": "NHIF Response Log",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "NHIF Update",
+   "link_type": "DocType",
+   "link_to": "NHIF Update",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Section Break",
+   "label": "Hospital Operations",
+   "icon": "clipboard-list",
+   "collapsible": 1,
+   "keep_closed": 0,
+   "indent": 1,
+   "child": 0
+  },
+  {
+   "type": "Link",
+   "label": "Medication Change Request",
+   "link_type": "DocType",
+   "link_to": "Medication Change Request",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Patient Discount Request",
+   "link_type": "DocType",
+   "link_to": "Patient Discount Request",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Healthcare Package",
+   "link_type": "DocType",
+   "link_to": "Healthcare Package",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Healthcare Package Order",
+   "link_type": "DocType",
+   "link_to": "Healthcare Package Order",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Healthcare Points of Care",
+   "link_type": "DocType",
+   "link_to": "Healthcare Points of Care",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Visiting Comission",
+   "link_type": "DocType",
+   "link_to": "Visiting Comission",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Practitioner Availability Detail",
+   "link_type": "DocType",
+   "link_to": "Practitioner Availability Detail",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Section Break",
+   "label": "Reports",
+   "icon": "table",
+   "collapsible": 1,
+   "keep_closed": 0,
+   "indent": 1,
+   "child": 0
+  },
+  {
+   "type": "Link",
+   "label": "Monthly NHIF Summary",
+   "link_type": "Report",
+   "link_to": "Monthly NHIF Summary",
+   "icon": "table",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Monthly NHIF Detail",
+   "link_type": "Report",
+   "link_to": "Monthly NHIF Detail",
+   "icon": "table",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "NHIF Patient Tracking Report",
+   "link_type": "Report",
+   "link_to": "NHIF Patient Tracking Report",
+   "icon": "table",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "NHIF Tracking Claim Change Report",
+   "link_type": "Report",
+   "link_to": "NHIF Tracking Claim Change Report",
+   "icon": "table",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Itemwise Hospital Revenue",
+   "link_type": "Report",
+   "link_to": "Itemwise Hospital Revenue",
+   "icon": "table",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "NHIF Price Package Analysis",
+   "link_type": "Report",
+   "link_to": "NHIF Price Package Analysis",
+   "icon": "table",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "NHIF Excluded Services Analysis",
+   "link_type": "Report",
+   "link_to": "NHIF Excluded Services Analysis",
+   "icon": "table",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "NHIF Items and ERPNext items",
+   "link_type": "Report",
+   "link_to": "NHIF Items and ERPNext items",
+   "icon": "table",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "NHIF Items in ERPNext",
+   "link_type": "Report",
+   "link_to": "NHIF Items in ERPNext",
+   "icon": "table",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "NHIF Items not in ERPNext",
+   "link_type": "Report",
+   "link_to": "NHIF Items not in ERPNext",
+   "icon": "table",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "NHIF incorrect ERPNext ref code",
+   "link_type": "Report",
+   "link_to": "NHIF incorrect ERPNext ref code",
+   "icon": "table",
+   "child": 1
+  },
+  {
+   "type": "Section Break",
+   "label": "Master Data",
+   "icon": "database",
+   "collapsible": 1,
+   "keep_closed": 1,
+   "indent": 1,
+   "child": 0
+  },
+  {
+   "type": "Link",
+   "label": "NHIF Item",
+   "link_type": "DocType",
+   "link_to": "NHIF Item",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "NHIF Item Type",
+   "link_type": "DocType",
+   "link_to": "NHIF Item Type",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "NHIF Price Package",
+   "link_type": "DocType",
+   "link_to": "NHIF Price Package",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "NHIF Product",
+   "link_type": "DocType",
+   "link_to": "NHIF Product",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "NHIF Scheme",
+   "link_type": "DocType",
+   "link_to": "NHIF Scheme",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "NHIF Service Type",
+   "link_type": "DocType",
+   "link_to": "NHIF Service Type",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "NHIF STG",
+   "link_type": "DocType",
+   "link_to": "NHIF STG",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Organ System",
+   "link_type": "DocType",
+   "link_to": "Organ System",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "NHIF Physician Qualification",
+   "link_type": "DocType",
+   "link_to": "NHIF Physician Qualification",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "NHIF Excluded Services",
+   "link_type": "DocType",
+   "link_to": "NHIF Excluded Services",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "NHIF Custom Excluded Services",
+   "link_type": "DocType",
+   "link_to": "NHIF Custom Excluded Services",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "NHIF Co-Payment Item",
+   "link_type": "DocType",
+   "link_to": "NHIF Co-Payment Item",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Section Break",
+   "label": "Settings",
+   "icon": "settings",
+   "collapsible": 1,
+   "keep_closed": 1,
+   "indent": 1,
+   "child": 0
+  },
+  {
+   "type": "Link",
+   "label": "NHIF Facility Code",
+   "link_type": "DocType",
+   "link_to": "NHIF Facility Code",
+   "icon": "file-text",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "NHIF Template Mapping",
+   "link_type": "DocType",
+   "link_to": "NHIF Template Mapping",
+   "icon": "file-text",
+   "child": 1
+  }
+ ]
+}

@@ -10,6 +10,15 @@ app_license = "MIT"
 
 required_apps = ["erpnext", "healthcare"]
 
+add_to_apps_screen = [
+	{
+		"name": "hms_tz",
+		"logo": "/assets/hms_tz/images/hms_tz.svg",
+		"title": "HMS TZ",
+		"route": "/desk/patient-appointment",
+	}
+]
+
 # Includes in <head>
 # ------------------
 
