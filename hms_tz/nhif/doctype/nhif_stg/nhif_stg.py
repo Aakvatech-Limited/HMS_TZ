@@ -21,28 +21,53 @@ STG_PRESCRIPTION_FIELDS = {
 
 @frappe.whitelist()
 def get_moh_stg(encounter):
-	"""Return the NHIF STG of the encounter diagnoses, the diagnoses without STG and the services not in STG."""
+	"""Return the NHIF STG of the encounter diagnoses, the diagnoses without STG, the services not in STG and the verdict."""
 	doc = frappe.get_doc(frappe.parse_json(encounter))
 	doc.check_permission("read")
 	if not is_moh_stg_shown(doc):
 		return
 
 	check = get_stg_check(doc)
-	del check["services"]
-	return check
+	verdict = get_stg_verdict(doc, check)
+	return {
+		"stg": check["stg"],
+		"codes_not_in_stg": check["codes_not_in_stg"],
+		"not_in_stg": check["not_in_stg"],
+		"enforce": verdict["enforce"],
+		"within_stg": verdict["within_stg"],
+	}
+
+
+def get_stg_verdict(doc, check=None):
+	"""One answer for screen and server: STG shown, binding, and whether the services are within STG."""
+	enabled = bool(is_moh_stg_shown(doc))
+	if not enabled:
+		return {
+			"enabled": False,
+			"enforce": False,
+			"within_stg": True,
+			"not_in_stg": [],
+			"codes_not_in_stg": [],
+		}
+
+	check = check or get_stg_check(doc)
+	return {
+		"enabled": True,
+		"enforce": bool(
+			frappe.get_cached_value("HMS TZ Setting", doc.company, "enforce_stg_on_patient_encounter")
+		),
+		"within_stg": not check["not_in_stg"],
+		"not_in_stg": check["not_in_stg"],
+		"codes_not_in_stg": check["codes_not_in_stg"],
+	}
 
 
 def validate_moh_stg(doc):
-	if not is_moh_stg_shown(doc) or not frappe.get_cached_value(
-		"HMS TZ Setting", doc.company, "enforce_stg_on_patient_encounter"
-	):
-		return
-
-	not_in_stg = get_stg_check(doc)["not_in_stg"]
-	if not_in_stg:
+	verdict = get_stg_verdict(doc)
+	if verdict["enforce"] and not verdict["within_stg"]:
 		frappe.throw(
 			_("These services are not in the MOH STG of the encounter diagnoses: {0}").format(
-				", ".join(frappe.bold(service) for service in not_in_stg)
+				", ".join(frappe.bold(service) for service in verdict["not_in_stg"])
 			),
 			title=_("MOH STG"),
 		)

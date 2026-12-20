@@ -3,7 +3,7 @@ import json
 import frappe
 from frappe.tests.utils import FrappeTestCase
 
-from hms_tz.nhif.doctype.nhif_stg.nhif_stg import get_moh_stg, validate_moh_stg
+from hms_tz.nhif.doctype.nhif_stg.nhif_stg import get_moh_stg, get_stg_verdict, validate_moh_stg
 
 COMPANY = "Wind Power LLC"
 MEDICATION = "_Test STG Medication"
@@ -119,7 +119,9 @@ class TestNHIFSTGEncounter(FrappeTestCase):
 	def test_no_diagnosis_lists_every_selected_service_as_not_in_stg(self):
 		data = get_moh_stg(json.dumps(make_encounter(labs=[self.lab_in_stg]).as_dict(), default=str))
 
-		self.assertEqual(data, {"stg": [], "codes_not_in_stg": [], "not_in_stg": [self.lab_in_stg]})
+		self.assertEqual(data["stg"], [])
+		self.assertEqual(data["not_in_stg"], [self.lab_in_stg])
+		self.assertFalse(data["within_stg"])
 
 	def test_service_of_code_without_stg_is_listed_as_not_in_stg(self):
 		encounter = make_encounter(final=["ICD-10 ZSE3"], labs=[(self.lab_not_in_stg, "ICD-10 ZSE3")])
@@ -164,3 +166,50 @@ class TestNHIFSTGEncounter(FrappeTestCase):
 
 	def test_no_enforce_allows_service_not_in_stg(self):
 		validate_moh_stg(make_encounter(final=["ICD-10 ZSE1"], labs=[self.lab_not_in_stg]))
+
+	def test_verdict_with_enforce_off_and_on(self):
+		encounter = make_encounter(final=["ICD-10 ZSE1"], labs=[self.lab_in_stg, self.lab_not_in_stg])
+
+		verdict = get_stg_verdict(encounter)
+		self.assertEqual(
+			verdict,
+			{
+				"enabled": True,
+				"enforce": False,
+				"within_stg": False,
+				"not_in_stg": [self.lab_not_in_stg],
+				"codes_not_in_stg": [],
+			},
+		)
+
+		set_stg_settings(show=1, enforce=1)
+		self.assertTrue(get_stg_verdict(encounter)["enforce"])
+
+	def test_verdict_within_stg_and_codes_without_stg(self):
+		within = make_encounter(final=["ICD-10 ZSE1"], labs=[self.lab_in_stg])
+		self.assertTrue(get_stg_verdict(within)["within_stg"])
+
+		outside = make_encounter(final=["ICD-10 ZSE3"], labs=[(self.lab_not_in_stg, "ICD-10 ZSE3")])
+		verdict = get_stg_verdict(outside)
+		self.assertFalse(verdict["within_stg"])
+		self.assertEqual(verdict["codes_not_in_stg"], ["ICD-10 ZSE3"])
+
+	def test_verdict_is_off_when_stg_is_hidden_even_if_enforce_is_set(self):
+		set_stg_settings(show=0, enforce=1)
+		encounter = make_encounter(final=["ICD-10 ZSE1"], labs=[self.lab_not_in_stg])
+
+		verdict = get_stg_verdict(encounter)
+
+		self.assertFalse(verdict["enabled"])
+		self.assertFalse(verdict["enforce"])
+		validate_moh_stg(encounter)
+
+	def test_screen_and_submit_check_agree(self):
+		set_stg_settings(show=1, enforce=1)
+		encounter = make_encounter(final=["ICD-10 ZSE1"], labs=[self.lab_not_in_stg])
+		data = get_moh_stg(json.dumps(encounter.as_dict(), default=str))
+
+		self.assertTrue(data["enforce"])
+		self.assertFalse(data["within_stg"])
+		with self.assertRaises(frappe.ValidationError):
+			validate_moh_stg(encounter)
