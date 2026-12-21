@@ -19,7 +19,7 @@ export const SETUP_GROUPS = [
     screens: [
       {
         label: "Service Units",
-        route: "Rooms",
+        route: "ServiceUnit",
         icon: "lucide-grid",
         step: "Healthcare Service Unit",
       },
