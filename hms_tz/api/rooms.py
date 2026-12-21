@@ -123,7 +123,7 @@ def get_unlocked_setting(company):
 	"""The company's HMS TZ Setting once its settings page is complete; rooms stay locked before that."""
 	setting = frappe.db.get_value("HMS TZ Setting", {"company": company})
 	if not setting:
-		frappe.throw(_("Create the HMS TZ Setting of {0} before adding rooms.").format(company))
+		frappe.throw(_("Create the HMS TZ Setting of {0} before adding service units.").format(company))
 	get_setup_status(setting).validate_settings_complete()
 	return setting
 
@@ -132,7 +132,7 @@ def save_company_room(company, values, name=None):
 	fields = get_room_fields()
 	room = frappe.get_doc(ROOM_DOCTYPE, name) if name else new_room(company)
 	if room.company != company or room.is_group:
-		frappe.throw(_("{0} is not a room of {1}.").format(name, company))
+		frappe.throw(_("{0} is not a service unit of {1}.").format(name, company))
 	# The title field sets the document name, so it is fixed once the room exists.
 	title_field = frappe.get_meta(ROOM_DOCTYPE).title_field
 	editable = [field["fieldname"] for field in fields if not (name and field["fieldname"] == title_field)]
@@ -155,7 +155,7 @@ def new_room(company):
 def validate_required(fields, room):
 	missing = [field["label"] for field in fields if is_missing(field, room.as_dict())]
 	if missing:
-		frappe.throw(_("Fill in {0} before saving the room.").format(", ".join(missing)))
+		frappe.throw(_("Fill in {0} before saving the service unit.").format(", ".join(missing)))
 
 
 def validate_warehouse(room):
