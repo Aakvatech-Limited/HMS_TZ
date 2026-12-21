@@ -208,6 +208,7 @@
           :tooltip="submitBlock"
           @click="submitOrder.submit({ name })"
         />
+        <slot name="actions" :order="order.data" :is-dirty="isDirty" />
         <BillOrderButton
           v-if="order.data.can_invoice && !isDirty"
           variant="subtle"
