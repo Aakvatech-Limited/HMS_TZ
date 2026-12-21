@@ -18,13 +18,13 @@ export const SETUP_GROUPS = [
     label: "Clinic",
     screens: [
       {
-        label: "Rooms",
+        label: "Service Units",
         route: "Rooms",
         icon: "lucide-grid",
         step: "Healthcare Service Unit",
       },
       {
-        label: "Doctors",
+        label: "Practitioners",
         route: "Doctors",
         icon: "lucide-users",
         step: "Healthcare Practitioner",
