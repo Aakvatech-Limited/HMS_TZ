@@ -1,12 +1,12 @@
 <template>
   <SetupLayout :company="company" @select-company="selectCompany">
     <header class="border-b bg-white px-6 py-4">
-      <h1 class="text-3xl-semibold text-gray-900">Rooms</h1>
+      <h1 class="text-3xl-semibold text-gray-900">Service Units</h1>
     </header>
 
     <main class="mx-auto max-w-screen-2xl space-y-6 p-6">
       <p v-if="!company" class="text-base text-gray-600">
-        Select a company to see its rooms.
+        Select a company to see its service units.
       </p>
       <ErrorMessage
         v-else-if="fields.error || rooms.error"
@@ -19,7 +19,7 @@
           v-if="!rooms.data.settings_complete"
           theme="blue"
           title="Complete the settings first"
-          :description="`Rooms can be added once every settings group of ${company} is complete on the setup page.`"
+          :description="`Service units can be added once every settings group of ${company} is complete on the setup page.`"
         />
 
         <section
@@ -53,7 +53,11 @@
           <div class="flex items-center justify-between border-b px-6 py-4">
             <h2 class="text-lg-semibold text-gray-900">
               {{ rooms.data.rooms.length }}
-              {{ rooms.data.rooms.length === 1 ? "room" : "rooms" }}
+              {{
+                rooms.data.rooms.length === 1
+                  ? "service unit"
+                  : "service units"
+              }}
             </h2>
             <div class="flex items-center gap-2">
               <Dropdown :options="templateOptions">
@@ -81,7 +85,7 @@
               </FileUploader>
               <Button
                 variant="solid"
-                label="Add room"
+                label="Add service unit"
                 icon-left="lucide-plus"
                 :disabled="!rooms.data.settings_complete"
                 @click="openRoom()"
@@ -92,7 +96,7 @@
             v-if="!rooms.data.rooms.length"
             class="px-6 py-8 text-base text-gray-600"
           >
-            No rooms yet.
+            No service units yet.
           </p>
           <table v-else class="w-full text-left text-base">
             <thead class="border-b text-sm text-gray-600">
@@ -135,7 +139,7 @@
 
     <Dialog
       v-model:open="dialogOpen"
-      :title="editing ? `Change ${editing}` : 'Add room'"
+      :title="editing ? `Change ${editing}` : 'Add service unit'"
       size="2xl"
       :actions="dialogActions"
     >
@@ -165,7 +169,7 @@ import {
 import { computed, reactive, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
 
-usePageMeta(() => ({ title: "Rooms - HMS TZ" }));
+usePageMeta(() => ({ title: "Service Units - HMS TZ" }));
 
 const ROOM_DOCTYPE = "Healthcare Service Unit";
 
@@ -213,7 +217,7 @@ const dialogActions = computed(() => [
     onClick: () => (dialogOpen.value = false),
   },
   {
-    label: editing.value ? "Save" : "Add room",
+    label: editing.value ? "Save" : "Add service unit",
     variant: "solid",
     loading: saving.value,
     onClick: save,
@@ -251,7 +255,7 @@ async function save() {
       name: editing.value,
       values: toSettingValues(fields.data, data)[ROOM_DOCTYPE],
     });
-    showSuccess(editing.value ? "Room saved" : "Room added");
+    showSuccess(editing.value ? "Service unit saved" : "Service unit added");
     dialogOpen.value = false;
     await rooms.reload();
   } catch (error) {
@@ -263,9 +267,9 @@ async function save() {
 
 const templateOptions = [
   { label: "Headers only", sampleRooms: "0" },
-  { label: "With 2 sample rooms", sampleRooms: "2" },
-  { label: "With 5 sample rooms", sampleRooms: "5" },
-  { label: "With all rooms", sampleRooms: "all" },
+  { label: "With 2 sample service units", sampleRooms: "2" },
+  { label: "With 5 sample service units", sampleRooms: "5" },
+  { label: "With all service units", sampleRooms: "all" },
 ].map(({ label, sampleRooms }) => ({
   label,
   onClick: () => downloadTemplate(sampleRooms),
