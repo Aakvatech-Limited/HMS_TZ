@@ -2,6 +2,7 @@ import frappe
 from frappe import _
 from frappe.utils.background_jobs import is_job_enqueued
 
+from hms_tz.hms_tz.doctype.setup_status.clinic_rules import CLINIC_RULES_STEP
 from hms_tz.hms_tz.doctype.setup_status.foundation import FOUNDATION_STEP
 from hms_tz.hms_tz.doctype.setup_status.setup_status import get_setup_status
 from hms_tz.hms_tz.standard_records.standard_records import get_standard_record_steps
@@ -15,7 +16,7 @@ NHIF_TEMPLATES_STEP = {
 	"label": "NHIF templates",
 	"method": "hms_tz.hms_tz.doctype.nhif_template_mapping.nhif_template_mapping.create_nhif_templates",
 }
-SETUP_RUNNER_STEPS = [FOUNDATION_STEP, *get_standard_record_steps(), NHIF_TEMPLATES_STEP]
+SETUP_RUNNER_STEPS = [FOUNDATION_STEP, *get_standard_record_steps(), NHIF_TEMPLATES_STEP, CLINIC_RULES_STEP]
 
 # Other installed apps add steps of the same shape to their hooks.py; they run after the HMS TZ steps:
 # hms_tz_setup_steps = [{"key": "clinic_rules", "label": "Clinic rules", "method": "app.setup.set_rules"}]
