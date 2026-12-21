@@ -18,11 +18,7 @@
       :currency="currency"
       @back="closeOrder"
       @paid="emit('paid')"
-    >
-      <template #actions="slotProps">
-        <slot name="order-actions" v-bind="slotProps" />
-      </template>
-    </SalesOrderDetail>
+    />
     <NewSalesOrder
       v-else-if="creating"
       :company="filters.company"
