@@ -2,12 +2,12 @@ import frappe
 from frappe.tests.utils import FrappeTestCase
 from frappe.utils.csvutils import to_csv
 
-from hms_tz.api.rooms import (
-	download_rooms_template,
-	get_company_rooms,
-	get_room_fields,
-	import_rooms,
-	save_room,
+from hms_tz.api.service_unit import (
+	download_service_unit_template,
+	get_company_service_units,
+	get_service_unit_fields,
+	import_service_units,
+	save_service_unit,
 )
 from hms_tz.hms_tz.doctype.setup_status.setup_status import get_setup_status
 
@@ -16,7 +16,7 @@ UNIT_TYPE = "_Test Setup Room Type"
 ROOM = "_Test Setup Room"
 
 
-class TestSetupRooms(FrappeTestCase):
+class TestSetupServiceUnit(FrappeTestCase):
 	def setUp(self):
 		for name in (ROOM, f"{ROOM} A", f"{ROOM} B", f"{ROOM} C"):
 			frappe.delete_doc_if_exists("Healthcare Service Unit", f"{name} - _TC")
@@ -46,7 +46,7 @@ class TestSetupRooms(FrappeTestCase):
 		}
 
 	def test_room_fields_are_the_required_ones_plus_type_and_warehouse(self):
-		fields = {field["fieldname"]: field for field in get_room_fields()}
+		fields = {field["fieldname"]: field for field in get_service_unit_fields()}
 		self.assertIn("healthcare_service_unit_name", fields)
 		self.assertIn("room_type", fields)
 		self.assertEqual(fields["service_unit_type"]["reqd"], 1)
@@ -55,26 +55,28 @@ class TestSetupRooms(FrappeTestCase):
 
 	def test_rooms_stay_locked_until_settings_are_complete(self):
 		frappe.db.set_value("HMS TZ Setting", COMPANY, "enable_nhif_api", 1)
-		self.assertFalse(get_company_rooms(COMPANY)["settings_complete"])
+		self.assertFalse(get_company_service_units(COMPANY)["settings_complete"])
 		with self.assertRaises(frappe.ValidationError):
-			save_room(COMPANY, self.room_values())
+			save_service_unit(COMPANY, self.room_values())
 
-	def test_new_room_goes_under_the_company_root_and_ticks_the_step(self):
-		get_company_rooms(COMPANY)
-		name = save_room(COMPANY, self.room_values(company="_Test Company 1", is_group=1))
-		room = frappe.get_doc("Healthcare Service Unit", name)
-		self.assertEqual((room.company, room.is_group), (COMPANY, 0))
-		self.assertEqual(room.parent_healthcare_service_unit, "All Healthcare Service Units - _TC")
+	def test_new_service_unit_goes_under_the_company_root_and_ticks_the_step(self):
+		get_company_service_units(COMPANY)
+		name = save_service_unit(COMPANY, self.room_values(company="_Test Company 1", is_group=1))
+		service_unit = frappe.get_doc("Healthcare Service Unit", name)
+		self.assertEqual((service_unit.company, service_unit.is_group), (COMPANY, 0))
+		self.assertEqual(service_unit.parent_healthcare_service_unit, "All Healthcare Service Units - _TC")
 		self.assertTrue(get_setup_status(COMPANY).get_step("Healthcare Service Unit").completed)
-		self.assertIn(name, [row.name for row in get_company_rooms(COMPANY)["rooms"]])
+		self.assertIn(name, [row.name for row in get_company_service_units(COMPANY)["service_units"]])
 
 	def test_changing_a_room_keeps_its_name(self):
-		get_company_rooms(COMPANY)
-		name = save_room(COMPANY, self.room_values())
+		get_company_service_units(COMPANY)
+		name = save_service_unit(COMPANY, self.room_values())
 		unit_name = frappe.db.get_value("Healthcare Service Unit", name, "healthcare_service_unit_name")
-		save_room(COMPANY, self.room_values(healthcare_service_unit_name="Renamed", disabled=1), name=name)
-		room = frappe.get_doc("Healthcare Service Unit", name)
-		self.assertEqual((room.healthcare_service_unit_name, room.disabled), (unit_name, 1))
+		save_service_unit(
+			COMPANY, self.room_values(healthcare_service_unit_name="Renamed", disabled=1), name=name
+		)
+		service_unit = frappe.get_doc("Healthcare Service Unit", name)
+		self.assertEqual((service_unit.healthcare_service_unit_name, service_unit.disabled), (unit_name, 1))
 
 	def test_overlapping_type_needs_a_capacity(self):
 		overlap_type = "_Test Setup Overlap Type"
@@ -83,10 +85,10 @@ class TestSetupRooms(FrappeTestCase):
 			frappe.get_doc({"doctype": "Healthcare Service Unit Type", **values}).insert(
 				ignore_mandatory=True
 			)
-		get_company_rooms(COMPANY)
+		get_company_service_units(COMPANY)
 		with self.assertRaisesRegex(frappe.ValidationError, "Capacity"):
-			save_room(COMPANY, self.room_values(service_unit_type=overlap_type))
-		name = save_room(
+			save_service_unit(COMPANY, self.room_values(service_unit_type=overlap_type))
+		name = save_service_unit(
 			COMPANY, self.room_values(service_unit_type=overlap_type, total_service_unit_capacity=3)
 		)
 		self.assertEqual(
@@ -94,55 +96,55 @@ class TestSetupRooms(FrappeTestCase):
 		)
 
 	def test_room_needs_a_service_unit_type(self):
-		get_company_rooms(COMPANY)
+		get_company_service_units(COMPANY)
 		with self.assertRaises(frappe.ValidationError):
-			save_room(COMPANY, self.room_values(service_unit_type=None))
+			save_service_unit(COMPANY, self.room_values(service_unit_type=None))
 
 	def upload(self, *rows):
 		header = ["Service Unit", "Service Unit Type", "Room Type", "Warehouse"]
 		content = to_csv([header, *[list(row) for row in rows]])
 		file = frappe.get_doc(
-			{"doctype": "File", "file_name": "rooms.csv", "content": content, "is_private": 1}
+			{"doctype": "File", "file_name": "service_units.csv", "content": content, "is_private": 1}
 		)
 		return file.insert().file_url
 
 	def room_names(self):
-		return {room.name for room in get_company_rooms(COMPANY)["rooms"]}
+		return {service_unit.name for service_unit in get_company_service_units(COMPANY)["service_units"]}
 
-	def get_template_rooms(self, sample_rooms):
-		download_rooms_template(COMPANY, sample_rooms=sample_rooms, file_type="CSV")
+	def get_template_rooms(self, sample_service_units):
+		download_service_unit_template(COMPANY, sample_service_units=sample_service_units, file_type="CSV")
 		header, *rows = [line for line in frappe.response["result"].splitlines() if line]
 		self.assertIn("Service Unit Type", header)
 		return rows
 
-	def test_template_holds_only_the_asked_number_of_sample_rooms(self):
-		get_company_rooms(COMPANY)
+	def test_template_holds_only_the_asked_number_of_sample_service_units(self):
+		get_company_service_units(COMPANY)
 		for name in (f"{ROOM} A", f"{ROOM} B", f"{ROOM} C"):
-			save_room(COMPANY, self.room_values(healthcare_service_unit_name=name))
+			save_service_unit(COMPANY, self.room_values(healthcare_service_unit_name=name))
 		self.assertEqual(self.get_template_rooms("0"), [])
 		self.assertEqual(len(self.get_template_rooms("2")), 2)
 		self.assertGreaterEqual(len(self.get_template_rooms("all")), 3)
 
 	def test_valid_import_adds_every_row(self):
-		get_company_rooms(COMPANY)
+		get_company_service_units(COMPANY)
 		file_url = self.upload(
 			(f"{ROOM} A", UNIT_TYPE, self.room_type, "_Test Warehouse - _TC"),
 			(f"{ROOM} B", UNIT_TYPE, self.room_type, ""),
 		)
-		result = import_rooms(COMPANY, file_url)
+		result = import_service_units(COMPANY, file_url)
 		self.assertEqual((result["added"], result["changed"], result["errors"]), (2, 0, []))
 		self.assertTrue({f"{ROOM} A - _TC", f"{ROOM} B - _TC"} <= self.room_names())
 		self.assertTrue(get_setup_status(COMPANY).get_step("Healthcare Service Unit").completed)
 
 	def test_invalid_rows_are_reported_and_the_rest_imported(self):
-		get_company_rooms(COMPANY)
+		get_company_service_units(COMPANY)
 		file_url = self.upload(
 			(f"{ROOM} A", "No Such Type", self.room_type, ""),
 			(f"{ROOM} B", UNIT_TYPE, self.room_type, "_Test Warehouse 2 - _TC1"),
 			(f"{ROOM} C", UNIT_TYPE, self.room_type, "No Such Warehouse"),
 			(ROOM, UNIT_TYPE, self.room_type, ""),
 		)
-		result = import_rooms(COMPANY, file_url)
+		result = import_service_units(COMPANY, file_url)
 		self.assertEqual(result["added"], 1)
 		self.assertEqual([error["row"] for error in result["errors"]], [2, 3, 4])
 		self.assertIn("No Such Type", result["errors"][0]["message"])
@@ -151,12 +153,12 @@ class TestSetupRooms(FrappeTestCase):
 		self.assertNotIn(f"{ROOM} A - _TC", self.room_names())
 
 	def test_repeated_import_changes_rooms_instead_of_adding_them(self):
-		get_company_rooms(COMPANY)
+		get_company_service_units(COMPANY)
 		rows = [(f"{ROOM} A", UNIT_TYPE, self.room_type, ""), (f"{ROOM} B", UNIT_TYPE, self.room_type, "")]
-		import_rooms(COMPANY, self.upload(*rows))
+		import_service_units(COMPANY, self.upload(*rows))
 		rooms_after_first_import = self.room_names()
 		rows[0] = (f"{ROOM} A", UNIT_TYPE, self.room_type, "_Test Warehouse - _TC")
-		result = import_rooms(COMPANY, self.upload(*rows))
+		result = import_service_units(COMPANY, self.upload(*rows))
 		self.assertEqual((result["added"], result["changed"], result["errors"]), (0, 2, []))
 		self.assertEqual(self.room_names(), rooms_after_first_import)
 		self.assertEqual(
@@ -166,6 +168,6 @@ class TestSetupRooms(FrappeTestCase):
 
 	def test_import_stays_locked_until_settings_are_complete(self):
 		frappe.db.set_value("HMS TZ Setting", COMPANY, "enable_nhif_api", 1)
-		get_company_rooms(COMPANY)
+		get_company_service_units(COMPANY)
 		with self.assertRaises(frappe.ValidationError):
-			import_rooms(COMPANY, self.upload((f"{ROOM} A", UNIT_TYPE, self.room_type, "")))
+			import_service_units(COMPANY, self.upload((f"{ROOM} A", UNIT_TYPE, self.room_type, "")))

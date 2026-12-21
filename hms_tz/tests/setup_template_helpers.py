@@ -1,7 +1,7 @@
 import frappe
 from frappe.utils.csvutils import to_csv
 
-from hms_tz.api.rooms import get_company_rooms
+from hms_tz.api.service_unit import get_company_service_units
 from hms_tz.api.setup import get_company_setup
 from hms_tz.api.setup_records import get_screen
 from hms_tz.tests.test_standard_records import create_for
@@ -28,7 +28,7 @@ def get_service_unit(company, unit_name):
 	name = f"{unit_name} - {frappe.get_cached_value('Company', company, 'abbr')}"
 	if frappe.db.exists("Healthcare Service Unit", name):
 		return name
-	get_company_rooms(company)
+	get_company_service_units(company)
 	root = frappe.db.get_value("Healthcare Service Unit", {"company": company, "is_group": 1})
 	unit = frappe.get_doc(
 		{

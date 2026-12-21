@@ -30,8 +30,8 @@ const routes = [
   },
   {
     path: "/setup/rooms",
-    name: "Rooms",
-    component: () => import("@/pages/Rooms.vue"),
+    name: "ServiceUnit",
+    component: () => import("@/pages/ServiceUnit.vue"),
   },
   {
     path: "/setup/doctors",
