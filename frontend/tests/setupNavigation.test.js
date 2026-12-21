@@ -51,9 +51,9 @@ describe("setup navigation", () => {
 
   test("a screen is done when its setup step is done", () => {
     const screens = getScreens(getNavigationGroups(navigation));
-    assert.equal(screens["Doctors"].status, "done");
+    assert.equal(screens["Practitioners"].status, "done");
     assert.equal(screens["Lab templates"].status, "todo");
-    assert.equal(screens["Rooms"].status, "todo");
+    assert.equal(screens["Service Units"].status, "todo");
     assert.equal(screens["NHIF items"].status, null);
   });
 
@@ -72,12 +72,12 @@ describe("setup navigation", () => {
   test("NHIF templates shows the codes waiting for review", () => {
     const screens = getScreens(getNavigationGroups(navigation));
     assert.equal(screens["NHIF templates"].toReview, 12);
-    assert.equal(screens["Doctors"].toReview, 0);
+    assert.equal(screens["Practitioners"].toReview, 0);
   });
 
   test("screens have no status before the navigation loads", () => {
     const screens = getScreens(getNavigationGroups(null));
-    assert.equal(screens["Doctors"].status, null);
+    assert.equal(screens["Practitioners"].status, null);
   });
 
   test("Run setup shows how many setup steps are done", () => {
