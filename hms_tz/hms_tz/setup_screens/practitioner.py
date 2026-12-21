@@ -12,8 +12,8 @@ class Practitioner(CompanyRecords):
 
 	doctype = "Healthcare Practitioner"
 	company_field = "hms_tz_company"
-	label = "doctor"
-	plural_label = "doctors"
+	label = "practitioner"
+	plural_label = "practitioners"
 	extra_fields = {
 		"middle_name": {},
 		"last_name": {},
