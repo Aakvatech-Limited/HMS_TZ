@@ -78,4 +78,3 @@ hms_tz.patches.custom_fields.add_icon_to_medical_department
 hms_tz.patches.rename_auto_create_of_claims_to_nhif
 hms_tz.patches.create_practitioner_and_receptionist_roles
 hms_tz.patches.lock_nhif_catalogue_source
-hms_tz.patches.custom_fields.price_list_for_mode_of_payment
