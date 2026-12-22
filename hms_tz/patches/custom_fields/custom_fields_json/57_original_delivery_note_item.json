@@ -1,0 +1,38 @@
+[
+    {
+        "fieldname": "approval_status",
+        "label": "Approval Status",
+        "fieldtype": "Data",
+        "insert_after": "approval_type",
+        "read_only": 1,
+        "dt": "Original Delivery Note Item",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "authorized_item_id",
+        "label": "AuthorizedItemID",
+        "fieldtype": "Data",
+        "insert_after": "approval_status",
+        "read_only": 1,
+        "dt": "Original Delivery Note Item",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "service_authorization_id",
+        "label": "ServiceAuthorizationID",
+        "fieldtype": "Data",
+        "insert_after": "authorized_item_id",
+        "read_only": 1,
+        "dt": "Original Delivery Note Item",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Check",
+        "label": "Is Discount Applied",
+        "fieldname": "hms_tz_is_discount_applied",
+        "insert_after": "amount",
+        "description": "Discount is applied only if the discount percent is defined on Healthcare Insurance Company",
+        "dt": "Original Delivery Note Item",
+        "doctype": "Custom Field"
+    }
+]

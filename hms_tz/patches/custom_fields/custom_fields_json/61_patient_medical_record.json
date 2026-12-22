@@ -1,0 +1,12 @@
+[
+    {
+        "fieldname": "practitioner",
+        "fieldtype": "Link",
+        "options": "Healthcare Practitioner",
+        "label": "Healthcare Practitioner",
+        "insert_after": "user",
+        "reqd": 1,
+        "dt": "Patient Medical Record",
+        "doctype": "Custom Field"
+    }
+]

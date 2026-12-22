@@ -1,0 +1,58 @@
+[
+    {
+        "fieldname": "healthcare_practitioner",
+        "label": "Healthcare Practitioner",
+        "fieldtype": "Link",
+        "options": "Healthcare Practitioner",
+        "insert_after": "encounter",
+        "read_only": 1,
+        "fetch_from": "encounter.practitioner",
+        "fetch_if_empty": 1,
+        "dt": "Inpatient Consultancy",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Check",
+        "label": "Invoiced",
+        "fieldname": "hms_tz_invoiced",
+        "insert_after": "encounter",
+        "dt": "Inpatient Consultancy",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "sales_invoice_number",
+        "fieldtype": "Data",
+        "label": "Sales Invoice Number",
+        "insert_after": "is_confirmed",
+        "read_only": 1,
+        "allow_on_submit": 1,
+        "translatable": 1,
+        "dt": "Inpatient Consultancy",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Link",
+        "label": "Encounter",
+        "fieldname": "encounter",
+        "insert_after": "delivery_note",
+        "options": "Patient Encounter",
+        "dt": "Inpatient Consultancy",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Check",
+        "label": "Is Discount Applied",
+        "fieldname": "hms_tz_is_discount_applied",
+        "insert_after": "rate",
+        "dt": "Inpatient Consultancy",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Check",
+        "label": "Is Confirmed",
+        "fieldname": "is_confirmed",
+        "insert_after": "hms_tz_invoiced",
+        "dt": "Inpatient Consultancy",
+        "doctype": "Custom Field"
+    }
+]

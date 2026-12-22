@@ -1,0 +1,32 @@
+[
+    {
+        "fieldname": "dosage_info",
+        "label": "Dosage Information",
+        "fieldtype": "Small Text",
+        "insert_after": "item_name",
+        "red_only": 1,
+        "bold": 1,
+        "dt": "Sales Order Item",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "reference_dt",
+        "label": "Reference DocType",
+        "fieldtype": "Link",
+        "options": "DocType",
+        "insert_after": "blanket_order_rate",
+        "read_only": 1,
+        "dt": "Sales Order Item",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "reference_dn",
+        "label": "Reference Name",
+        "fieldtype": "Dynamic Link",
+        "options": "reference_dt",
+        "insert_after": "reference_dt",
+        "read_only": 1,
+        "dt": "Sales Order Item",
+        "doctype": "Custom Field"
+    }
+]

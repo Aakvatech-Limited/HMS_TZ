@@ -1,0 +1,11 @@
+[
+    {
+        "fieldtype": "Link",
+        "label": "Result Component",
+        "fieldname": "result_component",
+        "insert_after": "particulars",
+        "options": "Result Component",
+        "dt": "Descriptive Test Template",
+        "doctype": "Custom Field"
+    }
+]

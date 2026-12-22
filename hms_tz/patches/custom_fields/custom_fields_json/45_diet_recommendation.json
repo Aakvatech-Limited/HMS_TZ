@@ -1,0 +1,10 @@
+[
+    {
+        "fieldtype": "Select",
+        "label": "Medical Code",
+        "fieldname": "medical_code",
+        "insert_after": "diet_plan",
+        "dt": "Diet Recommendation",
+        "doctype": "Custom Field"
+    }
+]

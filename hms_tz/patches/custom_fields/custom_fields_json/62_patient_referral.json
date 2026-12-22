@@ -1,0 +1,77 @@
+[
+    {
+        "fieldname": "department",
+        "label": "Referred to Department",
+        "fieldtype": "Link",
+        "options": "Medical Department",
+        "insert_after": "column_break_8",
+        "dt": "Patient Referral",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Data",
+        "label": "Insurance Company",
+        "fieldname": "insurance_company",
+        "insert_after": "patient_mobile",
+        "fetch_from": "patient_encounter.insurance_company",
+        "read_only": 1,
+        "translatable": 1,
+        "dt": "Patient Referral",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Data",
+        "label": "Insurance Coverage Plan",
+        "fieldname": "insurance_coverage_plan",
+        "insert_after": "insurance_company",
+        "fetch_from": "patient_encounter.insurance_coverage_plan",
+        "read_only": 1,
+        "translatable": 1,
+        "dt": "Patient Referral",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Data",
+        "label": "Patient Mobile",
+        "fieldname": "patient_mobile",
+        "insert_after": "patient_name",
+        "fetch_from": "patient.mobile",
+        "read_only": 1,
+        "translatable": 1,
+        "dt": "Patient Referral",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Data",
+        "label": "Patient Name",
+        "fieldname": "patient_name",
+        "insert_after": "patient",
+        "fetch_from": "patient.patient_name",
+        "read_only": 1,
+        "in_list_view": 1,
+        "in_standard_filter": 1,
+        "translatable": 1,
+        "dt": "Patient Referral",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Link",
+        "label": "Referred to Facility",
+        "fieldname": "referred_to_facility",
+        "insert_after": "referred_to_medical_department",
+        "options": "NHIF Facility Code",
+        "dt": "Patient Referral",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Data",
+        "label": "Referred to Medical Department",
+        "fieldname": "referred_to_medical_department",
+        "insert_after": "referred_to_practitioner",
+        "fetch_from": "referred_to_practitioner.department",
+        "read_only": 1,
+        "translatable": 1,
+        "dt": "Patient Referral",
+        "doctype": "Custom Field"
+    }
+]

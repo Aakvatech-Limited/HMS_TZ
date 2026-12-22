@@ -1,79 +1,5 @@
 [
     {
-        "fieldname": "stop_change_of_lrpmt_items_after_claim_submission",
-        "label": "Stop Change/Cancel/Return of LRPMT Items After Claim Submission",
-        "fieldtype": "Check",
-        "insert_after": "hms_tz_settings_sb",
-        "default": 1,
-        "description": "If checked, user will not be able to Change/Cancel/Return LRPMT items after NHIF Claim submission.",
-        "dt": "Company",
-        "doctype": "Custom Field"
-    },
-    {
-        "fieldname": "approval_status",
-        "label": "Approval Status",
-        "fieldtype": "Data",
-        "insert_after": "approval_type",
-        "read_only": 1,
-        "dt": "Original Delivery Note Item",
-        "doctype": "Custom Field"
-    },
-    {
-        "fieldname": "authorized_item_id",
-        "label": "AuthorizedItemID",
-        "fieldtype": "Data",
-        "insert_after": "approval_status",
-        "read_only": 1,
-        "dt": "Original Delivery Note Item",
-        "doctype": "Custom Field"
-    },
-    {
-        "fieldname": "service_authorization_id",
-        "label": "ServiceAuthorizationID",
-        "fieldtype": "Data",
-        "insert_after": "authorized_item_id",
-        "read_only": 1,
-        "dt": "Original Delivery Note Item",
-        "doctype": "Custom Field"
-    },
-    {
-        "fieldtype": "Check",
-        "label": "Is Discount Applied",
-        "fieldname": "hms_tz_is_discount_applied",
-        "insert_after": "amount",
-        "description": "Discount is applied only if the discount percent is defined on Healthcare Insurance Company",
-        "dt": "Original Delivery Note Item",
-        "doctype": "Custom Field"
-    },
-    {
-        "fieldname": "hms_tz_request_discount",
-        "label": "Request Discount",
-        "fieldtype": "Button",
-        "insert_after": "column_break_51",
-        "depends_on": "eval:doc.hms_tz_discount_requested == 0",
-        "dt": "Sales Invoice",
-        "doctype": "Custom Field"
-    },
-    {
-        "fieldname": "hms_tz_discount_requested",
-        "label": "Discount Requested",
-        "fieldtype": "Check",
-        "insert_after": "hms_tz_request_discount",
-        "read_only": 1,
-        "dt": "Sales Invoice",
-        "doctype": "Custom Field"
-    },
-    {
-        "fieldname": "hms_tz_discount_status",
-        "label": "Discount Status",
-        "fieldtype": "Select",
-        "insert_after": "hms_tz_discount_requested",
-        "options": "\nPending\nApproved\nRejected",
-        "read_only": 1,
-        "dt": "Sales Invoice",
-        "doctype": "Custom Field"
-    },
-    {
         "fieldname": "patient",
         "label": "Patient",
         "fieldtype": "Link",
@@ -176,36 +102,6 @@
         "mandatory_depends_on": "eval: doc.customer == \"Cash Customer\"",
         "translatable": 1,
         "dt": "Sales Order",
-        "doctype": "Custom Field"
-    },
-    {
-        "fieldname": "dosage_info",
-        "label": "Dosage Information",
-        "fieldtype": "Small Text",
-        "insert_after": "item_name",
-        "red_only": 1,
-        "bold": 1,
-        "dt": "Sales Order Item",
-        "doctype": "Custom Field"
-    },
-    {
-        "fieldname": "reference_dt",
-        "label": "Reference DocType",
-        "fieldtype": "Link",
-        "options": "DocType",
-        "insert_after": "blanket_order_rate",
-        "read_only": 1,
-        "dt": "Sales Order Item",
-        "doctype": "Custom Field"
-    },
-    {
-        "fieldname": "reference_dn",
-        "label": "Reference Name",
-        "fieldtype": "Dynamic Link",
-        "options": "reference_dt",
-        "insert_after": "reference_dt",
-        "read_only": 1,
-        "dt": "Sales Order Item",
         "doctype": "Custom Field"
     }
 ]

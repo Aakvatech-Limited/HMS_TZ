@@ -1,0 +1,28 @@
+[
+    {
+        "fieldtype": "Section Break",
+        "label": "",
+        "fieldname": "hms_tz_help_msg_section_break",
+        "insert_after": "",
+        "idx": 1,
+        "dt": "LRPMT Returns",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "HTML",
+        "label": "",
+        "fieldname": "hms_tz_lrpmt_returns_help_msg",
+        "insert_after": "hms_tz_help_msg_section_break",
+        "options": "<div class='alert alert-warning'>\t\t\t\t    LRPMT Returns can be used to:<br>                        1. Cancel draft and submitted lab test, radiology examination and clinical procedure<br>                        2. Cancel non-created lab test, radiology examination and clinical procedure to remove them from itemized bill<br>                        3. Cancel non-created drug items to remove them from itemized bill<br>                        4. Cancel whole draft delivery note, even if one item of draft delivery note is selected<br>                        5. Return quantities of submitted delivery note\t\t\t    </div>",
+        "dt": "LRPMT Returns",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Section Break",
+        "label": "",
+        "fieldname": "hms_tz_patient_info",
+        "insert_after": "hms_tz_lrpmt_returns_help_msg",
+        "dt": "LRPMT Returns",
+        "doctype": "Custom Field"
+    }
+]

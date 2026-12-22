@@ -1,0 +1,11 @@
+[
+    {
+        "fieldname": "has_restricted_qty",
+        "fieldtype": "Check",
+        "label": "Has Restricted Qty",
+        "insert_after": "dosage_form",
+        "description": "if ticked, medication with this Dosage Form will undergo prescription dosage filtering on Patient Encounter.",
+        "dt": "Dosage Form",
+        "doctype": "Custom Field"
+    }
+]

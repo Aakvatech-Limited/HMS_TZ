@@ -1,0 +1,47 @@
+[
+    {
+        "fieldtype": "Data",
+        "label": "Detailed Normal Range",
+        "fieldname": "detailed_normal_range",
+        "insert_after": "conversion_factor",
+        "columns": 2,
+        "dt": "Normal Test Result",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Float",
+        "label": "Max Normal",
+        "fieldname": "max_normal",
+        "insert_after": "min_normal",
+        "dt": "Normal Test Result",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Float",
+        "label": "Min Normal",
+        "fieldname": "min_normal",
+        "insert_after": "require_result_value",
+        "read_only": 1,
+        "dt": "Normal Test Result",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Data",
+        "label": "Result Status",
+        "fieldname": "result_status",
+        "insert_after": "detailed_normal_range",
+        "read_only": 1,
+        "columns": 1,
+        "dt": "Normal Test Result",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Data",
+        "label": "Text Normal",
+        "fieldname": "text_normal",
+        "insert_after": "max_normal",
+        "read_only": 1,
+        "dt": "Normal Test Result",
+        "doctype": "Custom Field"
+    }
+]

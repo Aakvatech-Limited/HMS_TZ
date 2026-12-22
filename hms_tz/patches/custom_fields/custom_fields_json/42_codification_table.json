@@ -1,0 +1,11 @@
+[
+    {
+        "fieldname": "mtuha",
+        "label": "MTUHA",
+        "fieldtype": "Link",
+        "insert_after": "description",
+        "options": "MTUHA",
+        "dt": "Codification Table",
+        "doctype": "Custom Field"
+    }
+]

@@ -1,0 +1,18 @@
+[
+    {
+        "fieldtype": "Data",
+        "label": "Healthcare Service Template",
+        "fieldname": "healthcare_service_template",
+        "insert_after": "hms_item_name",
+        "dt": "Item",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Data",
+        "label": "HMS Item Name",
+        "fieldname": "hms_item_name",
+        "insert_after": "item_name",
+        "dt": "Item",
+        "doctype": "Custom Field"
+    }
+]
