@@ -34,7 +34,9 @@
                 </div>
               </template>
             </Tabs>
-            <div class="flex justify-end border-t px-6 py-4">
+            <div
+              class="sticky bottom-0 z-10 flex justify-end rounded-b-6 border-t bg-white px-6 py-4"
+            >
               <Button
                 variant="solid"
                 :loading="saving"
