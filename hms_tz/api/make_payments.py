@@ -4,6 +4,7 @@ import frappe
 from frappe import _
 from frappe.utils import add_days, flt, nowdate
 
+from hms_tz.api.item_tax import add_item_taxes, apply_item_tax_template, get_exempt_item_tax_template
 from hms_tz.hms_tz.doctype.patient.patient import get_patient_customer
 from hms_tz.nhif.api.healthcare_utils import get_healthcare_services_to_invoice, set_healthcare_services
 from hms_tz.nhif.api.patient_appointment import validate_deposit_covers
@@ -82,7 +83,20 @@ def create_draft_invoice(patient, company, references):
 		}
 		for row in chosen
 	]
-	return set_healthcare_services(invoice.as_json(), json.dumps(checked_values))
+	name = set_healthcare_services(invoice.as_json(), json.dumps(checked_values))
+	set_default_item_tax_template(name)
+	return name
+
+
+def set_default_item_tax_template(invoice):
+	"""Give the new draft the exempt template when the company has one; the receptionist may change it."""
+	doc = frappe.get_doc("Sales Invoice", invoice)
+	template = get_exempt_item_tax_template(doc.company)
+	if not template:
+		return
+	apply_item_tax_template(doc, template)
+	add_item_taxes(doc)
+	doc.save()
 
 
 def get_draft_invoice(invoice=None, patient=None, company=None, references=None):
