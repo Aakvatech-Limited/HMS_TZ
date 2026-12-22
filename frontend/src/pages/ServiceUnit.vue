@@ -52,9 +52,9 @@
         <section class="rounded-6 border bg-white">
           <div class="flex items-center justify-between border-b px-6 py-4">
             <h2 class="text-lg-semibold text-gray-900">
-              {{ serviceUnits.data.serviceUnits.length }}
+              {{ serviceUnits.data.service_units.length }}
               {{
-                serviceUnits.data.serviceUnits.length === 1
+                serviceUnits.data.service_units.length === 1
                   ? "service unit"
                   : "service units"
               }}
@@ -93,7 +93,7 @@
             </div>
           </div>
           <p
-            v-if="!serviceUnits.data.serviceUnits.length"
+            v-if="!serviceUnits.data.service_units.length"
             class="px-6 py-8 text-base text-gray-600"
           >
             No service units yet.
@@ -112,7 +112,7 @@
             </thead>
             <tbody>
               <tr
-                v-for="serviceUnit in serviceUnits.data.serviceUnits"
+                v-for="serviceUnit in serviceUnits.data.service_units"
                 :key="serviceUnit.name"
                 class="cursor-pointer border-b last:border-b-0 hover:bg-gray-50"
                 :class="{
