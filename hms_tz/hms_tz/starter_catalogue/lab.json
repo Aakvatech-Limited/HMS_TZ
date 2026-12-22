@@ -1,0 +1,4464 @@
+[
+ {
+  "abbr": "0",
+  "department": "Microbiology",
+  "descriptive_test_templates": [
+   {
+    "particulars": "Ascitic fluid culture"
+   }
+  ],
+  "lab_test_code": "Ascitic fluid CULTURE",
+  "lab_test_description": "Ascitic fluid",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Ascitic fluid CULTURE",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom",
+  "sensitivity": 1
+ },
+ {
+  "abbr": "0",
+  "department": "Microbiology",
+  "descriptive_test_templates": [
+   {
+    "particulars": "Stool culture"
+   }
+  ],
+  "lab_test_code": "Stool Culture",
+  "lab_test_description": "Stool Culture",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Stool Culture",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Microbiology",
+  "descriptive_test_templates": [
+   {
+    "particulars": "Pleural Fluid Culture"
+   }
+  ],
+  "lab_test_code": "Pleural Fluid CULTURE",
+  "lab_test_description": "Pleural Fluid CULTURE",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Pleural Fluid CULTURE",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom",
+  "sensitivity": 1
+ },
+ {
+  "abbr": "0",
+  "department": "Microbiology",
+  "descriptive_test_templates": [
+   {
+    "particulars": "Celebro Spinal Fluid culture"
+   }
+  ],
+  "lab_test_code": "CSF CULTURE",
+  "lab_test_description": "CSF",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "CSF CULTURE",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom",
+  "sensitivity": 1
+ },
+ {
+  "abbr": "0",
+  "department": "Microbiology",
+  "descriptive_test_templates": [
+   {
+    "particulars": "Sputum culture"
+   }
+  ],
+  "lab_test_code": "SPUTUM CULTURE",
+  "lab_test_description": "SPUTUM CULTURE",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "SPUTUM CULTURE",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom",
+  "sensitivity": 1
+ },
+ {
+  "abbr": "0",
+  "department": "Clinical Chemistry",
+  "f_max_range": 40.0,
+  "f_min_range": 15.0,
+  "lab_test_code": "CSF: Protein",
+  "lab_test_description": "CSF: Protein",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "CSF: Protein",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "mg / dl",
+  "legend_print_position": "Bottom",
+  "m_max_range": 40.0,
+  "m_min_range": 15.0,
+  "sample_details": "15 40"
+ },
+ {
+  "abbr": "0",
+  "department": "Clinical Chemistry",
+  "f_max_range": 70.0,
+  "f_min_range": 50.0,
+  "is_not_available_inhouse": 1,
+  "lab_test_code": "CSF: Glucose",
+  "lab_test_description": "CSF: Glucose",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "CSF: Glucose",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "mg / dl",
+  "legend_print_position": "Bottom",
+  "m_max_range": 70.0,
+  "m_min_range": 50.0
+ },
+ {
+  "abbr": "0",
+  "department": "Clinical Chemistry",
+  "f_max_range": 72.0,
+  "f_min_range": 36.0,
+  "lab_test_code": "TIBC",
+  "lab_test_description": "Total Iron Binding Capacity",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "TIBC",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "umol/L",
+  "legend_print_position": "Bottom",
+  "m_max_range": 72.0,
+  "m_min_range": 36.0
+ },
+ {
+  "abbr": "0",
+  "department": "Endocrinology",
+  "f_max_range": 6.6,
+  "f_min_range": 4.4,
+  "lab_test_code": "HBA1C",
+  "lab_test_description": "Glycosylated Heamoglobin",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "HBA1C",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "%",
+  "legend_print_position": "Bottom",
+  "m_max_range": 6.6,
+  "m_min_range": 4.4
+ },
+ {
+  "abbr": "0",
+  "department": "Immunology",
+  "f_max_range": 4.0,
+  "is_not_available_inhouse": 1,
+  "lab_test_code": "Toxo IgM",
+  "lab_test_description": "Toxoplasmosis IgM",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Toxo IgM",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "IU/mL",
+  "legend_print_position": "Bottom",
+  "m_max_range": 4.0
+ },
+ {
+  "abbr": "0",
+  "department": "Immunology",
+  "f_max_range": 2.0,
+  "is_not_available_inhouse": 1,
+  "lab_test_code": "Toxo IgG",
+  "lab_test_description": "Toxoplasmosis IgG",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Toxo IgG",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "UI/mL",
+  "legend_print_position": "Bottom",
+  "m_max_range": 2.0
+ },
+ {
+  "abbr": "0",
+  "department": "Endocrinology",
+  "f_max_range": 1.0,
+  "lab_test_code": "TESTOSTERONE",
+  "lab_test_description": "testosterone TESTOSTERONE",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "TESTOSTERONE",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "ng / ml",
+  "legend_print_position": "Bottom",
+  "m_max_range": 10.5,
+  "m_min_range": 2.0
+ },
+ {
+  "abbr": "0",
+  "department": "Immunology",
+  "f_max_range": 4.0,
+  "lab_test_code": "HCG",
+  "lab_test_description": "HUMAN CHORIONIC GONADOTROP",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "HCG",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "mIU/mL",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Clinical Chemistry",
+  "f_max_range": 20.0,
+  "f_min_range": 5.21,
+  "is_not_available_inhouse": 1,
+  "lab_test_code": "FOLATE",
+  "lab_test_description": "FOLIC ACID",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "FOLATE",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "ng / ml",
+  "legend_print_position": "Bottom",
+  "m_max_range": 20.0,
+  "m_min_range": 5.21
+ },
+ {
+  "abbr": "0",
+  "department": "Endocrinology",
+  "f_max_range": 17.2,
+  "f_min_range": 8.9,
+  "is_not_available_inhouse": 1,
+  "lab_test_code": "FT4",
+  "lab_test_description": "FREE THYROXINE",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "FT4",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "pg / ml",
+  "legend_print_position": "Bottom",
+  "m_max_range": 17.2,
+  "m_min_range": 8.9
+ },
+ {
+  "abbr": "0",
+  "department": "Endocrinology",
+  "f_max_range": 4.18,
+  "f_min_range": 1.21,
+  "is_not_available_inhouse": 1,
+  "lab_test_code": "FT3",
+  "lab_test_description": "Free Triiodothyronine",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "FT3",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "pg / ml",
+  "legend_print_position": "Bottom",
+  "m_max_range": 4.18,
+  "m_min_range": 1.21
+ },
+ {
+  "abbr": "0",
+  "department": "Clinical Chemistry",
+  "f_max_range": 10.0,
+  "lab_test_code": "CRP",
+  "lab_test_description": "C-REACTIVE PROTEIN",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "CRP",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "mg/L",
+  "legend_print_position": "Bottom",
+  "m_max_range": 10.0,
+  "sample_details": "< 10"
+ },
+ {
+  "abbr": "0",
+  "department": "Haematology",
+  "f_max_range": 0.5,
+  "lab_test_code": "D-DIMER",
+  "lab_test_description": "D - DIMER",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "D-DIMER",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "mg/L",
+  "legend_print_position": "Bottom",
+  "m_max_range": 0.5
+ },
+ {
+  "abbr": "0",
+  "department": "Clinical Chemistry",
+  "f_max_range": 450.0,
+  "lab_test_code": "LDH",
+  "lab_test_description": "LACTIC ACID DEHYDROGENASE",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "LDH",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "IU/L",
+  "legend_print_position": "Bottom",
+  "m_max_range": 450.0
+ },
+ {
+  "abbr": "0",
+  "department": "Clinical Chemistry",
+  "f_max_range": 150.0,
+  "lab_test_code": "CPK - Total",
+  "lab_test_description": "CREATINE PHOSPHOKINASE (CPK)",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "CPK - Total",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "IU/L",
+  "legend_print_position": "Bottom",
+  "m_max_range": 150.0
+ },
+ {
+  "abbr": "0",
+  "department": "Clinical Chemistry",
+  "f_max_range": 5.0,
+  "lab_test_code": "CK - MB",
+  "lab_test_description": "<div class=\"ql-editor read-mode\"><p>Creatine Kinase-MB</p></div>",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "CK - MB",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "ng / ml",
+  "legend_print_position": "Bottom",
+  "m_max_range": 5.0
+ },
+ {
+  "abbr": "0",
+  "department": "Clinical Chemistry",
+  "f_max_range": 50.0,
+  "lab_test_code": "Gamma GT",
+  "lab_test_description": "Gamma GT",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Gamma GT",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "IU/L",
+  "legend_print_position": "Bottom",
+  "m_max_range": 50.0
+ },
+ {
+  "abbr": "0",
+  "c_max_range": 2000.0,
+  "c_min_range": 160.0,
+  "department": "Clinical Chemistry",
+  "f_max_range": 2000.0,
+  "f_min_range": 110.0,
+  "i_max_range": 160.0,
+  "lab_test_code": "VITAMIN B12",
+  "lab_test_description": "VITAMIN B12",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "VITAMIN B12",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "pg / ml",
+  "legend_print_position": "Bottom",
+  "m_max_range": 2000.0,
+  "m_min_range": 110.0
+ },
+ {
+  "abbr": "0",
+  "department": "Endocrinology",
+  "f_max_range": 100.0,
+  "f_min_range": 30.0,
+  "lab_test_code": "Vitamin D",
+  "lab_test_description": "Vitamin D",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Vitamin D",
+  "lab_test_normal_range": "30-100 ng / ml",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "ng / ml",
+  "legend_print_position": "Bottom",
+  "m_max_range": 100.0,
+  "m_min_range": 30.0
+ },
+ {
+  "abbr": "0",
+  "department": "Clinical Chemistry",
+  "f_max_range": 1.03,
+  "f_min_range": 0.66,
+  "lab_test_code": "Serum Magnesium",
+  "lab_test_description": "Serum Magnesium",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Serum Magnesium",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "mmol/L",
+  "legend_print_position": "Bottom",
+  "m_max_range": 1.03,
+  "m_min_range": 0.66
+ },
+ {
+  "abbr": "0",
+  "c_max_range": 31.3,
+  "c_min_range": 11.6,
+  "department": "Clinical Chemistry",
+  "f_max_range": 26.85,
+  "f_min_range": 7.16,
+  "lab_test_code": "Serum Iron",
+  "lab_test_description": "Serum Iron",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Serum Iron",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "umol/L",
+  "legend_print_position": "Bottom",
+  "m_max_range": 31.3,
+  "m_min_range": 11.6
+ },
+ {
+  "abbr": "0",
+  "department": "Clinical Chemistry",
+  "f_max_range": 232.0,
+  "f_min_range": 13.0,
+  "lab_test_code": "SFER",
+  "lab_test_description": "S . FERRITIN",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "S. Ferritin",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "ng / ml",
+  "legend_print_position": "Bottom",
+  "m_max_range": 350.0,
+  "m_min_range": 25.0,
+  "sample": "Blood",
+  "sample_qty": 2.0,
+  "sample_uom": "ml"
+ },
+ {
+  "abbr": "0",
+  "department": "Pathology",
+  "is_not_available_inhouse": 1,
+  "lab_test_code": "BS",
+  "lab_test_description": "Bile Salt",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "BS",
+  "lab_test_template_type": "Single",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Pathology",
+  "is_not_available_inhouse": 1,
+  "lab_test_code": "BP",
+  "lab_test_description": "Bile Pigment",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "BP",
+  "lab_test_template_type": "Single",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Haematology",
+  "f_max_range": 20.0,
+  "lab_test_code": "ESR",
+  "lab_test_description": "Erythrocyte Sedimentation Rate",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "ESR",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "mm / hr",
+  "legend_print_position": "Bottom",
+  "m_max_range": 15.0
+ },
+ {
+  "abbr": "0",
+  "department": "Endocrinology",
+  "f_max_range": 150.0,
+  "f_min_range": 32.4,
+  "lab_test_code": "Cortisol",
+  "lab_test_description": "Cortisol",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Cortisol",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "ng / ml",
+  "legend_print_position": "Bottom",
+  "m_max_range": 150.0,
+  "m_min_range": 32.4
+ },
+ {
+  "abbr": "0",
+  "department": "Haematology",
+  "f_max_range": 10.8,
+  "f_min_range": 4.3,
+  "lab_test_code": "TLC",
+  "lab_test_description": "Total Leukocyte Count",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "TLC",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "Cells / cumm",
+  "legend_print_position": "Bottom",
+  "m_max_range": 10.8,
+  "m_min_range": 4.3
+ },
+ {
+  "abbr": "0",
+  "department": "Haematology",
+  "f_max_range": 47.0,
+  "f_min_range": 37.0,
+  "lab_test_code": "PCV",
+  "lab_test_description": "Packed Cell Volume",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "PCV",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "%",
+  "legend_print_position": "Bottom",
+  "m_max_range": 52.0,
+  "m_min_range": 40.0
+ },
+ {
+  "abbr": "0",
+  "department": "Haematology",
+  "f_max_range": 100.0,
+  "f_min_range": 80.0,
+  "lab_test_code": "MCV",
+  "lab_test_description": "Microtic Cell Volume",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "MCV",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "Micron",
+  "legend_print_position": "Bottom",
+  "m_max_range": 100.0,
+  "m_min_range": 80.0
+ },
+ {
+  "abbr": "0",
+  "department": "Clinical Chemistry",
+  "f_max_range": 50.0,
+  "f_min_range": 1.0,
+  "lab_test_code": "SGOT",
+  "lab_test_description": "SGOT / AST",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "SGOT",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "IU/L",
+  "legend_print_position": "Bottom",
+  "m_max_range": 50.0,
+  "m_min_range": 1.0
+ },
+ {
+  "abbr": "0",
+  "department": "Clinical Chemistry",
+  "f_max_range": 10.0,
+  "lab_test_code": "PPBS",
+  "lab_test_description": "Blood Sugar (PP)",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "PPBS",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "mmol/L",
+  "legend_print_position": "Bottom",
+  "m_max_range": 10.0
+ },
+ {
+  "abbr": "0",
+  "department": "Clinical Chemistry",
+  "f_max_range": 30.0,
+  "f_min_range": 10.0,
+  "is_not_available_inhouse": 1,
+  "lab_test_code": "VLDV",
+  "lab_test_description": "Very low-density lipoprotein (VLDL)",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "VLDV",
+  "lab_test_normal_range": "10 - 30 mg/dl",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "mg / dl",
+  "legend_print_position": "Bottom",
+  "m_max_range": 30.0,
+  "m_min_range": 10.0
+ },
+ {
+  "abbr": "0",
+  "c_max_range": 16.0,
+  "c_min_range": 12.0,
+  "department": "Haematology",
+  "f_max_range": 15.0,
+  "f_min_range": 11.0,
+  "i_max_range": 22.0,
+  "i_min_range": 17.0,
+  "lab_test_code": "HGB",
+  "lab_test_description": "Haemoglobin",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "HGB",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "gm/dl",
+  "legend_print_position": "Bottom",
+  "m_max_range": 16.0,
+  "m_min_range": 12.0
+ },
+ {
+  "abbr": "0",
+  "department": "Clinical Chemistry",
+  "is_not_available_inhouse": 1,
+  "lab_test_code": "UAC",
+  "lab_test_description": "Urine Acetone",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "UAC",
+  "lab_test_template_type": "Single",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "c_max_range": 7.0,
+  "department": "Clinical Chemistry",
+  "f_max_range": 7.0,
+  "i_max_range": 7.0,
+  "lab_test_code": "Random Blood Glucose (RBG)",
+  "lab_test_description": "Sugar",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Random Blood Glucose (RBG)",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "mmol/L",
+  "legend_print_position": "Bottom",
+  "m_max_range": 7.0
+ },
+ {
+  "abbr": "0",
+  "department": "Clinical Chemistry",
+  "f_max_range": 110.0,
+  "f_min_range": 92.0,
+  "lab_test_code": "Serum Chloride (Cl)",
+  "lab_test_description": "Chloride (Cl)",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Serum Chloride (Cl)",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "mmol/L",
+  "legend_print_position": "Bottom",
+  "m_max_range": 110.0,
+  "m_min_range": 92.0,
+  "sample": "Serum",
+  "sample_qty": 1.0,
+  "sample_uom": "ml"
+ },
+ {
+  "abbr": "0",
+  "department": "Clinical Chemistry",
+  "f_max_range": 80.0,
+  "f_min_range": 60.0,
+  "lab_test_code": "Serum Protein",
+  "lab_test_description": "Protein",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Serum Protein",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "g / L",
+  "legend_print_position": "Bottom",
+  "m_max_range": 80.0,
+  "m_min_range": 60.0
+ },
+ {
+  "abbr": "0",
+  "department": "Clinical Chemistry",
+  "f_max_range": 5.5,
+  "f_min_range": 3.5,
+  "lab_test_code": "Serum Potassium (K)",
+  "lab_test_description": "Potassium (K)",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Serum Potassium (K)",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "mmol/L",
+  "legend_print_position": "Bottom",
+  "m_max_range": 5.5,
+  "m_min_range": 3.5,
+  "sample": "Serum",
+  "sample_details": "Collect together with other serum",
+  "sample_qty": 1.0,
+  "sample_uom": "ml"
+ },
+ {
+  "abbr": "0",
+  "department": "Clinical Chemistry",
+  "f_max_range": 150.0,
+  "f_min_range": 135.0,
+  "lab_test_code": "Serum Sodium (Na)",
+  "lab_test_description": "Sodium (Na)",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Serum Sodium (Na)",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "mmol/L",
+  "legend_print_position": "Bottom",
+  "m_max_range": 150.0,
+  "m_min_range": 135.0
+ },
+ {
+  "abbr": "0",
+  "department": "Clinical Chemistry",
+  "f_max_range": 52.0,
+  "f_min_range": 36.0,
+  "lab_test_code": "ALB",
+  "lab_test_description": "Albumin",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "ALB",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "g / L",
+  "legend_print_position": "Bottom",
+  "m_max_range": 52.0,
+  "m_min_range": 36.0
+ },
+ {
+  "abbr": "0",
+  "department": "Clinical Chemistry",
+  "f_max_range": 150.0,
+  "f_min_range": 1.0,
+  "lab_test_code": "ALP",
+  "lab_test_description": "Alkaline Phosphatase",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "ALP",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "IU/L",
+  "legend_print_position": "Bottom",
+  "m_max_range": 150.0,
+  "m_min_range": 1.0
+ },
+ {
+  "abbr": "0",
+  "department": "Clinical Chemistry",
+  "f_max_range": 50.0,
+  "f_min_range": 1.0,
+  "lab_test_code": "SGPT",
+  "lab_test_description": "SGPT / ALT",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "SGPT",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "IU/L",
+  "legend_print_position": "Bottom",
+  "m_max_range": 50.0,
+  "m_min_range": 1.0
+ },
+ {
+  "abbr": "0",
+  "department": "Haematology",
+  "f_max_range": 300.0,
+  "f_min_range": 100.0,
+  "lab_test_code": "PLT",
+  "lab_test_description": "Platelet Count",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "PLT",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "Lakhs Cells / cumm",
+  "legend_print_position": "Bottom",
+  "m_max_range": 300.0,
+  "m_min_range": 100.0
+ },
+ {
+  "abbr": "0",
+  "c_max_range": 5.2,
+  "c_min_range": 3.5,
+  "department": "Haematology",
+  "f_max_range": 5.0,
+  "f_min_range": 3.5,
+  "lab_test_code": "RBC",
+  "lab_test_description": "RBC Count",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "RBC",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "Million Cells / cumm",
+  "legend_print_position": "Bottom",
+  "m_max_range": 5.5,
+  "m_min_range": 4.5
+ },
+ {
+  "abbr": "0",
+  "department": "Clinical Chemistry",
+  "f_max_range": 120.0,
+  "f_min_range": 60.0,
+  "lab_test_code": "CRE",
+  "lab_test_description": "Creatinine",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "CRE",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "ummol/L",
+  "legend_print_position": "Bottom",
+  "m_max_range": 120.0,
+  "m_min_range": 60.0
+ },
+ {
+  "abbr": "0",
+  "department": "Clinical Chemistry",
+  "f_max_range": 6.5,
+  "f_min_range": 2.5,
+  "lab_test_code": "UREA",
+  "lab_test_description": "Blood Urea",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "UREA",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "mmol/L",
+  "legend_print_position": "Bottom",
+  "m_max_range": 6.5,
+  "m_min_range": 2.5
+ },
+ {
+  "abbr": "0",
+  "c_max_range": 37.0,
+  "c_min_range": 31.0,
+  "department": "Haematology",
+  "f_max_range": 36.0,
+  "f_min_range": 32.0,
+  "lab_test_code": "MCHC",
+  "lab_test_description": "Mean Corpuscular Hemoglobin Concentration",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "MCHC",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "%",
+  "legend_print_position": "Bottom",
+  "m_max_range": 36.0,
+  "m_min_range": 32.0
+ },
+ {
+  "abbr": "0",
+  "department": "Haematology",
+  "is_not_available_inhouse": 1,
+  "lab_test_code": "ANA-E",
+  "lab_test_description": "ANA (ELISA)",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "ANA-E",
+  "lab_test_normal_range": "Negative    :   < 0.9\r\nBorderline :   0.9 - 1.1\r\nPositive      :    > 1.1",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "U/ml",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "c_max_range": 36.3,
+  "c_min_range": 26.1,
+  "department": "Haematology",
+  "f_max_range": 36.3,
+  "f_min_range": 26.1,
+  "lab_test_code": "APTT",
+  "lab_test_description": "APTT",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "APTT",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "sec",
+  "legend_print_position": "Bottom",
+  "m_max_range": 36.3,
+  "m_min_range": 26.1
+ },
+ {
+  "abbr": "0",
+  "department": "Haematology",
+  "is_not_available_inhouse": 1,
+  "lab_test_code": "ANTI PL",
+  "lab_test_description": "ANTI PHOSPHOLIPID",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "ANTI PL",
+  "lab_test_normal_range": "Negative  :  < 10\r\nPositive    :  > 10",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "U/ml",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Endocrinology",
+  "lab_test_code": "E2 ECLIA",
+  "lab_test_description": "Estradiol",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "E2 ECLIA",
+  "lab_test_template_type": "Compound",
+  "lab_test_uom": "pg / ml",
+  "legend_print_position": "Bottom",
+  "normal_test_templates": [
+   {
+    "allow_blank": 1,
+    "lab_test_event": "E2-Male",
+    "lab_test_uom": "pg / ml",
+    "normal_range": "< 87pg / mIU/mL"
+   },
+   {
+    "allow_blank": 1,
+    "lab_test_event": "E2-Follicular phase",
+    "lab_test_uom": "pg / ml",
+    "normal_range": "15-112pg / mL"
+   },
+   {
+    "allow_blank": 1,
+    "lab_test_event": "E2-Preovulatory phase",
+    "lab_test_uom": "pg / ml",
+    "normal_range": "136-251pg / mL"
+   },
+   {
+    "allow_blank": 1,
+    "lab_test_event": "E2-Luteal phase",
+    "lab_test_uom": "pg / ml",
+    "normal_range": "48-172pg / mL"
+   },
+   {
+    "allow_blank": 1,
+    "lab_test_event": "E2-Menopausal phase",
+    "lab_test_uom": "pg / ml",
+    "normal_range": "10-66pg / mL"
+   },
+   {
+    "allow_blank": 1,
+    "lab_test_event": "E2-Hormonal contraceptives",
+    "lab_test_uom": "pg / ml",
+    "normal_range": "15-95pg / mL"
+   }
+  ]
+ },
+ {
+  "abbr": "0",
+  "department": "Endocrinology",
+  "f_max_range": 322.8,
+  "f_min_range": 72.6,
+  "lab_test_code": "Cortisol - 8 AM",
+  "lab_test_description": "Cortisol - 8 AM",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Cortisol - 8 AM",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "ng / ml",
+  "legend_print_position": "Bottom",
+  "m_max_range": 322.8,
+  "m_min_range": 72.6
+ },
+ {
+  "abbr": "0",
+  "department": "Haematology",
+  "is_not_available_inhouse": 1,
+  "lab_test_code": "HOMOCYSTEINE",
+  "lab_test_description": "HOMOCYSTEINE",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "HOMOCYSTEINE",
+  "lab_test_normal_range": "5.46 - 16.20",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "umol/L",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Immunology",
+  "f_max_range": 5.093,
+  "lab_test_code": "CEA (ECLIA)",
+  "lab_test_description": "CEA (ECLIA)",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "CEA (ECLIA)",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "ng / ml",
+  "legend_print_position": "Bottom",
+  "m_max_range": 5.093
+ },
+ {
+  "abbr": "0",
+  "department": "Immunology",
+  "f_max_range": 10.9,
+  "lab_test_code": "AFP (ECLIA)",
+  "lab_test_description": "AFP (ECLIA)",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "AFP (ECLIA)",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "ng / ml",
+  "legend_print_position": "Bottom",
+  "m_max_range": 10.9
+ },
+ {
+  "abbr": "0",
+  "department": "Haematology",
+  "is_not_available_inhouse": 1,
+  "lab_test_code": "C - ANCA",
+  "lab_test_description": "C - ANCA",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "C - ANCA",
+  "lab_test_normal_range": "Negative    :    < 5\r\nPositive      :    > 5",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "U/ml",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Haematology",
+  "is_not_available_inhouse": 1,
+  "lab_test_code": "P - ANCA",
+  "lab_test_description": "P - ANCA",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "P - ANCA",
+  "lab_test_normal_range": "Negative    :    < 5\r\nPositive      :    > 5",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "U/ml",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Clinical Chemistry",
+  "is_not_available_inhouse": 1,
+  "lab_test_code": "Serum C3 Level",
+  "lab_test_description": "SERUM C3 LEVEL",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Serum C3 Level",
+  "lab_test_normal_range": "Neonates  :   70 - 196\r\nAdults        :   90 - 180",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "mg / dl",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "c_max_range": 2.26,
+  "c_min_range": 1.28,
+  "department": "Clinical Chemistry",
+  "f_max_range": 1.62,
+  "f_min_range": 0.81,
+  "lab_test_code": "Ph",
+  "lab_test_description": "Phosphorus",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Ph",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "mmol/L",
+  "legend_print_position": "Bottom",
+  "m_max_range": 1.62,
+  "m_min_range": 0.81
+ },
+ {
+  "abbr": "0",
+  "department": "Clinical Chemistry",
+  "is_not_available_inhouse": 1,
+  "lab_test_code": "mALB",
+  "lab_test_description": "MicroAlbumin",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "mALB",
+  "lab_test_normal_range": "0 - 20 mg / L",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "mg/L",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Immunology",
+  "lab_test_code": "Prostate-Specific Antigen (Free)",
+  "lab_test_description": "PSA",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Prostate-Specific Antigen (Free)",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "ng / ml",
+  "legend_print_position": "Bottom",
+  "m_max_range": 2.0
+ },
+ {
+  "abbr": "0",
+  "department": "Haematology",
+  "is_not_available_inhouse": 1,
+  "lab_test_code": "ACCP",
+  "lab_test_description": "ANTI CYCLIC CITRULINATED PEPTIDE",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "ACCP",
+  "lab_test_normal_range": "Negative                      :   < 20\r\nWeak Positive            :   20 - 39\r\nModerate Positive    :   40 - 59\r\nStrong Positive          :   > 60",
+  "lab_test_template_type": "Single",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Clinical Chemistry",
+  "f_max_range": 6.0,
+  "lab_test_code": "FBS",
+  "lab_test_description": "Blood Sugar (Fasting)",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "FBS",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "mmol/L",
+  "legend_print_position": "Bottom",
+  "m_max_range": 6.0
+ },
+ {
+  "abbr": "0",
+  "department": "Clinical Chemistry",
+  "f_max_range": 2.6,
+  "f_min_range": 2.0,
+  "lab_test_code": "Ca",
+  "lab_test_description": "Calcium Ca++",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Ca",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "mmol/L",
+  "legend_print_position": "Bottom",
+  "m_max_range": 2.6,
+  "m_min_range": 2.0
+ },
+ {
+  "abbr": "0",
+  "department": "Endocrinology",
+  "f_max_range": 2.15,
+  "f_min_range": 0.69,
+  "lab_test_code": "T3",
+  "lab_test_description": "Triiodothyronine (T3)",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "T3",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "ng / ml",
+  "legend_print_position": "Bottom",
+  "m_max_range": 2.15,
+  "m_min_range": 0.69
+ },
+ {
+  "abbr": "0",
+  "department": "Endocrinology",
+  "f_max_range": 127.0,
+  "f_min_range": 52.0,
+  "lab_test_code": "T4",
+  "lab_test_description": "Thyroxine T4",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "T4",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "ng / dl",
+  "legend_print_position": "Bottom",
+  "m_max_range": 127.0,
+  "m_min_range": 52.0
+ },
+ {
+  "abbr": "0",
+  "department": "Endocrinology",
+  "f_max_range": 5.0,
+  "f_min_range": 0.25,
+  "lab_test_code": "Thyroid Stimulating Hormone",
+  "lab_test_description": "Thyroid-stimulating Hormone (TSH, Thyrotropin)",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Thyroid Stimulating Hormone",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "ulU / ml",
+  "legend_print_position": "Bottom",
+  "m_max_range": 5.0,
+  "m_min_range": 0.25
+ },
+ {
+  "abbr": "0",
+  "department": "Clinical Chemistry",
+  "f_max_range": 0.4,
+  "f_min_range": 0.1,
+  "lab_test_code": "UA",
+  "lab_test_description": "Uric Acid",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "UA",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "mmol/L",
+  "legend_print_position": "Bottom",
+  "m_max_range": 0.4,
+  "m_min_range": 0.1
+ },
+ {
+  "abbr": "0",
+  "department": "Clinical Chemistry",
+  "f_max_range": 5.0,
+  "lab_test_code": "BILD",
+  "lab_test_description": "Direct / Conjugated Bilirubin",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "BILD",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "umol/L",
+  "legend_print_position": "Bottom",
+  "m_max_range": 5.0
+ },
+ {
+  "abbr": "0",
+  "department": "Clinical Chemistry",
+  "f_max_range": 17.0,
+  "f_min_range": 5.0,
+  "lab_test_code": "BILT",
+  "lab_test_description": "Bilirubin Total",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "BILT",
+  "lab_test_normal_range": "5.0 - 17 umol/L",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "umol/L",
+  "legend_print_position": "Bottom",
+  "m_max_range": 17.0,
+  "m_min_range": 5.0
+ },
+ {
+  "abbr": "0",
+  "department": "Clinical Chemistry",
+  "f_max_range": 2.2,
+  "f_min_range": 1.2,
+  "lab_test_code": "Serum HDL Cholesterol",
+  "lab_test_description": "High-density Lipoprotein (HDL)",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Serum HDL Cholesterol",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "mmol/L",
+  "legend_print_position": "Bottom",
+  "m_max_range": 1.8,
+  "m_min_range": 0.9
+ },
+ {
+  "abbr": "0",
+  "department": "Clinical Chemistry",
+  "f_max_range": 4.2,
+  "lab_test_code": "LDL",
+  "lab_test_description": "Low-density Lipoprotein (LDL)",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "LDL",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "mmol/L",
+  "legend_print_position": "Bottom",
+  "m_max_range": 4.2
+ },
+ {
+  "abbr": "0",
+  "department": "Haematology",
+  "f_max_range": 34.0,
+  "f_min_range": 27.0,
+  "lab_test_code": "MCH",
+  "lab_test_description": "Mean Corpuscular Hemoglobin",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "MCH",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "Microgram",
+  "legend_print_position": "Bottom",
+  "m_max_range": 34.0,
+  "m_min_range": 27.0
+ },
+ {
+  "abbr": "0",
+  "department": "Microbiology",
+  "descriptive_test_templates": [
+   {
+    "particulars": "KOH Test"
+   }
+  ],
+  "lab_test_code": "KOH Test",
+  "lab_test_description": "KOH",
+  "lab_test_group": "Laboratory",
+  "lab_test_groups": [
+   {
+    "group_event": "No fungual elements seen",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "group_event": "Fungual elements seen",
+    "template_or_new_line": "Add Test"
+   }
+  ],
+  "lab_test_name": "KOH Test",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Microbiology",
+  "descriptive_test_templates": [
+   {
+    "particulars": "Gram's Stain"
+   }
+  ],
+  "lab_test_code": "Gram's Stain",
+  "lab_test_description": "Gram's Stain",
+  "lab_test_group": "Laboratory",
+  "lab_test_groups": [
+   {
+    "group_event": "No organism seen",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "group_event": "Gram's POSITIVE RODS",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "group_event": "Gram's POSITIVE COCCI",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "group_event": "Gram's NEGATIVE RODS",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "group_event": "Gram's NEGATIVE COCCI",
+    "template_or_new_line": "Add Test"
+   }
+  ],
+  "lab_test_name": "Gram's Stain",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Serology",
+  "descriptive_test_templates": [
+   {
+    "particulars": "CRYPTOCOCCAL ANTIGEN TEST"
+   }
+  ],
+  "lab_test_code": "CrAg",
+  "lab_test_description": "CRYPTOCOCCUS NEOFORMANS ANTIGEN",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "CrAg",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Clinical Chemistry",
+  "lab_test_code": "SE",
+  "lab_test_description": "Serum Electrolytes",
+  "lab_test_group": "Laboratory",
+  "lab_test_groups": [
+   {
+    "group_event": "Add Test",
+    "lab_test_description": "Sodium (Na)",
+    "lab_test_template": "Serum Sodium (Na)",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "group_event": "Add Test",
+    "lab_test_description": "Potassium (K)",
+    "lab_test_template": "Serum Potassium (K)",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "group_event": "Add Test",
+    "lab_test_description": "Chloride (Cl)",
+    "lab_test_template": "Serum Chloride (Cl)",
+    "template_or_new_line": "Add Test"
+   }
+  ],
+  "lab_test_name": "SE",
+  "lab_test_template_type": "Grouped",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Serology",
+  "descriptive_test_templates": [
+   {
+    "particulars": "HIV (VIDAS)"
+   }
+  ],
+  "lab_test_code": "HIVC",
+  "lab_test_description": "HIV (CARD)",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "HIVC",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Haematology",
+  "lab_test_code": "DLC",
+  "lab_test_description": "Differential Leukocyte Count",
+  "lab_test_group": "Laboratory",
+  "lab_test_groups": [
+   {
+    "group_event": "Polymorphs",
+    "group_test_normal_range": "40% - 65%",
+    "group_test_uom": "%",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "group_event": "Lymphocytes",
+    "group_test_normal_range": "20% - 40%",
+    "group_test_uom": "%",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "group_event": "Eosinophils",
+    "group_test_normal_range": "2% - 6%",
+    "group_test_uom": "%",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "group_event": "Monocytes",
+    "group_test_normal_range": "1% - 2%",
+    "group_test_uom": "%",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "group_event": "Basophils",
+    "group_test_normal_range": "0% - 2%",
+    "group_test_uom": "%",
+    "template_or_new_line": "Add Test"
+   }
+  ],
+  "lab_test_name": "DLC",
+  "lab_test_template_type": "Compound",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Serology",
+  "descriptive_test_templates": [
+   {
+    "particulars": "Rheumatoid Factor"
+   }
+  ],
+  "lab_test_code": "Ra",
+  "lab_test_description": "Rheumatoid Factor",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Ra",
+  "lab_test_normal_range": "Less than 20 IU/ml",
+  "lab_test_template_type": "Descriptive",
+  "lab_test_uom": "IU / ml",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Microbiology",
+  "descriptive_test_templates": [
+   {
+    "particulars": "Color"
+   },
+   {
+    "particulars": "Glucose"
+   },
+   {
+    "particulars": "Bilirubin"
+   },
+   {
+    "particulars": "Ketone Bodies"
+   },
+   {
+    "particulars": "Specific Gravity"
+   },
+   {
+    "particulars": "Blood"
+   },
+   {
+    "particulars": "pH"
+   },
+   {
+    "particulars": "Protein"
+   },
+   {
+    "particulars": "Uribollinogen"
+   },
+   {
+    "particulars": "Nitrite"
+   },
+   {
+    "particulars": "Leucocytes"
+   }
+  ],
+  "lab_test_code": "Urine",
+  "lab_test_description": "Urine Routine Examination / Urinalysis",
+  "lab_test_group": "Laboratory",
+  "lab_test_groups": [
+   {
+    "group_event": "Add Test",
+    "lab_test_description": "Albumin (AU)",
+    "lab_test_template": "AU",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "group_event": "Add Test",
+    "lab_test_description": "Sugar",
+    "lab_test_template": "Random Blood Glucose (RBG)",
+    "template_or_new_line": "Add Test"
+   }
+  ],
+  "lab_test_name": "URE",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom",
+  "normal_test_templates": [
+   {
+    "allow_blank": 1,
+    "lab_test_event": "Color"
+   },
+   {
+    "allow_blank": 1,
+    "lab_test_event": "Glocuse"
+   },
+   {
+    "allow_blank": 1,
+    "lab_test_event": "Bilirubin"
+   },
+   {
+    "allow_blank": 1,
+    "lab_test_event": "Ketone Bodies"
+   },
+   {
+    "allow_blank": 1,
+    "lab_test_event": "Specific Gravity"
+   },
+   {
+    "allow_blank": 1,
+    "lab_test_event": "Blood"
+   },
+   {
+    "allow_blank": 1,
+    "lab_test_event": "pH"
+   },
+   {
+    "allow_blank": 1,
+    "lab_test_event": "Protein"
+   },
+   {
+    "allow_blank": 1,
+    "lab_test_event": "Urobilinogen"
+   },
+   {
+    "allow_blank": 1,
+    "lab_test_event": "Nitrate"
+   },
+   {
+    "allow_blank": 1,
+    "lab_test_event": "Leucocytes"
+   }
+  ]
+ },
+ {
+  "abbr": "0",
+  "department": "Haematology",
+  "lab_test_code": "CBC",
+  "lab_test_description": "Complete Haemogram / Complete Blood Count",
+  "lab_test_group": "Laboratory",
+  "lab_test_groups": [
+   {
+    "lab_test_description": "white Blood Cell",
+    "lab_test_template": "WBC",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "lab_test_description": "BAS#",
+    "lab_test_template": "BAS#",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "lab_test_description": "BAS%",
+    "lab_test_template": "BAS%",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "lab_test_description": "NEU#",
+    "lab_test_template": "NEU#",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "lab_test_description": "NEU%",
+    "lab_test_template": "NEU%",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "lab_test_description": "EOS#",
+    "lab_test_template": "EOS#",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "lab_test_description": "EOS%",
+    "lab_test_template": "EOS%",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "lab_test_description": "LYM#",
+    "lab_test_template": "LYM#",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "lab_test_description": "LYM%",
+    "lab_test_template": "LYM%",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "lab_test_description": "MON#",
+    "lab_test_template": "MON#",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "lab_test_description": "MON%",
+    "lab_test_template": "MON%",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "lab_test_description": "ALY#",
+    "lab_test_template": "ALY#",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "lab_test_description": "ALY%",
+    "lab_test_template": "ALY%",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "lab_test_description": "LIC#",
+    "lab_test_template": "LIC#",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "lab_test_description": "LIC%",
+    "lab_test_template": "LIC%",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "group_event": "Add Test",
+    "lab_test_description": "RBC Count",
+    "lab_test_template": "RBC",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "group_event": "Add Test",
+    "lab_test_description": "Haemoglobin",
+    "lab_test_template": "HGB",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "group_event": "Add Test",
+    "lab_test_description": "Microtic Cell Volume",
+    "lab_test_template": "MCV",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "group_event": "Add Test",
+    "lab_test_description": "Mean Corpuscular Hemoglobin",
+    "lab_test_template": "MCH",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "group_event": "Add Test",
+    "lab_test_description": "Mean Corpuscular Hemoglobin Concentration",
+    "lab_test_template": "MCHC",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "lab_test_description": "RDW-CV",
+    "lab_test_template": "RDW-CV",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "lab_test_description": "RDW-SD",
+    "lab_test_template": "RDW-SD",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "lab_test_description": "HCT",
+    "lab_test_template": "HCT",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "group_event": "Add Test",
+    "lab_test_description": "Platelet Count",
+    "lab_test_template": "PLT",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "lab_test_description": "MPV",
+    "lab_test_template": "MPV",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "lab_test_description": "PDW",
+    "lab_test_template": "PDW",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "lab_test_description": "PCT",
+    "lab_test_template": "PCT",
+    "template_or_new_line": "Add Test"
+   }
+  ],
+  "lab_test_name": "Full Blood Picture",
+  "lab_test_template_type": "Grouped",
+  "legend_print_position": "Bottom",
+  "sample": "Blood",
+  "sample_qty": 2.0,
+  "sample_uom": "ml"
+ },
+ {
+  "abbr": "0",
+  "department": "Clinical Chemistry",
+  "f_max_range": 2000.0,
+  "f_min_range": 110.0,
+  "lab_test_code": "Vitamin B12 - Above 60",
+  "lab_test_description": "Vitamin B12 - Above 60",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Vitamin B12 - Above 60",
+  "lab_test_template_type": "Single",
+  "legend_print_position": "Bottom",
+  "m_max_range": 2000.0,
+  "m_min_range": 110.0
+ },
+ {
+  "abbr": "0",
+  "department": "Haematology",
+  "f_max_range": 1.3,
+  "f_min_range": 1.0,
+  "lab_test_code": "Prothrombin Time / INR",
+  "lab_test_description": "Prothrombin INR",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Prothrombin Time / INR",
+  "lab_test_template_type": "Single",
+  "legend_print_position": "Bottom",
+  "m_max_range": 1.3,
+  "m_min_range": 1.0
+ },
+ {
+  "abbr": "0",
+  "department": "Serology",
+  "descriptive_test_templates": [
+   {
+    "particulars": "VDRL"
+   }
+  ],
+  "lab_test_code": "VDRL",
+  "lab_test_description": "VDRL",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "VDRL",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Serology",
+  "descriptive_test_templates": [
+   {
+    "particulars": "Hepatitis B"
+   }
+  ],
+  "lab_test_code": "Hepatitis B",
+  "lab_test_description": "Hepatitis B",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Hepatitis B",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Serology",
+  "descriptive_test_templates": [
+   {
+    "particulars": "Hepatitis C"
+   }
+  ],
+  "lab_test_code": "Hepatitis C",
+  "lab_test_description": "Hepatitis C",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Hepatitis C",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Clinical Chemistry",
+  "f_max_range": 6.5,
+  "f_min_range": 2.5,
+  "lab_test_code": "BUN - POST",
+  "lab_test_description": "BUN - POST",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "BUN - POST",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "mmol/L",
+  "legend_print_position": "Bottom",
+  "m_max_range": 6.5,
+  "m_min_range": 2.5
+ },
+ {
+  "abbr": "0",
+  "department": "Clinical Chemistry",
+  "descriptive_test_templates": [
+   {
+    "particulars": "TROPONIN I"
+   },
+   {
+    "particulars": "MYOGLOBIN"
+   },
+   {
+    "particulars": "CKMB"
+   }
+  ],
+  "lab_test_code": "Cardiac Triple Marker (CMT)",
+  "lab_test_description": "CARDIAC TRIPLE MARKER (CMT)",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Cardiac Triple Marker (CMT)",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom",
+  "sample": "Blood",
+  "sample_details": "to collect blood",
+  "sample_qty": 2.0,
+  "sample_uom": "ml"
+ },
+ {
+  "abbr": "0",
+  "department": "Parasitology",
+  "descriptive_test_templates": [
+   {
+    "particulars": "H Pylori Rapid"
+   }
+  ],
+  "lab_test_code": "H Pylori Rapid",
+  "lab_test_description": "H Pylori Rapid",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "H Pylori Rapid",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Parasitology",
+  "descriptive_test_templates": [
+   {
+    "particulars": "H Pylori Stool"
+   }
+  ],
+  "lab_test_code": "H Pylori Stool",
+  "lab_test_description": "H Pylori Stool",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "H Pylori Stool",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Parasitology",
+  "descriptive_test_templates": [
+   {
+    "particulars": "Stool for Occult Blood"
+   }
+  ],
+  "lab_test_code": "Stool for Occult Blood",
+  "lab_test_description": "Stool for Occult Blood",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Stool for Occult Blood",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Serology",
+  "descriptive_test_templates": [
+   {
+    "particulars": "Salmonella typhi O"
+   },
+   {
+    "particulars": "Salmonella typhi H"
+   }
+  ],
+  "lab_test_code": "Widal Test",
+  "lab_test_description": "Widal Test",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Widal Test",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Haematology",
+  "descriptive_test_templates": [
+   {
+    "particulars": "Group Type"
+   }
+  ],
+  "lab_test_code": "Blood Grouping",
+  "lab_test_description": "Blood Grouping",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Blood Grouping",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Parasitology",
+  "descriptive_test_templates": [
+   {
+    "particulars": "MALARIA PARASITE"
+   }
+  ],
+  "lab_test_code": "Blood For Malaria Parasite-Slide Method",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Blood For Malaria Parasite-Slide Method",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Parasitology",
+  "descriptive_test_templates": [
+   {
+    "particulars": "Malaria Antigen Test"
+   }
+  ],
+  "lab_test_code": "MRDT",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Malaria Antigen Test",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom",
+  "sample": "Blood",
+  "sample_details": "for smear and microscope",
+  "sample_qty": 3.0,
+  "sample_uom": "ml"
+ },
+ {
+  "abbr": "0",
+  "department": "Parasitology",
+  "descriptive_test_templates": [
+   {
+    "particulars": "Appearance"
+   },
+   {
+    "particulars": "Leucocytes"
+   },
+   {
+    "particulars": "Red Blood Cells"
+   },
+   {
+    "particulars": "Helminth Ova/Cyst"
+   }
+  ],
+  "lab_test_code": "Stool Routine",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Stool Routine",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom",
+  "normal_test_templates": [
+   {
+    "allow_blank": 1,
+    "lab_test_event": "Appearance"
+   },
+   {
+    "allow_blank": 1,
+    "lab_test_event": "Leucocytes"
+   },
+   {
+    "allow_blank": 1,
+    "lab_test_event": "Red blood Cells"
+   },
+   {
+    "allow_blank": 1,
+    "lab_test_event": "Eliminth Ova"
+   }
+  ]
+ },
+ {
+  "abbr": "0",
+  "department": "Clinical Chemistry",
+  "f_max_range": 5.2,
+  "f_min_range": 1.0,
+  "lab_test_code": "Total Cholestrol",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Total Cholestrol",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "mmol/L",
+  "legend_print_position": "Bottom",
+  "m_max_range": 5.2,
+  "m_min_range": 1.0
+ },
+ {
+  "abbr": "0",
+  "department": "Serology",
+  "descriptive_test_templates": [
+   {
+    "particulars": "Urine Pregnancy Test"
+   }
+  ],
+  "lab_test_code": "Urine For Pregnancy Test",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Urine For Pregnancy Test",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Biochemistry",
+  "lab_test_code": "Acid Phosphate",
+  "lab_test_description": "Acid Phosphate",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Acid Phosphate",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Clinical Chemistry",
+  "lab_test_code": "Albumin/Glubulin-Ag Ratio",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Albumin/Glubulin-Ag Ratio",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Biochemistry",
+  "is_not_available_inhouse": 1,
+  "lab_test_code": "Antibodies -Ti- Human Immune Virus (Hiv): Elisa",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Antibodies -Ti- Human Immune Virus (Hiv): Elisa",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Biochemistry",
+  "is_not_available_inhouse": 1,
+  "lab_test_code": "Antinuclear Antibody",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Antinuclear Antibody",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Histology",
+  "is_not_available_inhouse": 1,
+  "lab_test_code": "Ascitic Fluid Cytology",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Ascitic Fluid Cytology",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Biochemistry",
+  "is_not_available_inhouse": 1,
+  "lab_test_code": "Ascitic Fluid For Ada Test",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Ascitic Fluid For Ada Test",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Microbiology",
+  "descriptive_test_templates": [
+   {
+    "particulars": "Gram's Stain"
+   }
+  ],
+  "lab_test_code": "Ascitic Fluid Gram stain",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Ascitic Fluid Gram stain",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Clinical Chemistry",
+  "is_not_available_inhouse": 1,
+  "lab_test_code": "Ascitic Fluid Protein",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Ascitic Fluid Protein",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Clinical Chemistry",
+  "is_not_available_inhouse": 1,
+  "lab_test_code": "Ascitic Fluid Sugar",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Ascitic Fluid Sugar",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Microbiology",
+  "descriptive_test_templates": [
+   {
+    "particulars": "ZN STAIN"
+   }
+  ],
+  "lab_test_code": "Ascitic Fluid Zn Stain",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Ascitic Fluid Zn Stain",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Serology",
+  "descriptive_test_templates": [
+   {
+    "particulars": "ASOT"
+   }
+  ],
+  "lab_test_code": "ASOT (Anti Streptolysin O Test)",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "ASOT (Anti Streptolysin O Test)",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Microbiology",
+  "is_not_available_inhouse": 1,
+  "lab_test_code": "Bacteriological Culture",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Bacteriological Culture",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Haematology",
+  "f_max_range": 9.0,
+  "f_min_range": 1.0,
+  "lab_test_code": "Bleeding & Clotting Time",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Bleeding & Clotting Time",
+  "lab_test_normal_range": "1 - 9min",
+  "lab_test_template_type": "Compound",
+  "lab_test_uom": "Minutes",
+  "legend_print_position": "Bottom",
+  "m_max_range": 9.0,
+  "m_min_range": 1.0,
+  "normal_test_templates": [
+   {
+    "lab_test_event": "Bleeding Time",
+    "lab_test_uom": "Minutes",
+    "normal_range": "1-9"
+   },
+   {
+    "lab_test_event": "Clotting Time",
+    "lab_test_uom": "Minutes",
+    "normal_range": "1-9"
+   }
+  ]
+ },
+ {
+  "abbr": "0",
+  "department": "Microbiology",
+  "lab_test_code": "Blood Culture Aerobic",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Blood Culture Aerobic",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Microbiology",
+  "lab_test_code": "Blood Culture Anaerobic",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Blood Culture Anaerobic",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Microbiology",
+  "is_not_available_inhouse": 1,
+  "lab_test_code": "Blood Cultre: Pyogenic Bactec",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Blood Cultre: Pyogenic Bactec",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Microbiology",
+  "is_not_available_inhouse": 1,
+  "lab_test_code": "Blood Cultre: Tb  Bactec",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Blood Cultre: Tb  Bactec",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Microbiology",
+  "is_not_available_inhouse": 1,
+  "lab_test_code": "Blood Culture; Aerobic Aa Ped",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Blood Culture; Aerobic Aa Ped",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Microbiology",
+  "is_not_available_inhouse": 1,
+  "lab_test_code": "Blood Culture And Sensitivity",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Blood Culture And Sensitivity",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Haematology",
+  "lab_test_code": "Blood For Cross Match Per Unit",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Blood For Cross Match Per Unit",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Biochemistry",
+  "lab_test_code": "Arterial Blood Gases",
+  "lab_test_description": "Arterial Blood Gasses",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Arterial Blood Gases",
+  "lab_test_template_type": "Compound",
+  "legend_print_position": "Bottom",
+  "normal_test_templates": [
+   {
+    "lab_test_event": "pH",
+    "normal_range": "7.35-7.45"
+   },
+   {
+    "lab_test_event": "PCO2",
+    "lab_test_uom": "mmHg",
+    "normal_range": "35-45"
+   },
+   {
+    "lab_test_event": "PO2",
+    "lab_test_uom": "mmHg",
+    "normal_range": "80-110"
+   },
+   {
+    "lab_test_event": "HCO3",
+    "lab_test_uom": "mEq/L",
+    "normal_range": "22-26"
+   },
+   {
+    "lab_test_event": "Oxygen Saturation",
+    "lab_test_uom": "%",
+    "normal_range": ">95"
+   }
+  ]
+ },
+ {
+  "abbr": "0",
+  "department": "Parasitology",
+  "lab_test_code": "Blood Slide Thic &Thin",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Blood Slide Thic &Thin",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Haematology",
+  "is_not_available_inhouse": 1,
+  "lab_test_code": "Bone Marrow Aspiration And Analysis",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Bone Marrow Aspiration And Analysis",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Biochemistry",
+  "lab_test_code": "Brain Natriuetic Peptide(Bnp)",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Brain Natriuetic Peptide(Bnp)",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Haematology",
+  "f_max_range": 1532.0,
+  "f_min_range": 401.0,
+  "is_not_available_inhouse": 1,
+  "lab_test_code": "Cd4 / Cd8 Count",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Cd4 / Cd8 Count",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "cells/uL",
+  "legend_print_position": "Bottom",
+  "m_max_range": 1532.0,
+  "m_min_range": 401.0
+ },
+ {
+  "abbr": "0",
+  "department": "Microbiology",
+  "lab_test_code": "Cerebro Spinal Fluid(Csf): Gram Stain",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Cerebro Spinal Fluid(Csf): Gram Stain",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Parasitology",
+  "descriptive_test_templates": [
+   {
+    "allow_blank": 1,
+    "particulars": "INDIA INK"
+   }
+  ],
+  "lab_test_code": "Cerebro Spinal Fluid India ink",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Cerebro Spinal Fluid India ink",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Microbiology",
+  "descriptive_test_templates": [
+   {
+    "particulars": "ZN STAIN"
+   }
+  ],
+  "lab_test_code": "Cerebro Spinal Fluid Zn Stain",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Cerebro Spinal Fluid Zn Stain",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Biochemistry",
+  "is_not_available_inhouse": 1,
+  "lab_test_code": "Chloride-24Hrs  Urine",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Chloride-24Hrs  Urine",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Immunology",
+  "f_max_range": 2.0,
+  "is_not_available_inhouse": 1,
+  "lab_test_code": "Cmv Igg",
+  "lab_test_description": "Cmv IgG",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Cmv Igg",
+  "lab_test_template_type": "Single",
+  "legend_print_position": "Bottom",
+  "m_max_range": 2.0
+ },
+ {
+  "abbr": "0",
+  "department": "Immunology",
+  "f_max_range": 4.2,
+  "f_min_range": 2.0,
+  "is_not_available_inhouse": 1,
+  "lab_test_code": "Cmv Igm",
+  "lab_test_description": "CMV IgM",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Cmv Igm",
+  "lab_test_template_type": "Single",
+  "legend_print_position": "Bottom",
+  "m_max_range": 4.2,
+  "m_min_range": 2.0
+ },
+ {
+  "abbr": "0",
+  "department": "Haematology",
+  "f_max_range": 11.0,
+  "f_min_range": 4.0,
+  "lab_test_code": "Clotting Time",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Clotting Time",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "Minutes",
+  "legend_print_position": "Bottom",
+  "m_max_range": 11.0,
+  "m_min_range": 4.0
+ },
+ {
+  "abbr": "0",
+  "department": "Serology",
+  "is_not_available_inhouse": 1,
+  "lab_test_code": "Complete Hepatitis Profile",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Complete Hepatitis Profile",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Microbiology",
+  "descriptive_test_templates": [
+   {
+    "particulars": "Ascitic fluid culture"
+   }
+  ],
+  "lab_test_code": "Culture And Sesitivity For Ascitic Fluid",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Culture And Sesitivity For Ascitic Fluid",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom",
+  "sensitivity": 1
+ },
+ {
+  "abbr": "0",
+  "department": "Microbiology",
+  "descriptive_test_templates": [
+   {
+    "particulars": "Catheter tips culture"
+   }
+  ],
+  "lab_test_code": "Culture And Sesitivity For Catheter Tips",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Culture And Sesitivity For Catheter Tips",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom",
+  "sensitivity": 1
+ },
+ {
+  "abbr": "0",
+  "department": "Microbiology",
+  "descriptive_test_templates": [
+   {
+    "particulars": "CSF fluid culture"
+   }
+  ],
+  "lab_test_code": "Culture And Sesitivity For Cs Fluid",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Culture And Sesitivity For Cs Fluid",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom",
+  "sensitivity": 1
+ },
+ {
+  "abbr": "0",
+  "department": "Microbiology",
+  "descriptive_test_templates": [
+   {
+    "particulars": "Ear swab culture"
+   }
+  ],
+  "lab_test_code": "Culture And Sesitivity For Ear Swab",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Culture And Sesitivity For Ear Swab",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom",
+  "sensitivity": 1
+ },
+ {
+  "abbr": "0",
+  "department": "Microbiology",
+  "lab_test_code": "Culture And Sesitivity For Faeces",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Culture And Sesitivity For Faeces",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Microbiology",
+  "descriptive_test_templates": [
+   {
+    "particulars": "HVS"
+   }
+  ],
+  "lab_test_code": "Culture And Sesitivity For High Vaginal Swab-Hvs",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Culture And Sesitivity For High Vaginal Swab-Hvs",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Microbiology",
+  "descriptive_test_templates": [
+   {
+    "particulars": "Nasal swab culture"
+   }
+  ],
+  "lab_test_code": "Culture And Sesitivity For Nasal Swab",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Culture And Sesitivity For Nasal Swab",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom",
+  "sensitivity": 1
+ },
+ {
+  "abbr": "0",
+  "department": "Microbiology",
+  "descriptive_test_templates": [
+   {
+    "particulars": "Pleural fluid culture"
+   }
+  ],
+  "lab_test_code": "Culture And Sesitivity For Pleural Fluid",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Culture And Sesitivity For Pleural Fluid",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom",
+  "sensitivity": 1
+ },
+ {
+  "abbr": "0",
+  "department": "Microbiology",
+  "descriptive_test_templates": [
+   {
+    "particulars": "Pus culture"
+   }
+  ],
+  "lab_test_code": "Culture And Sensitivity For Pus",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Culture And Sensitivity For Pus",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom",
+  "sensitivity": 1
+ },
+ {
+  "abbr": "0",
+  "department": "Microbiology",
+  "descriptive_test_templates": [
+   {
+    "particulars": "Sputum culture"
+   }
+  ],
+  "lab_test_code": "Culture And Sesitivity For Sputum",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Culture And Sesitivity For Sputum",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom",
+  "sensitivity": 1
+ },
+ {
+  "abbr": "0",
+  "department": "Microbiology",
+  "descriptive_test_templates": [
+   {
+    "particulars": "Throat swab"
+   }
+  ],
+  "lab_test_code": "Culture And Sesitivity For Throat Swab",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Culture And Sesitivity For Throat Swab",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom",
+  "sensitivity": 1
+ },
+ {
+  "abbr": "0",
+  "department": "Microbiology",
+  "descriptive_test_templates": [
+   {
+    "particulars": "Urethral swab culture"
+   }
+  ],
+  "lab_test_code": "Culture And Sesitivity For Urethral Swab",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Culture And Sesitivity For Urethral Swab",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom",
+  "sensitivity": 1
+ },
+ {
+  "abbr": "0",
+  "department": "Microbiology",
+  "descriptive_test_templates": [
+   {
+    "allow_blank": 1,
+    "particulars": "Urine culture"
+   }
+  ],
+  "lab_test_code": "Culture And Sesitivity For Urine",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Culture And Sesitivity For Urine",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom",
+  "sample": "Urine",
+  "sample_qty": 3.0,
+  "sample_uom": "ml",
+  "sensitivity": 1
+ },
+ {
+  "abbr": "0",
+  "department": "Serology",
+  "descriptive_test_templates": [
+   {
+    "particulars": "Dengue NS1 Antigen"
+   },
+   {
+    "particulars": "IgG"
+   },
+   {
+    "particulars": "IgM"
+   }
+  ],
+  "lab_test_code": "Dengue Fever Tst/Gg/Igm",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Dengue Fever Tst/Gg/Igm",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Histology",
+  "is_not_available_inhouse": 1,
+  "lab_test_code": "Fnac Test",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Fnac Test",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Endocrinology",
+  "lab_test_code": "Fsh",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Fsh",
+  "lab_test_template_type": "Compound",
+  "legend_print_position": "Bottom",
+  "normal_test_templates": [
+   {
+    "allow_blank": 1,
+    "lab_test_event": "FSH Male",
+    "lab_test_uom": "mIU/mL",
+    "normal_range": "1.5-11.8"
+   },
+   {
+    "allow_blank": 1,
+    "lab_test_event": "FSH Follicular phase",
+    "lab_test_uom": "mIU/mL",
+    "normal_range": "3.2-15"
+   },
+   {
+    "allow_blank": 1,
+    "lab_test_event": "FSH Ovulatory phase",
+    "lab_test_uom": "mIU/mL",
+    "normal_range": "7.5-20"
+   },
+   {
+    "allow_blank": 1,
+    "lab_test_event": "FSH Luteal phase",
+    "lab_test_uom": "mIU/mL",
+    "normal_range": "1.3-11"
+   },
+   {
+    "allow_blank": 1,
+    "lab_test_event": "FSH Menopausal phase",
+    "lab_test_uom": "mIU/mL",
+    "normal_range": "36-138"
+   }
+  ],
+  "sample": "Blood",
+  "sample_qty": 4.0,
+  "sample_uom": "ml"
+ },
+ {
+  "abbr": "0",
+  "department": "Biochemistry",
+  "is_not_available_inhouse": 1,
+  "lab_test_code": "Gad Antibodies",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Gad Antibodies",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Biochemistry",
+  "lab_test_code": "Glucose-Tolerance Test-Gtt",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Glucose-Tolerance Test-Gtt",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Haematology",
+  "descriptive_test_templates": [
+   {
+    "particulars": "Sickling test"
+   }
+  ],
+  "lab_test_code": "Sickling Test (Slide Method)",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Sickling Test (Slide Method)",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "c_max_range": 13.0,
+  "c_min_range": 11.0,
+  "department": "Haematology",
+  "f_max_range": 16.0,
+  "f_min_range": 11.0,
+  "i_max_range": 22.0,
+  "i_min_range": 17.0,
+  "lab_test_code": "Hemoglobin Estimation (Hb)",
+  "lab_test_description": "HGB",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Hemoglobin Estimation (Hb)",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "gm %",
+  "legend_print_position": "Bottom",
+  "m_max_range": 18.0,
+  "m_min_range": 14.0
+ },
+ {
+  "abbr": "0",
+  "department": "Histology",
+  "descriptive_test_templates": [
+   {
+    "particulars": "Histology Report"
+   }
+  ],
+  "lab_test_code": "Histology",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Histology",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Serology",
+  "is_not_available_inhouse": 1,
+  "lab_test_code": "Hiv Resistance Test",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Hiv Resistance Test",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "c_max_range": 2.4,
+  "c_min_range": 1.0,
+  "department": "Biochemistry",
+  "f_max_range": 2.2,
+  "f_min_range": 0.5,
+  "i_max_range": 3.5,
+  "i_min_range": 1.1,
+  "lab_test_code": "Serum Lactate",
+  "lab_test_description": "Serum Lactate",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Serum Lactate",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "mmol/L",
+  "legend_print_position": "Bottom",
+  "m_max_range": 2.2,
+  "m_min_range": 0.5
+ },
+ {
+  "abbr": "0",
+  "department": "Endocrinology",
+  "lab_test_code": "Lh-Luteinizing Hormone",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Lh-Luteinizing Hormone",
+  "lab_test_template_type": "Compound",
+  "legend_print_position": "Bottom",
+  "normal_test_templates": [
+   {
+    "allow_blank": 1,
+    "lab_test_event": "LH-Male",
+    "lab_test_uom": "mIU/mL",
+    "normal_range": "1.1-25mIU/mL"
+   },
+   {
+    "allow_blank": 1,
+    "lab_test_event": "LH-Follicular phase",
+    "lab_test_uom": "mIU/mL",
+    "normal_range": "1.2-12.5mIU/mL"
+   },
+   {
+    "allow_blank": 1,
+    "lab_test_event": "LH-Ovulatory phase",
+    "lab_test_uom": "mIU/mL",
+    "normal_range": "12.-82mIU/mL"
+   },
+   {
+    "allow_blank": 1,
+    "lab_test_event": "LH-Luteal phase",
+    "lab_test_uom": "mIU/mL",
+    "normal_range": "0.4-19mIU/mL"
+   },
+   {
+    "allow_blank": 1,
+    "lab_test_event": "LH-Menopausal phase",
+    "lab_test_uom": "mIU/mL",
+    "normal_range": "14-48mIU/mL"
+   }
+  ]
+ },
+ {
+  "abbr": "0",
+  "department": "Biochemistry",
+  "is_not_available_inhouse": 1,
+  "lab_test_code": "Lipase",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Lipase",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Histology",
+  "is_not_available_inhouse": 1,
+  "lab_test_code": "Pap Smear",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Pap Smear",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Microbiology",
+  "descriptive_test_templates": [
+   {
+    "particulars": "Gram's Stain"
+   }
+  ],
+  "lab_test_code": "Pericadial Fluid Gram Stain",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Pericadial Fluid Gram Stain",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Clinical Chemistry",
+  "is_not_available_inhouse": 1,
+  "lab_test_code": "Pericadial Fluid Protein",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Pericadial Fluid Protein",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Clinical Chemistry",
+  "is_not_available_inhouse": 1,
+  "lab_test_code": "Pericadial Fluid Sugar",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Pericadial Fluid Sugar",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Microbiology",
+  "lab_test_code": "Pericadial Fluid Zn Stain",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Pericadial Fluid Zn Stain",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Haematology",
+  "lab_test_code": "Peripheral Smear",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Peripheral Smear",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Microbiology",
+  "descriptive_test_templates": [
+   {
+    "particulars": "Gram's Stain"
+   }
+  ],
+  "lab_test_code": "Pleural Fluid Gram Stain",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Pleural Fluid Gram Stain",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Clinical Chemistry",
+  "descriptive_test_templates": [
+   {
+    "particulars": "Pleural Fluid Protein"
+   }
+  ],
+  "is_not_available_inhouse": 1,
+  "lab_test_code": "Pleural Fluid Protein",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Pleural Fluid Protein",
+  "lab_test_template_type": "Single",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Clinical Chemistry",
+  "descriptive_test_templates": [
+   {
+    "particulars": "Pleural Fluid Sugar"
+   }
+  ],
+  "is_not_available_inhouse": 1,
+  "lab_test_code": "Pleural Fluid Sugar",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Pleural Fluid Sugar",
+  "lab_test_template_type": "Single",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Microbiology",
+  "descriptive_test_templates": [
+   {
+    "particulars": "ZN STAIN"
+   }
+  ],
+  "lab_test_code": "Pleural Fluid Zn Stain",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Pleural Fluid Zn Stain",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom",
+  "sensitivity": 1
+ },
+ {
+  "abbr": "0",
+  "department": "Endocrinology",
+  "lab_test_code": "Progesterone",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Progesterone",
+  "lab_test_normal_range": "Male <2.75 ng/mL\nFollicular phase 0.4-2.3ng/mL\nLuteal phase 1.2-18.8ng/mL\nPost menopausal <1.4ng/mL\nEarly pregnancy (0-12th week) 15.8-46ng/mL\nMid pregnancy(13-28thweek) 15.6-74ng/mL\nLate pregnancy(29-40thweek) 45-143ng/mL",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "ng/mL",
+  "legend_print_position": "Bottom",
+  "normal_test_templates": [
+   {
+    "allow_blank": 1,
+    "lab_test_event": "PROG-Male",
+    "lab_test_uom": "ng / ml",
+    "normal_range": "<2.75 ng/mL"
+   },
+   {
+    "allow_blank": 1,
+    "lab_test_event": "PROG-Follicular phase",
+    "lab_test_uom": "ng / ml",
+    "normal_range": "0.4-2.3ng/mL"
+   },
+   {
+    "allow_blank": 1,
+    "lab_test_event": "PROG-Luteal phase",
+    "lab_test_uom": "ng / ml",
+    "normal_range": "1.2-18.8ng/mL"
+   },
+   {
+    "allow_blank": 1,
+    "lab_test_event": "PROG-Post menopausal",
+    "lab_test_uom": "ng / ml",
+    "normal_range": "<1.4ng/mL"
+   },
+   {
+    "allow_blank": 1,
+    "lab_test_event": "PROG-Early pregnancy (0-12th week)",
+    "lab_test_uom": "ng / ml",
+    "normal_range": "15.8-46ng/mL"
+   },
+   {
+    "allow_blank": 1,
+    "lab_test_event": "PROG-Mid pregnancy(13-28thweek)",
+    "lab_test_uom": "ng / ml",
+    "normal_range": "15.6-74ng/mL"
+   },
+   {
+    "allow_blank": 1,
+    "lab_test_event": "PROG-Late pregnancy(29-40thweek)",
+    "lab_test_uom": "ng / ml",
+    "normal_range": "45-143ng/mL"
+   }
+  ],
+  "sample": "Blood",
+  "sample_qty": 3.0,
+  "sample_uom": "ml"
+ },
+ {
+  "abbr": "0",
+  "department": "Endocrinology",
+  "lab_test_code": "Prolactin",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Prolactin",
+  "lab_test_template_type": "Compound",
+  "legend_print_position": "Bottom",
+  "normal_test_templates": [
+   {
+    "allow_blank": 1,
+    "lab_test_event": "PROL-Male",
+    "lab_test_uom": "ng / ml",
+    "normal_range": "4.04-23.3ng/ml"
+   },
+   {
+    "allow_blank": 1,
+    "lab_test_event": "PROL-Menopausal phase",
+    "lab_test_uom": "ng / ml",
+    "normal_range": "2.914-19.27"
+   },
+   {
+    "allow_blank": 1,
+    "lab_test_event": "PROL-Female",
+    "lab_test_uom": "ng / ml",
+    "normal_range": "4.79-23.3ng/ml"
+   }
+  ]
+ },
+ {
+  "abbr": "0",
+  "department": "Microbiology",
+  "lab_test_code": "Pus -Zn- Stain",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Pus -Zn- Stain",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Haematology",
+  "is_not_available_inhouse": 1,
+  "lab_test_code": "Reticulocyte Count",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Reticulocyte Count",
+  "lab_test_template_type": "Single",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Clinical Chemistry",
+  "f_max_range": 1.7,
+  "lab_test_code": "Serum Triglycerides",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Serum Triglycerides",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "mmol/L",
+  "legend_print_position": "Bottom",
+  "m_max_range": 1.7
+ },
+ {
+  "abbr": "0",
+  "department": "Histology",
+  "descriptive_test_templates": [
+   {
+    "particulars": "Days of sexual abstinence"
+   },
+   {
+    "particulars": "Date of collection"
+   },
+   {
+    "particulars": "Time of collection"
+   },
+   {
+    "particulars": "Time of delivery"
+   },
+   {
+    "particulars": "Time of interval between collection and delivery"
+   },
+   {
+    "particulars": "Appearance"
+   },
+   {
+    "particulars": "Volume"
+   },
+   {
+    "particulars": "Viscosity"
+   },
+   {
+    "particulars": "Liquefaction"
+   },
+   {
+    "particulars": "pH"
+   },
+   {
+    "particulars": "Motility: Active progressive movement"
+   },
+   {
+    "particulars": "Motility: Sluggish"
+   },
+   {
+    "particulars": "Motility: Non motile"
+   },
+   {
+    "particulars": "Total sperm count"
+   },
+   {
+    "particulars": "Morphology"
+   },
+   {
+    "particulars": "Other findings"
+   },
+   {
+    "particulars": "Comments"
+   }
+  ],
+  "lab_test_code": "Semen Analysis",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Semen Analysis",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Clinical Chemistry",
+  "f_max_range": 90.0,
+  "f_min_range": 1.0,
+  "lab_test_code": "Serum Amylase",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Serum Amylase",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "IU/L",
+  "legend_print_position": "Bottom",
+  "m_max_range": 90.0,
+  "m_min_range": 1.0
+ },
+ {
+  "abbr": "0",
+  "department": "Microbiology",
+  "lab_test_code": "Sputum Afb 2 Days",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Sputum Afb 2 Days",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Microbiology",
+  "lab_test_code": "AFB Staining",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "AFB Staining",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Clinical Chemistry",
+  "is_not_available_inhouse": 1,
+  "lab_test_code": "Transferrin Saturation(%)",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Transferrin Saturation(%)",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Biochemistry",
+  "f_max_range": 0.1,
+  "lab_test_code": "Troponin I",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Troponin I",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "ng / ml",
+  "legend_print_position": "Bottom",
+  "m_max_range": 0.1
+ },
+ {
+  "abbr": "0",
+  "department": "Microbiology",
+  "descriptive_test_templates": [
+   {
+    "particulars": "Gram's Stain"
+   }
+  ],
+  "lab_test_code": "Urethal Smear For Gram Stain",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Urethal Smear For Gram Stain",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Biochemistry",
+  "lab_test_code": "Urine Electrolyte",
+  "lab_test_group": "Laboratory",
+  "lab_test_groups": [
+   {
+    "lab_test_description": "Urine Sodium (Na)",
+    "lab_test_template": "Na",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "lab_test_description": "Urine Potassium (K)",
+    "lab_test_template": "Urine Potassium (K)",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "lab_test_description": "Urine Chloride (Cl)",
+    "lab_test_template": "Urine Chloride (Cl)",
+    "template_or_new_line": "Add Test"
+   }
+  ],
+  "lab_test_name": "Urine Electrolyte",
+  "lab_test_template_type": "Grouped",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Biochemistry",
+  "is_not_available_inhouse": 1,
+  "lab_test_code": "Urine For Microalbuminiemia",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Urine For Microalbuminiemia",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Serology",
+  "lab_test_code": "Viral Load - Hiv",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Viral Load - Hiv",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Microbiology",
+  "lab_test_code": "Wet Preparation",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Wet Preparation",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Parasitology",
+  "is_not_available_inhouse": 1,
+  "lab_test_code": "Zn Stain For Mycobacterium Leprae",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Zn Stain For Mycobacterium Leprae",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Laboratory",
+  "is_not_available_inhouse": 1,
+  "lab_test_code": "Anti Thrombin 3",
+  "lab_test_description": "Anti Thrombin 3",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Anti Thrombin 3",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Laboratory",
+  "is_not_available_inhouse": 1,
+  "lab_test_code": "Ana Test",
+  "lab_test_description": "Ana Test",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Ana Test",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Laboratory",
+  "is_not_available_inhouse": 1,
+  "lab_test_code": "Autoimmune Panel Complete",
+  "lab_test_description": "Autoimmune Panel Complete",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Autoimmune Panel Complete",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Parasitology",
+  "descriptive_test_templates": [
+   {
+    "particulars": "UPJP POSITIVE"
+   }
+  ],
+  "lab_test_code": "Urine For Bence Johns Proteins (UPJP)",
+  "lab_test_description": "Bence Jones Protein",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Urine For Bence Johns Proteins (UPJP)",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Laboratory",
+  "f_max_range": 10.0,
+  "f_min_range": 4.0,
+  "lab_test_code": "WBC",
+  "lab_test_description": "<div class=\"ql-editor read-mode\"><p>white Blood Cell</p></div>",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "WBC",
+  "lab_test_template_type": "Single",
+  "legend_print_position": "Bottom",
+  "m_max_range": 10.0,
+  "m_min_range": 4.0
+ },
+ {
+  "abbr": "0",
+  "department": "Laboratory",
+  "f_max_range": 0.1,
+  "lab_test_code": "BAS#",
+  "lab_test_description": "BAS#",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "BAS#",
+  "lab_test_normal_range": "0.0 - 0.1 Cells / cumm",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "Cells / cumm",
+  "legend_print_position": "Bottom",
+  "m_max_range": 0.1
+ },
+ {
+  "abbr": "0",
+  "department": "Laboratory",
+  "f_max_range": 0.1,
+  "lab_test_code": "BAS%",
+  "lab_test_description": "BAS%",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "BAS%",
+  "lab_test_normal_range": "0.0% -  0.1%",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "%",
+  "legend_print_position": "Bottom",
+  "m_max_range": 0.1
+ },
+ {
+  "abbr": "0",
+  "department": "Laboratory",
+  "f_max_range": 7.0,
+  "f_min_range": 2.0,
+  "lab_test_code": "NEU#",
+  "lab_test_description": "NEU#",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "NEU#",
+  "lab_test_normal_range": "2 - 7 Cells / cumm",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "Cells / cumm",
+  "legend_print_position": "Bottom",
+  "m_max_range": 7.0,
+  "m_min_range": 2.0
+ },
+ {
+  "abbr": "0",
+  "department": "Laboratory",
+  "f_max_range": 70.0,
+  "f_min_range": 50.0,
+  "lab_test_code": "NEU%",
+  "lab_test_description": "NEU%",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "NEU%",
+  "lab_test_normal_range": "40% - 60%",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "%",
+  "legend_print_position": "Bottom",
+  "m_max_range": 70.0,
+  "m_min_range": 50.0
+ },
+ {
+  "abbr": "0",
+  "department": "Laboratory",
+  "f_max_range": 0.5,
+  "f_min_range": 0.02,
+  "lab_test_code": "EOS#",
+  "lab_test_description": "EOS#",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "EOS#",
+  "lab_test_normal_range": "0.02 - 0.5 Cells / cumm",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "Cells / cumm",
+  "legend_print_position": "Bottom",
+  "m_max_range": 0.5,
+  "m_min_range": 0.02
+ },
+ {
+  "abbr": "0",
+  "department": "Laboratory",
+  "f_max_range": 5.0,
+  "f_min_range": 0.5,
+  "lab_test_code": "EOS%",
+  "lab_test_description": "EOS%",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "EOS%",
+  "lab_test_normal_range": "0.5% - 5.0%",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "%",
+  "legend_print_position": "Bottom",
+  "m_max_range": 5.0,
+  "m_min_range": 0.5
+ },
+ {
+  "abbr": "0",
+  "department": "Laboratory",
+  "f_max_range": 4.0,
+  "f_min_range": 0.8,
+  "lab_test_code": "LYM#",
+  "lab_test_description": "LYM#",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "LYM#",
+  "lab_test_normal_range": "0.80 - 4.00 Cells / cumm",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "Cells / cumm",
+  "legend_print_position": "Bottom",
+  "m_max_range": 4.0,
+  "m_min_range": 0.8
+ },
+ {
+  "abbr": "0",
+  "department": "Laboratory",
+  "f_max_range": 40.0,
+  "f_min_range": 20.0,
+  "lab_test_code": "LYM%",
+  "lab_test_description": "LYM%",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "LYM%",
+  "lab_test_normal_range": "20% - 40%",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "%",
+  "legend_print_position": "Bottom",
+  "m_max_range": 40.0,
+  "m_min_range": 20.0
+ },
+ {
+  "abbr": "0",
+  "department": "Laboratory",
+  "f_max_range": 1.2,
+  "f_min_range": 0.12,
+  "lab_test_code": "MON#",
+  "lab_test_description": "MON#",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "MON#",
+  "lab_test_normal_range": "0.12 - 1.20 Cells / cumm",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "Cells / cumm",
+  "legend_print_position": "Bottom",
+  "m_max_range": 1.2,
+  "m_min_range": 0.12
+ },
+ {
+  "abbr": "0",
+  "department": "Laboratory",
+  "f_max_range": 12.0,
+  "f_min_range": 3.0,
+  "lab_test_code": "MON%",
+  "lab_test_description": "<div class=\"ql-editor read-mode\"><p>MON%</p></div>",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "MON%",
+  "lab_test_normal_range": "2% - 8%",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "%",
+  "legend_print_position": "Bottom",
+  "m_max_range": 12.0,
+  "m_min_range": 3.0
+ },
+ {
+  "abbr": "0",
+  "department": "Laboratory",
+  "f_max_range": 0.2,
+  "lab_test_code": "ALY#",
+  "lab_test_description": "ALY#",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "ALY#",
+  "lab_test_template_type": "Single",
+  "legend_print_position": "Bottom",
+  "m_max_range": 0.2
+ },
+ {
+  "abbr": "0",
+  "department": "Laboratory",
+  "f_max_range": 2.0,
+  "lab_test_code": "ALY%",
+  "lab_test_description": "ALY%",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "ALY%",
+  "lab_test_template_type": "Single",
+  "legend_print_position": "Bottom",
+  "m_max_range": 2.0
+ },
+ {
+  "abbr": "0",
+  "department": "Laboratory",
+  "f_max_range": 0.2,
+  "lab_test_code": "LIC#",
+  "lab_test_description": "LIC#",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "LIC#",
+  "lab_test_normal_range": "3.5 - 10.0  Cells / cumm",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "Cells / cumm",
+  "legend_print_position": "Bottom",
+  "m_max_range": 0.2
+ },
+ {
+  "abbr": "0",
+  "department": "Laboratory",
+  "f_max_range": 2.5,
+  "lab_test_code": "LIC%",
+  "lab_test_description": "LIC%",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "LIC%",
+  "lab_test_normal_range": "3.5 - 10.0 Cells / cumm",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "Cells / cumm",
+  "legend_print_position": "Bottom",
+  "m_max_range": 2.5
+ },
+ {
+  "abbr": "0",
+  "department": "Laboratory",
+  "f_max_range": 16.0,
+  "f_min_range": 11.0,
+  "lab_test_code": "RDW-CV",
+  "lab_test_description": "RDW-CV",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "RDW-CV",
+  "lab_test_normal_range": "11.0 - 16.0 %",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "%",
+  "legend_print_position": "Bottom",
+  "m_max_range": 16.0,
+  "m_min_range": 11.0
+ },
+ {
+  "abbr": "0",
+  "department": "Laboratory",
+  "f_max_range": 56.0,
+  "f_min_range": 35.0,
+  "lab_test_code": "RDW-SD",
+  "lab_test_description": "RDW-SD",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "RDW-SD",
+  "lab_test_normal_range": "35.0 - 56.0 fl",
+  "lab_test_template_type": "Single",
+  "legend_print_position": "Bottom",
+  "m_max_range": 56.0,
+  "m_min_range": 35.0
+ },
+ {
+  "abbr": "0",
+  "c_max_range": 0.49,
+  "c_min_range": 0.35,
+  "department": "Laboratory",
+  "f_max_range": 0.47,
+  "f_min_range": 0.37,
+  "lab_test_code": "HCT",
+  "lab_test_description": "HCT",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "HCT",
+  "lab_test_template_type": "Single",
+  "legend_print_position": "Bottom",
+  "m_max_range": 0.54,
+  "m_min_range": 0.4
+ },
+ {
+  "abbr": "0",
+  "department": "Laboratory",
+  "f_max_range": 12.0,
+  "f_min_range": 6.0,
+  "lab_test_code": "MPV",
+  "lab_test_description": "MPV",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "MPV",
+  "lab_test_normal_range": "6.5 - 12.0 fL",
+  "lab_test_template_type": "Single",
+  "legend_print_position": "Bottom",
+  "m_max_range": 12.0,
+  "m_min_range": 6.5
+ },
+ {
+  "abbr": "0",
+  "department": "Laboratory",
+  "f_max_range": 17.0,
+  "f_min_range": 9.0,
+  "lab_test_code": "PDW",
+  "lab_test_description": "PDW",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "PDW",
+  "lab_test_normal_range": "9 - 17",
+  "lab_test_template_type": "Single",
+  "legend_print_position": "Bottom",
+  "m_max_range": 17.0,
+  "m_min_range": 9.0
+ },
+ {
+  "abbr": "0",
+  "department": "Clinical Chemistry",
+  "f_max_range": 0.282,
+  "f_min_range": 0.108,
+  "lab_test_code": "PCT",
+  "lab_test_description": "PCT",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Procalcitonin Test",
+  "lab_test_normal_range": "0.108 - 0.282",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "%",
+  "legend_print_position": "Bottom",
+  "m_max_range": 0.282,
+  "m_min_range": 0.108,
+  "sample": "Blood",
+  "sample_qty": 2.0,
+  "sample_uom": "ml"
+ },
+ {
+  "abbr": "0",
+  "department": "Haematology",
+  "f_max_range": 9.0,
+  "f_min_range": 1.0,
+  "lab_test_code": "Bleeding Time",
+  "lab_test_description": "Bleeding Time",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Bleeding Time",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "Minutes",
+  "legend_print_position": "Bottom",
+  "m_max_range": 9.0,
+  "m_min_range": 1.0
+ },
+ {
+  "abbr": "0",
+  "department": "Laboratory",
+  "descriptive_test_templates": [
+   {
+    "particulars": "CHICKEN MEAT"
+   },
+   {
+    "particulars": "COW FRESH MILK"
+   },
+   {
+    "particulars": "BARLEY FLOUR"
+   },
+   {
+    "particulars": "RYE FLOUR"
+   },
+   {
+    "particulars": "COD"
+   },
+   {
+    "particulars": "POTATO"
+   },
+   {
+    "particulars": "SALMON"
+   },
+   {
+    "particulars": "WHEAT FLOUR"
+   },
+   {
+    "particulars": "WHOLE EGG"
+   },
+   {
+    "particulars": "BEEF"
+   },
+   {
+    "particulars": "PORK MEAT"
+   },
+   {
+    "particulars": "PEANUT"
+   },
+   {
+    "particulars": "CORN FLOUR"
+   },
+   {
+    "particulars": "CAT DANDER"
+   },
+   {
+    "particulars": "CHICKEN FEATHERS"
+   },
+   {
+    "particulars": "ENGLISH PLANTAIN"
+   },
+   {
+    "particulars": "CANDIDA ALBICANS"
+   },
+   {
+    "particulars": "ASPERGILLUS FUMIGATUS"
+   },
+   {
+    "particulars": "CEREAL MIXTURE"
+   },
+   {
+    "particulars": "GRASS MIXTURE"
+   },
+   {
+    "particulars": "WEED MIXTURE"
+   },
+   {
+    "particulars": "RYEGRASS"
+   },
+   {
+    "particulars": "PENICILLIUM NOTATUM"
+   },
+   {
+    "particulars": "D. FARINAE"
+   },
+   {
+    "particulars": "D. PTERONYSSINUS"
+   }
+  ],
+  "lab_test_code": "Skin Prick Allergy -Test",
+  "lab_test_description": "Skin Prick Allergy Test",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Skin Prick Allergy -Test",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Histology",
+  "descriptive_test_templates": [
+   {
+    "particulars": "Oestrogen receptor protein"
+   },
+   {
+    "particulars": "Progesterone receptor protein"
+   },
+   {
+    "particulars": "Her-2 receptor protein"
+   }
+  ],
+  "lab_test_code": "ImmunoHistochemistry",
+  "lab_test_description": "ImmunoHistochemistry",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "ImmunoHistochemistry",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Clinical Chemistry",
+  "lab_test_code": "Na",
+  "lab_test_description": "Urine Sodium (Na)",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Urine Sodium (Na)",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "mmol/L",
+  "legend_print_position": "Bottom",
+  "sample": "Urine",
+  "sample_qty": 3.0,
+  "sample_uom": "ml"
+ },
+ {
+  "abbr": "0",
+  "department": "Clinical Chemistry",
+  "lab_test_code": "Urine Chloride (Cl)",
+  "lab_test_description": "<div class=\"ql-editor read-mode\"><p>Urine Chloride (Cl)</p></div>",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Urine Chloride (Cl)",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "mmol/L",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Clinical Chemistry",
+  "lab_test_code": "Urine Potassium (K)",
+  "lab_test_description": "<div class=\"ql-editor read-mode\"><p>Urine Potassium (K)</p></div>",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Urine Potassium (K)",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "mmol/L",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Laboratory",
+  "f_max_range": 1.5,
+  "f_min_range": 0.1,
+  "lab_test_code": "MID#",
+  "lab_test_description": "MID#",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "MID#",
+  "lab_test_normal_range": "0.1 - 1.5 Cells / cumm",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "Cells / cumm",
+  "legend_print_position": "Bottom",
+  "m_max_range": 1.5,
+  "m_min_range": 0.1
+ },
+ {
+  "abbr": "0",
+  "department": "Laboratory",
+  "f_max_range": 7.0,
+  "f_min_range": 2.0,
+  "lab_test_code": "GRAN#",
+  "lab_test_description": "GRAN#",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "GRAN#",
+  "lab_test_normal_range": "2.0 - 7.0 Cells / cumm",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "Cells / cumm",
+  "legend_print_position": "Bottom",
+  "m_max_range": 7.0,
+  "m_min_range": 2.0
+ },
+ {
+  "abbr": "0",
+  "department": "Laboratory",
+  "f_max_range": 15.0,
+  "f_min_range": 3.0,
+  "lab_test_code": "MID%",
+  "lab_test_description": "MID%",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "MID%",
+  "lab_test_normal_range": "3.0 - 15.0 Cells / cumm",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "Cells / cumm",
+  "legend_print_position": "Bottom",
+  "m_max_range": 15.0,
+  "m_min_range": 3.0
+ },
+ {
+  "abbr": "0",
+  "department": "Laboratory",
+  "f_max_range": 70.0,
+  "f_min_range": 50.0,
+  "lab_test_code": "GRAN%",
+  "lab_test_description": "GRAN%",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "GRAN%",
+  "lab_test_normal_range": "50.0 - 70.0 Cells / cumm",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "Cells / cumm",
+  "legend_print_position": "Bottom",
+  "m_max_range": 70.0,
+  "m_min_range": 50.0
+ },
+ {
+  "abbr": "0",
+  "department": "Laboratory",
+  "f_max_range": 45.0,
+  "f_min_range": 11.0,
+  "lab_test_code": "P-LCR",
+  "lab_test_description": "P-LCR",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "P-LCR",
+  "lab_test_normal_range": "11.0 - 45.0 Cells / cumm",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "Cells / cumm",
+  "legend_print_position": "Bottom",
+  "m_max_range": 45.0,
+  "m_min_range": 11.0
+ },
+ {
+  "abbr": "0",
+  "department": "Haematology",
+  "lab_test_code": "CBC (Kunduchi)",
+  "lab_test_description": "CBC (Kunduchi)",
+  "lab_test_group": "Laboratory",
+  "lab_test_groups": [
+   {
+    "lab_test_description": "white Blood Cell",
+    "lab_test_template": "WBC",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "lab_test_description": "LYM#",
+    "lab_test_template": "LYM#",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "lab_test_description": "MID#",
+    "lab_test_template": "MID#",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "lab_test_description": "GRAN#",
+    "lab_test_template": "GRAN#",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "lab_test_description": "LYM%",
+    "lab_test_template": "LYM%",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "lab_test_description": "MID%",
+    "lab_test_template": "MID%",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "lab_test_description": "GRAN%",
+    "lab_test_template": "GRAN%",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "lab_test_description": "RBC Count",
+    "lab_test_template": "RBC",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "lab_test_description": "Haemoglobin",
+    "lab_test_template": "HGB",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "lab_test_description": "HCT",
+    "lab_test_template": "HCT",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "lab_test_description": "Microtic Cell Volume",
+    "lab_test_template": "MCV",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "lab_test_description": "Mean Corpuscular Hemoglobin",
+    "lab_test_template": "MCH",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "lab_test_description": "Mean Corpuscular Hemoglobin Concentration",
+    "lab_test_template": "MCHC",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "lab_test_description": "RDW-CV",
+    "lab_test_template": "RDW-CV",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "lab_test_description": "RDW-SD",
+    "lab_test_template": "RDW-SD",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "lab_test_description": "Platelet Count",
+    "lab_test_template": "PLT",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "lab_test_description": "MPV",
+    "lab_test_template": "MPV",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "lab_test_description": "PDW",
+    "lab_test_template": "PDW",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "lab_test_description": "PCT",
+    "lab_test_template": "PCT",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "lab_test_description": "P-LCR",
+    "lab_test_template": "P-LCR",
+    "template_or_new_line": "Add Test"
+   }
+  ],
+  "lab_test_name": "CBC (Kunduchi)",
+  "lab_test_template_type": "Grouped",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Immunology",
+  "f_max_range": 6.7,
+  "lab_test_code": "Prostate-Specific Antigen (Total)",
+  "lab_test_description": "PSA",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Prostate-Specific Antigen (Total)",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "ng / ml",
+  "legend_print_position": "Bottom",
+  "m_max_range": 6.7
+ },
+ {
+  "abbr": "0",
+  "department": "Endocrinology",
+  "f_max_range": 100.0,
+  "f_min_range": 30.0,
+  "lab_test_code": "Vitamin D -VD-T 25-OH",
+  "lab_test_description": "Vitamin D -VD-T 25-OH",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Vitamin D -VD-T 25-OH",
+  "lab_test_normal_range": "30-100 ng/ml",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "ng / ml",
+  "legend_print_position": "Bottom",
+  "m_max_range": 100.0,
+  "m_min_range": 30.0,
+  "sample": "Blood",
+  "sample_uom": "ml"
+ },
+ {
+  "abbr": "0",
+  "department": "Haematology",
+  "lab_test_code": "CBC (Mwanza)",
+  "lab_test_description": "CBC (Mwanza)",
+  "lab_test_group": "Laboratory",
+  "lab_test_groups": [
+   {
+    "lab_test_description": "white Blood Cell",
+    "lab_test_template": "WBC",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "lab_test_description": "BAS#",
+    "lab_test_template": "BAS#",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "lab_test_description": "BAS%",
+    "lab_test_template": "BAS%",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "lab_test_description": "NEU#",
+    "lab_test_template": "NEU#",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "lab_test_description": "NEU%",
+    "lab_test_template": "NEU%",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "lab_test_description": "EOS#",
+    "lab_test_template": "EOS#",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "lab_test_description": "EOS%",
+    "lab_test_template": "EOS%",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "lab_test_description": "LYM#",
+    "lab_test_template": "LYM#",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "lab_test_description": "LYM%",
+    "lab_test_template": "LYM%",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "lab_test_description": "MON#",
+    "lab_test_template": "MON#",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "lab_test_description": "MON%",
+    "lab_test_template": "MON%",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "lab_test_description": "ALY#",
+    "lab_test_template": "ALY#",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "lab_test_description": "ALY%",
+    "lab_test_template": "ALY%",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "lab_test_description": "LIC#",
+    "lab_test_template": "LIC#",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "lab_test_description": "LIC%",
+    "lab_test_template": "LIC%",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "group_event": "Add Test",
+    "lab_test_description": "RBC Count",
+    "lab_test_template": "RBC",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "group_event": "Add Test",
+    "lab_test_description": "Haemoglobin",
+    "lab_test_template": "HGB",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "group_event": "Add Test",
+    "lab_test_description": "Microtic Cell Volume",
+    "lab_test_template": "MCV",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "group_event": "Add Test",
+    "lab_test_description": "Mean Corpuscular Hemoglobin",
+    "lab_test_template": "MCH",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "group_event": "Add Test",
+    "lab_test_description": "Mean Corpuscular Hemoglobin Concentration",
+    "lab_test_template": "MCHC",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "lab_test_description": "RDW-CV",
+    "lab_test_template": "RDW-CV",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "lab_test_description": "RDW-SD",
+    "lab_test_template": "RDW-SD",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "lab_test_description": "HCT",
+    "lab_test_template": "HCT",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "group_event": "Add Test",
+    "lab_test_description": "Platelet Count",
+    "lab_test_template": "PLT",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "lab_test_description": "MPV",
+    "lab_test_template": "MPV",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "lab_test_description": "PDW",
+    "lab_test_template": "PDW",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "lab_test_description": "PCT",
+    "lab_test_template": "PCT",
+    "template_or_new_line": "Add Test"
+   }
+  ],
+  "lab_test_name": "CBC (Mwanza)",
+  "lab_test_template_type": "Grouped",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Laboratory",
+  "descriptive_test_templates": [
+   {
+    "particulars": "Stool for Salmonella Typh"
+   }
+  ],
+  "lab_test_code": "Stool for Salmonella Antigen",
+  "lab_test_description": "Stool for Salmonella Antigen",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Stool for Salmonella Antigen",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Laboratory",
+  "descriptive_test_templates": [
+   {
+    "particulars": "Brucella"
+   },
+   {
+    "allow_blank": 1,
+    "particulars": "Brucella Abortus"
+   },
+   {
+    "allow_blank": 1,
+    "particulars": "Brucella Melitensis"
+   }
+  ],
+  "lab_test_code": "Brucella Antibodies",
+  "lab_test_description": "Brucella Antibodies",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Brucella Antibodies",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Serology",
+  "descriptive_test_templates": [
+   {
+    "particulars": "Covid 19 Antigen Test"
+   }
+  ],
+  "lab_test_code": "Covid 19 Antigen Test (Mwanza)",
+  "lab_test_description": "Covid 19 Antigen Test (Mwanza)",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Covid 19 Antigen Test (Mwanza)",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Parasitology",
+  "descriptive_test_templates": [
+   {
+    "particulars": "Malaria Antigen Test"
+   }
+  ],
+  "lab_test_code": "Kioo-Malaria Antigen Test",
+  "lab_test_description": "Kioo-Malaria Antigen Test",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Kioo-Malaria Antigen Test",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "c_max_range": 13.0,
+  "c_min_range": 11.0,
+  "department": "Haematology",
+  "f_max_range": 16.0,
+  "f_min_range": 11.0,
+  "i_max_range": 22.0,
+  "i_min_range": 17.0,
+  "lab_test_code": "Kioo-Hemoglobin Estimation (Hb)",
+  "lab_test_description": "Kioo-Hemoglobin Estimation (Hb)",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Kioo-Hemoglobin Estimation (Hb)",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "gm %",
+  "legend_print_position": "Bottom",
+  "m_max_range": 18.0,
+  "m_min_range": 14.0
+ },
+ {
+  "abbr": "0",
+  "department": "Clinical Chemistry",
+  "f_max_range": 6.0,
+  "lab_test_code": "Kioo-Blood Sugar (Fasting)",
+  "lab_test_description": "ALAF-Blood Sugar (Fasting)",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Kioo-Blood Sugar (Fasting)",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "mmol/L",
+  "legend_print_position": "Bottom",
+  "m_max_range": 6.0
+ },
+ {
+  "abbr": "0",
+  "department": "Biochemistry",
+  "lab_test_code": "Venous Blood Gases",
+  "lab_test_description": "Venous",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Venous Blood Gases",
+  "lab_test_template_type": "Compound",
+  "legend_print_position": "Bottom",
+  "normal_test_templates": [
+   {
+    "lab_test_event": "pH",
+    "normal_range": "7.33-7.43"
+   },
+   {
+    "lab_test_event": "PCO2",
+    "lab_test_uom": "mmHg",
+    "normal_range": "41-51"
+   },
+   {
+    "lab_test_event": "PO2",
+    "lab_test_uom": "mmHg",
+    "normal_range": "35-40"
+   },
+   {
+    "lab_test_event": "HCO3",
+    "lab_test_uom": "mEq/L",
+    "normal_range": "24-28"
+   },
+   {
+    "lab_test_event": "Oxygen Saturation",
+    "lab_test_uom": "%",
+    "normal_range": "70-75"
+   }
+  ]
+ },
+ {
+  "abbr": "0",
+  "department": "Serology",
+  "descriptive_test_templates": [
+   {
+    "particulars": "Syphilis Test"
+   }
+  ],
+  "lab_test_code": "Syphilis Test",
+  "lab_test_description": "Syphilis Test",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Syphilis Test",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Laboratory",
+  "descriptive_test_templates": [
+   {
+    "particulars": "Blood Sample Collection"
+   }
+  ],
+  "lab_test_code": "Blood Sample Collection",
+  "lab_test_description": "Blood Sample Collection",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Blood Sample Collection",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Clinical Chemistry",
+  "lab_test_code": "CRP & PCT",
+  "lab_test_description": "CRP & PCT",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "CRP & PCT",
+  "lab_test_template_type": "Compound",
+  "legend_print_position": "Bottom",
+  "normal_test_templates": [
+   {
+    "lab_test_event": "C - Reactive Protein (CRP)",
+    "lab_test_uom": "mg/L",
+    "normal_range": "< 10"
+   },
+   {
+    "lab_test_event": "Procalcitonin (PCT)",
+    "lab_test_uom": "ng/mL",
+    "normal_range": "< 0.5"
+   }
+  ],
+  "sample": "Blood",
+  "sample_qty": 4.0,
+  "sample_uom": "ml"
+ },
+ {
+  "abbr": "0",
+  "department": "Haematology",
+  "lab_test_code": "PTT",
+  "lab_test_description": "PTT",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "PTT",
+  "lab_test_template_type": "Compound",
+  "legend_print_position": "Bottom",
+  "normal_test_templates": [
+   {
+    "lab_test_event": "Partial Thromboplastin Time (PTT)",
+    "lab_test_uom": "sec",
+    "normal_range": "25 - 35"
+   }
+  ],
+  "sample": "Blood",
+  "sample_qty": 4.0,
+  "sample_uom": "ml"
+ },
+ {
+  "abbr": "0",
+  "department": "Biochemistry",
+  "f_max_range": 0.3,
+  "lab_test_code": "Troponin I (Mwanza)",
+  "lab_test_description": "Troponin I (Mwanza)",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Troponin I (Mwanza)",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "ng / ml",
+  "legend_print_position": "Bottom",
+  "m_max_range": 0.3
+ },
+ {
+  "abbr": "0",
+  "c_max_range": 58.0,
+  "department": "Laboratory",
+  "f_max_range": 58.0,
+  "lab_test_code": "Myoglobin (Mwanza)",
+  "lab_test_description": "Myoglobin (Mwanza)",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "Myoglobin (Mwanza)",
+  "lab_test_template_type": "Single",
+  "legend_print_position": "Bottom",
+  "m_max_range": 58.0
+ },
+ {
+  "abbr": "0",
+  "department": "Laboratory",
+  "lab_test_code": "Cardiac Triple Marker (CMT - Mwanza)",
+  "lab_test_description": "<div class=\"ql-editor read-mode\"><p>Cardiac Triple Marker (CMT - Mwanza)</p></div>",
+  "lab_test_group": "Laboratory",
+  "lab_test_groups": [
+   {
+    "lab_test_description": "Troponin I (Mwanza)",
+    "lab_test_template": "Troponin I (Mwanza)",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "lab_test_description": "Myoglobin (Mwanza)",
+    "lab_test_template": "Myoglobin (Mwanza)",
+    "template_or_new_line": "Add Test"
+   },
+   {
+    "lab_test_description": "Creatine Kinase-MB",
+    "lab_test_template": "CK - MB",
+    "template_or_new_line": "Add Test"
+   }
+  ],
+  "lab_test_name": "Cardiac Triple Marker (CMT - Mwanza)",
+  "lab_test_template_type": "Grouped",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Clinical Chemistry",
+  "f_max_range": 0.282,
+  "f_min_range": 0.108,
+  "lab_test_code": "ICU Procalcitonin (PCT) Test",
+  "lab_test_description": "ICU Procalcitonin (PCT) Test",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "ICU Procalcitonin (PCT) Test",
+  "lab_test_normal_range": "0.108 - 0.282",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "%",
+  "legend_print_position": "Bottom",
+  "m_max_range": 0.282,
+  "m_min_range": 0.108
+ },
+ {
+  "abbr": "0",
+  "department": "Clinical Chemistry",
+  "f_max_range": 10.0,
+  "lab_test_code": "ICU C-Reactive Protein (CRP) Test",
+  "lab_test_description": "ICU C-Reactive Protein (CRP) Test",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "ICU C-Reactive Protein (CRP) Test",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "mg/L",
+  "legend_print_position": "Bottom",
+  "m_max_range": 10.0
+ },
+ {
+  "abbr": "0",
+  "c_max_range": 100.0,
+  "department": "Clinical Chemistry",
+  "f_max_range": 100.0,
+  "i_max_range": 100.0,
+  "lab_test_code": "ICU Brain Natriuretic Peptide (BNP) Test",
+  "lab_test_description": "ICU Brain Natriuretic Peptide (BNP) Test",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "ICU Brain Natriuretic Peptide (BNP) Test",
+  "lab_test_template_type": "Single",
+  "lab_test_uom": "pg/mL",
+  "legend_print_position": "Bottom",
+  "m_max_range": 100.0
+ },
+ {
+  "abbr": "0",
+  "department": "Clinical Chemistry",
+  "descriptive_test_templates": [
+   {
+    "particulars": "Troponin I"
+   },
+   {
+    "particulars": "Myoglobin"
+   },
+   {
+    "particulars": "CK-MB"
+   }
+  ],
+  "lab_test_code": "ICU CMT Rapid Test",
+  "lab_test_description": "ICU CMT Rapid Test",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "ICU CMT Rapid Test",
+  "lab_test_template_type": "Descriptive",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Clinical Chemistry",
+  "lab_test_code": "Test12",
+  "lab_test_description": "Test",
+  "lab_test_group": "Lab Test 5",
+  "lab_test_name": "Test12",
+  "lab_test_template_type": "Single",
+  "legend_print_position": "Bottom"
+ },
+ {
+  "abbr": "0",
+  "department": "Endocrinology",
+  "lab_test_code": "PROG",
+  "lab_test_description": "Progesterone",
+  "lab_test_group": "Laboratory",
+  "lab_test_name": "PROG",
+  "lab_test_template_type": "Compound",
+  "lab_test_uom": "ng/mL",
+  "legend_print_position": "Bottom",
+  "normal_test_templates": [
+   {
+    "allow_blank": 1,
+    "lab_test_event": "PROG-Male",
+    "lab_test_uom": "ng / ml",
+    "normal_range": "<2.75 ng/mL"
+   },
+   {
+    "allow_blank": 1,
+    "lab_test_event": "PROG-Follicular phase",
+    "lab_test_uom": "ng / ml",
+    "normal_range": "0.4-2.3ng/mL"
+   },
+   {
+    "allow_blank": 1,
+    "lab_test_event": "PROG-Luteal phase",
+    "lab_test_uom": "ng / ml",
+    "normal_range": "1.2-18.8ng/mL"
+   },
+   {
+    "allow_blank": 1,
+    "lab_test_event": "PROG-Post menopausal",
+    "lab_test_uom": "ng / ml",
+    "normal_range": "<1.4ng/mL"
+   },
+   {
+    "allow_blank": 1,
+    "lab_test_event": "PROG-Early pregnancy (0-12th week)",
+    "lab_test_uom": "ng / ml",
+    "normal_range": "15.8-46ng/mL"
+   },
+   {
+    "allow_blank": 1,
+    "lab_test_event": "PROG-Mid pregnancy(13-28thweek)",
+    "lab_test_uom": "ng / ml",
+    "normal_range": "15.6-74ng/mL"
+   },
+   {
+    "allow_blank": 1,
+    "lab_test_event": "PROG-Late pregnancy(29-40thweek)",
+    "lab_test_uom": "ng / ml",
+    "normal_range": "45-143ng/mL"
+   }
+  ],
+  "sample": "Blood",
+  "sample_qty": 4.0,
+  "sample_uom": "ml"
+ }
+]

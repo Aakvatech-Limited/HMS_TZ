@@ -7,6 +7,12 @@
  "field_order": [
   "hms_tz_setting",
   "settings_complete",
+  "catalogue_source",
+  "offers_lab_tests",
+  "offers_radiology",
+  "offers_procedures",
+  "offers_therapies",
+  "offers_medications",
   "nhif_prices_processed",
   "nhif_coverages_processed",
   "jubilee_prices_processed",
@@ -31,6 +37,43 @@
    "fieldtype": "Check",
    "in_list_view": 1,
    "label": "Settings Page Complete"
+  },
+  {
+   "fieldname": "catalogue_source",
+   "fieldtype": "Select",
+   "label": "Catalogue Source",
+   "options": "\nNHIF items\nStarter catalogue",
+   "description": "Where the templates of the facility come from. Locked once one source has created records."
+  },
+  {
+   "default": "1",
+   "fieldname": "offers_lab_tests",
+   "fieldtype": "Check",
+   "label": "Offers Lab Tests"
+  },
+  {
+   "default": "1",
+   "fieldname": "offers_radiology",
+   "fieldtype": "Check",
+   "label": "Offers Radiology"
+  },
+  {
+   "default": "1",
+   "fieldname": "offers_procedures",
+   "fieldtype": "Check",
+   "label": "Offers Procedures"
+  },
+  {
+   "default": "1",
+   "fieldname": "offers_therapies",
+   "fieldtype": "Check",
+   "label": "Offers Therapies"
+  },
+  {
+   "default": "1",
+   "fieldname": "offers_medications",
+   "fieldtype": "Check",
+   "label": "Offers Medications"
   },
   {
    "default": "0",
@@ -87,7 +130,7 @@
  "in_create": 1,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-11-24 17:00:00.000000",
+ "modified": "2026-12-22 08:00:00.000000",
  "modified_by": "Administrator",
  "module": "Hms Tz",
  "name": "Setup Status",

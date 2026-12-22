@@ -17,6 +17,7 @@ from hms_tz.hms_tz.doctype.nhif_template_mapping.nhif_knowledge import (
 	get_knowledge,
 )
 from hms_tz.hms_tz.doctype.nhif_template_mapping.nhif_template_creator import NHIFTemplateCreator
+from hms_tz.hms_tz.doctype.setup_status.catalogue import NHIF_SOURCE, check_source_allowed, get_skip_text
 from hms_tz.hms_tz.standard_records.standard_records import create_template_masters
 
 NHIF_ITEM_FIELDS = ("itemcode", "itemname", "itemtypeid", "servicetypeid", "strength", "dosage")
@@ -45,6 +46,7 @@ class NHIFTemplateMapping(Document):
 
 def classify_new_nhif_items(company):
 	"""Add a mapping for each active NHIF item of the company's price package that has none yet."""
+	check_source_allowed(company, NHIF_SOURCE)
 	create_template_masters(company)
 	classifier = NHIFClassifier(extra_entries=get_confirmed_entries())
 	items = get_new_nhif_items(company)
@@ -149,6 +151,9 @@ def retry_failed(company):
 
 def create_nhif_templates(setting, progress):
 	"""Setup runner step: classify the company's NHIF items, then create every sure proposal."""
+	skipped = get_skip_text(setting, NHIF_SOURCE)
+	if skipped:
+		return skipped
 	company = frappe.db.get_value("HMS TZ Setting", setting, "company")
 	if not frappe.db.get_value("HMS TZ Setting", setting, "enable_nhif_api"):
 		return _("NHIF is off")

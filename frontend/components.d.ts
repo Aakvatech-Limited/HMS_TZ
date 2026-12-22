@@ -19,6 +19,7 @@ declare module 'vue' {
     Autocomplete: typeof import('./src/components/controls/Autocomplete.vue')['default']
     BillOrderButton: typeof import('./src/components/appointments/reception/BillOrderButton.vue')['default']
     BiometricCaptureDialog: typeof import('./src/components/appointments/create/BiometricCaptureDialog.vue')['default']
+    CatalogueChoices: typeof import('./src/components/setup/CatalogueChoices.vue')['default']
     CreateAppointmentForm: typeof import('./src/components/appointments/create/CreateAppointmentForm.vue')['default']
     CreateClaimDialog: typeof import('./src/components/appointments/reception/CreateClaimDialog.vue')['default']
     DefaultViewControls: typeof import('./src/components/appointments/DefaultViewControls.vue')['default']
