@@ -1,5 +1,6 @@
 import { userResource } from "@/data/user";
-import { createRouter, createWebHistory } from "vue-router";
+import { call } from "frappe-ui";
+import { START_LOCATION, createRouter, createWebHistory } from "vue-router";
 import { session } from "./data/session";
 
 const routes = [
@@ -161,6 +162,24 @@ router.beforeEach(async (to, from, next) => {
   } else {
     next();
   }
+});
+
+/** Opening a setup page without a company selects the default one, or the only one. */
+router.beforeEach(async (to, from) => {
+  const isSetup = to.path === "/setup" || to.path.startsWith("/setup/");
+  if (!isSetup || to.query.company || from !== START_LOCATION) return true;
+  if (!session.isLoggedIn) return true;
+
+  try {
+    const company = await call("hms_tz.api.setup.get_default_company");
+    if (company) {
+      return { ...to, query: { ...to.query, company }, replace: true };
+    }
+  } catch (error) {
+    // The company is a convenience: the page still opens and the user selects one.
+    console.error("Default company lookup failed", error);
+  }
+  return true;
 });
 
 export default router;

@@ -2,6 +2,7 @@ import re
 
 import frappe
 from frappe import _
+from frappe.core.doctype.user_permission.user_permission import get_user_permissions
 from frappe.utils import cstr
 
 from hms_tz.hms_tz.doctype.setup_status.setup_status import get_setup_status
@@ -53,6 +54,21 @@ def get_desk_route():
 	"""Where the setup Desk button goes: the Polyclinic home when that app is installed, else the HMS TZ home."""
 	app = "polyclinic_tz" if "polyclinic_tz" in frappe.get_installed_apps() else "hms_tz"
 	return frappe.get_hooks("add_to_apps_screen", app_name=app)[0]["route"]
+
+
+@frappe.whitelist()
+def get_default_company():
+	"""The company a setup page opens with: the user's default, else the only company they can use."""
+	permitted = [
+		permission.get("doc")
+		for permission in get_user_permissions().get("Company", [])
+		if permission.get("applicable_for") in (None, "")
+	]
+	companies = permitted or frappe.get_all("Company", pluck="name")
+	default_company = frappe.defaults.get_user_default("Company")
+	if default_company in companies:
+		return default_company
+	return companies[0] if len(companies) == 1 else None
 
 
 @frappe.whitelist()
