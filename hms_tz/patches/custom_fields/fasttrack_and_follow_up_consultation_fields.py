@@ -17,11 +17,6 @@ def execute():
 		],
 		"Appointment Type": [
 			{
-				"fieldname": "source_sec",
-				"fieldtype": "Section Break",
-				"insert_after": "items",
-			},
-			{
 				"fieldname": "source",
 				"label": "Source",
 				"fieldtype": "Data",

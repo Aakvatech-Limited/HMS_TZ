@@ -32,38 +32,6 @@ def execute():
 				insert_after="description",
 				options="Healthcare Notes Template",
 			),
-			dict(
-				fieldname="healthcare_service_unit",
-				label="Healthcare Service Unit",
-				fieldtype="Link",
-				insert_after="healthcare_service_unit_type",
-				translatable=1,
-				options="Healthcare Service Unit",
-			),
-			dict(
-				fieldname="is_not_completed",
-				label="Is Not Completed",
-				fieldtype="Check",
-				insert_after="disabled",
-				translatable=1,
-			),
-			dict(
-				fieldname="is_inpatient",
-				label="Is Inpatient",
-				fieldtype="Check",
-				insert_after="is_not_completed",
-				description="If ticked, this procedure will be provided to admitted patient only",
-				translatable=1,
-			),
-		],
-		"Codification Table": [
-			dict(
-				fieldname="mtuha",
-				label="MTUHA",
-				fieldtype="Link",
-				insert_after="description",
-				options="MTUHA",
-			)
 		],
 		"Delivery Note Item": [
 			dict(
@@ -331,23 +299,6 @@ def execute():
 				options="Workflow State",
 			),
 		],
-		"Descriptive Test Template": [
-			dict(
-				fieldtype="Link",
-				label="Result Component",
-				fieldname="result_component",
-				insert_after="particulars",
-				options="Result Component",
-			)
-		],
-		"Diet Recommendation": [
-			dict(
-				fieldtype="Select",
-				label="Medical Code",
-				fieldname="medical_code",
-				insert_after="diet_plan",
-			)
-		],
 		"Drug Prescription": [
 			dict(
 				fieldtype="Float",
@@ -483,46 +434,9 @@ def execute():
 		],
 		"Healthcare Insurance Company": [
 			dict(
-				fieldtype="Link",
-				label="Default Price List",
-				fieldname="default_price_list",
-				insert_after="customer",
-				options="Price List",
-			),
-			dict(
-				fieldtype="Check",
-				label="Disabled",
-				fieldname="disabled",
-				insert_after="default_price_list",
-				bold=1,
-			),
-			dict(
 				fieldtype="Data",
 				label="Facility Code",
 				fieldname="facility_code",
-				insert_after="insurance_company_name",
-			),
-			dict(
-				fieldtype="Check",
-				label="Has Price Discount",
-				fieldname="hms_tz_has_price_discount",
-				insert_after="disabled",
-			),
-			dict(
-				fieldtype="Percent",
-				label="Price Discount(%)",
-				fieldname="hms_tz_price_discount",
-				insert_after="hms_tz_has_price_discount",
-				depends_on="eval: doc.hms_tz_has_price_discount == 1",
-				mandatory_depends_on="eval: doc.hms_tz_has_price_discount == 1",
-				bold=1,
-			),
-		],
-		"Healthcare Insurance Coverage Plan": [
-			dict(
-				fieldtype="Currency",
-				label="Default Daily Limit",
-				fieldname="daily_limit",
 				insert_after="insurance_company_name",
 			),
 		],
@@ -671,52 +585,12 @@ def execute():
 				insert_after="is_consultancy_chargeable",
 			),
 		],
-		"Inpatient Consultancy": [
-			dict(
-				fieldtype="Link",
-				label="Encounter",
-				fieldname="encounter",
-				insert_after="delivery_note",
-				options="Patient Encounter",
-			),
-			dict(
-				fieldtype="Check",
-				label="Invoiced",
-				fieldname="hms_tz_invoiced",
-				insert_after="encounter",
-			),
-			dict(
-				fieldtype="Check",
-				label="Is Discount Applied",
-				fieldname="hms_tz_is_discount_applied",
-				insert_after="rate",
-			),
-			dict(
-				fieldtype="Check",
-				label="Is Confirmed",
-				fieldname="is_confirmed",
-				insert_after="hms_tz_invoiced",
-			),
-		],
 		"Inpatient Occupancy": [
 			dict(
 				fieldtype="Currency",
 				label="Amount",
 				fieldname="amount",
 				insert_after="check_out",
-			),
-			dict(
-				fieldtype="Button",
-				label="Confirmed",
-				fieldname="confirmed",
-				insert_after="amount",
-			),
-			dict(
-				fieldtype="Link",
-				label="Delivery Note",
-				fieldname="delivery_note",
-				insert_after="confirmed",
-				options="Delivery Note",
 			),
 			dict(
 				fieldtype="Check",
@@ -963,20 +837,6 @@ def execute():
 				"insert_after": "medication",
 			},
 		],
-		"Item": [
-			{
-				"fieldtype": "Data",
-				"label": "Healthcare Service Template",
-				"fieldname": "healthcare_service_template",
-				"insert_after": "hms_item_name",
-			},
-			{
-				"fieldtype": "Data",
-				"label": "HMS Item Name",
-				"fieldname": "hms_item_name",
-				"insert_after": "item_name",
-			},
-		],
 		"Lab Prescription": [
 			{
 				"fieldtype": "Float",
@@ -1057,109 +917,6 @@ def execute():
 				"insert_after": "note",
 			},
 		],
-		"Lab Test Template": [
-			{
-				"fieldtype": "Float",
-				"label": "C Max Range",
-				"fieldname": "c_max_range",
-				"insert_after": "c_min_range",
-			},
-			{
-				"fieldtype": "Float",
-				"label": "C Min Range",
-				"fieldname": "c_min_range",
-				"insert_after": "column_break_30",
-			},
-			{
-				"fieldtype": "Data",
-				"label": "C Text",
-				"fieldname": "c_text",
-				"insert_after": "c_max_range",
-			},
-			{
-				"fieldtype": "Column Break",
-				"fieldname": "column_break_26",
-				"insert_after": "m_text",
-			},
-			{
-				"fieldtype": "Column Break",
-				"fieldname": "column_break_30",
-				"insert_after": "f_text",
-			},
-			{
-				"fieldtype": "Column Break",
-				"fieldname": "column_break_34",
-				"insert_after": "c_text",
-			},
-			{
-				"fieldtype": "Float",
-				"label": "F Max Range",
-				"fieldname": "f_max_range",
-				"insert_after": "f_min_range",
-			},
-			{
-				"fieldtype": "Float",
-				"label": "F Min Range",
-				"fieldname": "f_min_range",
-				"insert_after": "column_break_26",
-			},
-			{
-				"fieldtype": "Data",
-				"label": "F Text",
-				"fieldname": "f_text",
-				"insert_after": "f_max_range",
-			},
-			{
-				"fieldtype": "Link",
-				"label": "Healthcare Service Unit",
-				"fieldname": "healthcare_service_unit",
-				"insert_after": "healthcare_service_unit_type",
-				"options": "Healthcare Service Unit",
-			},
-			{
-				"fieldtype": "Float",
-				"label": "I Max Range",
-				"fieldname": "i_max_range",
-				"insert_after": "i_min_range",
-			},
-			{
-				"fieldtype": "Float",
-				"label": "I Min Range",
-				"fieldname": "i_min_range",
-				"insert_after": "column_break_34",
-			},
-			{
-				"fieldtype": "Data",
-				"label": "I Text",
-				"fieldname": "i_text",
-				"insert_after": "i_max_range",
-			},
-			{
-				"fieldtype": "Section Break",
-				"label": "Lab Routine Normals",
-				"fieldname": "lab_routine_normals",
-				"insert_after": "lab_test_normal_range",
-				"depends_on": "eval:doc.lab_test_template_type == 'Single'",
-			},
-			{
-				"fieldtype": "Float",
-				"label": "M Max Range",
-				"fieldname": "m_max_range",
-				"insert_after": "m_min_range",
-			},
-			{
-				"fieldtype": "Float",
-				"label": "M Min Range",
-				"fieldname": "m_min_range",
-				"insert_after": "lab_routine_normals",
-			},
-			{
-				"fieldtype": "Data",
-				"label": "M Text",
-				"fieldname": "m_text",
-				"insert_after": "m_max_range",
-			},
-		],
 		"Lab Test": [
 			{
 				"fieldtype": "Data",
@@ -1238,35 +995,6 @@ def execute():
 				"read_only": 1,
 			},
 		],
-		"LRPMT Returns": [
-			{
-				"fieldtype": "Section Break",
-				"label": "",
-				"fieldname": "hms_tz_help_msg_section_break",
-				"insert_after": "",
-				"idx": 1,
-			},
-			{
-				"fieldtype": "HTML",
-				"label": "",
-				"fieldname": "hms_tz_lrpmt_returns_help_msg",
-				"insert_after": "hms_tz_help_msg_section_break",
-				"options": "<div class='alert alert-warning'>\
-				    LRPMT Returns can be used to:<br>\
-                        1. Cancel draft and submitted lab test, radiology examination and clinical procedure<br>\
-                        2. Cancel non-created lab test, radiology examination and clinical procedure to remove them from itemized bill<br>\
-                        3. Cancel non-created drug items to remove them from itemized bill<br>\
-                        4. Cancel whole draft delivery note, even if one item of draft delivery note is selected<br>\
-                        5. Return quantities of submitted delivery note\
-			    </div>",
-			},
-			{
-				"fieldtype": "Section Break",
-				"label": "",
-				"fieldname": "hms_tz_patient_info",
-				"insert_after": "hms_tz_lrpmt_returns_help_msg",
-			},
-		],
 		# The field (Comment) shifted to json of medication change request 2024-03-12
 		# "Medication Change Request": [
 		#     {
@@ -1278,73 +1006,6 @@ def execute():
 		#         "read_only": 1,
 		#     }
 		# ],
-		"Medication": [
-			{
-				"fieldtype": "Small Text",
-				"label": "Default Comments",
-				"fieldname": "default_comments",
-				"insert_after": "default_prescription_dosage",
-			},
-			{
-				"fieldtype": "Link",
-				"label": "Healthcare Service Unit",
-				"fieldname": "healthcare_service_unit",
-				"insert_after": "default_comments",
-				"options": "Healthcare Service Unit",
-			},
-			{
-				"fieldtype": "Data",
-				"label": "Strength Text",
-				"fieldname": "strength_text",
-				"insert_after": "disabled",
-			},
-		],
-		"Normal Test Result": [
-			{
-				"fieldtype": "Data",
-				"label": "Detailed Normal Range",
-				"fieldname": "detailed_normal_range",
-				"insert_after": "conversion_factor",
-				"columns": 2,
-			},
-			{
-				"fieldtype": "Float",
-				"label": "Max Normal",
-				"fieldname": "max_normal",
-				"insert_after": "min_normal",
-			},
-			{
-				"fieldtype": "Float",
-				"label": "Min Normal",
-				"fieldname": "min_normal",
-				"insert_after": "require_result_value",
-				"read_only": 1,
-			},
-			{
-				"fieldtype": "Data",
-				"label": "Result Status",
-				"fieldname": "result_status",
-				"insert_after": "detailed_normal_range",
-				"read_only": 1,
-				"columns": 1,
-			},
-			{
-				"fieldtype": "Data",
-				"label": "Text Normal",
-				"fieldname": "text_normal",
-				"insert_after": "max_normal",
-				"read_only": 1,
-			},
-		],
-		"Original Delivery Note Item": [
-			{
-				"fieldtype": "Check",
-				"label": "Is Discount Applied",
-				"fieldname": "hms_tz_is_discount_applied",
-				"insert_after": "amount",
-				"description": "Discount is applied only if the discount percent is defined on Healthcare Insurance Company",
-			}
-		],
 		"Patient Appointment": [
 			{
 				"fieldtype": "Data",
@@ -1515,40 +1176,6 @@ def execute():
 				"label": "SMS Sent",
 				"fieldname": "sms_sent",
 				"insert_after": "reminded",
-			},
-		],
-		"Patient Encounter Symptom": [
-			{
-				"fieldtype": "Small Text",
-				"label": "Complaint Comments",
-				"fieldname": "complaint_comments",
-				"insert_after": "complaint_duration",
-				"default": "Onset: \nLocation: \nDuration: \nCharacterization: \nAlleviating and Aggravating factors: \nRadiation: \nTemporal factor: \nSeverity: \n",
-				"in_list_view": 1,
-				"translatable": 1,
-				"description": "<hr>Onset: When did the CC begin?<br>\nLocation: Where is the CC located?<br>\nDuration: How long has the CC been going on for?<br>\nCharacterization: How does the patient describe the CC?<br>\nAlleviating and Aggravating factors: What makes the CC better? Worse?<br>\nRadiation: Does the CC move or stay in one location?<br>\nTemporal factor: Is the CC worse (or better) at a certain time of the day?<br>\nSeverity: Using a scale of 1 to 10, 1 being the least, 10 being the worst, how does the patient rate the CC?<br>\n",
-			},
-			{
-				"fieldtype": "Data",
-				"label": "Complaint Duration",
-				"fieldname": "complaint_duration",
-				"insert_after": "complaint",
-				"in_list_view": 1,
-				"translatable": 1,
-			},
-			{
-				"fieldtype": "Duration",
-				"label": "Compliant Duration",
-				"fieldname": "compliant_duration",
-				"insert_after": "complaint",
-				"hidden": 1,
-			},
-			{
-				"fieldtype": "Link",
-				"label": "System",
-				"fieldname": "system",
-				"insert_after": "compliant_duration",
-				"options": "Organ System",
 			},
 		],
 		"Patient Encounter": [
@@ -1924,13 +1551,6 @@ def execute():
 				"print_hide": 1,
 			},
 			{
-				"fieldtype": "Section Break",
-				"label": "Reference",
-				"fieldname": "reference",
-				"insert_after": "diagnosis_in_print",
-				"hidden": 1,
-			},
-			{
 				"fieldtype": "Link",
 				"label": "Reference Encounter",
 				"fieldname": "reference_encounter",
@@ -1993,62 +1613,6 @@ def execute():
 				"fieldname": "undo_set_as_final",
 				"insert_after": "encounter_type",
 				"permlevel": 3,
-			},
-		],
-		"Patient Referral": [
-			{
-				"fieldtype": "Data",
-				"label": "Insurance Company",
-				"fieldname": "insurance_company",
-				"insert_after": "patient_mobile",
-				"fetch_from": "patient_encounter.insurance_company",
-				"read_only": 1,
-				"translatable": 1,
-			},
-			{
-				"fieldtype": "Data",
-				"label": "Insurance Coverage Plan",
-				"fieldname": "insurance_coverage_plan",
-				"insert_after": "insurance_company",
-				"fetch_from": "patient_encounter.insurance_coverage_plan",
-				"read_only": 1,
-				"translatable": 1,
-			},
-			{
-				"fieldtype": "Data",
-				"label": "Patient Mobile",
-				"fieldname": "patient_mobile",
-				"insert_after": "patient_name",
-				"fetch_from": "patient.mobile",
-				"read_only": 1,
-				"translatable": 1,
-			},
-			{
-				"fieldtype": "Data",
-				"label": "Patient Name",
-				"fieldname": "patient_name",
-				"insert_after": "patient",
-				"fetch_from": "patient.patient_name",
-				"read_only": 1,
-				"in_list_view": 1,
-				"in_standard_filter": 1,
-				"translatable": 1,
-			},
-			{
-				"fieldtype": "Link",
-				"label": "Referred to Facility",
-				"fieldname": "referred_to_facility",
-				"insert_after": "referred_to_medical_department",
-				"options": "NHIF Facility Code",
-			},
-			{
-				"fieldtype": "Data",
-				"label": "Referred to Medical Department",
-				"fieldname": "referred_to_medical_department",
-				"insert_after": "referred_to_practitioner",
-				"fetch_from": "referred_to_practitioner.department",
-				"read_only": 1,
-				"translatable": 1,
 			},
 		],
 		"Patient": [
@@ -2220,97 +1784,6 @@ def execute():
 				"depends_on": 'eval:doc.how_did_you_hear_about_us == "Referred"',
 			},
 		],
-		"Prescription Dosage": [
-			{
-				"fieldtype": "Column Break",
-				"label": "",
-				"fieldname": "column_break_1",
-				"insert_after": "dosage",
-			},
-			{
-				"fieldtype": "Float",
-				"label": "Quantity in PCs",
-				"fieldname": "default_strength",
-				"insert_after": "column_break_1",
-				"allow_in_quick_entry": 1,
-				"description": "Enter total quantity in PCs (tabs, caps, vials) of prescription to be dispensed for each day",
-			},
-			{
-				"fieldtype": "Link",
-				"label": "Dosage Form",
-				"fieldname": "dosage_form",
-				"insert_after": "default_strength",
-				"options": "Dosage Form",
-			},
-			{
-				"fieldtype": "Section Break",
-				"label": "",
-				"fieldname": "section_break_3",
-				"insert_after": "dosage_form",
-			},
-		],
-		"Previous Drug Prescription": [
-			{
-				"fieldtype": "Check",
-				"label": "Is Cancelled",
-				"fieldname": "is_cancelled",
-				"insert_after": "cancelled",
-				"read_only": 1,
-				"allow_on_submit": 1,
-			},
-			{
-				"fieldtype": "Check",
-				"label": "NHIF 2C Form",
-				"fieldname": "nhif_2c_form",
-				"insert_after": "prescribe",
-			},
-		],
-		"Previous Lab Prescription": [
-			{
-				"fieldtype": "Check",
-				"label": "Is Cancelled",
-				"fieldname": "is_cancelled",
-				"insert_after": "cancelled",
-				"read_only": 1,
-				"allow_on_submit": 1,
-			},
-		],
-		"Previous Procedure Prescription": [
-			{
-				"fieldtype": "Check",
-				"label": "Is Cancelled",
-				"fieldname": "is_cancelled",
-				"insert_after": "cancelled",
-				"read_only": 1,
-				"allow_on_submit": 1,
-			}
-		],
-		"Previous Radiology Procedure Prescription": [
-			{
-				"fieldtype": "Check",
-				"label": "Is Cancelled",
-				"fieldname": "is_cancelled",
-				"insert_after": "cancelled",
-				"read_only": 1,
-				"allow_on_submit": 1,
-			}
-		],
-		"Previous Therapy Plan Detail": [
-			{
-				"fieldtype": "Column Break",
-				"label": "",
-				"fieldname": "column_break_6",
-				"insert_after": "sessions_completed",
-			},
-			{
-				"fieldtype": "Check",
-				"label": "Is Cancelled",
-				"fieldname": "is_cancelled",
-				"insert_after": "cancelled",
-				"read_only": 1,
-				"allow_on_submit": 1,
-			},
-		],
 		"Procedure Prescription": [
 			{
 				"fieldtype": "Float",
@@ -2424,38 +1897,6 @@ def execute():
 				"label": "",
 				"fieldname": "section_break_28",
 				"insert_after": "note",
-			},
-		],
-		"Radiology Examination Template": [
-			{
-				"fieldtype": "Link",
-				"label": "Healthcare Service Unit",
-				"fieldname": "healthcare_service_unit",
-				"insert_after": "healthcare_service_unit_type",
-				"options": "Healthcare Service Unit",
-				"hidden": 1,
-			},
-			{
-				"fieldtype": "Section Break",
-				"label": "Radiology Report",
-				"fieldname": "radiology_report",
-				"insert_after": "medical_code",
-			},
-			{
-				"fieldtype": "Text Editor",
-				"label": "Radiology Report Details",
-				"fieldname": "radiology_report_details",
-				"insert_after": "radiology_report_type",
-				"fetch_from": "radiology_report_type.terms",
-				"fetch_if_empty": 1,
-				"translatable": 1,
-			},
-			{
-				"fieldtype": "Link",
-				"label": "Radiology Report Type",
-				"fieldname": "radiology_report_type",
-				"insert_after": "radiology_report",
-				"options": "Healthcare Notes Template",
 			},
 		],
 		"Radiology Examination": [
@@ -2723,53 +2164,6 @@ def execute():
 				"read_only": 1,
 				"allow_on_submit": 1,
 				"bold": 1,
-			},
-		],
-		"Sales Order": [
-			{
-				"fieldtype": "Data",
-				"label": "Patient Actual Name",
-				"fieldname": "patient_actual_name",
-				"insert_after": "customer_name",
-				"depends_on": 'eval: doc.customer == "Cash Customer"',
-				"mandatory_depends_on": 'eval: doc.customer == "Cash Customer"',
-				"translatable": 1,
-			},
-			{
-				"fieldtype": "Data",
-				"label": "Patient Mobile Number",
-				"fieldname": "patient_mobile_number",
-				"insert_after": "patient_actual_name",
-				"options": "Phone",
-				"depends_on": 'eval: doc.customer == "Cash Customer"',
-				"mandatory_depends_on": 'eval: doc.customer == "Cash Customer"',
-				"translatable": 1,
-			},
-		],
-		"Sample Collection": [
-			{
-				"fieldtype": "Link",
-				"label": "Ref DocType",
-				"fieldname": "ref_doctype",
-				"insert_after": "section_break_20",
-				"options": "DocType",
-				"read_only": 1,
-				"print_hide": 1,
-			},
-			{
-				"fieldtype": "Dynamic Link",
-				"label": "Ref DocName",
-				"fieldname": "ref_docname",
-				"insert_after": "ref_doctype",
-				"options": "ref_doctype",
-				"read_only": 1,
-				"print_hide": 1,
-			},
-			{
-				"fieldtype": "Section Break",
-				"label": "",
-				"fieldname": "section_break_20",
-				"insert_after": "sample_details",
 			},
 		],
 		"Therapy Plan Detail": [

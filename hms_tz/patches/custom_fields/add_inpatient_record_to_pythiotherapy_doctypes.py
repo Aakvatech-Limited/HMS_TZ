@@ -14,16 +14,5 @@ def execute():
 				"fetch_if_empty": 1,
 			}
 		],
-		"Patient Assessment": [
-			{
-				"fieldname": "inpatient_record",
-				"label": "Inpatient Record",
-				"fieldtype": "Link",
-				"options": "Inpatient Record",
-				"insert_after": "patient",
-				"fecth_from": "patient.inpatient_record",
-				"fetch_if_empty": 1,
-			}
-		],
 	}
 	create_custom_fields(fields, update=True)
