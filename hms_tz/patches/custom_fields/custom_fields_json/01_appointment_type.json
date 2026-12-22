@@ -822,7 +822,7 @@
         "precision": "",
         "hide_seconds": 0,
         "hide_days": 0,
-        "options": "",
+        "options": "\n1-Normal Visit\n2-Emergency Visit\n3-Referral Visit\n4-Vifurushi Follow up Visit\n5-Investigation Visit\n6-Occupational Visit\n7-Medicine Re-fill Visit\n8-Other Visit\n9-Follow up Visit\n10-New case Visit",
         "sort_options": 0,
         "fetch_if_empty": 0,
         "collapsible": 0,
