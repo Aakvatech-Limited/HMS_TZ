@@ -16,6 +16,7 @@ from hms_tz.hms_tz.doctype.setup_status.catalogue import (
 )
 from hms_tz.hms_tz.doctype.setup_status.setup_status import get_setup_status
 from hms_tz.hms_tz.starter_catalogue.creator import SERVICE_GROUPS, create_starter_catalogue
+from hms_tz.patches.lock_nhif_catalogue_source import execute as lock_nhif_catalogue_source
 from hms_tz.tests.setup_template_helpers import COMPANY, delete_templates, prepare_company
 from hms_tz.tests.test_standard_records import FakeProgress
 
@@ -127,6 +128,14 @@ class TestStarterCatalogue(FrappeTestCase):
 		self.run_step()
 		set_catalogue_source(self.setting, NHIF_SOURCE)
 		self.assertEqual(get_catalogue_source(self.setting), NHIF_SOURCE)
+
+	def test_the_patch_locks_nhif_for_a_setting_whose_nhif_step_created_records(self):
+		status = get_setup_status(self.setting)
+		status.append("run_steps", {"step": "nhif_templates", "label": "NHIF templates", "added": 4})
+		status.save()
+		lock_nhif_catalogue_source()
+		with self.assertRaisesRegex(frappe.ValidationError, "already created from NHIF items"):
+			set_catalogue_source(self.setting, STARTER_SOURCE)
 
 	def test_the_page_saves_the_source_and_the_groups_offered(self):
 		save_catalogue_choices(COMPANY, source=NHIF_SOURCE, offers='{"offers_radiology": 0}')
