@@ -12,15 +12,31 @@
 }
 
 /* Success Toast - Appointment created/updated */
-.Vue__Toastification__toast--success {
-  @apply bg-green-50 border-green-200 text-green-800 !important;
+.Vue-Toastification__toast--success {
+  @apply rounded-6 border-2 border-green-500 bg-green-50 text-gray-900 !important;
+}
+
+.Vue-Toastification__toast--success .Vue-Toastification__icon {
+  @apply text-green-700 !important;
+}
+
+.Vue-Toastification__toast--success .Vue-Toastification__close-button {
+  @apply text-gray-500 !important;
 }
 
 /* Error Toast - Appointment errors */
-.Vue__Toastification__toast--error {
-  @apply bg-red-50 border-red-200 text-red-800 !important;
+.Vue-Toastification__toast--error {
+  @apply rounded-6 border-2 border-red-500 bg-red-50 text-gray-900 !important;
   white-space: pre-line !important; /* Preserve line breaks for better formatting */
   line-height: 1.5 !important; /* Better spacing between lines */
+}
+
+.Vue-Toastification__toast--error .Vue-Toastification__icon {
+  @apply text-red-700 !important;
+}
+
+.Vue-Toastification__toast--error .Vue-Toastification__close-button {
+  @apply text-gray-500 !important;
 }
 
 /* Warning Toast - Appointment warnings */
