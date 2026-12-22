@@ -52,16 +52,6 @@
         "doctype": "Custom Field"
     },
     {
-        "fieldtype": "Link",
-        "label": "Healthcare Service Unit",
-        "fieldname": "healthcare_service_unit",
-        "insert_after": "healthcare_service_unit_type",
-        "options": "Healthcare Service Unit",
-        "hidden": 1,
-        "dt": "Radiology Examination Template",
-        "doctype": "Custom Field"
-    },
-    {
         "fieldtype": "Section Break",
         "label": "Radiology Report",
         "fieldname": "radiology_report",

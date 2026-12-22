@@ -17,14 +17,5 @@
         "insert_after": "amount",
         "dt": "Inpatient Occupancy",
         "doctype": "Custom Field"
-    },
-    {
-        "fieldtype": "Link",
-        "label": "Delivery Note",
-        "fieldname": "delivery_note",
-        "insert_after": "confirmed",
-        "options": "Delivery Note",
-        "dt": "Inpatient Occupancy",
-        "doctype": "Custom Field"
     }
 ]

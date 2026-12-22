@@ -8,13 +8,5 @@
         "allow_on_submit": 1,
         "dt": "Previous Drug Prescription",
         "doctype": "Custom Field"
-    },
-    {
-        "fieldtype": "Check",
-        "label": "NHIF 2C Form",
-        "fieldname": "nhif_2c_form",
-        "insert_after": "prescribe",
-        "dt": "Previous Drug Prescription",
-        "doctype": "Custom Field"
     }
 ]

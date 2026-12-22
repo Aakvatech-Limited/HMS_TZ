@@ -71,15 +71,6 @@
         "doctype": "Custom Field"
     },
     {
-        "fieldtype": "Link",
-        "label": "Healthcare Service Unit",
-        "fieldname": "healthcare_service_unit",
-        "insert_after": "default_comments",
-        "options": "Healthcare Service Unit",
-        "dt": "Medication",
-        "doctype": "Custom Field"
-    },
-    {
         "fieldtype": "Data",
         "label": "Strength Text",
         "fieldname": "strength_text",
