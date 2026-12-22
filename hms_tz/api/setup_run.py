@@ -2,7 +2,7 @@ import frappe
 
 from hms_tz.api.setup import get_company_setup
 from hms_tz.hms_tz.doctype.setup_status.catalogue import (
-	SOURCE_STEPS,
+	SOURCES,
 	get_catalogue_source,
 	get_used_source,
 	set_catalogue_source,
@@ -41,7 +41,7 @@ def get_catalogue_values(status):
 	setting = status.hms_tz_setting
 	return {
 		"source": get_catalogue_source(setting),
-		"sources": list(SOURCE_STEPS),
+		"sources": list(SOURCES),
 		"used_source": get_used_source(setting),
 		"groups": [
 			{"fieldname": flag, "label": doctype, "offered": status.get(flag)}

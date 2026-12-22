@@ -3,8 +3,7 @@ from frappe import _
 
 NHIF_SOURCE = "NHIF items"
 STARTER_SOURCE = "Starter catalogue"
-# Runner step of each source of the catalogue.
-SOURCE_STEPS = {NHIF_SOURCE: "nhif_templates", STARTER_SOURCE: "starter_catalogue"}
+SOURCES = (NHIF_SOURCE, STARTER_SOURCE)
 
 
 def get_catalogue_source(setting):
@@ -18,15 +17,21 @@ def get_catalogue_source(setting):
 
 
 def get_used_source(setting):
-	"""The source whose step already added records, or None."""
-	for source, step in SOURCE_STEPS.items():
-		if frappe.db.get_value("Setup Run Step", {"parent": setting, "step": step}, "added"):
-			return source
+	"""The source that already created records, or None."""
+	status = frappe.db.get_value(
+		"Setup Status", setting, ["catalogue_source", "catalogue_locked"], as_dict=True
+	)
+	return status.catalogue_source if status and status.catalogue_locked else None
+
+
+def lock_catalogue_source(setting, source):
+	"""Remember that the source created records; a run again adds nothing, so the run steps cannot tell."""
+	frappe.db.set_value("Setup Status", setting, {"catalogue_source": source, "catalogue_locked": 1})
 
 
 def set_catalogue_source(setting, source):
 	"""Choose the source; blocked once the other source has created records, so no service is made twice."""
-	if source not in SOURCE_STEPS:
+	if source not in SOURCES:
 		frappe.throw(_("{0} is not a catalogue source.").format(source))
 	used = get_used_source(setting)
 	if used and used != source:

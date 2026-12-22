@@ -15,7 +15,7 @@ from hms_tz.hms_tz.doctype.setup_status.catalogue import (
 	set_catalogue_source,
 )
 from hms_tz.hms_tz.doctype.setup_status.setup_status import get_setup_status
-from hms_tz.hms_tz.starter_catalogue.creator import create_starter_catalogue
+from hms_tz.hms_tz.starter_catalogue.creator import SERVICE_GROUPS, create_starter_catalogue
 from hms_tz.tests.setup_template_helpers import COMPANY, delete_templates, prepare_company
 from hms_tz.tests.test_standard_records import FakeProgress
 
@@ -114,13 +114,19 @@ class TestStarterCatalogue(FrappeTestCase):
 		with self.assertRaisesRegex(frappe.ValidationError, "is Starter catalogue, not NHIF items"):
 			classify_new_nhif_items(COMPANY)
 
-	def test_the_source_is_blocked_once_the_other_source_created_records(self):
-		status = get_setup_status(self.setting)
-		status.append("run_steps", {"step": "starter_catalogue", "label": "Starter catalogue", "added": 3})
-		status.save()
+	def test_the_source_is_blocked_once_the_other_source_created_records_even_after_a_run_again(self):
+		self.run_step()
+		self.assertEqual(self.run_step()[1].added, 0)
 		set_catalogue_source(self.setting, STARTER_SOURCE)
 		with self.assertRaisesRegex(frappe.ValidationError, "already created from Starter catalogue"):
 			set_catalogue_source(self.setting, NHIF_SOURCE)
+
+	def test_a_source_that_created_nothing_can_still_be_changed(self):
+		for _doctype, _name_field, flag in SERVICE_GROUPS:
+			frappe.db.set_value("Setup Status", self.setting, flag, 0)
+		self.run_step()
+		set_catalogue_source(self.setting, NHIF_SOURCE)
+		self.assertEqual(get_catalogue_source(self.setting), NHIF_SOURCE)
 
 	def test_the_page_saves_the_source_and_the_groups_offered(self):
 		save_catalogue_choices(COMPANY, source=NHIF_SOURCE, offers='{"offers_radiology": 0}')
