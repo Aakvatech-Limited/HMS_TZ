@@ -1298,7 +1298,7 @@
         "translatable": 1,
         "hide_border": 0,
         "show_dashboard": 0,
-        "permlevel": 2,
+        "permlevel": 0,
         "columns": 0,
         "doctype": "Custom Field"
     },
