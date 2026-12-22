@@ -68,7 +68,27 @@
       />
     </aside>
 
-    <div class="min-w-0 flex-1">
+    <div class="relative min-w-0 flex-1">
+      <div class="absolute right-6 top-3 z-10 flex items-center gap-2">
+        <Button
+          variant="ghost"
+          icon-left="lucide-app-window"
+          label="Desk"
+          @click="openDesk"
+        />
+        <Dropdown :options="userOptions" side="bottom" align="end">
+          <Button variant="ghost">
+            <template #prefix>
+              <Avatar
+                :label="userName"
+                :image="user.doc?.user_image"
+                size="md"
+              />
+            </template>
+            <span class="max-w-40 truncate">{{ userName }}</span>
+          </Button>
+        </Dropdown>
+      </div>
       <slot />
     </div>
   </div>
@@ -77,7 +97,8 @@
 <script setup>
 import Link from "@/components/controls/Link.vue";
 import { getNavigationGroups, getRunLabel } from "@/data/setupNavigation";
-import { createResource } from "frappe-ui";
+import { session } from "@/data/session";
+import { Avatar, Dropdown, call, createResource, useDoc } from "frappe-ui";
 import { computed, watch } from "vue";
 import { useRoute } from "vue-router";
 
@@ -89,6 +110,20 @@ const navigation = createResource({
   url: "hms_tz.api.setup.get_setup_navigation",
   makeParams: () => ({ company: props.company }),
 });
+
+const user = useDoc({ doctype: "User", name: session.user });
+const userName = computed(() => user.doc?.full_name || session.user || "");
+const userOptions = [
+  {
+    label: "Log out",
+    icon: "lucide-log-out",
+    onClick: () => session.logout.submit(),
+  },
+];
+
+async function openDesk() {
+  window.location.href = await call("hms_tz.api.setup.get_desk_route");
+}
 
 const groups = computed(() => getNavigationGroups(navigation.data));
 
