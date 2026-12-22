@@ -9,5 +9,14 @@
         "bold": 1,
         "description": "If checked, each signature is saved once as a file and documents keep a pointer to it.",
         "doctype": "Custom Field"
+    },
+    {
+        "dt": "Healthcare Settings",
+        "fieldname": "automate_appointment_invoicing",
+        "fieldtype": "Check",
+        "label": "Automate Appointment Invoicing",
+        "insert_after": "show_payment_popup",
+        "description": "Manage Appointment Invoice submit and cancel automatically for Patient Encounter",
+        "doctype": "Custom Field"
     }
 ]
