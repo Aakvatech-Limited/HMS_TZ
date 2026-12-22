@@ -1,0 +1,24 @@
+{
+ "doctype": "Dashboard Chart",
+ "name": "Hospital Audit Clinical Compliance Trend",
+ "chart_name": "Hospital Audit Clinical Compliance Trend",
+ "chart_type": "Custom",
+ "source": "Hospital Audit Clinical Compliance Source",
+ "type": "Line",
+ "timeseries": 0,
+ "module": "Hms Tz",
+ "is_standard": 1,
+ "is_public": 0,
+ "filters_json": "{}",
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Hospital Audit Manager"
+  },
+  {
+   "role": "Hospital Audit Viewer"
+  }
+ ]
+}
