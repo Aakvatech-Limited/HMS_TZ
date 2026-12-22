@@ -1205,7 +1205,8 @@
         "show_dashboard": 0,
         "permlevel": 0,
         "columns": 0,
-        "doctype": "Custom Field"
+        "doctype": "Custom Field",
+        "default": "{patient_name} - {template}"
     },
     {
         "name": "Lab Test-service_comment",
@@ -1511,7 +1512,7 @@
         "idx": 9,
         "is_system_generated": 1,
         "dt": "Lab Test",
-        "label": "Service Reference Number",
+        "label": "Approval Number",
         "fieldname": "approval_number",
         "insert_after": "is_restricted",
         "length": 0,
