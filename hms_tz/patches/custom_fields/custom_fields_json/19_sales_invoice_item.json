@@ -328,7 +328,8 @@
         "hide_border": 0,
         "permlevel": 0,
         "columns": 0,
-        "doctype": "Custom Field"
+        "doctype": "Custom Field",
+        "depends_on": "eval: doc.reference_dt==\"Lab Prescription\" || doc.reference_dt==\"Radiology Procedure Prescription\" || doc.reference_dt==\"Procedure Prescription\" "
     },
     {
         "name": "Sales Invoice Item-healthcare_service_unit",
