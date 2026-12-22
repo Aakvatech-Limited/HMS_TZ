@@ -1,9 +1,11 @@
+import { useToast } from "@/composables/useToast";
 import dayjs from "dayjs";
 import { createResource } from "frappe-ui";
 import { defineStore } from "pinia";
 import { computed, ref } from "vue";
 
 export const useRosterStore = defineStore("roster", () => {
+  const { showSuccess, handleResourceError } = useToast();
   // Filter state
   const company = ref("");
   const startDate = ref(dayjs().format("YYYY-MM-DD"));
@@ -125,8 +127,9 @@ export const useRosterStore = defineStore("roster", () => {
       pendingChanges.value = [];
       isLoading.value = false;
     },
-    onError() {
+    onError(error) {
       isLoading.value = false;
+      handleResourceError(error);
     },
   });
 
@@ -143,10 +146,12 @@ export const useRosterStore = defineStore("roster", () => {
     url: "hms_tz.hms_tz.doctype.nursing_schedule.roster.save_roster_assignments",
     onSuccess() {
       isSaving.value = false;
+      showSuccess("Roster saved");
       loadRoster();
     },
-    onError() {
+    onError(error) {
       isSaving.value = false;
+      handleResourceError(error);
     },
   });
 

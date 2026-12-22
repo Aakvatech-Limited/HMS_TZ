@@ -1,9 +1,11 @@
+import { useToast } from "@/composables/useToast";
 import dayjs from "dayjs";
 import { createResource } from "frappe-ui";
 import { defineStore } from "pinia";
 import { computed, ref } from "vue";
 
 export const useOTRosterStore = defineStore("otRoster", () => {
+  const { showSuccess, handleResourceError } = useToast();
   // Filter state
   const company = ref("");
   const currentYear = ref(new Date().getFullYear());
@@ -126,30 +128,37 @@ export const useOTRosterStore = defineStore("otRoster", () => {
       schedules.value = data.schedules || [];
       isLoading.value = false;
     },
-    onError() {
+    onError(error) {
       isLoading.value = false;
+      handleResourceError(error);
     },
   });
 
   const saveResource = createResource({
     url: "hms_tz.hms_tz.doctype.ot_schedule.roster.save_ot_schedule",
     onSuccess() {
+      showSuccess("OT schedule saved");
       loadRoster();
     },
+    onError: handleResourceError,
   });
 
   const removeResource = createResource({
     url: "hms_tz.hms_tz.doctype.ot_schedule.roster.remove_ot_schedule",
     onSuccess() {
+      showSuccess("OT schedule removed");
       loadRoster();
     },
+    onError: handleResourceError,
   });
 
   const postponeResource = createResource({
     url: "hms_tz.hms_tz.doctype.ot_schedule.roster.postpone_ot_schedule",
     onSuccess() {
+      showSuccess("OT schedule postponed");
       loadRoster();
     },
+    onError: handleResourceError,
   });
 
   function loadRoster() {
