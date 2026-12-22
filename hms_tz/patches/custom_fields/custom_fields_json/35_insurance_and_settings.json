@@ -1,0 +1,173 @@
+[
+    {
+        "fieldname": "validate_medical_code_for_insurance_patients",
+        "label": "Validate Medical Code for Insurance Patients",
+        "fieldtype": "Check",
+        "insert_after": "facility_code",
+        "default": 1,
+        "description": "If checked, system will validate medical code for insurance patients on patient encounter",
+        "dt": "Healthcare Insurance Company",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "no_of_days_for_follow_up",
+        "label": "Valid Number of Days for Follow Up",
+        "fieldtype": "Int",
+        "insert_after": "hms_tz_price_discount",
+        "dt": "Healthcare Insurance Company",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Link",
+        "label": "Default Price List",
+        "fieldname": "default_price_list",
+        "insert_after": "customer",
+        "options": "Price List",
+        "dt": "Healthcare Insurance Company",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Check",
+        "label": "Disabled",
+        "fieldname": "disabled",
+        "insert_after": "default_price_list",
+        "bold": 1,
+        "dt": "Healthcare Insurance Company",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Check",
+        "label": "Has Price Discount",
+        "fieldname": "hms_tz_has_price_discount",
+        "insert_after": "disabled",
+        "dt": "Healthcare Insurance Company",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Percent",
+        "label": "Price Discount(%)",
+        "fieldname": "hms_tz_price_discount",
+        "insert_after": "hms_tz_has_price_discount",
+        "depends_on": "eval: doc.hms_tz_has_price_discount == 1",
+        "mandatory_depends_on": "eval: doc.hms_tz_has_price_discount == 1",
+        "bold": 1,
+        "dt": "Healthcare Insurance Company",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "auto_set_pharmacy_on_patient_encounter",
+        "label": "Auto Set Pharmacy on Patient Encounter",
+        "fieldtype": "Check",
+        "default": 1,
+        "insert_after": "hms_tz_submit_encounter_on_limit_exceed",
+        "description": "If ticked then pharmacy will be auto set on patient encounter",
+        "dt": "Healthcare Insurance Coverage Plan",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "opd_insurance_pharmacy",
+        "fieldtype": "Link",
+        "label": "OPD Insurance Pharmacy",
+        "options": "Healthcare Service Unit",
+        "insert_after": "auto_set_pharmacy_on_patient_encounter",
+        "depends_on": "eval:doc.auto_set_pharmacy_on_patient_encounter == 1",
+        "mandatory_depends_on": "eval:doc.auto_set_pharmacy_on_patient_encounter == 1",
+        "description": "This pharmacy will be auto set on patient encounter, for OPD patients of this coverage plan",
+        "dt": "Healthcare Insurance Coverage Plan",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "ipd_insurance_pharmacy",
+        "fieldtype": "Link",
+        "label": "IPD Insurance Pharmacy",
+        "options": "Healthcare Service Unit",
+        "insert_after": "opd_insurance_pharmacy",
+        "depends_on": "eval:doc.auto_set_pharmacy_on_patient_encounter == 1",
+        "mandatory_depends_on": "eval:doc.auto_set_pharmacy_on_patient_encounter == 1",
+        "description": "This pharmacy will be auto set on patient encounter, for IPD patients of this coverage plan",
+        "dt": "Healthcare Insurance Coverage Plan",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Currency",
+        "label": "Default Daily Limit",
+        "fieldname": "daily_limit",
+        "insert_after": "insurance_company_name",
+        "dt": "Healthcare Insurance Coverage Plan",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "hms_tz_submit_encounter_on_limit_exceed",
+        "fieldtype": "Check",
+        "label": "Submit Encounter on Limit Exceed",
+        "insert_after": "daily_limit",
+        "description": "If ticked, Practitioner will be able to submit encounter even if the Daily Limit is exceeded",
+        "dt": "Healthcare Insurance Coverage Plan",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "allow_practitioner_to_take_other_encounters",
+        "label": "Allow Practitioners to Take Other's Encounters",
+        "fieldtype": "Check",
+        "insert_after": "stop_encounter_if_less_stock_of_drug_item_for_insurance_in_pe",
+        "description": "If checked, practitioner will be able to take or to submit encounters of other practitioners",
+        "dt": "Healthcare Settings",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "validate_medical_code_for_cash_patients",
+        "label": "Validate Medical Code for Cash Patients",
+        "fieldtype": "Check",
+        "insert_after": "valid_days",
+        "default": 1,
+        "description": "If checked, system will validate medical code for cash patients on patient encounter",
+        "dt": "Healthcare Settings",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "enable_auto_quantity_calculation",
+        "label": "Enable Auto Quantity Calculation in Patient Encounter",
+        "fieldtype": "Check",
+        "insert_after": "default_medical_code_standard",
+        "bold": 1,
+        "description": "If checked, system will auto calculate quantity of drugs based on the dosage, period, interval and interval uom of drugs prescribed in patient encounter.",
+        "dt": "Healthcare Settings",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "only_alert_if_less_stock_of_drug_item_for_cash_in_pe",
+        "label": "Only Alert if Less/Zero Stock for Cash in Patient Encounter",
+        "fieldtype": "Check",
+        "insert_after": "enable_auto_quantity_calculation",
+        "description": "If ticked, doctors will be alerted only if the drug item is less/zero stock for Cash Patients in patient encounter",
+        "dt": "Healthcare Settings",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "stop_encounter_if_less_stock_of_drug_item_for_cash_in_pe",
+        "label": "Stop Encounter if Less/Zero Stock for Cash in Patient Encounter",
+        "fieldtype": "Check",
+        "insert_after": "only_alert_if_less_stock_of_drug_item_for_cash_in_pe",
+        "description": "If ticked, doctors can't submit Patient Encounter if the drug item is less/zero stock for Cash Patients",
+        "dt": "Healthcare Settings",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "only_alert_if_less_stock_of_drug_item_for_insurance_in_pe",
+        "label": "Only Alert if Less/Zero Stock for Insurance in Patient Encounter",
+        "fieldtype": "Check",
+        "insert_after": "stop_encounter_if_less_stock_of_drug_item_for_cash_in_pe",
+        "description": "If ticked, doctors will be alerted only if the drug item is less/zero stock for Insurance Patients in patient encounter",
+        "dt": "Healthcare Settings",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "stop_encounter_if_less_stock_of_drug_item_for_insurance_in_pe",
+        "label": "Stop Encounter if Less/Zero Stock for Insurance in Patient Encounter",
+        "fieldtype": "Check",
+        "insert_after": "only_alert_if_less_stock_of_drug_item_for_insurance_in_pe",
+        "description": "If ticked, doctors can't submit Patient Encounter if the drug item is less/zero stock for Insurance Patients",
+        "dt": "Healthcare Settings",
+        "doctype": "Custom Field"
+    }
+]

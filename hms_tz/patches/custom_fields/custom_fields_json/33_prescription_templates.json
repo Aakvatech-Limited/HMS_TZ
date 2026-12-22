@@ -1,0 +1,656 @@
+[
+    {
+        "fieldname": "source_sec",
+        "fieldtype": "Section Break",
+        "insert_after": "items",
+        "dt": "Appointment Type",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "hms_tz_clinical_procedure_settings",
+        "label": "Clinical Procedure Settings",
+        "fieldtype": "Section Break",
+        "insert_after": "company_options",
+        "collapsible": 1,
+        "dt": "Clinical Procedure Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "hms_tz_validate_prescription_days_for_insurance",
+        "label": "Validate Prescription Days for Insurance",
+        "fieldtype": "Check",
+        "insert_after": "hms_tz_clinical_procedure_settings",
+        "dt": "Clinical Procedure Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "hms_tz_validate_prescription_days_for_cash",
+        "label": "Validate Prescription Days for Cash",
+        "fieldtype": "Check",
+        "insert_after": "hms_tz_validate_prescription_days_for_insurance",
+        "dt": "Clinical Procedure Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "hms_tz_clinical_procedure_cb",
+        "fieldtype": "Column Break",
+        "insert_after": "hms_tz_validate_prescription_days_for_cash",
+        "dt": "Clinical Procedure Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "hms_tz_insurance_min_no_of_days_for_prescription",
+        "label": "Insurance Minimum No of Days for Prescription",
+        "fieldtype": "Int",
+        "insert_after": "hms_tz_clinical_procedure_cb",
+        "depends_on": "eval: doc.hms_tz_validate_prescription_days_for_insurance",
+        "mandatory_depends_on": "eval: doc.hms_tz_validate_prescription_days_for_insurance",
+        "dt": "Clinical Procedure Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "hms_tz_cash_min_no_of_days_for_prescription",
+        "label": "Cash Minimum No of Days for Prescription",
+        "fieldtype": "Int",
+        "insert_after": "hms_tz_insurance_min_no_of_days_for_prescription",
+        "depends_on": "eval: doc.hms_tz_validate_prescription_days_for_cash",
+        "mandatory_depends_on": "eval: doc.hms_tz_validate_prescription_days_for_cash",
+        "dt": "Clinical Procedure Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "healthcare_service_unit",
+        "label": "Healthcare Service Unit",
+        "fieldtype": "Link",
+        "insert_after": "healthcare_service_unit_type",
+        "translatable": 1,
+        "options": "Healthcare Service Unit",
+        "dt": "Clinical Procedure Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "is_not_completed",
+        "label": "Is Not Completed",
+        "fieldtype": "Check",
+        "insert_after": "disabled",
+        "translatable": 1,
+        "dt": "Clinical Procedure Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "is_inpatient",
+        "label": "Is Inpatient",
+        "fieldtype": "Check",
+        "insert_after": "is_not_completed",
+        "description": "If ticked, this procedure will be provided to admitted patient only",
+        "translatable": 1,
+        "dt": "Clinical Procedure Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "mtuha",
+        "label": "MTUHA",
+        "fieldtype": "Link",
+        "insert_after": "description",
+        "options": "MTUHA",
+        "dt": "Codification Table",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Link",
+        "label": "Result Component",
+        "fieldname": "result_component",
+        "insert_after": "particulars",
+        "options": "Result Component",
+        "dt": "Descriptive Test Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Select",
+        "label": "Medical Code",
+        "fieldname": "medical_code",
+        "insert_after": "diet_plan",
+        "dt": "Diet Recommendation",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "has_restricted_qty",
+        "fieldtype": "Check",
+        "label": "Has Restricted Qty",
+        "insert_after": "dosage_form",
+        "description": "if ticked, medication with this Dosage Form will undergo prescription dosage filtering on Patient Encounter.",
+        "dt": "Dosage Form",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Data",
+        "label": "Healthcare Service Template",
+        "fieldname": "healthcare_service_template",
+        "insert_after": "hms_item_name",
+        "dt": "Item",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Data",
+        "label": "HMS Item Name",
+        "fieldname": "hms_item_name",
+        "insert_after": "item_name",
+        "dt": "Item",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "abbr",
+        "label": "Abbr",
+        "fieldtype": "Data",
+        "insert_after": "lab_test_name",
+        "reqd": 1,
+        "dt": "Lab Test Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "hms_tz_lab_test_prescription_settings",
+        "label": "Lab Test Prescription Settings",
+        "fieldtype": "Section Break",
+        "insert_after": "sample_details",
+        "collapsible": 1,
+        "dt": "Lab Test Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "hms_tz_validate_prescription_days_for_insurance",
+        "label": "Validate Prescription Days for Insurance",
+        "fieldtype": "Check",
+        "insert_after": "hms_tz_lab_test_prescription_settings",
+        "dt": "Lab Test Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "hms_tz_validate_prescription_days_for_cash",
+        "label": "Validate Prescription Days for Cash",
+        "fieldtype": "Check",
+        "insert_after": "hms_tz_validate_prescription_days_for_insurance",
+        "dt": "Lab Test Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "hms_tz_lab_prescription_cb",
+        "fieldtype": "Column Break",
+        "insert_after": "hms_tz_validate_prescription_days_for_cash",
+        "dt": "Lab Test Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "hms_tz_insurance_min_no_of_days_for_prescription",
+        "label": "Insurance Minimum No of Days for Prescription",
+        "fieldtype": "Int",
+        "insert_after": "hms_tz_lab_prescription_cb",
+        "depends_on": "eval: doc.hms_tz_validate_prescription_days_for_insurance",
+        "mandatory_depends_on": "eval: doc.hms_tz_validate_prescription_days_for_insurance",
+        "dt": "Lab Test Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "hms_tz_cash_min_no_of_days_for_prescription",
+        "label": "Cash Minimum No of Days for Prescription",
+        "fieldtype": "Int",
+        "insert_after": "hms_tz_insurance_min_no_of_days_for_prescription",
+        "depends_on": "eval: doc.hms_tz_validate_prescription_days_for_cash",
+        "mandatory_depends_on": "eval: doc.hms_tz_validate_prescription_days_for_cash",
+        "dt": "Lab Test Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Float",
+        "label": "C Max Range",
+        "fieldname": "c_max_range",
+        "insert_after": "c_min_range",
+        "dt": "Lab Test Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Float",
+        "label": "C Min Range",
+        "fieldname": "c_min_range",
+        "insert_after": "column_break_30",
+        "dt": "Lab Test Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Data",
+        "label": "C Text",
+        "fieldname": "c_text",
+        "insert_after": "c_max_range",
+        "dt": "Lab Test Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Column Break",
+        "fieldname": "column_break_26",
+        "insert_after": "m_text",
+        "dt": "Lab Test Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Column Break",
+        "fieldname": "column_break_30",
+        "insert_after": "f_text",
+        "dt": "Lab Test Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Column Break",
+        "fieldname": "column_break_34",
+        "insert_after": "c_text",
+        "dt": "Lab Test Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Float",
+        "label": "F Max Range",
+        "fieldname": "f_max_range",
+        "insert_after": "f_min_range",
+        "dt": "Lab Test Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Float",
+        "label": "F Min Range",
+        "fieldname": "f_min_range",
+        "insert_after": "column_break_26",
+        "dt": "Lab Test Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Data",
+        "label": "F Text",
+        "fieldname": "f_text",
+        "insert_after": "f_max_range",
+        "dt": "Lab Test Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Link",
+        "label": "Healthcare Service Unit",
+        "fieldname": "healthcare_service_unit",
+        "insert_after": "healthcare_service_unit_type",
+        "options": "Healthcare Service Unit",
+        "dt": "Lab Test Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Float",
+        "label": "I Max Range",
+        "fieldname": "i_max_range",
+        "insert_after": "i_min_range",
+        "dt": "Lab Test Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Float",
+        "label": "I Min Range",
+        "fieldname": "i_min_range",
+        "insert_after": "column_break_34",
+        "dt": "Lab Test Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Data",
+        "label": "I Text",
+        "fieldname": "i_text",
+        "insert_after": "i_max_range",
+        "dt": "Lab Test Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Section Break",
+        "label": "Lab Routine Normals",
+        "fieldname": "lab_routine_normals",
+        "insert_after": "lab_test_normal_range",
+        "depends_on": "eval:doc.lab_test_template_type == 'Single'",
+        "dt": "Lab Test Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Float",
+        "label": "M Max Range",
+        "fieldname": "m_max_range",
+        "insert_after": "m_min_range",
+        "dt": "Lab Test Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Float",
+        "label": "M Min Range",
+        "fieldname": "m_min_range",
+        "insert_after": "lab_routine_normals",
+        "dt": "Lab Test Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Data",
+        "label": "M Text",
+        "fieldname": "m_text",
+        "insert_after": "m_max_range",
+        "dt": "Lab Test Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "allowed_price_lists",
+        "fieldtype": "Table",
+        "options": "Allowed Price List",
+        "label": "Allowed Price Lists",
+        "insert_after": "staff_role",
+        "read_only": 0,
+        "allow_on_submit": 0,
+        "dt": "Medication",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "hms_tz_drug_issuing_configuration",
+        "label": "Drug Issuing Configuration",
+        "fieldtype": "Section Break",
+        "insert_after": "default_interval_uom",
+        "collapsible": 1,
+        "dt": "Medication",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "hms_tz_validate_prescription_days_for_insurance",
+        "label": "Validate Prescription Days for Insurance",
+        "fieldtype": "Check",
+        "insert_after": "hms_tz_drug_issuing_configuration",
+        "dt": "Medication",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "hms_tz_validate_prescription_days_for_cash",
+        "label": "Validate Prescription Days for Cash",
+        "fieldtype": "Check",
+        "insert_after": "hms_tz_validate_prescription_days_for_insurance",
+        "dt": "Medication",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "hms_tz_drug_issuing_cb",
+        "fieldtype": "Column Break",
+        "insert_after": "hms_tz_validate_prescription_days_for_cash",
+        "dt": "Medication",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "hms_tz_insurance_min_no_of_days_for_prescription",
+        "label": "Insurance Minimum No of Days for Prescription",
+        "fieldtype": "Int",
+        "insert_after": "hms_tz_drug_issuing_cb",
+        "depends_on": "eval: doc.hms_tz_validate_prescription_days_for_insurance",
+        "mandatory_depends_on": "eval: doc.hms_tz_validate_prescription_days_for_insurance",
+        "dt": "Medication",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "hms_tz_cash_min_no_of_days_for_prescription",
+        "label": "Cash Minimum No of Days for Prescription",
+        "fieldtype": "Int",
+        "insert_after": "hms_tz_insurance_min_no_of_days_for_prescription",
+        "depends_on": "eval: doc.hms_tz_validate_prescription_days_for_cash",
+        "mandatory_depends_on": "eval: doc.hms_tz_validate_prescription_days_for_cash",
+        "dt": "Medication",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Small Text",
+        "label": "Default Comments",
+        "fieldname": "default_comments",
+        "insert_after": "default_prescription_dosage",
+        "dt": "Medication",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Link",
+        "label": "Healthcare Service Unit",
+        "fieldname": "healthcare_service_unit",
+        "insert_after": "default_comments",
+        "options": "Healthcare Service Unit",
+        "dt": "Medication",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Data",
+        "label": "Strength Text",
+        "fieldname": "strength_text",
+        "insert_after": "disabled",
+        "dt": "Medication",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Data",
+        "label": "Detailed Normal Range",
+        "fieldname": "detailed_normal_range",
+        "insert_after": "conversion_factor",
+        "columns": 2,
+        "dt": "Normal Test Result",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Float",
+        "label": "Max Normal",
+        "fieldname": "max_normal",
+        "insert_after": "min_normal",
+        "dt": "Normal Test Result",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Float",
+        "label": "Min Normal",
+        "fieldname": "min_normal",
+        "insert_after": "require_result_value",
+        "read_only": 1,
+        "dt": "Normal Test Result",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Data",
+        "label": "Result Status",
+        "fieldname": "result_status",
+        "insert_after": "detailed_normal_range",
+        "read_only": 1,
+        "columns": 1,
+        "dt": "Normal Test Result",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Data",
+        "label": "Text Normal",
+        "fieldname": "text_normal",
+        "insert_after": "max_normal",
+        "read_only": 1,
+        "dt": "Normal Test Result",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "has_restricted_qty",
+        "fieldtype": "Check",
+        "label": "Has Restricted Qty",
+        "insert_after": "dosage",
+        "description": "if ticked, this Prescription Dosage will be filtered in when Quantity's restricted Medication is selected on Patient Encounter.",
+        "dt": "Prescription Dosage",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Column Break",
+        "label": "",
+        "fieldname": "column_break_1",
+        "insert_after": "dosage",
+        "dt": "Prescription Dosage",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Float",
+        "label": "Quantity in PCs",
+        "fieldname": "default_strength",
+        "insert_after": "column_break_1",
+        "allow_in_quick_entry": 1,
+        "description": "Enter total quantity in PCs (tabs, caps, vials) of prescription to be dispensed for each day",
+        "dt": "Prescription Dosage",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Link",
+        "label": "Dosage Form",
+        "fieldname": "dosage_form",
+        "insert_after": "default_strength",
+        "options": "Dosage Form",
+        "dt": "Prescription Dosage",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Section Break",
+        "label": "",
+        "fieldname": "section_break_3",
+        "insert_after": "dosage_form",
+        "dt": "Prescription Dosage",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "hms_tz_radiology_examination_prescription_settings",
+        "label": "Radiology Examination Prescription Settings",
+        "fieldtype": "Section Break",
+        "insert_after": "company_options",
+        "collapsible": 1,
+        "dt": "Radiology Examination Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "hms_tz_validate_prescription_days_for_insurance",
+        "label": "Validate Prescription Days for Insurance",
+        "fieldtype": "Check",
+        "insert_after": "hms_tz_radiology_examination_prescription_settings",
+        "dt": "Radiology Examination Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "hms_tz_validate_prescription_days_for_cash",
+        "label": "Validate Prescription Days for Cash",
+        "fieldtype": "Check",
+        "insert_after": "hms_tz_validate_prescription_days_for_insurance",
+        "dt": "Radiology Examination Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "hms_tz_radiology_examination_prescription_cb",
+        "fieldtype": "Column Break",
+        "insert_after": "hms_tz_validate_prescription_days_for_cash",
+        "dt": "Radiology Examination Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "hms_tz_insurance_min_no_of_days_for_prescription",
+        "label": "Insurance Minimum No of Days for Prescription",
+        "fieldtype": "Int",
+        "insert_after": "hms_tz_radiology_examination_prescription_cb",
+        "depends_on": "eval: doc.hms_tz_validate_prescription_days_for_insurance",
+        "mandatory_depends_on": "eval: doc.hms_tz_validate_prescription_days_for_insurance",
+        "dt": "Radiology Examination Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "hms_tz_cash_min_no_of_days_for_prescription",
+        "label": "Cash Minimum No of Days for Prescription",
+        "fieldtype": "Int",
+        "insert_after": "hms_tz_insurance_min_no_of_days_for_prescription",
+        "depends_on": "eval: doc.hms_tz_validate_prescription_days_for_cash",
+        "mandatory_depends_on": "eval: doc.hms_tz_validate_prescription_days_for_cash",
+        "dt": "Radiology Examination Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Link",
+        "label": "Healthcare Service Unit",
+        "fieldname": "healthcare_service_unit",
+        "insert_after": "healthcare_service_unit_type",
+        "options": "Healthcare Service Unit",
+        "hidden": 1,
+        "dt": "Radiology Examination Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Section Break",
+        "label": "Radiology Report",
+        "fieldname": "radiology_report",
+        "insert_after": "medical_code",
+        "dt": "Radiology Examination Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Text Editor",
+        "label": "Radiology Report Details",
+        "fieldname": "radiology_report_details",
+        "insert_after": "radiology_report_type",
+        "fetch_from": "radiology_report_type.terms",
+        "fetch_if_empty": 1,
+        "translatable": 1,
+        "dt": "Radiology Examination Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Link",
+        "label": "Radiology Report Type",
+        "fieldname": "radiology_report_type",
+        "insert_after": "radiology_report",
+        "options": "Healthcare Notes Template",
+        "dt": "Radiology Examination Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "hms_tz_therapy_plan_settings",
+        "label": "Therapy Plan Settings",
+        "fieldtype": "Section Break",
+        "insert_after": "company_options",
+        "collapsible": 1,
+        "dt": "Therapy Type",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "hms_tz_validate_prescription_days_for_insurance",
+        "label": "Validate Prescription Days for Insurance",
+        "fieldtype": "Check",
+        "insert_after": "hms_tz_therapy_plan_settings",
+        "dt": "Therapy Type",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "hms_tz_validate_prescription_days_for_cash",
+        "label": "Validate Prescription Days for Cash",
+        "fieldtype": "Check",
+        "insert_after": "hms_tz_validate_prescription_days_for_insurance",
+        "dt": "Therapy Type",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "hms_tz_therapy_plan_cb",
+        "fieldtype": "Column Break",
+        "insert_after": "hms_tz_validate_prescription_days_for_cash",
+        "dt": "Therapy Type",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "hms_tz_insurance_min_no_of_days_for_prescription",
+        "label": "Insurance Minimum No of Days for Prescription",
+        "fieldtype": "Int",
+        "insert_after": "hms_tz_therapy_plan_cb",
+        "depends_on": "eval: doc.hms_tz_validate_prescription_days_for_insurance",
+        "mandatory_depends_on": "eval: doc.hms_tz_validate_prescription_days_for_insurance",
+        "dt": "Therapy Type",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "hms_tz_cash_min_no_of_days_for_prescription",
+        "label": "Cash Minimum No of Days for Prescription",
+        "fieldtype": "Int",
+        "insert_after": "hms_tz_insurance_min_no_of_days_for_prescription",
+        "depends_on": "eval: doc.hms_tz_validate_prescription_days_for_cash",
+        "mandatory_depends_on": "eval: doc.hms_tz_validate_prescription_days_for_cash",
+        "dt": "Therapy Type",
+        "doctype": "Custom Field"
+    }
+]
