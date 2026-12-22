@@ -4,7 +4,7 @@
 frappe.listview_settings["Patient Encounter"] = {
   filters: [
     ["docstatus", "!=", "2"],
-    ["duplicated", "==", "0"],
+    ["duplicated", "=", "0"],
   ],
 
   onload: function (listview) {
