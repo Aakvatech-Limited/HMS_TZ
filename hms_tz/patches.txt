@@ -2,7 +2,6 @@
 hms_tz.patches.rename_nhif_folio_counter_to_insurance_folio_counter
 
 [post_model_sync]
-hms_tz.patches.custom_fields.hms_tz_custom_fields
 hms_tz.patches.v2_0.migrate_hsu_into_the_child_table
 hms_tz.patches.update_department_hsu_to_child_docs_of_encounter
 hms_tz.patches.update_accounting_dimension_to_old_sales_invoice

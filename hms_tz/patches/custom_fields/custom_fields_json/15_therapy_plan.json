@@ -141,7 +141,8 @@
         "hide_border": 0,
         "permlevel": 0,
         "columns": 0,
-        "doctype": "Custom Field"
+        "doctype": "Custom Field",
+        "fetch_from ": "ref_docname.insurance_coverage_plan"
     },
     {
         "name": "Therapy Plan-inpatient_record",
@@ -238,7 +239,8 @@
         "hide_border": 0,
         "permlevel": 0,
         "columns": 0,
-        "doctype": "Custom Field"
+        "doctype": "Custom Field",
+        "fetch_from ": "ref_docname.patient_sex"
     },
     {
         "name": "Therapy Plan-hms_tz_patient_age",
@@ -286,7 +288,8 @@
         "hide_border": 0,
         "permlevel": 0,
         "columns": 0,
-        "doctype": "Custom Field"
+        "doctype": "Custom Field",
+        "fetch_from ": "ref_docname.patient_age"
     },
     {
         "name": "Therapy Plan-hms_tz_appointment",
@@ -335,7 +338,8 @@
         "hide_border": 0,
         "permlevel": 0,
         "columns": 0,
-        "doctype": "Custom Field"
+        "doctype": "Custom Field",
+        "fetch_from ": "ref_docname.appointment"
     },
     {
         "name": "Therapy Plan-workflow_state",

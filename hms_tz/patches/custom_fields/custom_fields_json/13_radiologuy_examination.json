@@ -1014,7 +1014,8 @@
         "show_dashboard": 0,
         "permlevel": 0,
         "columns": 0,
-        "doctype": "Custom Field"
+        "doctype": "Custom Field",
+        "fetch_from ": "insurance_subscription.healthcare_insurance_coverage_plan"
     },
     {
         "name": "Radiology Examination-hms_tz_patient_sex",
@@ -1064,7 +1065,8 @@
         "show_dashboard": 0,
         "permlevel": 0,
         "columns": 0,
-        "doctype": "Custom Field"
+        "doctype": "Custom Field",
+        "fetch_from ": "ref_docname.patient_sex"
     },
     {
         "name": "Radiology Examination-hms_tz_patient_age",
@@ -1113,7 +1115,8 @@
         "show_dashboard": 0,
         "permlevel": 0,
         "columns": 0,
-        "doctype": "Custom Field"
+        "doctype": "Custom Field",
+        "fetch_from ": "ref_docname.patient_age"
     },
     {
         "name": "Radiology Examination-workflow_state",
@@ -1712,7 +1715,7 @@
         "idx": 13,
         "is_system_generated": 1,
         "dt": "Radiology Examination",
-        "label": "Service Reference Number",
+        "label": "Approval Number",
         "fieldname": "approval_number",
         "insert_after": "is_restricted",
         "length": 0,

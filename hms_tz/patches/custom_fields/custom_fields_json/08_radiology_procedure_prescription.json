@@ -889,7 +889,8 @@
         "hide_border": 0,
         "permlevel": 0,
         "columns": 0,
-        "doctype": "Custom Field"
+        "doctype": "Custom Field",
+        "description": "Discount is applied only if the discount percent is defined on Healthcare Insurance Company"
     },
     {
         "name": "Radiology Procedure Prescription-delivered_quantity",

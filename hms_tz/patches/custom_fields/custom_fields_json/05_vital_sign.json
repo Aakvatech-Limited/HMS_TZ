@@ -378,7 +378,8 @@
         "hide_border": 0,
         "permlevel": 0,
         "columns": 0,
-        "doctype": "Custom Field"
+        "doctype": "Custom Field",
+        "depends_on": "eval:doc.medical_department=='Eye'"
     },
     {
         "name": "Vital Signs-visual_acuity_le",
@@ -425,7 +426,8 @@
         "hide_border": 0,
         "permlevel": 0,
         "columns": 0,
-        "doctype": "Custom Field"
+        "doctype": "Custom Field",
+        "depends_on": "eval:doc.medical_department=='Eye'"
     },
     {
         "name": "Vital Signs-verbal_response",
@@ -615,7 +617,8 @@
         "hide_border": 0,
         "permlevel": 0,
         "columns": 0,
-        "doctype": "Custom Field"
+        "doctype": "Custom Field",
+        "description": "Value in mmol/l: The reference values for a \"normal\" random glucose test in an average adult are 4.4鈥?.8 mmol/l, between 7.8鈥?1.1 mmol/l is considered pre-diabetes, and > 11.1 mmol/l is considered diabetes according to ADA guidelines"
     },
     {
         "name": "Vital Signs-practitioner",
@@ -852,7 +855,8 @@
         "hide_border": 0,
         "permlevel": 0,
         "columns": 0,
-        "doctype": "Custom Field"
+        "doctype": "Custom Field",
+        "description": "For a healthy individual, the normal SpO2 should be between 96% to 99%."
     },
     {
         "name": "Vital Signs-motor_response",
@@ -1043,7 +1047,8 @@
         "hide_border": 0,
         "permlevel": 0,
         "columns": 0,
-        "doctype": "Custom Field"
+        "doctype": "Custom Field",
+        "depends_on": "eval:doc.medical_department=='Eye'"
     },
     {
         "name": "Vital Signs-intraocular_pressure_le",
@@ -1090,7 +1095,8 @@
         "hide_border": 0,
         "permlevel": 0,
         "columns": 0,
-        "doctype": "Custom Field"
+        "doctype": "Custom Field",
+        "depends_on": "eval:doc.medical_department=='Eye'"
     },
     {
         "name": "Vital Signs-image",

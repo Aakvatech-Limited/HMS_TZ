@@ -1124,7 +1124,7 @@
         "idx": 16,
         "is_system_generated": 1,
         "dt": "Therapy Session",
-        "label": "Service Reference Number",
+        "label": "Approval Number",
         "fieldname": "approval_number",
         "insert_after": "is_restricted",
         "length": 0,
