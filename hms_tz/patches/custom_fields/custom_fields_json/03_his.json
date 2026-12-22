@@ -507,7 +507,7 @@
         "allow_on_submit": 1,
         "in_list_view": 1,
         "in_standard_filter": 0,
-        "in_global_search": 0,
+        "in_global_search": 1,
         "in_preview": 0,
         "bold": 0,
         "report_hide": 0,
