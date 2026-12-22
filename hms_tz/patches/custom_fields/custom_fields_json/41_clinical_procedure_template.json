@@ -1,0 +1,83 @@
+[
+    {
+        "fieldname": "hms_tz_clinical_procedure_settings",
+        "label": "Clinical Procedure Settings",
+        "fieldtype": "Section Break",
+        "insert_after": "company_options",
+        "collapsible": 1,
+        "dt": "Clinical Procedure Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "hms_tz_validate_prescription_days_for_insurance",
+        "label": "Validate Prescription Days for Insurance",
+        "fieldtype": "Check",
+        "insert_after": "hms_tz_clinical_procedure_settings",
+        "dt": "Clinical Procedure Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "hms_tz_validate_prescription_days_for_cash",
+        "label": "Validate Prescription Days for Cash",
+        "fieldtype": "Check",
+        "insert_after": "hms_tz_validate_prescription_days_for_insurance",
+        "dt": "Clinical Procedure Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "hms_tz_clinical_procedure_cb",
+        "fieldtype": "Column Break",
+        "insert_after": "hms_tz_validate_prescription_days_for_cash",
+        "dt": "Clinical Procedure Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "hms_tz_insurance_min_no_of_days_for_prescription",
+        "label": "Insurance Minimum No of Days for Prescription",
+        "fieldtype": "Int",
+        "insert_after": "hms_tz_clinical_procedure_cb",
+        "depends_on": "eval: doc.hms_tz_validate_prescription_days_for_insurance",
+        "mandatory_depends_on": "eval: doc.hms_tz_validate_prescription_days_for_insurance",
+        "dt": "Clinical Procedure Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "hms_tz_cash_min_no_of_days_for_prescription",
+        "label": "Cash Minimum No of Days for Prescription",
+        "fieldtype": "Int",
+        "insert_after": "hms_tz_insurance_min_no_of_days_for_prescription",
+        "depends_on": "eval: doc.hms_tz_validate_prescription_days_for_cash",
+        "mandatory_depends_on": "eval: doc.hms_tz_validate_prescription_days_for_cash",
+        "dt": "Clinical Procedure Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "healthcare_service_unit",
+        "label": "Healthcare Service Unit",
+        "fieldtype": "Link",
+        "insert_after": "healthcare_service_unit_type",
+        "translatable": 1,
+        "options": "Healthcare Service Unit",
+        "dt": "Clinical Procedure Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "is_not_completed",
+        "label": "Is Not Completed",
+        "fieldtype": "Check",
+        "insert_after": "disabled",
+        "translatable": 1,
+        "dt": "Clinical Procedure Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "is_inpatient",
+        "label": "Is Inpatient",
+        "fieldtype": "Check",
+        "insert_after": "is_not_completed",
+        "description": "If ticked, this procedure will be provided to admitted patient only",
+        "translatable": 1,
+        "dt": "Clinical Procedure Template",
+        "doctype": "Custom Field"
+    }
+]

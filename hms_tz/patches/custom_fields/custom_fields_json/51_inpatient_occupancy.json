@@ -1,0 +1,21 @@
+[
+    {
+        "fieldname": "sales_invoice_number",
+        "fieldtype": "Data",
+        "label": "Sales Invoice Number",
+        "insert_after": "is_confirmed",
+        "read_only": 1,
+        "allow_on_submit": 1,
+        "translatable": 1,
+        "dt": "Inpatient Occupancy",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Button",
+        "label": "Confirmed",
+        "fieldname": "confirmed",
+        "insert_after": "amount",
+        "dt": "Inpatient Occupancy",
+        "doctype": "Custom Field"
+    }
+]

@@ -1,0 +1,198 @@
+[
+    {
+        "fieldname": "abbr",
+        "label": "Abbr",
+        "fieldtype": "Data",
+        "insert_after": "lab_test_name",
+        "reqd": 1,
+        "dt": "Lab Test Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "hms_tz_lab_test_prescription_settings",
+        "label": "Lab Test Prescription Settings",
+        "fieldtype": "Section Break",
+        "insert_after": "sample_details",
+        "collapsible": 1,
+        "dt": "Lab Test Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "hms_tz_validate_prescription_days_for_insurance",
+        "label": "Validate Prescription Days for Insurance",
+        "fieldtype": "Check",
+        "insert_after": "hms_tz_lab_test_prescription_settings",
+        "dt": "Lab Test Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "hms_tz_validate_prescription_days_for_cash",
+        "label": "Validate Prescription Days for Cash",
+        "fieldtype": "Check",
+        "insert_after": "hms_tz_validate_prescription_days_for_insurance",
+        "dt": "Lab Test Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "hms_tz_lab_prescription_cb",
+        "fieldtype": "Column Break",
+        "insert_after": "hms_tz_validate_prescription_days_for_cash",
+        "dt": "Lab Test Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "hms_tz_insurance_min_no_of_days_for_prescription",
+        "label": "Insurance Minimum No of Days for Prescription",
+        "fieldtype": "Int",
+        "insert_after": "hms_tz_lab_prescription_cb",
+        "depends_on": "eval: doc.hms_tz_validate_prescription_days_for_insurance",
+        "mandatory_depends_on": "eval: doc.hms_tz_validate_prescription_days_for_insurance",
+        "dt": "Lab Test Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "hms_tz_cash_min_no_of_days_for_prescription",
+        "label": "Cash Minimum No of Days for Prescription",
+        "fieldtype": "Int",
+        "insert_after": "hms_tz_insurance_min_no_of_days_for_prescription",
+        "depends_on": "eval: doc.hms_tz_validate_prescription_days_for_cash",
+        "mandatory_depends_on": "eval: doc.hms_tz_validate_prescription_days_for_cash",
+        "dt": "Lab Test Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Float",
+        "label": "C Max Range",
+        "fieldname": "c_max_range",
+        "insert_after": "c_min_range",
+        "dt": "Lab Test Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Float",
+        "label": "C Min Range",
+        "fieldname": "c_min_range",
+        "insert_after": "column_break_30",
+        "dt": "Lab Test Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Data",
+        "label": "C Text",
+        "fieldname": "c_text",
+        "insert_after": "c_max_range",
+        "dt": "Lab Test Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Column Break",
+        "fieldname": "column_break_26",
+        "insert_after": "m_text",
+        "dt": "Lab Test Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Column Break",
+        "fieldname": "column_break_30",
+        "insert_after": "f_text",
+        "dt": "Lab Test Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Column Break",
+        "fieldname": "column_break_34",
+        "insert_after": "c_text",
+        "dt": "Lab Test Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Float",
+        "label": "F Max Range",
+        "fieldname": "f_max_range",
+        "insert_after": "f_min_range",
+        "dt": "Lab Test Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Float",
+        "label": "F Min Range",
+        "fieldname": "f_min_range",
+        "insert_after": "column_break_26",
+        "dt": "Lab Test Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Data",
+        "label": "F Text",
+        "fieldname": "f_text",
+        "insert_after": "f_max_range",
+        "dt": "Lab Test Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Link",
+        "label": "Healthcare Service Unit",
+        "fieldname": "healthcare_service_unit",
+        "insert_after": "healthcare_service_unit_type",
+        "options": "Healthcare Service Unit",
+        "dt": "Lab Test Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Float",
+        "label": "I Max Range",
+        "fieldname": "i_max_range",
+        "insert_after": "i_min_range",
+        "dt": "Lab Test Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Float",
+        "label": "I Min Range",
+        "fieldname": "i_min_range",
+        "insert_after": "column_break_34",
+        "dt": "Lab Test Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Data",
+        "label": "I Text",
+        "fieldname": "i_text",
+        "insert_after": "i_max_range",
+        "dt": "Lab Test Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Section Break",
+        "label": "Lab Routine Normals",
+        "fieldname": "lab_routine_normals",
+        "insert_after": "lab_test_normal_range",
+        "depends_on": "eval:doc.lab_test_template_type == 'Single'",
+        "dt": "Lab Test Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Float",
+        "label": "M Max Range",
+        "fieldname": "m_max_range",
+        "insert_after": "m_min_range",
+        "dt": "Lab Test Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Float",
+        "label": "M Min Range",
+        "fieldname": "m_min_range",
+        "insert_after": "lab_routine_normals",
+        "dt": "Lab Test Template",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Data",
+        "label": "M Text",
+        "fieldname": "m_text",
+        "insert_after": "m_max_range",
+        "dt": "Lab Test Template",
+        "doctype": "Custom Field"
+    }
+]

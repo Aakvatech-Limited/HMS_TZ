@@ -1,0 +1,53 @@
+[
+    {
+        "fieldname": "auto_set_pharmacy_on_patient_encounter",
+        "label": "Auto Set Pharmacy on Patient Encounter",
+        "fieldtype": "Check",
+        "default": 1,
+        "insert_after": "hms_tz_submit_encounter_on_limit_exceed",
+        "description": "If ticked then pharmacy will be auto set on patient encounter",
+        "dt": "Healthcare Insurance Coverage Plan",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "opd_insurance_pharmacy",
+        "fieldtype": "Link",
+        "label": "OPD Insurance Pharmacy",
+        "options": "Healthcare Service Unit",
+        "insert_after": "auto_set_pharmacy_on_patient_encounter",
+        "depends_on": "eval:doc.auto_set_pharmacy_on_patient_encounter == 1",
+        "mandatory_depends_on": "eval:doc.auto_set_pharmacy_on_patient_encounter == 1",
+        "description": "This pharmacy will be auto set on patient encounter, for OPD patients of this coverage plan",
+        "dt": "Healthcare Insurance Coverage Plan",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "ipd_insurance_pharmacy",
+        "fieldtype": "Link",
+        "label": "IPD Insurance Pharmacy",
+        "options": "Healthcare Service Unit",
+        "insert_after": "opd_insurance_pharmacy",
+        "depends_on": "eval:doc.auto_set_pharmacy_on_patient_encounter == 1",
+        "mandatory_depends_on": "eval:doc.auto_set_pharmacy_on_patient_encounter == 1",
+        "description": "This pharmacy will be auto set on patient encounter, for IPD patients of this coverage plan",
+        "dt": "Healthcare Insurance Coverage Plan",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Currency",
+        "label": "Default Daily Limit",
+        "fieldname": "daily_limit",
+        "insert_after": "insurance_company_name",
+        "dt": "Healthcare Insurance Coverage Plan",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "hms_tz_submit_encounter_on_limit_exceed",
+        "fieldtype": "Check",
+        "label": "Submit Encounter on Limit Exceed",
+        "insert_after": "daily_limit",
+        "description": "If ticked, Practitioner will be able to submit encounter even if the Daily Limit is exceeded",
+        "dt": "Healthcare Insurance Coverage Plan",
+        "doctype": "Custom Field"
+    }
+]

@@ -1,0 +1,107 @@
+[
+    {
+        "fieldname": "patient",
+        "label": "Patient",
+        "fieldtype": "Link",
+        "options": "Patient",
+        "insert_after": "customer_name",
+        "dt": "Sales Order",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "patient_name",
+        "label": "Patient Actual Name",
+        "fieldtype": "Data",
+        "insert_after": "patient",
+        "mandatory_depends_on": "eval: doc.customer == 'Cash Customer' ",
+        "dt": "Sales Order",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Data",
+        "label": "Patient Mobile Number",
+        "fieldname": "patient_mobile_number",
+        "insert_after": "patient_actual_name",
+        "options": "Phone",
+        "depends_on": "eval: doc.customer == \"Cash Customer\"",
+        "mandatory_depends_on": "eval: doc.customer == \"Cash Customer\"",
+        "translatable": 1,
+        "dt": "Sales Order",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "med_change_request_sb",
+        "fieldtype": "Section Break",
+        "label": "Medication Change Request",
+        "insert_after": "ignore_pricing_rule",
+        "depends_on": "eval: doc.allow_med_change_request == 1",
+        "dt": "Sales Order",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "allow_med_change_request",
+        "fieldtype": "Check",
+        "label": "Allow Medication Change Request",
+        "insert_after": "med_change_request_sb",
+        "hidden": 1,
+        "read_only": 1,
+        "dt": "Sales Order",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "patient_encounter",
+        "fieldtype": "Link",
+        "label": "Patient Encounter",
+        "options": "Patient Encounter",
+        "insert_after": "allow_med_change_request",
+        "read_only": 1,
+        "dt": "Sales Order",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "med_change_request_status",
+        "fieldtype": "Select",
+        "label": "Medication Change Request Status",
+        "options": "\nPending\nApproved",
+        "insert_after": "patient_encounter",
+        "read_only": 1,
+        "dt": "Sales Order",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "med_change_request_cb",
+        "fieldtype": "Column Break",
+        "insert_after": "med_change_request_status",
+        "dt": "Sales Order",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "med_change_request",
+        "fieldtype": "Button",
+        "label": "Medication Change Request",
+        "insert_after": "med_change_request_cb",
+        "depends_on": "eval: doc.docstatus == 0",
+        "dt": "Sales Order",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "med_change_request_comment",
+        "fieldtype": "Small Text",
+        "label": "Comment",
+        "insert_after": "med_change_request",
+        "description": "comment indicates item(s) to be changed",
+        "dt": "Sales Order",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Data",
+        "label": "Patient Actual Name",
+        "fieldname": "patient_actual_name",
+        "insert_after": "customer_name",
+        "depends_on": "eval: doc.customer == \"Cash Customer\"",
+        "mandatory_depends_on": "eval: doc.customer == \"Cash Customer\"",
+        "translatable": 1,
+        "dt": "Sales Order",
+        "doctype": "Custom Field"
+    }
+]

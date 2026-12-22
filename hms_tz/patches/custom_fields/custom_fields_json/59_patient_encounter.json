@@ -1,0 +1,11 @@
+[
+    {
+        "fieldtype": "Section Break",
+        "label": "Reference",
+        "fieldname": "reference",
+        "insert_after": "diagnosis_in_print",
+        "hidden": 1,
+        "dt": "Patient Encounter",
+        "doctype": "Custom Field"
+    }
+]

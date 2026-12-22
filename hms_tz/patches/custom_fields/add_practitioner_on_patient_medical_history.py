@@ -1,24 +1,10 @@
 import frappe
-from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
 from frappe.utils import create_batch
 
 from hms_tz.nhif.api.medical_record import set_practitioner
 
 
 def execute():
-	fields = {
-		"Patient Medical Record": [
-			{
-				"fieldname": "practitioner",
-				"fieldtype": "Link",
-				"options": "Healthcare Practitioner",
-				"label": "Healthcare Practitioner",
-				"insert_after": "user",
-				"reqd": 1,
-			}
-		]
-	}
-	create_custom_fields(fields, update=True)
 	frappe.db.commit()
 
 	frappe.reload_doctype("Patient Medical Record", force=True)

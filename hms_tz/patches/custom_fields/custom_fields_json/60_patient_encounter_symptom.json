@@ -1,0 +1,42 @@
+[
+    {
+        "fieldtype": "Small Text",
+        "label": "Complaint Comments",
+        "fieldname": "complaint_comments",
+        "insert_after": "complaint_duration",
+        "default": "Onset: \nLocation: \nDuration: \nCharacterization: \nAlleviating and Aggravating factors: \nRadiation: \nTemporal factor: \nSeverity: \n",
+        "in_list_view": 1,
+        "translatable": 1,
+        "description": "<hr>Onset: When did the CC begin?<br>\nLocation: Where is the CC located?<br>\nDuration: How long has the CC been going on for?<br>\nCharacterization: How does the patient describe the CC?<br>\nAlleviating and Aggravating factors: What makes the CC better? Worse?<br>\nRadiation: Does the CC move or stay in one location?<br>\nTemporal factor: Is the CC worse (or better) at a certain time of the day?<br>\nSeverity: Using a scale of 1 to 10, 1 being the least, 10 being the worst, how does the patient rate the CC?<br>\n",
+        "dt": "Patient Encounter Symptom",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Data",
+        "label": "Complaint Duration",
+        "fieldname": "complaint_duration",
+        "insert_after": "complaint",
+        "in_list_view": 1,
+        "translatable": 1,
+        "dt": "Patient Encounter Symptom",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Duration",
+        "label": "Compliant Duration",
+        "fieldname": "compliant_duration",
+        "insert_after": "complaint",
+        "hidden": 1,
+        "dt": "Patient Encounter Symptom",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Link",
+        "label": "System",
+        "fieldname": "system",
+        "insert_after": "compliant_duration",
+        "options": "Organ System",
+        "dt": "Patient Encounter Symptom",
+        "doctype": "Custom Field"
+    }
+]

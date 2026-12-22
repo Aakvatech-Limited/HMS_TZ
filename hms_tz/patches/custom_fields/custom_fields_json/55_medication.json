@@ -1,0 +1,81 @@
+[
+    {
+        "fieldname": "allowed_price_lists",
+        "fieldtype": "Table",
+        "options": "Allowed Price List",
+        "label": "Allowed Price Lists",
+        "insert_after": "staff_role",
+        "read_only": 0,
+        "allow_on_submit": 0,
+        "dt": "Medication",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "hms_tz_drug_issuing_configuration",
+        "label": "Drug Issuing Configuration",
+        "fieldtype": "Section Break",
+        "insert_after": "default_interval_uom",
+        "collapsible": 1,
+        "dt": "Medication",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "hms_tz_validate_prescription_days_for_insurance",
+        "label": "Validate Prescription Days for Insurance",
+        "fieldtype": "Check",
+        "insert_after": "hms_tz_drug_issuing_configuration",
+        "dt": "Medication",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "hms_tz_validate_prescription_days_for_cash",
+        "label": "Validate Prescription Days for Cash",
+        "fieldtype": "Check",
+        "insert_after": "hms_tz_validate_prescription_days_for_insurance",
+        "dt": "Medication",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "hms_tz_drug_issuing_cb",
+        "fieldtype": "Column Break",
+        "insert_after": "hms_tz_validate_prescription_days_for_cash",
+        "dt": "Medication",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "hms_tz_insurance_min_no_of_days_for_prescription",
+        "label": "Insurance Minimum No of Days for Prescription",
+        "fieldtype": "Int",
+        "insert_after": "hms_tz_drug_issuing_cb",
+        "depends_on": "eval: doc.hms_tz_validate_prescription_days_for_insurance",
+        "mandatory_depends_on": "eval: doc.hms_tz_validate_prescription_days_for_insurance",
+        "dt": "Medication",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "hms_tz_cash_min_no_of_days_for_prescription",
+        "label": "Cash Minimum No of Days for Prescription",
+        "fieldtype": "Int",
+        "insert_after": "hms_tz_insurance_min_no_of_days_for_prescription",
+        "depends_on": "eval: doc.hms_tz_validate_prescription_days_for_cash",
+        "mandatory_depends_on": "eval: doc.hms_tz_validate_prescription_days_for_cash",
+        "dt": "Medication",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Small Text",
+        "label": "Default Comments",
+        "fieldname": "default_comments",
+        "insert_after": "default_prescription_dosage",
+        "dt": "Medication",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldtype": "Data",
+        "label": "Strength Text",
+        "fieldname": "strength_text",
+        "insert_after": "disabled",
+        "dt": "Medication",
+        "doctype": "Custom Field"
+    }
+]
