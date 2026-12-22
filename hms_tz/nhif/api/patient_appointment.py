@@ -13,6 +13,11 @@ from frappe.realtime import get_doctype_room
 from frappe.utils import cint, date_diff, flt, getdate, nowdate, nowtime
 from healthcare.healthcare.doctype.healthcare_settings.healthcare_settings import get_receivable_account
 
+from hms_tz.api.item_tax import (
+	add_item_taxes,
+	apply_item_tax_template,
+	get_required_exempt_item_tax_template,
+)
 from hms_tz.hms_tz.doctype.patient.patient import get_patient_customer
 from hms_tz.hms_tz.doctype.patient_appointment.patient_appointment import get_appointment_item
 from hms_tz.nhif.api.healthcare_utils import get_discount_percent, get_item_rate, get_mop_amount
@@ -203,6 +208,7 @@ def invoice_appointment(name: str, mops: list | None = None, pay_from_deposit: b
 		and not appointment_doc.ref_sales_invoice
 		and not appointment_doc.follow_up
 	):
+		exempt_template = get_required_exempt_item_tax_template(appointment_doc.company)
 		sales_invoice = frappe.new_doc("Sales Invoice")
 		sales_invoice.patient = appointment_doc.patient
 		sales_invoice.customer = get_patient_customer(appointment_doc.patient)
@@ -219,6 +225,7 @@ def invoice_appointment(name: str, mops: list | None = None, pay_from_deposit: b
 		item = get_appointment_item(appointment_doc, item)
 		item.rate = appointment_doc.paid_amount
 		item.amount = appointment_doc.paid_amount
+		apply_item_tax_template(sales_invoice, exempt_template)
 
 		# Add payments if payment details are supplied else proceed to create
 		# invoice as Unpaid
@@ -248,6 +255,7 @@ def invoice_appointment(name: str, mops: list | None = None, pay_from_deposit: b
 
 		sales_invoice.set_taxes()
 		sales_invoice.set_missing_values(for_validate=True)
+		add_item_taxes(sales_invoice)
 		sales_invoice.flags.ignore_mandatory = True
 		sales_invoice.save(ignore_permissions=True)
 		sales_invoice.calculate_taxes_and_totals()

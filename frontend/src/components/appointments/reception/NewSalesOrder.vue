@@ -134,9 +134,10 @@ import { callMethod, useMethod } from "@/data/api";
 import Link from "@/components/controls/Link.vue";
 import { serverErrorText, useToast } from "@/composables/useToast";
 import { Button, FormControl } from "frappe-ui";
-import { computed, reactive, ref } from "vue";
+import { computed, onMounted, reactive, ref } from "vue";
 import {
   CREATE_SALES_ORDER_METHOD,
+  DEFAULT_ITEM_TAX_TEMPLATE_METHOD,
   SALES_ITEMS_METHOD,
   formatAmount,
 } from "./receptionApi";
@@ -164,6 +165,15 @@ const form = reactive({
   item_tax_template: "",
 });
 const rows = ref([]);
+
+onMounted(async () => {
+  const template = await callMethod(
+    DEFAULT_ITEM_TAX_TEMPLATE_METHOD,
+    { company: props.company },
+    "GET"
+  ).catch(() => null);
+  if (template && !form.item_tax_template) form.item_tax_template = template;
+});
 
 const total = computed(() =>
   rows.value.reduce((sum, row) => sum + row.rate * (row.qty || 0), 0)
