@@ -8,7 +8,7 @@ from healthcare.setup import setup_healthcare
 from hms_tz.patches.custom_fields.create_custom_fields import execute as create_custom_fields
 from hms_tz.patches.property_setter.create_property_setters import execute as create_property_setters
 
-ROLES = ("Healthcare Practitioner", "Healthcare Receptionist")
+ROLES = ("Healthcare Practitioner", "Healthcare Receptionist", "Healthcare Pharmacist")
 
 
 def after_install():
@@ -19,7 +19,7 @@ def after_install():
 
 
 def create_roles():
-	"""Create the practitioner and receptionist roles that hms_tz screens and reports grant access to."""
+	"""Create the practitioner, receptionist and pharmacist roles that hms_tz screens and reports grant access to."""
 	for role in ROLES:
 		if not frappe.db.exists("Role", role):
 			frappe.get_doc({"doctype": "Role", "role_name": role, "desk_access": 1}).insert(
