@@ -1,5 +1,6 @@
 import frappe
 from frappe import _
+from frappe.core.doctype.user_permission.user_permission import get_user_permissions
 from frappe.query_builder.functions import Coalesce, Sum
 from frappe.utils import flt, today
 
@@ -10,7 +11,7 @@ from hms_tz.nhif.api.inpatient_record import create_deposit
 @frappe.whitelist(methods=["GET"])
 def get_reception_summary(company: str) -> dict:
 	"""Today's cash taken by the user and the panel actions the user may run."""
-	frappe.has_permission("Company", "read", company, throw=True)
+	check_company_allowed(company)
 	return {
 		"currency": frappe.get_cached_value("Company", company, "default_currency"),
 		"cash_collected": get_cash_collected(company),
@@ -19,6 +20,15 @@ def get_reception_summary(company: str) -> dict:
 		"claim_insurers": get_claim_insurers(),
 		"can_view_sales_orders": bool(frappe.has_permission("Sales Order", "read")),
 	}
+
+
+def check_company_allowed(company):
+	"""Company user permissions when the user has any; otherwise Company read, as a receptionist usually has none on Company."""
+	permitted = [permission.get("doc") for permission in get_user_permissions().get("Company", [])]
+	if not permitted:
+		frappe.has_permission("Company", "read", company, throw=True)
+	elif company not in permitted:
+		frappe.throw(_("You are not permitted to use company {0}").format(company), frappe.PermissionError)
 
 
 def get_cash_collected(company):
