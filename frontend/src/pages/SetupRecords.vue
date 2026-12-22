@@ -58,6 +58,12 @@
                   records.data.has_more
                 )
               }}
+              <span
+                v-if="records.data.unlinked_count"
+                class="text-sm font-normal text-orange-600"
+              >
+                · {{ records.data.unlinked_count }} without an insurer code
+              </span>
             </h2>
             <div class="flex flex-wrap items-center gap-2">
               <Dropdown

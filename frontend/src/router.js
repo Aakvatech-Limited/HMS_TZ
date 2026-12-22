@@ -64,6 +64,12 @@ const routes = [
     props: { screen: "coverages" },
   },
   {
+    path: "/setup/insurer-codes",
+    name: "InsurerCodes",
+    component: () => import("@/pages/SetupRecords.vue"),
+    props: { screen: "insurer_codes" },
+  },
+  {
     path: "/setup/nhif-schemes",
     name: "NHIFSchemes",
     component: () => import("@/pages/SetupRecords.vue"),

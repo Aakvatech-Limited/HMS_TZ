@@ -26,7 +26,11 @@ SETUP_STEPS = {
 	"Medication": ("Healthcare Company Option", "company"),
 	"Therapy Type": ("Healthcare Company Option", "company"),
 	"Accounting Dimension": None,
+	"Item Customer Detail": None,
 }
+
+# Steps ticked by their screen once its work is done, not by the first record of the DocType.
+SCREEN_STEPS = ("Item Customer Detail",)
 
 # Each company gets a root group automatically, so only rooms count.
 STEP_FILTERS = {"Healthcare Service Unit": [["is_group", "=", 0]]}
@@ -69,7 +73,9 @@ class SetupStatus(Document):
 	def mark_steps_with_records(self):
 		"""Tick each open step whose DocType already has a record for the setting's company."""
 		company = frappe.db.get_value("HMS TZ Setting", self.hms_tz_setting, "company")
-		open_steps = [row for row in self.steps if not row.completed]
+		open_steps = [
+			row for row in self.steps if not row.completed and row.document_type not in SCREEN_STEPS
+		]
 		for row in open_steps:
 			row.completed = int(has_company_records(row.document_type, company))
 		if any(row.completed for row in open_steps):
@@ -86,7 +92,12 @@ def has_company_records(document_type, company):
 def get_setup_status(hms_tz_setting):
 	"""The Setup Status of a setting, created with every step when it is missing."""
 	if frappe.db.exists("Setup Status", hms_tz_setting):
-		return frappe.get_doc("Setup Status", hms_tz_setting)
+		status = frappe.get_doc("Setup Status", hms_tz_setting)
+		step_count = len(status.steps)
+		status.add_missing_steps()
+		if len(status.steps) != step_count:
+			status.save(ignore_permissions=True)
+		return status
 	return frappe.get_doc({"doctype": "Setup Status", "hms_tz_setting": hms_tz_setting}).insert(
 		ignore_permissions=True
 	)
