@@ -1665,7 +1665,7 @@
         "idx": 18,
         "is_system_generated": 1,
         "dt": "Clinical Procedure",
-        "label": "Service Reference Number",
+        "label": "Approval Number",
         "fieldname": "approval_number",
         "insert_after": "notes",
         "length": 0,
