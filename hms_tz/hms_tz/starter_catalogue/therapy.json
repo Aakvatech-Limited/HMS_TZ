@@ -1,0 +1,482 @@
+[
+ {
+  "is_not_available_inhouse": 1,
+  "item_code": "Acupuncture",
+  "item_group": "Physiotherapy",
+  "item_name": "Acupuncture",
+  "medical_department": "Physiotherapy",
+  "therapy_type": "Acupuncture"
+ },
+ {
+  "exercises": [
+   {
+    "assistance_level": "Active",
+    "counts_target": 20
+   }
+  ],
+  "item_code": "Airway Clearance Techniques / Breathing Exercises",
+  "item_group": "Physiotherapy",
+  "item_name": "Airway Clearance Techniques / Breathing Exercises",
+  "medical_department": "Physiotherapy",
+  "therapy_for": [
+   {
+    "body_part": "Chest"
+   }
+  ],
+  "therapy_type": "Airway Clearance Techniques / Breathing Exercises"
+ },
+ {
+  "default_duration": 20,
+  "exercises": [
+   {
+    "assistance_level": "Active Assist",
+    "counts_target": 20
+   }
+  ],
+  "item_code": "Ambulating Patient With Below Knee Pop",
+  "item_group": "Physiotherapy",
+  "item_name": "Ambulating Patient With Below Knee Pop",
+  "medical_department": "Physiotherapy",
+  "therapy_for": [
+   {
+    "body_part": "Foot"
+   }
+  ],
+  "therapy_type": "Ambulating Patient With Below Knee Pop"
+ },
+ {
+  "item_code": "Ambulating Patient With Long Leg Pop",
+  "item_group": "Physiotherapy",
+  "item_name": "Ambulating Patient With Long Leg Pop",
+  "medical_department": "Physiotherapy",
+  "therapy_type": "Ambulating Patient With Long Leg Pop"
+ },
+ {
+  "item_code": "Ankle/ Foot Strapping",
+  "item_group": "Physiotherapy",
+  "item_name": "Ankle/ Foot Strapping",
+  "medical_department": "Physiotherapy",
+  "therapy_type": "Ankle/ Foot Strapping"
+ },
+ {
+  "item_code": "Application Of Pop - Clubfoot",
+  "item_group": "Physiotherapy",
+  "item_name": "Application Of Pop - Clubfoot",
+  "medical_department": "Physiotherapy",
+  "therapy_type": "Application Of Pop - Clubfoot"
+ },
+ {
+  "item_code": "Application Of Pop -Leg",
+  "item_group": "Physiotherapy",
+  "item_name": "Application Of Pop -Leg",
+  "medical_department": "Physiotherapy",
+  "therapy_type": "Application Of Pop -Leg"
+ },
+ {
+  "item_code": "Application Of Pop -Lower Limb",
+  "item_group": "Physiotherapy",
+  "item_name": "Application Of Pop -Lower Limb",
+  "medical_department": "Physiotherapy",
+  "therapy_type": "Application Of Pop -Lower Limb"
+ },
+ {
+  "item_code": "Below Knee Splinting",
+  "item_group": "Physiotherapy",
+  "item_name": "Below Knee Splinting",
+  "medical_department": "Physiotherapy",
+  "therapy_type": "Below Knee Splinting"
+ },
+ {
+  "item_code": "Biofeedback Training",
+  "item_group": "Physiotherapy",
+  "item_name": "Biofeedback Training",
+  "medical_department": "Physiotherapy",
+  "therapy_type": "Biofeedback Training"
+ },
+ {
+  "item_code": "Cardiac Rehabilitation",
+  "item_group": "Physiotherapy",
+  "item_name": "Cardiac Rehabilitation",
+  "medical_department": "Physiotherapy",
+  "therapy_type": "Cardiac Rehabilitation"
+ },
+ {
+  "item_code": "Conventional Chest Physiotherapy",
+  "item_group": "Physiotherapy",
+  "item_name": "Conventional Chest Physiotherapy",
+  "medical_department": "Physiotherapy",
+  "therapy_type": "Conventional Chest Physiotherapy"
+ },
+ {
+  "item_code": "Decongestive Physiotherapy",
+  "item_group": "Physiotherapy",
+  "item_name": "Decongestive Physiotherapy",
+  "medical_department": "Physiotherapy",
+  "therapy_type": "Decongestive Physiotherapy"
+ },
+ {
+  "item_code": "Endurance Training",
+  "item_group": "Physiotherapy",
+  "item_name": "Endurance Training",
+  "medical_department": "Physiotherapy",
+  "therapy_type": "Endurance Training"
+ },
+ {
+  "item_code": "Exercise  Therapy Non Paralitic Condition",
+  "item_group": "Physiotherapy",
+  "item_name": "Exercise  Therapy Non Paralitic Condition",
+  "medical_department": "Physiotherapy",
+  "therapy_type": "Exercise  Therapy Non Paralitic Condition"
+ },
+ {
+  "item_code": "Exercise  Therapy Paralitic Condition",
+  "item_group": "Physiotherapy",
+  "item_name": "Exercise  Therapy Paralitic Condition",
+  "medical_department": "Physiotherapy",
+  "therapy_type": "Exercise  Therapy Paralitic Condition"
+ },
+ {
+  "item_code": "Facial Paralysis Exercise",
+  "item_group": "Physiotherapy",
+  "item_name": "Facial Paralysis Exercise",
+  "medical_department": "Physiotherapy",
+  "therapy_type": "Facial Paralysis Exercise"
+ },
+ {
+  "item_code": "Fitting Mobility / Assisstive Device",
+  "item_group": "Physiotherapy",
+  "item_name": "Fitting Mobility / Assisstive Device",
+  "medical_department": "Physiotherapy",
+  "therapy_type": "Fitting Mobility / Assisstive Device"
+ },
+ {
+  "item_code": "Gait Training",
+  "item_group": "Physiotherapy",
+  "item_name": "Gait Training",
+  "medical_department": "Physiotherapy",
+  "therapy_type": "Gait Training"
+ },
+ {
+  "item_code": "Hand Function Skill",
+  "item_group": "Physiotherapy",
+  "item_name": "Hand Function Skill",
+  "medical_department": "Physiotherapy",
+  "therapy_type": "Hand Function Skill"
+ },
+ {
+  "is_not_available_inhouse": 1,
+  "item_code": "Hydrotherapy",
+  "item_group": "Physiotherapy",
+  "item_name": "Hydrotherapy",
+  "medical_department": "Physiotherapy",
+  "therapy_type": "Hydrotherapy"
+ },
+ {
+  "item_code": "Hydrotherapy - Hubbard",
+  "item_group": "Physiotherapy",
+  "item_name": "Hydrotherapy - Hubbard",
+  "medical_department": "Physiotherapy",
+  "therapy_type": "Hydrotherapy - Hubbard"
+ },
+ {
+  "item_code": "Ice Therapy",
+  "item_group": "Physiotherapy",
+  "item_name": "Ice Therapy",
+  "medical_department": "Physiotherapy",
+  "therapy_type": "Ice Therapy"
+ },
+ {
+  "item_code": "Infra Red Radiation(Irr)",
+  "item_group": "Physiotherapy",
+  "item_name": "Infra Red Radiation(Irr)",
+  "medical_department": "Physiotherapy",
+  "therapy_type": "Infra Red Radiation(Irr)"
+ },
+ {
+  "item_code": "Interferential (Ift) Therapy",
+  "item_group": "Physiotherapy",
+  "item_name": "Interferential (Ift) Therapy",
+  "medical_department": "Physiotherapy",
+  "therapy_type": "Interferential (Ift) Therapy"
+ },
+ {
+  "item_code": "Iontophoresis",
+  "item_group": "Physiotherapy",
+  "item_name": "Iontophoresis",
+  "medical_department": "Physiotherapy",
+  "therapy_type": "Iontophoresis"
+ },
+ {
+  "item_code": "Joint Manipulation",
+  "item_group": "Physiotherapy",
+  "item_name": "Joint Manipulation",
+  "medical_department": "Physiotherapy",
+  "therapy_type": "Joint Manipulation"
+ },
+ {
+  "item_code": "Knee Strapping",
+  "item_group": "Physiotherapy",
+  "item_name": "Knee Strapping",
+  "medical_department": "Physiotherapy",
+  "therapy_type": "Knee Strapping"
+ },
+ {
+  "item_code": "Limb Orthotic Therapy",
+  "item_group": "Physiotherapy",
+  "item_name": "Limb Orthotic Therapy",
+  "medical_department": "Physiotherapy",
+  "therapy_type": "Limb Orthotic Therapy"
+ },
+ {
+  "item_code": "Lumbar Traction",
+  "item_group": "Physiotherapy",
+  "item_name": "Lumbar Traction",
+  "medical_department": "Physiotherapy",
+  "therapy_type": "Lumbar Traction"
+ },
+ {
+  "item_code": "Manual Therapy",
+  "item_group": "Physiotherapy",
+  "item_name": "Manual Therapy",
+  "medical_department": "Physiotherapy",
+  "therapy_type": "Manual Therapy"
+ },
+ {
+  "item_code": "Mechanical Chest Physiotherapy",
+  "item_group": "Physiotherapy",
+  "item_name": "Mechanical Chest Physiotherapy",
+  "medical_department": "Physiotherapy",
+  "therapy_type": "Mechanical Chest Physiotherapy"
+ },
+ {
+  "item_code": "Mechanical Traction",
+  "item_group": "Physiotherapy",
+  "item_name": "Mechanical Traction",
+  "medical_department": "Physiotherapy",
+  "therapy_type": "Mechanical Traction"
+ },
+ {
+  "item_code": "Microwave Application (Mw)",
+  "item_group": "Physiotherapy",
+  "item_name": "Microwave Application (Mw)",
+  "medical_department": "Physiotherapy",
+  "therapy_type": "Microwave Application (Mw)"
+ },
+ {
+  "item_code": "Microwave Physiotherapy",
+  "item_group": "Physiotherapy",
+  "item_name": "Microwave Physiotherapy",
+  "medical_department": "Physiotherapy",
+  "therapy_type": "Microwave Physiotherapy"
+ },
+ {
+  "item_code": "Moist Hot Pack",
+  "item_group": "Physiotherapy",
+  "item_name": "Moist Hot Pack",
+  "medical_department": "Physiotherapy",
+  "therapy_type": "Moist Hot Pack"
+ },
+ {
+  "item_code": "Neurodevelopmental Therapy",
+  "item_group": "Physiotherapy",
+  "item_name": "Neurodevelopmental Therapy",
+  "medical_department": "Physiotherapy",
+  "therapy_type": "Neurodevelopmental Therapy"
+ },
+ {
+  "item_code": "Neurofacilitation Therapy",
+  "item_group": "Physiotherapy",
+  "item_name": "Neurofacilitation Therapy \\PNF",
+  "medical_department": "Physiotherapy",
+  "therapy_type": "Neurofacilitation Therapy \\PNF"
+ },
+ {
+  "item_code": "Neuromuscular Rehabilitation",
+  "item_group": "Physiotherapy",
+  "item_name": "Neuromuscular Rehabilitation",
+  "medical_department": "Physiotherapy",
+  "therapy_type": "Neuromuscular Rehabilitation"
+ },
+ {
+  "item_code": "Orthopedic Assesment",
+  "item_group": "Physiotherapy",
+  "item_name": "Orthopedic Rehabilitation",
+  "medical_department": "Physiotherapy",
+  "therapy_type": "Orthopedic Rehabilitation"
+ },
+ {
+  "item_code": "Physical Performance Test",
+  "item_group": "Physiotherapy",
+  "item_name": "Physical Performance Test",
+  "medical_department": "Physiotherapy",
+  "therapy_type": "Physical Performance Test"
+ },
+ {
+  "item_code": "Physiotherapy Per Session At Opd Level",
+  "item_group": "Physiotherapy",
+  "item_name": "Physiotherapy Per Session At Opd Level",
+  "medical_department": "Physiotherapy",
+  "therapy_type": "Physiotherapy Per Session At Opd Level"
+ },
+ {
+  "item_code": "Pop Application (Long Arm)",
+  "item_group": "Physiotherapy",
+  "item_name": "Pop Application (Long Arm)",
+  "medical_department": "Physiotherapy",
+  "therapy_type": "Pop Application (Long Arm)"
+ },
+ {
+  "item_code": "Pop Application (Short Arm)",
+  "item_group": "Physiotherapy",
+  "item_name": "Pop Application (Short Arm)",
+  "medical_department": "Physiotherapy",
+  "therapy_type": "Pop Application (Short Arm)"
+ },
+ {
+  "item_code": "Post-Operative Physiotherapy",
+  "item_group": "Physiotherapy",
+  "item_name": "Post-Operative Physiotherapy",
+  "medical_department": "Physiotherapy",
+  "therapy_type": "Post-Operative Physiotherapy"
+ },
+ {
+  "item_code": "Pre And Post Natal Physiotherapy",
+  "item_group": "Physiotherapy",
+  "item_name": "Pre And Post Natal Physiotherapy",
+  "medical_department": "Physiotherapy",
+  "therapy_type": "Pre And Post Natal Physiotherapy"
+ },
+ {
+  "item_code": "Preventive Physiotherapy Counseling",
+  "item_group": "Physiotherapy",
+  "item_name": "Preventive Physiotherapy Counseling",
+  "medical_department": "Physiotherapy",
+  "therapy_type": "Preventive Physiotherapy Counseling"
+ },
+ {
+  "item_code": "Shock Wave Therapy",
+  "item_group": "Physiotherapy",
+  "item_name": "Shock Wave Therapy",
+  "medical_department": "Physiotherapy",
+  "therapy_type": "Shock Wave Therapy"
+ },
+ {
+  "item_code": "Short Wave Stimulation (Sws)",
+  "item_group": "Physiotherapy",
+  "item_name": "Short Wave Stimulation (Sws)",
+  "medical_department": "Physiotherapy",
+  "therapy_type": "Short Wave Stimulation (Sws)"
+ },
+ {
+  "item_code": "Shortwave Diathermy(Swd)",
+  "item_group": "Physiotherapy",
+  "item_name": "Shortwave Diathermy(Swd)",
+  "medical_department": "Physiotherapy",
+  "therapy_type": "Shortwave Diathermy(Swd)"
+ },
+ {
+  "item_code": "Soft Tissue Manipulation",
+  "item_group": "Physiotherapy",
+  "item_name": "Soft Tissue Manipulation",
+  "medical_department": "Physiotherapy",
+  "therapy_type": "Soft Tissue Manipulation"
+ },
+ {
+  "item_code": "Spirometry Exercises",
+  "item_group": "Physiotherapy",
+  "item_name": "Spirometry Exercises",
+  "medical_department": "Physiotherapy",
+  "therapy_type": "Spirometry Exercises"
+ },
+ {
+  "item_code": "Splint (Shoulder To Hand)",
+  "item_group": "Physiotherapy",
+  "item_name": "Splint (Shoulder To Hand)",
+  "medical_department": "Physiotherapy",
+  "therapy_type": "Splint (Shoulder To Hand)"
+ },
+ {
+  "item_code": "Sport Physiotherapy - New",
+  "item_group": "Physiotherapy",
+  "item_name": "Sport Physiotherapy",
+  "medical_department": "Physiotherapy",
+  "therapy_type": "Sport Physiotherapy - New"
+ },
+ {
+  "item_code": "Suction Of Secretions",
+  "item_group": "Physiotherapy",
+  "item_name": "Suction Of Secretions",
+  "medical_department": "Physiotherapy",
+  "therapy_type": "Suction Of Secretions"
+ },
+ {
+  "item_code": "Therapeutic Health Education - Group",
+  "item_group": "Physiotherapy",
+  "item_name": "Therapeutic Health Education - Group",
+  "medical_department": "Physiotherapy",
+  "therapy_type": "Therapeutic Health Education - Group"
+ },
+ {
+  "item_code": "Therapeutic Postural Drinage",
+  "item_group": "Physiotherapy",
+  "item_name": "Therapeutic Postural Drinage",
+  "medical_department": "Physiotherapy",
+  "therapy_type": "Therapeutic Postural Drinage"
+ },
+ {
+  "item_code": "Therapeutic Ultrasound - Bone",
+  "item_group": "Physiotherapy",
+  "item_name": "Therapeutic Ultrasound - Bone",
+  "medical_department": "Physiotherapy",
+  "therapy_type": "Therapeutic Ultrasound - Bone"
+ },
+ {
+  "item_code": "Trascutaneous Electric Nerve Stimulation (Tens)",
+  "item_group": "Physiotherapy",
+  "item_name": "Trascutaneous Electric Nerve Stimulation (Tens)",
+  "medical_department": "Physiotherapy",
+  "therapy_type": "Trascutaneous Electric Nerve Stimulation (Tens)"
+ },
+ {
+  "item_code": "Ultraviolet Radiation (Uv)",
+  "item_group": "Physiotherapy",
+  "item_name": "Ultraviolet Radiation (Uv)",
+  "medical_department": "Physiotherapy",
+  "therapy_type": "Ultraviolet Radiation (Uv)"
+ },
+ {
+  "item_code": "Vestibular Assesment",
+  "item_group": "Physiotherapy",
+  "item_name": "Vestibular Rehabilitation",
+  "medical_department": "Physiotherapy",
+  "therapy_type": "Vestibular Rehabilitation"
+ },
+ {
+  "item_code": "Wax Therapy",
+  "item_group": "Physiotherapy",
+  "item_name": "Wax Therapy",
+  "medical_department": "Physiotherapy",
+  "therapy_type": "Wax Therapy"
+ },
+ {
+  "item_code": "Wheelchair Training - Physiotherapy",
+  "item_group": "Physiotherapy",
+  "item_name": "Wheelchair Training - Physiotherapy",
+  "medical_department": "Physiotherapy",
+  "therapy_type": "Wheelchair Training - Physiotherapy"
+ },
+ {
+  "item_code": "Whirlpool Therapy (Aquatic Therapy)",
+  "item_group": "Physiotherapy",
+  "item_name": "Whirlpool Therapy (Aquatic Therapy)",
+  "medical_department": "Physiotherapy",
+  "therapy_type": "Whirlpool Therapy (Aquatic Therapy)"
+ },
+ {
+  "item_code": "Physiotherapy Per Session at IPD Level",
+  "item_group": "Physiotherapy",
+  "item_name": "Physiotherapy Per Session at IPD Level",
+  "medical_department": "Physiotherapy",
+  "therapy_type": "Physiotherapy Per Session at IPD Level"
+ }
+]

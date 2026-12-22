@@ -1,0 +1,4628 @@
+[
+ {
+  "consume_stock": 1,
+  "description": "Yag Laser Capsulotomy",
+  "item_code": "Yag Laser Capsulotomy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Eye",
+  "template": "Yag Laser Capsulotomy"
+ },
+ {
+  "description": "Visual Field Analysis (Vfa)",
+  "item_code": "Visual Field Analysis (Vfa)",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Eye",
+  "template": "Visual Field Analysis (Vfa)"
+ },
+ {
+  "description": "Visual Acuity Testing ( Vat )",
+  "item_code": "Visual Acuity Testing ( Vat )",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Eye",
+  "template": "Visual Acuity Testing ( Vat )"
+ },
+ {
+  "description": "Tarsoraphy",
+  "is_not_completed": 1,
+  "item_code": "Tarsoraphy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Eye",
+  "template": "Tarsoraphy"
+ },
+ {
+  "description": "Sub Conjunctival Injection",
+  "is_not_completed": 1,
+  "item_code": "Sub Conjunctival Injection",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Eye",
+  "template": "Sub Conjunctival Injection"
+ },
+ {
+  "description": "Sub Conjunctival / Tenon Injections",
+  "is_not_completed": 1,
+  "item_code": "Sub Conjunctival / Tenon Injections",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Eye",
+  "template": "Sub Conjunctival / Tenon Injections"
+ },
+ {
+  "description": "Strabismus Assessment",
+  "is_not_completed": 1,
+  "item_code": "Strabismus Assessment",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Eye",
+  "template": "Strabismus Assessment"
+ },
+ {
+  "description": "Squint Correction",
+  "is_not_completed": 1,
+  "item_code": "Squint Correction",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Eye",
+  "template": "Squint Correction"
+ },
+ {
+  "description": "Retinal Photography",
+  "is_not_completed": 1,
+  "item_code": "Retinal Photography",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Eye",
+  "template": "Retinal Photography"
+ },
+ {
+  "description": "Reading Distant Glasses",
+  "is_not_completed": 1,
+  "item_code": "Reading Distant Glasses",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Eye",
+  "template": "Reading Distant Glasses"
+ },
+ {
+  "description": "Prp Laser",
+  "item_code": "Prp Laser",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Eye",
+  "template": "Prp Laser"
+ },
+ {
+  "description": "Progresive Glasses",
+  "is_not_completed": 1,
+  "item_code": "Progresive Glasses",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Eye",
+  "template": "Progresive Glasses"
+ },
+ {
+  "description": "Probing",
+  "is_not_completed": 1,
+  "item_code": "Probing",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Eye",
+  "template": "Probing"
+ },
+ {
+  "description": "Phacoemulsification With Foldable Lens",
+  "is_not_completed": 1,
+  "item_code": "Phacoemulsification With Foldable Lens",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Eye",
+  "template": "Phacoemulsification With Foldable Lens"
+ },
+ {
+  "description": "Pachymetry",
+  "is_not_completed": 1,
+  "item_code": "Pachymetry",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Eye",
+  "template": "Pachymetry"
+ },
+ {
+  "description": "Lucentis Injection",
+  "is_not_completed": 1,
+  "item_code": "Lucentis Injection",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Eye",
+  "template": "Lucentis Injection"
+ },
+ {
+  "description": "Laser Trabaculoplasty",
+  "is_not_completed": 1,
+  "item_code": "Laser Trabaculoplasty",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Eye",
+  "template": "Laser Trabaculoplasty"
+ },
+ {
+  "description": "Iris Repair",
+  "is_not_completed": 1,
+  "item_code": "Iris Repair",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Eye",
+  "template": "Iris Repair"
+ },
+ {
+  "description": "Intra - Occular Injection",
+  "is_not_completed": 1,
+  "item_code": "Intra - Occular Injection",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Eye",
+  "template": "Intra - Occular Injection"
+ },
+ {
+  "description": "Fundoscopy Eye",
+  "item_code": "Fundoscopy Eye",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Eye",
+  "template": "Fundoscopy Eye"
+ },
+ {
+  "description": "Fundal Photography",
+  "is_not_completed": 1,
+  "item_code": "Fundal Photography",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Eye",
+  "template": "Fundal Photography"
+ },
+ {
+  "description": "Focal Laser",
+  "item_code": "Focal Laser",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Eye",
+  "template": "Focal Laser"
+ },
+ {
+  "description": "Fluorescein Angiography",
+  "is_not_completed": 1,
+  "item_code": "Fluorescein Angiography",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Eye",
+  "template": "Fluorescein Angiography"
+ },
+ {
+  "description": "Eyelid Reconstruction/Repair",
+  "is_not_completed": 1,
+  "item_code": "Eyelid Reconstruction/Repair",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Eye",
+  "template": "Eyelid Reconstruction/Repair"
+ },
+ {
+  "description": "Eyelash Electrolysis",
+  "is_not_completed": 1,
+  "item_code": "Eyelash Electrolysis",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Eye",
+  "template": "Eyelash Electrolysis"
+ },
+ {
+  "description": "Eye Ultrasound (B-Scan)",
+  "item_code": "Eye Ultrasound (B-Scan)",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Eye",
+  "template": "Eye Ultrasound (B-Scan)"
+ },
+ {
+  "description": "Eye Surgical Toilet",
+  "is_not_completed": 1,
+  "item_code": "Eye Surgical Toilet",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Eye",
+  "template": "Eye Surgical Toilet"
+ },
+ {
+  "description": "Eye Oct",
+  "item_code": "Eye Oct",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Eye",
+  "template": "Eye Oct"
+ },
+ {
+  "description": "Eye Excision Biopsy",
+  "item_code": "Eye Excision Biopsy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Eye",
+  "template": "Eye Excision Biopsy"
+ },
+ {
+  "description": "Enucleation",
+  "item_code": "Enucleation",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Eye",
+  "template": "Enucleation"
+ },
+ {
+  "description": "Dacryorhinostomy",
+  "item_code": "Dacryorhinostomy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Eye",
+  "template": "Dacryorhinostomy"
+ },
+ {
+  "description": "Corneal/Scleral Repair",
+  "item_code": "Corneal/Scleral Repair",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Eye",
+  "template": "Corneal/Scleral Repair"
+ },
+ {
+  "description": "Corneal Topography",
+  "item_code": "Corneal Topography",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Eye",
+  "template": "Corneal Topography"
+ },
+ {
+  "description": "Conjunctival Mass Excision",
+  "item_code": "Conjunctival Mass Excision",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Eye",
+  "template": "Conjunctival Mass Excision"
+ },
+ {
+  "description": "Conjunctival Graft",
+  "item_code": "Conjunctival Graft",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Eye",
+  "template": "Conjunctival Graft"
+ },
+ {
+  "description": "Conjunctival Flap",
+  "item_code": "Conjunctival Flap",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Eye",
+  "template": "Conjunctival Flap"
+ },
+ {
+  "description": "Cataract Surgery Without Iol Insertion",
+  "item_code": "Cataract Surgery Without Iol Insertion",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Eye",
+  "template": "Cataract Surgery Without Iol Insertion"
+ },
+ {
+  "description": "Cataract Surgery With Iol Insertion",
+  "item_code": "Cataract Surgery With Iol Insertion",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Eye",
+  "template": "Cataract Surgery With Iol Insertion"
+ },
+ {
+  "description": "Avastin Injection",
+  "item_code": "Avastin Injection",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Eye",
+  "template": "Avastin Injection"
+ },
+ {
+  "description": "Xray (Pay) Dental",
+  "item_code": "Xray (Pay) Dental",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dental",
+  "template": "X-Ray Periapical View"
+ },
+ {
+  "description": "Veneer Per Tooth",
+  "item_code": "Veneer Per Tooth",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dental",
+  "template": "Veneer Per Tooth"
+ },
+ {
+  "description": "Tooth Extraction Complex",
+  "item_code": "Tooth Extraction Complex",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dental",
+  "template": "Tooth Extraction Complex"
+ },
+ {
+  "description": "Temporary Filling Tooth X 1 (Tft)",
+  "item_code": "Temporary Filling Tooth X 1 (Tft)",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dental",
+  "template": "Temporary Filling Tooth X 1 (Tft)"
+ },
+ {
+  "description": "Suture Removal Dental",
+  "item_code": "Suture Removal Dental",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dental",
+  "template": "Suture Removal Dental"
+ },
+ {
+  "description": "Surgical Toilette",
+  "item_code": "Bleeding Socket/ Dry Socket Treatment",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dental",
+  "template": "Bleeding Socket/ Dry Socket Treatment"
+ },
+ {
+  "description": "Splinting Per Tooth",
+  "item_code": "Splinting Per Tooth",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dental",
+  "template": "Splinting Per Tooth"
+ },
+ {
+  "description": "Simple Abcess Incision & Drainage",
+  "is_not_completed": 1,
+  "item_code": "Simple Abcess Incision & Drainage",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dental",
+  "template": "Simple Abcess Incision & Drainage"
+ },
+ {
+  "description": "Scaling Upper / Lower Jaw",
+  "item_code": "Scaling Upper / Lower Jaw",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dental",
+  "template": "Scaling Upper / Lower Jaw"
+ },
+ {
+  "description": "Retension Removable Appliance",
+  "item_code": "Retension Removable Appliance",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dental",
+  "template": "Retension Removable Appliance"
+ },
+ {
+  "description": "Removable Opthodontic Appliance",
+  "is_not_completed": 1,
+  "item_code": "Removable Opthodontic Appliance",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dental",
+  "template": "Removable Opthodontic Appliance"
+ },
+ {
+  "description": "Relining  (Denture)",
+  "is_not_completed": 1,
+  "item_code": "Relining  (Denture)",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dental",
+  "template": "Relining  (Denture)"
+ },
+ {
+  "description": "Reduction (Dislocation) Dental",
+  "item_code": "Reduction (Dislocation) Dental",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dental",
+  "template": "Reduction (Dislocation) Dental"
+ },
+ {
+  "description": "Pulpotomy",
+  "item_code": "Pulpotomy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dental",
+  "template": "Pulpotomy"
+ },
+ {
+  "description": "Post Extraction Adrenaline Pack",
+  "item_code": "Post Extraction Adrenaline Pack",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dental",
+  "template": "Post Extraction Adrenaline Pack"
+ },
+ {
+  "description": "Permanent Tooth Filling (Ptf)",
+  "item_code": "Permanent Tooth Filling (Ptf)",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dental",
+  "template": "Permanent Tooth Filling (Ptf)"
+ },
+ {
+  "description": "Partial Denture",
+  "is_not_completed": 1,
+  "item_code": "Partial Denture",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dental",
+  "template": "Partial Denture"
+ },
+ {
+  "description": "Orthodontic Appliance Fixing Per Quadrant ( Apq )",
+  "is_not_completed": 1,
+  "item_code": "Orthodontic Appliance Fixing Per Quadrant ( Apq )",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dental",
+  "template": "Orthodontic Appliance Fixing Per Quadrant ( Apq )"
+ },
+ {
+  "description": "Fixed Orthodontic Appliance Per Quadrant",
+  "item_code": "Fixed Orthodontic Appliance Per Quadrant",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dental",
+  "template": "Fixed Orthodontic Appliance Per Quadrant"
+ },
+ {
+  "description": "Orthodontic Appliance",
+  "is_not_completed": 1,
+  "item_code": "Orthodontic Appliance",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dental",
+  "template": "Orthodontic Appliance"
+ },
+ {
+  "description": "Impressions & Casting",
+  "item_code": "Impressions & Casting",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dental",
+  "template": "Impressions & Casting"
+ },
+ {
+  "description": "I & D Dental",
+  "is_not_completed": 1,
+  "item_code": "I & D Dental",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dental",
+  "template": "I & D Dental"
+ },
+ {
+  "description": "Half Scaling",
+  "item_code": "Half Scaling",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dental",
+  "template": "Half Scaling"
+ },
+ {
+  "description": "Full Denture Upper Or Lower Jaw",
+  "item_code": "Full Denture Upper Or Lower Jaw",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dental",
+  "template": "Full Denture Upper Or Lower Jaw"
+ },
+ {
+  "description": "Floride Vanish Application Per Tooth",
+  "is_not_completed": 1,
+  "item_code": "Floride Vanish Application Per Tooth",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dental",
+  "template": "Floride Vanish Application Per Tooth"
+ },
+ {
+  "description": "Filling Tooth With Pin Posterior",
+  "is_not_completed": 1,
+  "item_code": "Filling Tooth With Pin Posterior",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dental",
+  "template": "Filling Tooth With Pin Posterior"
+ },
+ {
+  "description": "Filling Tooth With Pin Additional",
+  "item_code": "Filling Tooth With Pin Additional",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dental",
+  "template": "Filling Tooth With Pin Additional"
+ },
+ {
+  "description": "F/F Denture",
+  "item_code": "F/F Denture",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dental",
+  "template": "F/F Denture"
+ },
+ {
+  "description": "Extraction Permanent Tooth",
+  "item_code": "Extraction Permanent Tooth",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dental",
+  "template": "Extraction Permanent Tooth"
+ },
+ {
+  "description": "Extraction Anterior Tooth",
+  "item_code": "Extraction Anterior Tooth",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dental",
+  "template": "Extraction Anterior Tooth"
+ },
+ {
+  "description": "Expansion Screw For Orthodontic Appliance",
+  "item_code": "Expansion Screw For Orthodontic Appliance",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dental",
+  "template": "Expansion Screw For Orthodontic Appliance"
+ },
+ {
+  "description": "Expansion Screw",
+  "item_code": "Expansion Screw",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dental",
+  "template": "Expansion Screw"
+ },
+ {
+  "description": "Endodontic Treatment Premolar Per Visit",
+  "item_code": "Endodontic Treatment Premolar Per Visit",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dental",
+  "template": "Endodontic Treatment Premolar Per Visit"
+ },
+ {
+  "description": "Endodontic Treatment Molar Per Visit",
+  "item_code": "Endodontic Treatment Molar Per Visit",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dental",
+  "template": "Endodontic Treatment Molar Per Visit"
+ },
+ {
+  "description": "Endodontic Treatment Complex",
+  "item_code": "Endodontic Treatment Complex",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dental",
+  "template": "Endodontic Treatment Complex"
+ },
+ {
+  "description": "Endodontic Treatment - Anterior",
+  "item_code": "Endodontic Treatment - Anterior",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dental",
+  "template": "Endodontic Treatment - Anterior"
+ },
+ {
+  "description": "Duraphat Application",
+  "item_code": "Duraphat Application",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dental",
+  "template": "Duraphat Application"
+ },
+ {
+  "description": "Diesterma Formation",
+  "item_code": "Diesterma Formation",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dental",
+  "template": "Diesterma Formation"
+ },
+ {
+  "description": "Diasterma Closure",
+  "item_code": "Diasterma Closure",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dental",
+  "template": "Diasterma Closure"
+ },
+ {
+  "description": "Denture Single Upper Or Lower Jaw",
+  "item_code": "Denture Single Upper Or Lower Jaw",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dental",
+  "template": "Denture Single Upper Or Lower Jaw"
+ },
+ {
+  "description": "Denture Repair",
+  "item_code": "Denture Repair",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dental",
+  "template": "Denture Repair"
+ },
+ {
+  "description": "Denture Per Tooth",
+  "item_code": "Denture Single Tooth",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dental",
+  "template": "Denture Single Tooth"
+ },
+ {
+  "description": "Crown Cementation (Per Abutment / Pillar)",
+  "item_code": "Crown Cementation (Per Abutment / Pillar)",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dental",
+  "template": "Crown Cementation (Per Abutment / Pillar)"
+ },
+ {
+  "description": "Crown Cementation",
+  "item_code": "Crown Cementation",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dental",
+  "template": "Crown Cementation"
+ },
+ {
+  "description": "Conservation Of Each Deciduous Teeth",
+  "item_code": "Conservation Of Each Deciduous Teeth",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dental",
+  "template": "Conservation Of Each Deciduous Teeth"
+ },
+ {
+  "description": "Composite Core/Pin",
+  "item_code": "Composite Core/Pin",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dental",
+  "template": "Composite Core/Pin"
+ },
+ {
+  "description": "Ceramic Single Crown",
+  "item_code": "Ceramic Single Crown",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dental",
+  "template": "Ceramic Single Crown"
+ },
+ {
+  "description": "Ceramic Crowns",
+  "item_code": "Ceramic Crowns",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dental",
+  "template": "Ceramic Crowns"
+ },
+ {
+  "description": "Bleeding Socket/Dry Socket Treatment",
+  "item_code": "Bleeding Socket/Dry Socket Treatment",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dental",
+  "template": "Bleeding Socket/Dry Socket Treatment"
+ },
+ {
+  "description": "Archwir (4 Teeth)",
+  "is_not_completed": 1,
+  "item_code": "Archwir (4 Teeth)",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dental",
+  "template": "Archwir (4 Teeth)"
+ },
+ {
+  "description": "Application Of Open/Close Coil",
+  "item_code": "Application Of Open/Close Coil",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dental",
+  "template": "Application Of Open/Close Coil"
+ },
+ {
+  "description": "Amalgam Cl ii",
+  "item_code": "Amalgam Cl ii",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dental",
+  "template": "Amalgam Cl ii"
+ },
+ {
+  "description": "Additional Tooth",
+  "item_code": "Additional Tooth",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dental",
+  "template": "Additional Tooth"
+ },
+ {
+  "description": "Additional Denture Per 1 Unit",
+  "item_code": "Additional Tooth to Denture",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dental",
+  "template": "Additional Tooth to Denture"
+ },
+ {
+  "description": "Additional Ceramic Crown",
+  "item_code": "Additional Ceramic Crown",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dental",
+  "template": "Additional Ceramic Crown"
+ },
+ {
+  "description": "Additional Acrylic Crown",
+  "item_code": "Additional Acrylic Crown",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dental",
+  "template": "Additional Acrylic Crown"
+ },
+ {
+  "description": "Activation Per Visit",
+  "item_code": "Activation Per Visit",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dental",
+  "template": "Activation Per Visit"
+ },
+ {
+  "description": "Activation Charges (12 Wks)",
+  "item_code": "Activation Charges (12 Wks)",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dental",
+  "template": "Activation Charges (12 Wks)"
+ },
+ {
+  "description": "Acrylic Crown",
+  "item_code": "Acrylic Crown",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dental",
+  "template": "Acrylic Crown"
+ },
+ {
+  "description": "Abutment Preparation Per Unit",
+  "item_code": "Abutment Preparation Per Unit",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dental",
+  "template": "Abutment Preparation Per Unit"
+ },
+ {
+  "description": "Disimpaction & Minor Surgical",
+  "item_code": "Disimpaction & Minor Surgical",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dental",
+  "template": "Disimpaction & Minor Surgical"
+ },
+ {
+  "description": "Resusitation/Defibrillation/Elecrocardicoversion (Rde)",
+  "is_not_completed": 1,
+  "item_code": "Resusitation/Defibrillation/Elecrocardicoversion (Rde)",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dialysis",
+  "template": "Resusitation/Defibrillation/Elecrocardicoversion (Rde)"
+ },
+ {
+  "description": "Removal Of Chronic Catheter Procedure (Rcp)",
+  "is_not_completed": 1,
+  "item_code": "Removal Of Chronic Catheter Procedure (Rcp)",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dialysis",
+  "template": "Removal Of Chronic Catheter Procedure (Rcp)"
+ },
+ {
+  "description": "Kidney Biopsy (Kby)",
+  "is_not_completed": 1,
+  "item_code": "Kidney Biopsy (Kby)",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dialysis",
+  "template": "Kidney Biopsy (Kby)"
+ },
+ {
+  "description": "Foley Catheter Insertion Procedure (Fip)",
+  "is_not_completed": 1,
+  "item_code": "Foley Catheter Insertion Procedure (Fip)",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dialysis",
+  "template": "Foley Catheter Insertion Procedure (Fip)"
+ },
+ {
+  "description": "Clouser Of Renal Fistula (Cof)",
+  "item_code": "Clouser Of Renal Fistula (Cof)",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dialysis",
+  "template": "Closure Of Renal Fistula (Cof)"
+ },
+ {
+  "description": "Avf Dressing For New Avf Bundle",
+  "is_not_available_inhouse": 1,
+  "item_code": "Avf Dressing For New Avf Bundle",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dialysis",
+  "template": "Avf Dressing For New Avf Bundle"
+ },
+ {
+  "description": "Chronic Hemodialysis (Chs)",
+  "item_code": "Chronic Hemodialysis (Chs)",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dialysis",
+  "template": "Chronic Hemodialysis (Chs)"
+ },
+ {
+  "description": "Cather Insertion- Temporary Hemodialysis Catheter (Cth)",
+  "item_code": "Cather Insertion- Temporary Hemodialysis Catheter (Cth)",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dialysis",
+  "template": "Catheter Insertion- Temporary Haemodialysis (Material & Procedure)"
+ },
+ {
+  "description": "Cather Insertion- Permanent Hemodialysis Catheter (Cph)",
+  "item_code": "Catheter Insertion- Permanent Haemodialysis (Material & Procedure)",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dialysis",
+  "template": "Catheter Insertion- Permanent Haemodialysis (Material & Procedure)"
+ },
+ {
+  "description": "Tube Suction Yankauer",
+  "is_not_completed": 1,
+  "item_code": "Tube Suction Yankauer",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dressing",
+  "template": "Tube Suction Yankauer"
+ },
+ {
+  "description": "Tube Nasal Feeding Ch5,Ch8, Ch14",
+  "is_not_completed": 1,
+  "item_code": "Tube Nasal Feeding Ch5,Ch8, Ch14",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dressing",
+  "template": "Tube Nasal Feeding Ch5,Ch8, Ch14"
+ },
+ {
+  "description": "Suturing At Opd Level",
+  "is_not_completed": 1,
+  "item_code": "Suturing At Opd Level",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dressing",
+  "template": "Suturing At Opd Level"
+ },
+ {
+  "description": "Suture Per Piece Dressing",
+  "is_not_completed": 1,
+  "item_code": "Suture Per Piece Dressing",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dressing",
+  "template": "Suture Per Piece Dressing"
+ },
+ {
+  "description": "Surgical Blade",
+  "is_not_completed": 1,
+  "item_code": "Surgical Blade",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dressing",
+  "template": "Surgical Blade"
+ },
+ {
+  "description": "Sofrattulle Per Piece",
+  "item_code": "Sofrattulle Per Piece",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dressing",
+  "template": "Sofrattulle Per Piece"
+ },
+ {
+  "description": "Scalp Vein 21G,23G.25G",
+  "is_not_completed": 1,
+  "item_code": "Scalp Vein 21G,23G.25G",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dressing",
+  "template": "Scalp Vein 21G,23G.25G"
+ },
+ {
+  "description": "Removal Of Catheter  (Dressing)",
+  "is_not_completed": 1,
+  "item_code": "Removal Of Catheter  (Dressing)",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dressing",
+  "template": "Removal Of Catheter  (Dressing)"
+ },
+ {
+  "description": "Reduction Of Shoulder/Elbow/Knee Joint",
+  "is_not_completed": 1,
+  "item_code": "Reduction Of Shoulder/Elbow/Knee Joint",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dressing",
+  "template": "Reduction Of Shoulder/Elbow/Knee Joint"
+ },
+ {
+  "description": "Pop  Fingure/Toe",
+  "item_code": "Pop  Fingure/Toe",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dressing",
+  "template": "Pop  Fingure/Toe"
+ },
+ {
+  "description": "I V Giving Set X 5 Sets",
+  "is_not_completed": 1,
+  "item_code": "I V Giving Set X 5 Sets",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dressing",
+  "template": "I V Giving Set X 5 Sets"
+ },
+ {
+  "description": "Syringe Disposable Insulin With Needle 1Cc",
+  "is_not_completed": 1,
+  "item_code": "Syringe Disposable Insulin With Needle 1Cc",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dressing",
+  "template": "Syringe Disposable Insulin With Needle 1Cc"
+ },
+ {
+  "description": "Removal Of Suture",
+  "item_code": "Removal Of Suture",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dressing",
+  "template": "Removal Of Suture"
+ },
+ {
+  "description": "Pop Distal Humeral Fracture ( Adult )",
+  "item_code": "Pop Distal Humeral Fracture (Adult)",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dressing",
+  "template": "Pop Distal Humeral Fracture (Adult)"
+ },
+ {
+  "description": "Pop Above Knee ( Children )",
+  "item_code": "Pop Above Knee (Children)",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dressing",
+  "template": "Pop Above Knee (Children)"
+ },
+ {
+  "description": "Pop Above Knee ( Adult )",
+  "item_code": "Pop Above Knee (Adult)",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dressing",
+  "template": "Pop Above Knee (Adult)"
+ },
+ {
+  "description": "Pop  Below Knee ( Children )",
+  "item_code": "Pop Below Knee (Children)",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dressing",
+  "template": "Pop Below Knee (Children)"
+ },
+ {
+  "description": "Pop  Below Knee ( Adult )",
+  "item_code": "Pop  Below Knee ( Adult )",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dressing",
+  "template": "Pop Below Knee (Adult)"
+ },
+ {
+  "description": "Pop  Below Elbow ( Children )",
+  "item_code": "Pop Below Elbow (Children)",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dressing",
+  "template": "Pop Below Elbow (Children)"
+ },
+ {
+  "description": "Pop  Below Elbow ( Adult )",
+  "item_code": "Pop Below Elbow (Adult)",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dressing",
+  "template": "Pop Below Elbow (Adult)"
+ },
+ {
+  "description": "Pop  Above Elbow ( Children )",
+  "item_code": "Pop Above Elbow (Children)",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dressing",
+  "template": "Pop Above Elbow (Children)"
+ },
+ {
+  "description": "Pop  Above Elbow ( Adult )",
+  "item_code": "Pop Above Elbow (Adult)",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dressing",
+  "template": "Pop Above Elbow (Adult)"
+ },
+ {
+  "description": "Nasal Packing",
+  "is_not_completed": 1,
+  "item_code": "Nasal Packing",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dressing",
+  "template": "Nasal Packing"
+ },
+ {
+  "description": "Incision And Drainage (Ind) Dressing",
+  "is_not_completed": 1,
+  "item_code": "Incision And Drainage (Ind) Dressing",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dressing",
+  "template": "Incision And Drainage (Ind) Dressing"
+ },
+ {
+  "description": "I V Giving Set",
+  "is_not_completed": 1,
+  "item_code": "I V Giving Set",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dressing",
+  "template": "I V Giving Set"
+ },
+ {
+  "description": "Ear Wax Removal (Ear Syringing - Per 1 Ear )",
+  "item_code": "Ear Wax Removal (Ear Syringing - Per 1 Ear )",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dressing",
+  "template": "Ear Wax Removal (Ear Syringing - Per 1 Ear )"
+ },
+ {
+  "description": "Ear Wax Removal (Ear Syringing - Both Ears)",
+  "item_code": "Ear Wax Removal (Ear Syringing - Both Ears)",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dressing",
+  "template": "Ear Wax Removal (Ear Syringing - Both Ears)"
+ },
+ {
+  "description": "Dressing Of Diabetic Foot/Bed Sores/Pyayosites",
+  "item_code": "Major Wound Dressing (Diabetic/ Extensive Bed sores/Pyomyositis & Cancerous Wounds)",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dressing",
+  "template": "Major Wound Dressing (Diabetic/ Extensive Bed sores/Pyomyositis & Cancerous Wounds)"
+ },
+ {
+  "description": "Dressing",
+  "item_code": "Dressing",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dressing",
+  "template": "Dressing"
+ },
+ {
+  "description": "Back Slab On Legs",
+  "item_code": "Back Slab On Legs",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dressing",
+  "template": "Back Slab On Legs"
+ },
+ {
+  "description": "Back Slab In Hand",
+  "item_code": "Back Slab In Hand",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dressing",
+  "template": "Back Slab In Hand"
+ },
+ {
+  "description": "Otoscopy",
+  "is_not_completed": 1,
+  "item_code": "Otoscopy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Endoscopy Unit",
+  "template": "Otoscopy"
+ },
+ {
+  "description": "Ochiopexy",
+  "is_not_completed": 1,
+  "item_code": "Ochiopexy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Endoscopy Unit",
+  "template": "Ochiopexy"
+ },
+ {
+  "description": "Sigmoidoscopy",
+  "is_not_completed": 1,
+  "item_code": "Sigmoidoscopy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Endoscopy Unit",
+  "template": "Sigmoidoscopy"
+ },
+ {
+  "description": "Proctoscopy",
+  "item_code": "Proctoscopy - Flexible",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Endoscopy Unit",
+  "template": "Proctoscopy - Flexible"
+ },
+ {
+  "description": "Laryngoscopy",
+  "is_not_completed": 1,
+  "item_code": "Laryngoscopy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Endoscopy Unit",
+  "template": "Laryngoscopy"
+ },
+ {
+  "description": "Fibre Optic Nasolaryngoscopy",
+  "is_not_completed": 1,
+  "item_code": "Fibre Optic Nasolaryngoscopy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Endoscopy Unit",
+  "template": "Fibre Optic Nasolaryngoscopy"
+ },
+ {
+  "description": "Endoscopy/Ogd/ Enteroscopy /Gastroduodenoscopy With Or Without Biopsy",
+  "item_code": "Endoscopy/Ogd/ Enteroscopy /Gastroduodenoscopy With Or Without Biopsy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Endoscopy Unit",
+  "template": "Endoscopy/Ogd/ Enteroscopy /Gastroduodenoscopy With Or Without Biopsy"
+ },
+ {
+  "description": "Colonoscopy",
+  "item_code": "Colonoscopy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Endoscopy Unit",
+  "template": "Colonoscopy"
+ },
+ {
+  "description": "Bronchoscopy",
+  "item_code": "Bronchoscopy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Endoscopy Unit",
+  "template": "Bronchoscopy"
+ },
+ {
+  "description": "Twins",
+  "is_not_completed": 1,
+  "item_code": "Twins",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Maternity",
+  "template": "Twins"
+ },
+ {
+  "description": "Pns",
+  "is_not_completed": 1,
+  "item_code": "Pns",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Maternity",
+  "template": "Pns"
+ },
+ {
+  "description": "Labour Room Charge",
+  "is_not_completed": 1,
+  "item_code": "Labour Room Charge",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Maternity",
+  "template": "Labour Room Charge"
+ },
+ {
+  "description": "Incubator Phototherapy",
+  "item_code": "Incubator Phototherapy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Maternity",
+  "template": "Incubator Phototherapy"
+ },
+ {
+  "description": "Incubator Care Per Day",
+  "is_not_completed": 1,
+  "item_code": "Incubator Care Per Day",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Maternity",
+  "template": "Incubator Care Per Day"
+ },
+ {
+  "description": "Incubator Baby Warmer",
+  "is_not_completed": 1,
+  "item_code": "Incubator Baby Warmer",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Maternity",
+  "template": "Incubator Baby Warmer"
+ },
+ {
+  "description": "In - Patient Ante-Natal Registration",
+  "is_not_completed": 1,
+  "item_code": "In - Patient Ante-Natal Registration",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Maternity",
+  "template": "In - Patient Ante-Natal Registration"
+ },
+ {
+  "description": "Fetel Monitor",
+  "is_not_completed": 1,
+  "item_code": "Fetel Monitor",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Maternity",
+  "template": "Fetel Monitor"
+ },
+ {
+  "description": "Breech",
+  "is_not_completed": 1,
+  "item_code": "Breech",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Maternity",
+  "template": "Breech"
+ },
+ {
+  "description": "Baby Care Per Day",
+  "item_code": "Baby Care Per Day",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Maternity",
+  "template": "Baby Care Per Day"
+ },
+ {
+  "description": "Air Mattress 24 Hrs",
+  "item_code": "Air Mattress 24 Hrs",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Maternity",
+  "template": "Air Mattress 24 Hrs"
+ },
+ {
+  "description": "Vaccum Delivery",
+  "is_not_completed": 1,
+  "item_code": "Vaccum Delivery",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Maternity",
+  "template": "Vaccum Delivery"
+ },
+ {
+  "description": "Pericardiocentesis (Maternity)",
+  "is_not_completed": 1,
+  "item_code": "Pericardiocentesis (Maternity)",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Maternity",
+  "template": "Pericardiocentesis (Maternity)"
+ },
+ {
+  "description": "Oxygen Cylinder/Supply",
+  "item_code": "Oxygen Cylinder/Supply",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Maternity",
+  "template": "Oxygen Cylinder/Supply"
+ },
+ {
+  "description": "Normal Delivery Without Episiotomy",
+  "item_code": "Normal Delivery Without Episiotomy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Maternity",
+  "template": "Normal Delivery Without Episiotomy"
+ },
+ {
+  "description": "Normal Delivery With Episiotomy",
+  "item_code": "Normal Delivery With Episiotomy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Maternity",
+  "template": "Normal Delivery With Episiotomy"
+ },
+ {
+  "description": "Intubation-Endotracheal (Maternity)",
+  "is_not_completed": 1,
+  "item_code": "Intubation-Endotracheal (Maternity)",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Maternity",
+  "template": "Intubation-Endotracheal (Maternity)"
+ },
+ {
+  "description": "Implant/Removal Insertion Procedure",
+  "is_not_completed": 1,
+  "item_code": "Implant/Removal Insertion Procedure",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Maternity",
+  "template": "Implant/Removal Insertion Procedure"
+ },
+ {
+  "description": "Chest Tube With Underwater Seal Drainage (Theater)",
+  "item_code": "Chest Tube With Underwater Seal Drainage (Maternity)",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Chest Tube With Underwater Seal Drainage (Theater)"
+ },
+ {
+  "description": "Central Line Insertion Procedure (Maternity)",
+  "item_code": "Central Line Insertion Procedure",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Maternity",
+  "template": "Central Line Insertion Procedure"
+ },
+ {
+  "description": "Video Strohoscope",
+  "is_not_completed": 1,
+  "item_code": "Video Strohoscope",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Video Strohoscope"
+ },
+ {
+  "description": "Uretic Reimplantation Unilateral",
+  "item_code": "Ureteric Reimplantation Unilateral",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Urology",
+  "template": "Ureteric Reimplantation Unilateral"
+ },
+ {
+  "description": "Urethrallithotomy",
+  "is_not_completed": 1,
+  "item_code": "Urethrallithotomy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Urethrallithotomy"
+ },
+ {
+  "description": "Urethralculteneus Fistula Closure",
+  "is_not_completed": 1,
+  "item_code": "Urethralculteneus Fistula Closure",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Urethralculteneus Fistula Closure"
+ },
+ {
+  "description": "Trans Urethral Ejaculatory Duct Excision",
+  "is_not_completed": 1,
+  "item_code": "Trans Urethral Ejaculatory Duct Excision",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Trans Urethral Ejaculatory Duct Excision"
+ },
+ {
+  "description": "Suturing Major",
+  "is_not_completed": 1,
+  "item_code": "Suturing Major",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Suturing Major"
+ },
+ {
+  "description": "Stitch Sinus Exploration",
+  "item_code": "Stitch Sinus Exploration",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Stitch Sinus Exploration"
+ },
+ {
+  "description": "Stent Removal",
+  "is_not_completed": 1,
+  "item_code": "Stent Removal",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Stent Removal"
+ },
+ {
+  "description": "Split Skin Smear",
+  "is_not_completed": 1,
+  "item_code": "Split Skin Smear",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Split Skin Smear"
+ },
+ {
+  "description": "Small Cutaneous Haemangioma",
+  "is_not_completed": 1,
+  "item_code": "Subcutaneous Hemangioma",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Subcutaneous Hemangioma"
+ },
+ {
+  "description": "Sinus Exploration",
+  "is_not_completed": 1,
+  "item_code": "Sinus Exploration",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Sinus Exploration"
+ },
+ {
+  "description": "Simple Vulvectomy",
+  "is_not_completed": 1,
+  "item_code": "Simple Vulvectomy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Simple Vulvectomy"
+ },
+ {
+  "description": "Rubber Banding",
+  "is_not_available_inhouse": 1,
+  "item_code": "Rubber Banding",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Rubber Banding"
+ },
+ {
+  "description": "Removal Of Lipoma From Forehead Under Local",
+  "is_not_completed": 1,
+  "item_code": "Removal Of Lipoma From Forehead Under Local",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Removal Of Lipoma From Forehead Under Local"
+ },
+ {
+  "description": "Removal Of Foreign Body Upper/Lower Limb Under Local A",
+  "item_code": "Removal Of Foreign Body Upper/Lower Limb Under Local A",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Removal Of Foreign Body Upper/Lower Limb Under Local A"
+ },
+ {
+  "description": "Removal Of Foreign Body - Throat",
+  "item_code": "Removal Of Foreign Body - Throat",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Removal Of Foreign Body - Throat"
+ },
+ {
+  "description": "Removal Of Foreign Body - Nose",
+  "item_code": "Removal Of Foreign Body - Nose Under GA",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Removal Of Foreign Body - Nose Under GA"
+ },
+ {
+  "description": "Removal Of Foreign Body - Bronchaitise",
+  "item_code": "Removal Of Foreign Body - Bronchaitise",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Removal Of Foreign Body - Bronchaitise"
+ },
+ {
+  "description": "Removal Of Fb Pin Palm",
+  "is_not_completed": 1,
+  "item_code": "Removal Of Fb Pin Palm",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Removal Of Fb Pin Palm"
+ },
+ {
+  "description": "Removal Of Cysts And Tumors",
+  "is_not_completed": 1,
+  "item_code": "Removal Of Cysts And Tumors",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Removal Of Cysts And Tumors"
+ },
+ {
+  "description": "Release Of Trigger Finger",
+  "is_not_completed": 1,
+  "item_code": "Release Of Trigger Finger",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Release Of Trigger Finger"
+ },
+ {
+  "description": "Reduction Of Shoulder Joint",
+  "is_not_completed": 1,
+  "item_code": "Reduction Of Shoulder Joint",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Reduction Of Shoulder Joint"
+ },
+ {
+  "description": "Radical Gastrectomy",
+  "item_code": "Radical Gastrectomy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Radical Gastrectomy"
+ },
+ {
+  "description": "Pyelolithotomy",
+  "is_not_completed": 1,
+  "item_code": "Pyelolithotomy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Pyelolithotomy"
+ },
+ {
+  "description": "Punch Biopsy",
+  "is_not_completed": 1,
+  "item_code": "Punch Biopsy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Punch Biopsy"
+ },
+ {
+  "description": "Proximal Reapir",
+  "is_not_completed": 1,
+  "item_code": "Proximal Repair",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Proximal Repair"
+ },
+ {
+  "description": "Pre-Aricular Fistula Excision",
+  "is_not_completed": 1,
+  "item_code": "Pre-Aricular Fistula Excision",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Pre-Aricular Fistula Excision"
+ },
+ {
+  "description": "Pleurectomy",
+  "is_not_completed": 1,
+  "item_code": "Pleurectomy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Pleurectomy"
+ },
+ {
+  "description": "Pleural Tap / Aspiration",
+  "item_code": "Pleural Tap / Aspiration",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Pleural Tap / Aspiration"
+ },
+ {
+  "description": "Papilloma / Warts",
+  "is_not_completed": 1,
+  "item_code": "Papilloma / Warts",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Papilloma / Warts"
+ },
+ {
+  "description": "Open Reduction - Orn",
+  "is_not_completed": 1,
+  "item_code": "Open Reduction - Orn",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Open Reduction - Orn"
+ },
+ {
+  "description": "Nail Removal",
+  "item_code": "Nail Removal",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Nail Removal"
+ },
+ {
+  "description": "Mva",
+  "is_not_completed": 1,
+  "item_code": "Mva",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Mva"
+ },
+ {
+  "description": "Melanoma",
+  "is_not_completed": 1,
+  "item_code": "Melanoma",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Melanoma"
+ },
+ {
+  "description": "Meatoplasty",
+  "is_not_completed": 1,
+  "item_code": "Meatoplasty",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Meatoplasty"
+ },
+ {
+  "description": "Laparoscopic Adnesiolysis (Lys)",
+  "is_not_completed": 1,
+  "item_code": "Laparoscopic Adnesiolysis (Lys)",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Laparoscopic Adnesiolysis (Lys)"
+ },
+ {
+  "description": "Internal Circlage",
+  "is_not_completed": 1,
+  "item_code": "Internal Circlage",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Internal Circlage"
+ },
+ {
+  "description": "Inguinal Orchectomy",
+  "is_not_completed": 1,
+  "item_code": "Inguinal Orchectomy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Inguinal Orchectomy"
+ },
+ {
+  "description": "Incision And Drainage (I & D) Theater",
+  "is_not_completed": 1,
+  "item_code": "Incision And Drainage (I & D) Theater",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Incision And Drainage (I & D) Theater"
+ },
+ {
+  "description": "Implant And Removal Post-Orif",
+  "is_not_completed": 1,
+  "item_code": "Implant And Removal Post-Orif",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Implant And Removal Post-Orif"
+ },
+ {
+  "description": "I/D Of Whitlow",
+  "is_not_completed": 1,
+  "item_code": "I/D Of Whitlow",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "I/D Of Whitlow"
+ },
+ {
+  "description": "I/D Of Retro Pharyngeal Abscess",
+  "is_not_completed": 1,
+  "item_code": "I/D Of Retro Pharyngeal Abscess",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "I/D Of Retro Pharyngeal Abscess"
+ },
+ {
+  "description": "I/D Of Peritonsillar Abscess",
+  "is_not_completed": 1,
+  "item_code": "I/D Of Peritonsillar Abscess",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "I/D Of Peritonsillar Abscess"
+ },
+ {
+  "description": "I/D Of Breast Abscess",
+  "is_not_completed": 1,
+  "item_code": "I/D Of Breast Abscess",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "I/D Of Breast Abscess"
+ },
+ {
+  "description": "I/D Of Abscess - Small",
+  "is_not_completed": 1,
+  "item_code": "I/D Of Abscess - Small",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "I/D Of Abscess - Small"
+ },
+ {
+  "description": "Hysteroscopy ( Hty )",
+  "is_not_completed": 1,
+  "item_code": "Hysteroscopy ( Hty )",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Hysteroscopy ( Hty )"
+ },
+ {
+  "description": "Hip Surgery",
+  "is_not_completed": 1,
+  "item_code": "Hip Surgery",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Hip Surgery"
+ },
+ {
+  "description": "G1A 8048 S  Reload  Stepler Device",
+  "is_not_completed": 1,
+  "item_code": "G1A 8048 S  Reload  Stepler Device",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "G1A 8048 S  Reload  Stepler Device"
+ },
+ {
+  "description": "G1A 60385 Reload Stepler Device",
+  "is_not_completed": 1,
+  "item_code": "G1A 60385 Reload Stepler Device",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "G1A 60385 Reload Stepler Device"
+ },
+ {
+  "description": "Fibroma Excision",
+  "is_not_completed": 1,
+  "item_code": "Fibroma Excision",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Fibroma Excision"
+ },
+ {
+  "description": "Eystocele Repair",
+  "is_not_completed": 1,
+  "item_code": "Eystocele Repair",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Eystocele Repair"
+ },
+ {
+  "description": "Excision Under Local - Palotid Cystic",
+  "item_code": "Excision - Parotid Cystic",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Excision - Parotid Cystic"
+ },
+ {
+  "description": "Excision On Bladder Diverticulation",
+  "item_code": "Excision On Bladder Diverticulation",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Excision On Bladder Diverticulation"
+ },
+ {
+  "description": "Excision Of Sebaceous Cysts / Lipoma",
+  "item_code": "Excision Of Sebaceous Cysts / Lipoma",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Excision Of Sebaceous Cysts / Lipoma"
+ },
+ {
+  "description": "Excision Of Rectal Polyps",
+  "item_code": "Excision Of Rectal Polyps",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Urology",
+  "template": "Excision Of Rectal Polyps"
+ },
+ {
+  "description": "Excision Of Ganglion Hand / Warts",
+  "item_code": "Excision Of Ganglion",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Excision Of Ganglion"
+ },
+ {
+  "description": "Excision Of Ductal Papilloma",
+  "item_code": "Excision Of Ductal Papilloma",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Excision Of Ductal Papilloma"
+ },
+ {
+  "description": "Excision For Axillary Mass Under Local",
+  "item_code": "Excision For Axillary Mass Under Local Anesthesia",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Excision For Axillary Mass Under Local Anesthesia"
+ },
+ {
+  "description": "Epispadas Repair",
+  "item_code": "Epispadas Repair",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Epispadas Repair"
+ },
+ {
+  "description": "Cystolapaxy",
+  "item_code": "Cystolapaxy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Cystolapaxy"
+ },
+ {
+  "description": "Cervical Node Excision",
+  "item_code": "Cervical Node Excision",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Cervical Node Excision"
+ },
+ {
+  "description": "Cauterization Of Septal Varices Under L A",
+  "item_code": "Cauterization Of Septal Varices Under L A",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Cauterization Of Septal Varices Under L A"
+ },
+ {
+  "description": "Aspiration Of Peritoneal Fluid",
+  "item_code": "Aspiration Of Peritoneal Fluid",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Aspiration Of Peritoneal Fluid"
+ },
+ {
+  "description": "Wrist Orif",
+  "item_code": "Wrist Orif",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Orthopaedics",
+  "template": "Wrist Orif"
+ },
+ {
+  "description": "Wertheim Hysterectomy",
+  "item_code": "Wertheim Hysterectomy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Obstetrics and Gynaecology",
+  "template": "Wertheim Hysterectomy"
+ },
+ {
+  "description": "Vvf Repair",
+  "item_code": "Vescal Vaginal Fistula Repair (VVF)",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Urology",
+  "template": "Vescal Vaginal Fistula Repair (VVF)"
+ },
+ {
+  "description": "Video Nasolaryngoscopy",
+  "item_code": "Video Nasolaryngoscopy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Endoscopy Unit",
+  "template": "Video Nasolaryngoscopy"
+ },
+ {
+  "description": "Varicose Vein Surgery + Skin Grafting",
+  "is_not_completed": 1,
+  "item_code": "Varicose Vein Surgery + Skin Grafting",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Varicose Vein Surgery + Skin Grafting"
+ },
+ {
+  "description": "Varicose Vein Stripping  (Low)",
+  "is_not_completed": 1,
+  "item_code": "Varicose Vein Stripping  (Low)",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Varicose Vein Stripping  (Low)"
+ },
+ {
+  "description": "Vagotomy Bypass / Antidy + Bypass",
+  "is_not_completed": 1,
+  "item_code": "Vagotomy Bypass / Antidy + Bypass",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Vagotomy Bypass / Antidy + Bypass"
+ },
+ {
+  "description": "Vaginal Hysterectomy",
+  "is_not_completed": 1,
+  "item_code": "Vaginal Hysterectomy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Vaginal Hysterectomy"
+ },
+ {
+  "description": "Urethroplasty",
+  "item_code": "Urethroplasty",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Urology",
+  "template": "Urethroplasty"
+ },
+ {
+  "description": "Urethral Warts Electrofulguration",
+  "is_not_completed": 1,
+  "item_code": "Urethral Warts Electrofulguration",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Urethral Warts Electrofulguration"
+ },
+ {
+  "description": "Ureterolithotomy",
+  "is_not_completed": 1,
+  "item_code": "Ureterolithotomy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Ureterolithotomy"
+ },
+ {
+  "description": "Underwater Seal Drainage",
+  "item_code": "Underwater Seal Drainage",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Underwater Seal Drainage"
+ },
+ {
+  "description": "Tympanoplasty I-Iv",
+  "is_not_completed": 1,
+  "item_code": "Tympanoplasty I-Iv",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Tympanoplasty I-Iv"
+ },
+ {
+  "description": "Turbinectomy (Nasal Obstruction )",
+  "is_not_completed": 1,
+  "item_code": "Turbinectomy (Nasal Obstruction )",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Turbinectomy (Nasal Obstruction )"
+ },
+ {
+  "description": "Tubal Surgery",
+  "is_not_completed": 1,
+  "item_code": "Tubal Surgery",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Tubal Surgery"
+ },
+ {
+  "description": "Tru-Cut Biopsy Of Prostate",
+  "is_not_completed": 1,
+  "item_code": "Tru-Cut Biopsy Of Prostate",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Urology",
+  "template": "Tru-Cut Biopsy Of Prostate"
+ },
+ {
+  "description": "Trausurethral Resection Of Prostate (Turp)",
+  "item_code": "Trausurethral Resection Of Prostate (Turp)",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Urology",
+  "template": "Trausurethral Resection Of Prostate (Turp)"
+ },
+ {
+  "description": "Trans Antral Ligation Of Vessels",
+  "is_not_completed": 1,
+  "item_code": "Trans Antral Ligation Of Vessels",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Trans Antral Ligation Of Vessels"
+ },
+ {
+  "description": "Total Laparoscopic Hysterectomy (Lhy)(Tlh)",
+  "item_code": "Total Laparascopic Hysterescopy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Total Laparoscopic Hysterectomy (Lhy)(Tlh)"
+ },
+ {
+  "description": "Total Cystectomy + Urinary Diversion",
+  "is_not_completed": 1,
+  "item_code": "Total Cystectomy + Urinary Diversion",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Total Cystectomy + Urinary Diversion"
+ },
+ {
+  "description": "Tonsillectomy",
+  "item_code": "Tonsillectomy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Ent",
+  "template": "Tonsillectomy"
+ },
+ {
+  "description": "Tongue Tie Release",
+  "item_code": "Tongue Tie Release",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Ent",
+  "template": "Tongue Tie Release"
+ },
+ {
+  "description": "Tibia Plateau 41-C Orif & Bone Graft",
+  "item_code": "Tibia Plateau 41-C Orif & Bone Graft",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Orthopaedics",
+  "template": "Tibia Plateau 41-C Orif & Bone Graft"
+ },
+ {
+  "description": "Tibia Plateau 41-A & B Orif & Bone Graft",
+  "item_code": "Tibia Plateau 41-A & B Orif & Bone Graft",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Orthopaedics",
+  "template": "Tibia Plateau 41-A & B Orif & Bone Graft"
+ },
+ {
+  "description": "Tibia Plateau 41-A & B Orif",
+  "item_code": "Tibia Plateau 41-A & B Orif",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Orthopaedics",
+  "template": "Tibia Plateau 41-A & B Orif"
+ },
+ {
+  "description": "Tibia Plateau 41- C Orif",
+  "item_code": "Tibia Plateau 41- C Orif",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Orthopaedics",
+  "template": "Tibia Plateau 41- C Orif"
+ },
+ {
+  "description": "Thyroidectomy",
+  "item_code": "Thyroidectomy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Thyroidectomy"
+ },
+ {
+  "description": "Thyroglossal Cyst Excision",
+  "item_code": "Thyroglossal Cyst Excision",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Thyroglossal Cyst Excision"
+ },
+ {
+  "description": "Thyroglossal Cyst / Fistula Excision",
+  "is_not_available_inhouse": 1,
+  "is_not_completed": 1,
+  "item_code": "Thyroglossal Cyst / Fistula Excision",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Thyroglossal Cyst / Fistula Excision"
+ },
+ {
+  "description": "Thymomectomy",
+  "is_not_completed": 1,
+  "item_code": "Thymomectomy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Thymomectomy"
+ },
+ {
+  "description": "Thoracotomy + Lung Lobectomy",
+  "item_code": "Thoracotomy + Lung Lobectomy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Thoracotomy + Lung Lobectomy"
+ },
+ {
+  "description": "Thoracostomy",
+  "is_not_completed": 1,
+  "item_code": "Thoracostomy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Thoracostomy"
+ },
+ {
+  "description": "Testicular Biopsy",
+  "item_code": "Testicular Biopsy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Urology",
+  "template": "Testicular Biopsy"
+ },
+ {
+  "description": "Talus Orif",
+  "is_not_completed": 1,
+  "item_code": "Talus Orif",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Talus Orif"
+ },
+ {
+  "description": "Syndactyl Release / Seperation",
+  "is_not_completed": 1,
+  "item_code": "Syndactyl Release / Seperation",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Syndactyl Release / Seperation"
+ },
+ {
+  "description": "Surgical Toilet Debridement",
+  "item_code": "Surgical Toilet Debridement",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Surgical Toilet Debridement"
+ },
+ {
+  "description": "Surgical Toilet And Suture Under La",
+  "item_code": "Surgical Toilet And Suture Under La",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Surgical Toilet And Suture Under La"
+ },
+ {
+  "description": "Surgical Toilet And Suture Under Ga",
+  "is_not_completed": 1,
+  "item_code": "Surgical Toilet And Suture Under Ga",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Surgical Toilet And Suture Under Ga"
+ },
+ {
+  "description": "Suprapubic Cystotomy - Spc",
+  "item_code": "Suprapubic Cystotomy - Spc",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Suprapubic Cystotomy - Spc"
+ },
+ {
+  "description": "Supraglottiv Laryngectomy",
+  "is_not_completed": 1,
+  "item_code": "Supraglottiv Laryngectomy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Supraglottiv Laryngectomy"
+ },
+ {
+  "description": "Supracondylar Fracture Orif- In Children",
+  "is_not_completed": 1,
+  "item_code": "Supracondylar Fracture Orif- In Children",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Supracondylar Fracture Orif- In Children"
+ },
+ {
+  "description": "Superficial Parotidectomy",
+  "is_not_completed": 1,
+  "item_code": "Superficial Parotidectomy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Superficial Parotidectomy"
+ },
+ {
+  "description": "Subtrochanteric Fracture Of Femur-Type A-Orif",
+  "is_not_completed": 1,
+  "item_code": "Subtrochanteric Fracture Of Femur-Type A-Orif",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Subtrochanteric Fracture Of Femur-Type A-Orif"
+ },
+ {
+  "description": "Subtrochanteric Femoral Fracture-Type C-Orif",
+  "is_not_completed": 1,
+  "item_code": "Subtrochanteric Femoral Fracture-Type C-Orif",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Subtrochanteric Femoral Fracture-Type C-Orif"
+ },
+ {
+  "description": "Subtrochanteric Femoral Fracture-Type B- Orif",
+  "is_not_completed": 1,
+  "item_code": "Subtrochanteric Femoral Fracture-Type B- Orif",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Subtrochanteric Femoral Fracture-Type B- Orif"
+ },
+ {
+  "description": "Submandibular Excision",
+  "is_not_completed": 1,
+  "item_code": "Submandibular Excision",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Submandibular Excision"
+ },
+ {
+  "description": "Strabismus Surgery",
+  "item_code": "Strabismus Surgery",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Eye",
+  "template": "Strabismus Surgery"
+ },
+ {
+  "description": "Splenectomy",
+  "is_not_completed": 1,
+  "item_code": "Splenectomy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Splenectomy"
+ },
+ {
+  "description": "Sloughectomy",
+  "item_code": "Sloughectomy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Sloughectomy"
+ },
+ {
+  "description": "Sling Procedure For Incontinece",
+  "is_not_completed": 1,
+  "item_code": "Sling Procedure For Incontinece",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Sling Procedure For Incontinece"
+ },
+ {
+  "description": "Skin Biopsy",
+  "item_code": "Skin Biopsy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Skin Biopsy"
+ },
+ {
+  "description": "Sinusectomy",
+  "is_not_completed": 1,
+  "item_code": "Sinusectomy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Sinusectomy"
+ },
+ {
+  "description": "Simple Cervical Tear Repair",
+  "item_code": "Simple Cervical Tear Repair",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Obstetrics and Gynaecology",
+  "template": "Simple Cervical Tear Repair"
+ },
+ {
+  "description": "Sequestrectomy Osteomylitis ( Complete)",
+  "item_code": "Sequestrectomy Osteomylitis ( Complete)",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Orthopaedics",
+  "template": "Sequestrectomy Osteomylitis ( Complete)"
+ },
+ {
+  "description": "Scrotoplasty",
+  "item_code": "Scrotoplasty",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Urology",
+  "template": "Scrotoplasty"
+ },
+ {
+  "description": "Sclerotherapy",
+  "is_not_completed": 1,
+  "item_code": "Sclerotherapy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Sclerotherapy"
+ },
+ {
+  "description": "Scaphoid Fracture Orif",
+  "is_not_completed": 1,
+  "item_code": "Scaphoid Fracture Orif",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Scaphoid Fracture Orif"
+ },
+ {
+  "description": "Salivary Duct Stone Removal",
+  "is_not_completed": 1,
+  "item_code": "Salivary Duct Stone Removal",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Salivary Duct Stone Removal"
+ },
+ {
+  "description": "Repair Of Cystocele",
+  "is_not_completed": 1,
+  "item_code": "Repair Of Cystocele",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Repair Of Cystocele"
+ },
+ {
+  "description": "Removal Of Implant",
+  "is_not_completed": 1,
+  "item_code": "Removal Of Implant",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Removal Of Implant"
+ },
+ {
+  "description": "Removal Of Foreign Body - Nose - Under La",
+  "is_not_completed": 1,
+  "item_code": "Removal Of Foreign Body - Nose - Under La",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Removal Of Foreign Body - Nose - Under La"
+ },
+ {
+  "description": "Removal Of Foreign Body - Ear",
+  "item_code": "Removal Of Foreign Body - Ear",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Removal Of Foreign Body - Ear"
+ },
+ {
+  "description": "Removal Of Fb Under Ga (Broncoscope)",
+  "is_not_completed": 1,
+  "item_code": "Removal Of Fb Under Ga (Broncoscope)",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Removal Of Fb Under Ga (Broncoscope)"
+ },
+ {
+  "description": "Removal Of Dj Stent",
+  "is_not_completed": 1,
+  "item_code": "Removal Of Dj Stent",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Removal Of Dj Stent"
+ },
+ {
+  "description": "Rectocele Repair",
+  "item_code": "Rectocele Repair",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Rectocele Repair"
+ },
+ {
+  "description": "Rectal Biopsy",
+  "item_code": "Rectal Biopsy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Rectal Biopsy"
+ },
+ {
+  "description": "Radical Vulvectomy",
+  "is_not_completed": 1,
+  "item_code": "Radical Vulvectomy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Radical Vulvectomy"
+ },
+ {
+  "description": "Pyeloplasty - Puj",
+  "item_code": "Pyeloplasty - Puj",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Pyeloplasty - Puj"
+ },
+ {
+  "description": "Prostatectomy",
+  "is_not_completed": 1,
+  "item_code": "Prostatectomy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Prostatectomy"
+ },
+ {
+  "description": "Prolene Mesh",
+  "item_code": "Prolene Mesh",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Prolene Mesh"
+ },
+ {
+  "description": "Priapism Operation ( Shunting )",
+  "is_not_completed": 1,
+  "item_code": "Priapism Operation ( Shunting )",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Priapism Operation ( Shunting )"
+ },
+ {
+  "description": "Portal Systemic Shunt Procedure",
+  "is_not_completed": 1,
+  "item_code": "Portal Systemic Shunt Procedure",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Portal Systemic Shunt Procedure"
+ },
+ {
+  "description": "Polypectomy Cervical",
+  "item_code": "Polypectomy Cervical",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Obstetrics and Gynaecology",
+  "template": "Polypectomy Cervical"
+ },
+ {
+  "description": "Polypectomy",
+  "item_code": "Polypectomy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Endoscopy Unit",
+  "template": "Polypectomy"
+ },
+ {
+  "description": "Pleurodesis",
+  "item_code": "Pleurodesis",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Pleurodesis"
+ },
+ {
+  "description": "Pleural Biopsy",
+  "item_code": "Pleural Biopsy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Pleural Biopsy"
+ },
+ {
+  "description": "Plastic Surgery - Ssg & Flap",
+  "is_not_completed": 1,
+  "item_code": "Plastic Surgery - Ssg & Flap",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Plastic Surgery - Ssg & Flap"
+ },
+ {
+  "description": "Phallanges - Orif",
+  "is_not_completed": 1,
+  "item_code": "Phallanges - Orif",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Phallanges - Orif"
+ },
+ {
+  "description": "Phaeco - Emulsification Surgery",
+  "is_not_completed": 1,
+  "item_code": "Phaeco - Emulsification Surgery",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Phaeco - Emulsification Surgery"
+ },
+ {
+  "description": "Perineal Repair ( Old Unrepaired Tears )",
+  "item_code": "Perineal Repair ( Old Unrepaired Tears )",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Obstetrics and Gynaecology",
+  "template": "Perineal Repair ( Old Unrepaired Tears )"
+ },
+ {
+  "description": "Pelvic Reconstrution Surgery",
+  "is_not_completed": 1,
+  "item_code": "Pelvic Reconstruction Surgery",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Pelvic Reconstruction Surgery"
+ },
+ {
+  "description": "Pelvic Exenteration",
+  "item_code": "Pelvic Exenteration",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Pelvic Exenteration"
+ },
+ {
+  "description": "Patella Fractures Orif (Wiring Otc)",
+  "is_not_completed": 1,
+  "item_code": "Patella Fractures Orif (Wiring Otc)",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Patella Fractures Orif (Wiring Otc)"
+ },
+ {
+  "description": "Para Pharyngeal Tumuor Excision",
+  "is_not_completed": 1,
+  "item_code": "Para Pharyngeal Tumuor Excision",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Para Pharyngeal Tumuor Excision"
+ },
+ {
+  "description": "Pancreatic (Or) Cyst Drainage  ( Cystogastrostomy )",
+  "is_not_completed": 1,
+  "item_code": "Pancreatic (Or) Cyst Drainage  ( Cystogastrostomy )",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Pancreatic (Or) Cyst Drainage  ( Cystogastrostomy )"
+ },
+ {
+  "description": "Orif Spinal Fractures And Dislocation With Stabilization",
+  "is_not_completed": 1,
+  "item_code": "Orif Spinal Fractures And Dislocation With Stabilization",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Orif Spinal Fractures And Dislocation With Stabilization"
+ },
+ {
+  "description": "Orif Fractures & Dislocation But With Decompression",
+  "is_not_completed": 1,
+  "item_code": "Orif Fractures & Dislocation But With Decompression",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Orif Fractures & Dislocation But With Decompression"
+ },
+ {
+  "description": "Orchidopexy",
+  "item_code": "Orchidopexy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Urology",
+  "template": "Orchidopexy"
+ },
+ {
+  "description": "Open Reduction -Zygomatic Arch",
+  "is_not_completed": 1,
+  "item_code": "Open Reduction -Zygomatic Arch",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Open Reduction -Zygomatic Arch"
+ },
+ {
+  "description": "Open Prostatectomy",
+  "item_code": "Open Prostatectomy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Urology",
+  "template": "Open Prostatectomy"
+ },
+ {
+  "description": "Open Chest Drainage ( Chest Window )",
+  "is_not_completed": 1,
+  "item_code": "Open Chest Drainage ( Chest Window )",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Open Chest Drainage ( Chest Window )"
+ },
+ {
+  "description": "Olecranon Fracture Orif",
+  "is_not_completed": 1,
+  "item_code": "Olecranon Fracture Orif",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Olecranon Fracture Orif"
+ },
+ {
+  "description": "Nephrostomy",
+  "is_not_completed": 1,
+  "item_code": "Nephrostomy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Nephrostomy"
+ },
+ {
+  "description": "Nephrolithotomy",
+  "item_code": "Nephrolithotomy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Urology",
+  "template": "Nephrolithotomy"
+ },
+ {
+  "description": "Nephrectomy",
+  "is_not_completed": 1,
+  "item_code": "Nephrectomy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Nephrectomy"
+ },
+ {
+  "description": "Nasal Polypectomy",
+  "is_not_completed": 1,
+  "item_code": "Nasal Polypectomy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Nasal Polypectomy"
+ },
+ {
+  "description": "Myomectomy",
+  "item_code": "Myomectomy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Obstetrics and Gynaecology",
+  "template": "Myomectomy"
+ },
+ {
+  "description": "Meatotomy",
+  "is_not_completed": 1,
+  "item_code": "Meatotomy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Meatotomy"
+ },
+ {
+  "description": "Mastectomy Modified",
+  "is_not_completed": 1,
+  "item_code": "Mastectomy Modified",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Mastectomy Modified"
+ },
+ {
+  "description": "Mastectomy - Simple",
+  "item_code": "Mastectomy - Simple",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Mastectomy - Simple"
+ },
+ {
+  "description": "Manual Removal Of Placenta",
+  "is_not_completed": 1,
+  "item_code": "Manual Removal Of Placenta",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Manual Removal Of Placenta"
+ },
+ {
+  "description": "Mandibular Grafting",
+  "item_code": "Mandibular Grafting",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Mandibular Grafting"
+ },
+ {
+  "description": "Manchester Operation",
+  "item_code": "Manchester Operation",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Manchester Operation"
+ },
+ {
+  "description": "Lymph Node Biopsy",
+  "item_code": "Lymph Node Biopsy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Lymph Node Biopsy"
+ },
+ {
+  "description": "Lung Lobectomy",
+  "is_not_completed": 1,
+  "item_code": "Lung Lobectomy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Lung Lobectomy"
+ },
+ {
+  "description": "Lumbar Puncture",
+  "item_code": "Lumbar Puncture",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Lumbar Puncture"
+ },
+ {
+  "description": "Lid Rotation ( Trp )",
+  "is_not_completed": 1,
+  "item_code": "Lid Rotation ( Trp )",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Lid Rotation ( Trp )"
+ },
+ {
+  "description": "Leep Procedure",
+  "is_not_completed": 1,
+  "item_code": "Leep Procedure",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Leep Procedure"
+ },
+ {
+  "description": "Lateral Rhinotomy",
+  "is_not_completed": 1,
+  "item_code": "Lateral Rhinotomy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Lateral Rhinotomy"
+ },
+ {
+  "description": "Laparotomy For Other Condition",
+  "item_code": "Laparotomy For Other Condition",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Laparotomy For Other Condition"
+ },
+ {
+  "description": "Laparotomy - Peritonitis / Infection",
+  "item_code": "Laparotomy - Peritonitis / Infection",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Laparotomy - Peritonitis / Infection"
+ },
+ {
+  "description": "Laparotomy - Perforation Of Viscera",
+  "is_not_completed": 1,
+  "item_code": "Laparotomy - Perforation Of Viscera",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Laparotomy - Perforation Of Viscera"
+ },
+ {
+  "description": "Laparotomy - Peptic Ulcer Operation",
+  "is_not_completed": 1,
+  "item_code": "Laparotomy - Peptic Ulcer Operation",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Laparotomy - Peptic Ulcer Operation"
+ },
+ {
+  "description": "Laparotomy - Intestinal Obstruction",
+  "item_code": "Laparotomy - Intestinal Obstruction",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Laparotomy - Intestinal Obstruction"
+ },
+ {
+  "description": "Laparoscopic Tubal Surgery (Lts)",
+  "is_not_completed": 1,
+  "item_code": "Laparoscopic Tubal Surgery (Lts)",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Laparoscopic Tubal Surgery (Lts)"
+ },
+ {
+  "description": "Laparoscopic (Tubal Ovarian Mass)",
+  "is_not_completed": 1,
+  "item_code": "Laparoscopic (Tubal Ovarian Mass)",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Obstetrics and Gynaecology",
+  "template": "Laparoscopic (Tubal Ovarian Mass)"
+ },
+ {
+  "description": "Laparoscopic Ovarian Drill (Lod )",
+  "is_not_completed": 1,
+  "item_code": "Laparoscopic Ovarian Drill (Lod )",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Laparoscopic Ovarian Drill (Lod )"
+ },
+ {
+  "description": "Laparoscopic Myomectomy (Lmy)",
+  "item_code": "Laparoscopic Myomectomy (Lmy)",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Obstetrics and Gynaecology",
+  "template": "Laparoscopic Myomectomy (Lmy)"
+ },
+ {
+  "description": "Laparoscopic Diagnostic",
+  "item_code": "Laparoscopic Diagnostic",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Laparoscopic Diagnostic"
+ },
+ {
+  "description": "Laparoscopic Cystectomy ( Lcy)",
+  "item_code": "Laparoscopic Cystectomy ( Lcy)",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Laparoscopic Cystectomy ( Lcy)"
+ },
+ {
+  "description": "Laparoscopic Bilateral Tubal Ligation (Btl)",
+  "item_code": "Laparoscopic Bilateral Tubal Ligation (Btl)",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Obstetrics and Gynaecology",
+  "template": "Laparoscopic Bilateral Tubal Ligation (Btl)"
+ },
+ {
+  "description": "Keloid Exciosion - Major",
+  "item_code": "Keloid Exciosion - Major",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Keloid Exciosion - Major"
+ },
+ {
+  "description": "Intracapsular Femoral Neck 31 B Orif",
+  "is_not_completed": 1,
+  "item_code": "Intracapsular Femoral Neck 31 B Orif",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Intracapsular Femoral Neck 31 B Orif"
+ },
+ {
+  "description": "Intracapsular Femoral Head 31 C Orif",
+  "is_not_completed": 1,
+  "item_code": "Intracapsular Femoral Head 31 C Orif",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Intracapsular Femoral Head 31 C Orif"
+ },
+ {
+  "description": "Insertion And Removal Of Implant",
+  "item_code": "Insertion And Removal Of Implant",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Obstetrics and Gynaecology",
+  "template": "Insertion And Removal Of Implant"
+ },
+ {
+  "description": "Incision & Drainage - Liver Abscess ( Open )",
+  "item_code": "Incision & Drainage - Liver Abscess ( Open )",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Incision & Drainage - Liver Abscess ( Open )"
+ },
+ {
+  "description": "Incision & Drainage - Abscess",
+  "item_code": "Incision & Drainage - Abscess",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Incision & Drainage - Abscess"
+ },
+ {
+  "description": "I+D Head & Neck Masses",
+  "is_not_completed": 1,
+  "item_code": "I+D Head & Neck Masses",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "I+D Head & Neck Masses"
+ },
+ {
+  "description": "I / D ( Dental Abcess )",
+  "is_not_completed": 1,
+  "item_code": "I / D ( Dental Abcess )",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "I / D ( Dental Abcess )"
+ },
+ {
+  "description": "Hysterectomy And Bso",
+  "item_code": "Hysterectomy And Bso",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Obstetrics and Gynaecology",
+  "template": "Hysterectomy And Bso"
+ },
+ {
+  "description": "Hysterectomy",
+  "item_code": "Hysterectomy (TAH)",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Hysterectomy (TAH)"
+ },
+ {
+  "description": "Hydrocoelectomy",
+  "item_code": "Hydrocelectomy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Hydrocelectomy"
+ },
+ {
+  "description": "Humerus Simple Orif",
+  "is_not_completed": 1,
+  "item_code": "Humerus Simple Orif",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Humerus Simple Orif"
+ },
+ {
+  "description": "Humerous Implant Removal",
+  "is_not_completed": 1,
+  "item_code": "Humerous Implant Removal",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Humerous Implant Removal"
+ },
+ {
+  "description": "Herniotomy Paediatric",
+  "item_code": "Herniotomy Paediatric",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Herniotomy Paediatric"
+ },
+ {
+  "description": "Hernia Repair - Umbilical",
+  "item_code": "Hernia Repair - Umbilical",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Hernia Repair - Umbilical"
+ },
+ {
+  "description": "Hernia Repair - Inguinal",
+  "item_code": "Hernia Repair - Inguinal",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Hernia Repair - Inguinal"
+ },
+ {
+  "description": "Hernia Repair - Incisional",
+  "item_code": "Hernia Repair - Incisional",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Hernia Repair - Incisional"
+ },
+ {
+  "description": "Hernia Repair - Epigastric",
+  "item_code": "Hernia Repair - Epigastric",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Hernia Repair - Epigastric"
+ },
+ {
+  "description": "Hernia Repair - Diaphragmatic",
+  "is_not_completed": 1,
+  "item_code": "Hernia Repair - Diaphragmatic",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Hernia Repair - Diaphragmatic"
+ },
+ {
+  "description": "Hemicolectomy",
+  "is_not_completed": 1,
+  "item_code": "Hemicolectomy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Hemicolectomy"
+ },
+ {
+  "description": "Haemorrhoidectomy",
+  "item_code": "Haemorrhoidectomy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Haemorrhoidectomy"
+ },
+ {
+  "description": "Gingivectomy Each Tooth",
+  "item_code": "Gingivectomy Each Tooth",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dental",
+  "template": "Gingivectomy Each Tooth"
+ },
+ {
+  "description": "Gastrostomy",
+  "item_code": "Gastrostomy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Gastrostomy"
+ },
+ {
+  "description": "Gastrojejunostomy",
+  "is_not_completed": 1,
+  "item_code": "Gastrojejunostomy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Gastrojejunostomy"
+ },
+ {
+  "description": "Gastrestomy - Total",
+  "item_code": "Gastrectomy - Total",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Gastrectomy - Total"
+ },
+ {
+  "description": "Gastrectomy + Bypass",
+  "item_code": "Gastrectomy + Bypass",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Gastrectomy + Bypass"
+ },
+ {
+  "description": "Fracture Radius Or Uina Orif",
+  "is_not_completed": 1,
+  "item_code": "Fracture Radius Or Uina Orif",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Fracture Radius Or Uina Orif"
+ },
+ {
+  "description": "Fracture Metacarpals Orif",
+  "is_not_completed": 1,
+  "item_code": "Fracture Metacarpals Orif",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Fracture Metacarpals Orif"
+ },
+ {
+  "description": "Fracture Head Of Humerus Orif",
+  "is_not_completed": 1,
+  "item_code": "Fracture Head Of Humerus Orif",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Fracture Head Of Humerus Orif"
+ },
+ {
+  "description": "Fracture Both Radius And Uina- Orif",
+  "is_not_completed": 1,
+  "item_code": "Fracture Both Radius And Uina- Orif",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Fracture Both Radius And Uina- Orif"
+ },
+ {
+  "description": "Foreign Body Removal ( Interstital ) Eye",
+  "item_code": "Foreign Body Removal ( Interstital ) Eye",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Eye",
+  "template": "Foreign Body Removal ( Interstital ) Eye"
+ },
+ {
+  "description": "Fistulectomy",
+  "item_code": "Fistulectomy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Fistulectomy"
+ },
+ {
+  "description": "Fistula Or Canal Probing",
+  "is_not_completed": 1,
+  "item_code": "Fistula Or Canal Probing",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Fistula Or Canal Probing"
+ },
+ {
+  "description": "Fissurectomy",
+  "item_code": "Fissurectomy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Fissurectomy"
+ },
+ {
+  "description": "Fine Needle Aspiration Cytology",
+  "is_not_completed": 1,
+  "item_code": "Fine Needle Aspiration Cytology",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Fine Needle Aspiration Cytology"
+ },
+ {
+  "description": "Femoral Shaft (Supracondylar) 33 C Orif",
+  "is_not_completed": 1,
+  "item_code": "Femoral Shaft (Supracondylar) 33 C Orif",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Femoral Shaft (Supracondylar) 33 C Orif"
+ },
+ {
+  "description": "Femoral Shaft (Diaphyseal) 32-A & B K -Nail Orif",
+  "is_not_completed": 1,
+  "item_code": "Femoral Shaft (Diaphyseal) 32-A & B K -Nail Orif",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Femoral Shaft (Diaphyseal) 32-A & B K -Nail Orif"
+ },
+ {
+  "description": "Extraction Of Impacted Tooth",
+  "item_code": "Extraction Of Impacted Tooth",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dental",
+  "template": "Extraction Of Impacted Tooth"
+ },
+ {
+  "description": "Extracapsular Trochanteric 31-A-Orif",
+  "item_code": "Extracapsular Trochanteric 31-A-Orif",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Orthopaedics",
+  "template": "Extracapsular Trochanteric 31-A-Orif"
+ },
+ {
+  "description": "Excision Of Endometrial Implants",
+  "item_code": "Excision Of Endometrial Implants",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Obstetrics and Gynaecology",
+  "template": "Excision Of Endometrial Implants"
+ },
+ {
+  "description": "Excision Of Cervical Stump",
+  "item_code": "Excision Of Cervical Stump",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Obstetrics and Gynaecology",
+  "template": "Excision Of Cervical Stump"
+ },
+ {
+  "description": "Excision Of Benign Vulval Tumuor",
+  "item_code": "Excision Of Benign Vulval Tumuor",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Obstetrics and Gynaecology",
+  "template": "Excision Of Benign Vulval Tumuor"
+ },
+ {
+  "description": "Excision Laryngeal Fissure",
+  "item_code": "Excision Laryngeal Fissure",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Ent",
+  "template": "Excision Laryngeal Fissure"
+ },
+ {
+  "description": "Excision Biopsy ( Tumor )(Small)",
+  "item_code": "Excision Biopsy ( Tumor )(Small)",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Excision Biopsy ( Tumor )(Small)"
+ },
+ {
+  "description": "Eua & Wedge Biopsy - Cervix",
+  "item_code": "Eua & Wedge Biopsy - Cervix",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Obstetrics and Gynaecology",
+  "template": "Eua & Wedge Biopsy - Cervix"
+ },
+ {
+  "description": "Esophagoscopy & Dilatation",
+  "item_code": "Esophagoscopy & Dilatation",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Endoscopy Unit",
+  "template": "Esophagoscopy & Dilatation"
+ },
+ {
+  "description": "Esophageal Stenting",
+  "item_code": "Esophageal Stenting",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Esophageal Stenting"
+ },
+ {
+  "description": "Ercp - Endoscopic Retrograde Cholangio Pancreatography",
+  "item_code": "Ercp - Endoscopic Retrograde Cholangio Pancreatography",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Endocrinology",
+  "template": "Ercp - Endoscopic Retrograde Cholangio Pancreatography"
+ },
+ {
+  "description": "Ercp + Stenting",
+  "is_not_available_inhouse": 1,
+  "item_code": "Ercp + Stenting",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Endocrinology",
+  "template": "Ercp + Stenting"
+ },
+ {
+  "description": "Ercp + Sphincterotomy",
+  "item_code": "Ercp + Sphincterotomy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Ercp + Sphincterotomy"
+ },
+ {
+  "description": "Epicectomy",
+  "item_code": "Epicectomy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Epicectomy"
+ },
+ {
+  "description": "Enterocele Repair",
+  "item_code": "Enterocele Repair",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Enterocele Repair"
+ },
+ {
+  "description": "Ectopic Pregnancy Operation",
+  "item_code": "Ectopic Pregnancy Operation",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Ectopic Pregnancy Operation"
+ },
+ {
+  "description": "Dvu ( Direct Visial Urethrotomy )",
+  "item_code": "Dvu ( Direct Visial Urethrotomy )",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Urology",
+  "template": "Dvu ( Direct Visial Urethrotomy )"
+ },
+ {
+  "description": "Distal Shunting",
+  "item_code": "Distal Shunting",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Distal Shunting"
+ },
+ {
+  "description": "Direct Laryngoscopy + Biopsy",
+  "item_code": "Direct Laryngoscopy + Biopsy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Ent",
+  "template": "Direct Laryngoscopy + Biopsy"
+ },
+ {
+  "description": "Dermoid Cyst Excision ( Eye )",
+  "item_code": "Dermoid Cyst Excision ( Eye )",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Eye",
+  "template": "Dermoid Cyst Excision ( Eye )"
+ },
+ {
+  "description": "Dental Tumour Excision",
+  "item_code": "Dental Tumour Excision",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dental",
+  "template": "Dental Tumour Excision"
+ },
+ {
+  "description": "Dental Cystectomy",
+  "item_code": "Dental Cystectomy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dental",
+  "template": "Dental Cystectomy"
+ },
+ {
+  "description": "Debulking Procedures For Pelvic Malignancy",
+  "item_code": "Debulking Procedures For Pelvic Malignancy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Obstetrics and Gynaecology",
+  "template": "Debulking Procedures For Pelvic Malignancy"
+ },
+ {
+  "description": "Cystoscopy",
+  "item_code": "Cystoscopy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Urology",
+  "template": "Cystoscopy"
+ },
+ {
+  "description": "Cystolithotomy / Vesicostomy",
+  "item_code": "Cystolithotomy / Vesicostomy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Urology",
+  "template": "Cystolithotomy / Vesicostomy"
+ },
+ {
+  "description": "Cystectomy",
+  "item_code": "Cystectomy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Cystectomy"
+ },
+ {
+  "description": "Cryotherapy Of Cervix, Eye, Skin Etc",
+  "item_code": "Cryotherapy Of Cervix, Eye, Skin Etc",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Cryotherapy Of Cervix, Eye, Skin Etc"
+ },
+ {
+  "description": "Corneal / Scleral F.B Removal Under Ga",
+  "item_code": "Corneal / Scleral F.B Removal Under Ga",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Eye",
+  "template": "Corneal / Scleral F.B Removal Under Ga"
+ },
+ {
+  "description": "Corn Removal",
+  "item_code": "Corn Removal",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dermatology",
+  "template": "Corn Removal"
+ },
+ {
+  "description": "Cone Biopsy",
+  "item_code": "Cone Biopsy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Cone Biopsy"
+ },
+ {
+  "description": "Colpotomy",
+  "item_code": "Colpotomy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Obstetrics and Gynaecology",
+  "template": "Colpotomy"
+ },
+ {
+  "description": "Colposcopy",
+  "item_code": "Colposcopy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Obstetrics and Gynaecology",
+  "template": "Colposcopy"
+ },
+ {
+  "description": "Colostomy Revision",
+  "item_code": "Colostomy Revision",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Colostomy Revision"
+ },
+ {
+  "description": "Colostomy Defunction",
+  "item_code": "Colostomy Defunction",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Colostomy Defunction"
+ },
+ {
+  "description": "Colostomy Closure - Non Laparotomy",
+  "item_code": "Colostomy Closure - Non-Laparotomy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Colostomy Closure - Non-Laparotomy"
+ },
+ {
+  "description": "Colostomy Closure - Laparotomy",
+  "item_code": "Colostomy Closure - Laparotomy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Colostomy Closure - Laparotomy"
+ },
+ {
+  "description": "Club Foot Corrective Surgery Eta And Pmr Foot",
+  "is_not_available_inhouse": 1,
+  "item_code": "Club Foot Corrective Surgery Eta And Pmr Foot",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Orthopaedics",
+  "template": "Club Foot Corrective Surgery Eta And Pmr Foot"
+ },
+ {
+  "description": "Closed Reduction Dislocation / Fracture",
+  "item_code": "Closed Reduction Dislocation / Fracture",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Orthopaedics",
+  "template": "Closed Reduction Dislocation / Fracture"
+ },
+ {
+  "description": "Cleft Lip Repair",
+  "item_code": "Cleft Lip Repair",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Cleft Lip Repair"
+ },
+ {
+  "description": "Clavicle Fracture Orif",
+  "item_code": "Clavicle Fracture Orif",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Orthopaedics",
+  "template": "Clavicle Fracture Orif"
+ },
+ {
+  "description": "Circumcision Child",
+  "item_code": "Circumcision Child",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Circumcision Child"
+ },
+ {
+  "description": "Circumcision By Plastibel Method Đ Neonatal",
+  "item_code": "Circumcision By Plastibel Method Đ Neonatal",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Circumcision By Plastibel Method Đ Neonatal"
+ },
+ {
+  "description": "Circumcision  Adult",
+  "item_code": "Circumcision Adult",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Circumcision Adult"
+ },
+ {
+  "description": "Cholecystojejunostomy",
+  "item_code": "Cholecystojejunostomy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Gastroenterology",
+  "template": "Cholecystojejunostomy"
+ },
+ {
+  "description": "Cholecystectomy + Cbd Exploration",
+  "item_code": "Cholecystectomy + Cbd Exploration",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Gastroenterology",
+  "template": "Cholecystectomy + Cbd Exploration"
+ },
+ {
+  "description": "Cholecystectomy",
+  "item_code": "Cholecystectomy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Cholecystectomy"
+ },
+ {
+  "description": "Chalazion Excision",
+  "item_code": "Chalazion Excision",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Eye",
+  "template": "Chalazion Excision"
+ },
+ {
+  "description": "Cervical Tear Repair (Extensive)",
+  "item_code": "Cervical Tear Repair (Extensive)",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Obstetrics and Gynaecology",
+  "template": "Cervical Tear Repair (Extensive)"
+ },
+ {
+  "description": "Cauterization Warts Or Bleeding Vessels (Electrical)",
+  "item_code": "Cauterization Warts Or Bleeding Vessels (Electrical)",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Cauterization Warts Or Bleeding Vessels (Electrical)"
+ },
+ {
+  "description": "Carpal Bone Fracture Orif",
+  "item_code": "Carpal Bone Fracture Orif",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Orthopaedics",
+  "template": "Carpal Bone Fracture Orif"
+ },
+ {
+  "description": "Burst Abdomen - Repair",
+  "item_code": "Burst Abdomen - Repair",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Burst Abdomen - Repair"
+ },
+ {
+  "description": "Bronchoscopy, Biopsy & Brush Cytology",
+  "item_code": "Bronchoscopy, Biopsy & Brush Cytology",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Ent",
+  "template": "Bronchoscopy, Biopsy & Brush Cytology"
+ },
+ {
+  "description": "Bronchoscopic Stenting",
+  "item_code": "Bronchoscopic Stenting",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Bronchoscopic Stenting"
+ },
+ {
+  "description": "Breast Lumpectomy",
+  "item_code": "Breast Lumpectomy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Breast Lumpectomy"
+ },
+ {
+  "description": "Biopsy Incision",
+  "item_code": "Biopsy Incision",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Biopsy Incision"
+ },
+ {
+  "description": "Bilateral Tubal Ligation (Btl)",
+  "item_code": "Bilateral Tubal Ligation (Btl)",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Obstetrics and Gynaecology",
+  "template": "Bilateral Tubal Ligation (Btl)"
+ },
+ {
+  "description": "Laparotomy (Tubal Ovarian Mass)",
+  "item_code": "Laparotomy (Tubal Ovarian Mass)",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Obstetrics and Gynaecology",
+  "template": "Laparotomy (Tubal Ovarian Mass)"
+ },
+ {
+  "description": "Bilateral Insertion Of Dj Stent ( Bis )",
+  "item_code": "Bilateral Insertion Of Dj Stent ( Bis )",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Urology",
+  "template": "Bilateral Insertion Of Dj Stent ( Bis )"
+ },
+ {
+  "description": "Band Ligation",
+  "item_code": "Band Ligation",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Endoscopy Unit",
+  "template": "Band Ligation"
+ },
+ {
+  "description": "Arytenoidectomy",
+  "is_not_available_inhouse": 1,
+  "item_code": "Arytenoidectomy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Theater",
+  "template": "Arytenoidectomy"
+ },
+ {
+  "description": "Arterial-Venous Fistula  Av Fistula ( Avf )",
+  "item_code": "Arterial-Venous Fistula  Av Fistula ( Avf )",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Vascular Surgery",
+  "template": "Arterial-Venous Fistula  Av Fistula ( Avf )"
+ },
+ {
+  "description": "Archillis Tendon Repair",
+  "item_code": "Archillis Tendon Repair",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Archillis Tendon Repair"
+ },
+ {
+  "description": "Appendicectomy",
+  "item_code": "Appendicectomy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Appendicectomy"
+ },
+ {
+  "description": "Anterior Colon Resection",
+  "item_code": "Anterior Colon Resection",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Anterior Colon Resection"
+ },
+ {
+  "description": "Anal Dilatation ( Lords Manouvure )",
+  "item_code": "Anal Dilatation ( Lords Manouvure )",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Anal Dilatation ( Lords Manouvure )"
+ },
+ {
+  "description": "Amputation Of Digits Or Disarticulation",
+  "item_code": "Amputation Of Digits Or Disarticulation",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Orthopaedics",
+  "template": "Amputation Of Digits Or Disarticulation"
+ },
+ {
+  "description": "Amputation Below Knee",
+  "item_code": "Amputation Below Knee",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Orthopaedics",
+  "template": "Amputation Below Knee"
+ },
+ {
+  "description": "Amputation - Above Knee",
+  "item_code": "Amputation - Above Knee",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Orthopaedics",
+  "template": "Amputation - Above Knee"
+ },
+ {
+  "description": "Adenotomy",
+  "item_code": "Adenotomy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Ent",
+  "template": "Adenotomy"
+ },
+ {
+  "description": "Acetabular Fracture Orif",
+  "item_code": "Acetabular Fracture Orif",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Orthopaedics",
+  "template": "Acetabular Fracture Orif"
+ },
+ {
+  "description": "Scalling Full Mouth",
+  "item_code": "Scalling Full Mouth",
+  "item_group": "Clinical Procedure",
+  "template": "Scalling Full Mouth"
+ },
+ {
+  "description": "Bleeeding/Dry Socket Treatment",
+  "item_code": "Bleeding/Dry Socket Treatment",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dental",
+  "template": "Bleeding/Dry Socket Treatment"
+ },
+ {
+  "description": "Suture Removal",
+  "is_not_completed": 1,
+  "item_code": "Suture Removal",
+  "item_group": "Clinical Procedure",
+  "template": "Suture Removal"
+ },
+ {
+  "description": "Tf (Large)",
+  "is_not_completed": 1,
+  "item_code": "Tf (Large)",
+  "item_group": "Clinical Procedure",
+  "template": "Tf (Large)"
+ },
+ {
+  "description": "Reling Cotecture",
+  "item_code": "Reling Cotecture",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dental",
+  "template": "Reling Cotecture"
+ },
+ {
+  "description": "Removal Othodontic Appliance Per Jaw",
+  "item_code": "Removal Orthodontic Appliance Per Jaw",
+  "item_group": "Clinical Procedure",
+  "template": "Removal Orthodontic Appliance Per Jaw"
+ },
+ {
+  "description": "Compositte Filing (Ii)",
+  "item_code": "Composite Filling (ii)",
+  "item_group": "Clinical Procedure",
+  "template": "Composite Filling (ii)"
+ },
+ {
+  "description": "Compositte Filing (I)",
+  "item_code": "Compositte Filing (I)",
+  "item_group": "Clinical Procedure",
+  "template": "Compositte Filing (I)"
+ },
+ {
+  "description": "Extraction-Deciduos Tooth",
+  "item_code": "Extraction-Deciduos Tooth",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dental",
+  "template": "Extraction-Deciduos Tooth"
+ },
+ {
+  "description": "Simple I  &  D",
+  "item_code": "Simple I & D",
+  "item_group": "Clinical Procedure",
+  "template": "Simple I & D"
+ },
+ {
+  "description": "Orclasp Additional Tooth(For Partial Denture)",
+  "item_code": "Clasp Additional To Denture",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dental",
+  "template": "Clasp Additional To Denture"
+ },
+ {
+  "description": "X-Ray Bitewing View",
+  "item_code": "X-Ray Bitewing View",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dental",
+  "template": "X-Ray Bitewing View"
+ },
+ {
+  "description": "X-Ray Periapical  View",
+  "item_code": "X-Ray Periapical  View",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dental",
+  "template": "X-Ray Periapical  View"
+ },
+ {
+  "description": "Conjuctival Foreign Body Removal-Major",
+  "item_code": "Conjuctival Foreign Body Removal-Major",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Eye",
+  "template": "Conjuctival Foreign Body Removal-Major"
+ },
+ {
+  "description": "Conjuctival Foreign Body Removal-Minor",
+  "item_code": "Conjuctival Foreign Body Removal-Minor",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Eye",
+  "template": "Conjuctival Foreign Body Removal-Minor"
+ },
+ {
+  "description": "Corneal Graft",
+  "is_not_available_inhouse": 1,
+  "item_code": "Corneal Graft",
+  "item_group": "Clinical Procedure",
+  "template": "Corneal Graft"
+ },
+ {
+  "description": "Eye Lash Electrolysis",
+  "is_not_available_inhouse": 1,
+  "item_code": "Eye Lash Electrolysis",
+  "item_group": "Clinical Procedure",
+  "template": "Eye Lash Electrolysis"
+ },
+ {
+  "description": "Eye Refraction",
+  "item_code": "Eye Refraction",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Eye",
+  "template": "Eye Refraction"
+ },
+ {
+  "description": "Intra Ocular Coherence Tomography(Oct) .",
+  "is_not_completed": 1,
+  "item_code": "Intra Ocular Coherence Tomography(Oct) .",
+  "item_group": "Clinical Procedure",
+  "template": "Intra Ocular Coherence Tomography(Oct) ."
+ },
+ {
+  "description": "Lid Repair",
+  "is_not_completed": 1,
+  "item_code": "Lid Repair",
+  "item_group": "Clinical Procedure",
+  "template": "Lid Repair"
+ },
+ {
+  "description": "Low Vision Assesment",
+  "is_not_completed": 1,
+  "item_code": "Low Vision Assesment",
+  "item_group": "Clinical Procedure",
+  "template": "Low Vision Assesment"
+ },
+ {
+  "description": "Caesarean Section And Btl",
+  "item_code": "Caesarean Section And Btl",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Obstetrics and Gynaecology",
+  "template": "Caesarean Section And Btl"
+ },
+ {
+  "description": "Adenotonsillectomy",
+  "item_code": "Adenotonsillectomy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Ent",
+  "template": "Adenotonsillectomy"
+ },
+ {
+  "description": "Av Fistular",
+  "item_code": "Creation of Av Fistula",
+  "item_group": "Clinical Procedure",
+  "template": "Creation of Av Fistula"
+ },
+ {
+  "description": "Bladder Neck Incision",
+  "item_code": "Bladder Neck Incision",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Urology",
+  "template": "Bladder Neck Incision"
+ },
+ {
+  "description": "Bso (Orchidectomy)",
+  "item_code": "Bso (Orchidectomy)",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Urology",
+  "template": "Bso (Orchidectomy)"
+ },
+ {
+  "description": "Cleft Lip/Palate Repair",
+  "item_code": "Cleft Lip/Palate Repair",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Cleft Lip/Palate Repair"
+ },
+ {
+  "description": "Contracture Release (Major)",
+  "item_code": "Contracture Release (Major)",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Orthopaedics",
+  "template": "Contracture Release (Major)"
+ },
+ {
+  "description": "Corneal/Scleral F.B Removal (Intra Occular)",
+  "item_code": "Corneal/Scleral F.B Removal (Intra Occular)",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Eye",
+  "template": "Corneal/Scleral F.B Removal (Intra Occular)"
+ },
+ {
+  "description": "Cystocele Repair",
+  "item_code": "Cystocele Repair",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Urology",
+  "template": "Cystocele Repair"
+ },
+ {
+  "description": "Vericoselectomy",
+  "is_not_completed": 1,
+  "item_code": "Vericoselectomy",
+  "item_group": "Clinical Procedure",
+  "template": "Vericoselectomy"
+ },
+ {
+  "description": "Eye Anterior Chamber Washout",
+  "item_code": "Eye Anterior Chamber Washout",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Eye",
+  "template": "Eye Anterior Chamber Washout"
+ },
+ {
+  "description": "Hemiarthroplasty",
+  "item_code": "Hemiarthroplasty",
+  "item_group": "Clinical Procedure",
+  "template": "Hemiarthroplasty"
+ },
+ {
+  "description": "Ingrowing Toe Nail",
+  "item_code": "Ingrowing Toe Nail",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Ingrowing Toe Nail"
+ },
+ {
+  "description": "Joint Aspiration",
+  "is_not_completed": 1,
+  "item_code": "Joint  Aspiration",
+  "item_group": "Clinical Procedure",
+  "template": "Joint Aspiration"
+ },
+ {
+  "description": "Kelloid Excision (Minor)",
+  "item_code": "Kelloid Excision ( Minor )",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Kelloid Excision (Minor)"
+ },
+ {
+  "description": "Laparotomy Colonic Resection",
+  "item_code": "Laparotomy & Colonic Resection",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Laparotomy & Colonic Resection"
+ },
+ {
+  "description": "Laryngeal  Fissure",
+  "is_not_completed": 1,
+  "item_code": "Laryngeal  Fissure",
+  "item_group": "Clinical Procedure",
+  "template": "Laryngeal  Fissure"
+ },
+ {
+  "description": "Liver Trauma Surgical Repair",
+  "is_not_completed": 1,
+  "item_code": "Liver Trauma Surgical Repair",
+  "item_group": "Clinical Procedure",
+  "template": "Liver Trauma Surgical Repair"
+ },
+ {
+  "description": "Modified  Radical Mastoidectomy",
+  "item_code": "Modified Radical Mastoidectomy",
+  "item_group": "Clinical Procedure",
+  "template": "Modified  Radical Mastoidectomy"
+ },
+ {
+  "description": "Multiple Warts For Excision",
+  "is_not_completed": 1,
+  "item_code": "Multiple Warts For Excision",
+  "item_group": "Clinical Procedure",
+  "template": "Multiple Warts For Excision"
+ },
+ {
+  "description": "Myringotomy  +  Gromments Insertion",
+  "item_code": "Myringotomy + Gromments Insertion",
+  "item_group": "Clinical Procedure",
+  "template": "Myringotomy  +  Gromments Insertion"
+ },
+ {
+  "description": "Ovarian Cystectomy",
+  "item_code": "Ovarian Cystectomy",
+  "item_group": "Clinical Procedure",
+  "template": "Ovarian Cystectomy"
+ },
+ {
+  "description": "Ovarian Drill",
+  "item_code": "Ovarian Drilling",
+  "item_group": "Clinical Procedure",
+  "template": "Ovarian Drill"
+ },
+ {
+  "description": "Pancreaticor Cyst Drainage (Cystogastrostomy)",
+  "is_not_completed": 1,
+  "item_code": "Pancreaticor Cyst Drainage (Cystogastrostomy)",
+  "item_group": "Clinical Procedure",
+  "template": "Pancreaticor Cyst Drainage (Cystogastrostomy)"
+ },
+ {
+  "description": "Pneumonectomy",
+  "is_not_completed": 1,
+  "item_code": "Pneumonectomy",
+  "item_group": "Clinical Procedure",
+  "template": "Pneumonectomy"
+ },
+ {
+  "description": "Proximal Shunting",
+  "is_not_completed": 1,
+  "item_code": "Proximal Shunting",
+  "item_group": "Clinical Procedure",
+  "template": "Proximal Shunting"
+ },
+ {
+  "description": "Reduction Shoulder Joint",
+  "is_not_completed": 1,
+  "item_code": "Reduction Shoulder Joint",
+  "item_group": "Clinical Procedure",
+  "template": "Reduction Shoulder Joint"
+ },
+ {
+  "description": "Removal  Of Foreign Body  -Ear Under Ga",
+  "is_not_completed": 1,
+  "item_code": "Removal  Of Foreign Body  -Ear Under Ga",
+  "item_group": "Clinical Procedure",
+  "template": "Removal  Of Foreign Body  -Ear Under Ga"
+ },
+ {
+  "description": "Removal  Of Foreign Body  Nose",
+  "is_not_completed": 1,
+  "item_code": "Removal  Of Foreign Body  Nose",
+  "item_group": "Clinical Procedure",
+  "template": "Removal  Of Foreign Body  Nose"
+ },
+ {
+  "description": "Removal Of Implant Obs/Gyn",
+  "is_not_completed": 1,
+  "item_code": "Removal Of Implant Obs/Gyn",
+  "item_group": "Clinical Procedure",
+  "template": "Removal Of Implant Obs/Gyn"
+ },
+ {
+  "description": "Repare Of Icisional Hernia",
+  "is_not_completed": 1,
+  "item_code": "Repare Of Icisional Hernia",
+  "item_group": "Clinical Procedure",
+  "template": "Repare Of Icisional Hernia"
+ },
+ {
+  "description": "Sebaceous Cyst",
+  "is_not_completed": 1,
+  "item_code": "Sebaceous Cyst",
+  "item_group": "Clinical Procedure",
+  "template": "Sebaceous Cyst"
+ },
+ {
+  "description": "Sequestrectomy Osteomylitis",
+  "is_not_completed": 1,
+  "item_code": "Sequestrectomy Osteomylitis",
+  "item_group": "Clinical Procedure",
+  "template": "Sequestrectomy Osteomylitis"
+ },
+ {
+  "description": "Skin Grafting (Major)",
+  "item_code": "Skin Grafting (Major)",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Skin Grafting (Major)"
+ },
+ {
+  "description": "Skin Grafting (Minor)",
+  "item_code": "Skin Grafting (Minor)",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Skin Grafting (Minor)"
+ },
+ {
+  "description": "Stich Sinus Explorarition",
+  "is_not_completed": 1,
+  "item_code": "Stich Sinus Explorarition",
+  "item_group": "Clinical Procedure",
+  "template": "Stich Sinus Explorarition"
+ },
+ {
+  "description": "Suprapubic Catheter",
+  "is_not_completed": 1,
+  "item_code": "Suprapubic Catheterization",
+  "item_group": "Clinical Procedure",
+  "template": "Suprapubic Catheterization"
+ },
+ {
+  "description": "Suprapubic Catheterization Under Ga",
+  "item_code": "Suprapubic Catheterization Under Ga",
+  "item_group": "Clinical Procedure",
+  "template": "Suprapubic Catheterization Under Ga"
+ },
+ {
+  "description": "Suprapubic Catheterization Under-La",
+  "item_code": "Suprapubic Catheterization Under-La",
+  "item_group": "Clinical Procedure",
+  "template": "Suprapubic Catheterization Under-La"
+ },
+ {
+  "description": "Thoracotomy",
+  "is_not_completed": 1,
+  "item_code": "Thoracotomy",
+  "item_group": "Clinical Procedure",
+  "template": "Thoracotomy"
+ },
+ {
+  "description": "Tracheostomy",
+  "item_code": "Tracheostomy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Ent",
+  "template": "Tracheostomy"
+ },
+ {
+  "description": "Transurethral Resection Of Bladder Tumour (Turbt)",
+  "item_code": "Transurethral Resection Of Bladder Tumour (Turbt)",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Urology",
+  "template": "Transurethral Resection Of Bladder Tumour (Turbt)"
+ },
+ {
+  "description": "Ureterorenoscope",
+  "is_not_completed": 1,
+  "item_code": "Ureterorenoscope",
+  "item_group": "Clinical Procedure",
+  "template": "Ureterorenoscope"
+ },
+ {
+  "description": "Vagotomy + Gastrojujumectomy",
+  "is_not_completed": 1,
+  "item_code": "Vagotomy + Gastrojujumectomy",
+  "item_group": "Clinical Procedure",
+  "template": "Vagotomy + Gastrojujumectomy"
+ },
+ {
+  "description": "Vertical  Hemilaryngectomy",
+  "is_not_completed": 1,
+  "item_code": "Vertical  Hemilaryngectomy",
+  "item_group": "Clinical Procedure",
+  "template": "Vertical  Hemilaryngectomy"
+ },
+ {
+  "description": "Warts For Coutry",
+  "is_not_completed": 1,
+  "item_code": "Warts For Coutry",
+  "item_group": "Clinical Procedure",
+  "template": "Warts For Coutry"
+ },
+ {
+  "description": "Wide Excision (Major) - Tumour",
+  "item_code": "Wide Excision (Major) - Tumour",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Wide Excision (Major) - Tumour"
+ },
+ {
+  "description": "Wide Excision (Minor)",
+  "is_not_completed": 1,
+  "item_code": "Wide Excision (Minor)",
+  "item_group": "Clinical Procedure",
+  "template": "Wide Excision (Minor)"
+ },
+ {
+  "description": "Band Ligation (Hemorrhoids)",
+  "is_not_available_inhouse": 1,
+  "item_code": "Band Ligation (Hemorrhoids)",
+  "item_group": "Clinical Procedure",
+  "template": "Band Ligation (Hemorrhoids)"
+ },
+ {
+  "description": "Caesarian Section (C/S)",
+  "item_code": "Caesarian Section (C/S)",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Obstetrics and Gynaecology",
+  "template": "Caesarian Section (C/S)"
+ },
+ {
+  "description": "Calcaneum Orif (Open Reduction & Internal Fixation)",
+  "item_code": "Calcaneum Orif (Open Reduction & Internal Fixation)",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Orthopaedics",
+  "template": "Calcaneum Orif (Open Reduction & Internal Fixation)"
+ },
+ {
+  "description": "Hypospadias Repair (One Stage)",
+  "item_code": "Hypospadias Repair (One Stage)",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Hypospadias Repair (One Stage)"
+ },
+ {
+  "description": "Open Reduction-Temporo-Mandibular Joint (Tmj)",
+  "is_not_completed": 1,
+  "item_code": "Open Reduction-Temporo-Mandibular Joint (Tmj)",
+  "item_group": "Clinical Procedure",
+  "template": "Open Reduction-Temporo-Mandibular Joint (Tmj)"
+ },
+ {
+  "description": "Percutaneous Endoscopic Gastrotomy (Peg)",
+  "is_not_completed": 1,
+  "item_code": "Percutaneous Endoscopic Gastrotomy (Peg)",
+  "item_group": "Clinical Procedure",
+  "template": "Percutaneous Endoscopic Gastrotomy (Peg)"
+ },
+ {
+  "description": "Tonsillectomy/Adenoidectomy/Adenoido-Tonsillectomy",
+  "item_code": "Tonsillectomy/Adenoidectomy/Adenoido-Tonsillectomy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Ent",
+  "template": "Tonsillectomy/Adenoidectomy/Adenoido-Tonsillectomy"
+ },
+ {
+  "description": "Amputation Stump Revision Soft Tissue",
+  "item_code": "Amputation Stump Revision Soft Tissue",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Orthopaedics",
+  "template": "Amputation Stump Revision Soft Tissue"
+ },
+ {
+  "description": "Amputation Stump Revision Soft Tissue & Bone",
+  "item_code": "Amputation Stump Revision Soft Tissue & Bone",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Orthopaedics",
+  "template": "Amputation Stump Revision Soft Tissue & Bone"
+ },
+ {
+  "description": "Bartholin's Cyst/Abscessmarsuplization (Ga)",
+  "item_code": "Bartholin's Cyst/Abscess Marsupialization (Ga)",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Obstetrics and Gynaecology",
+  "template": "Bartholin'S Cyst/Abscess Marsupialization (Ga)"
+ },
+ {
+  "description": "Bone Marrow Aspiration Biopsy & Cytology",
+  "item_code": "Bone Marrow Aspiration Biopsy & Cytology",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Haematology",
+  "template": "Bone Marrow Aspiration Biopsy & Cytology"
+ },
+ {
+  "description": "Bronchoscopic Biopsy & Brush Histology",
+  "item_code": "Bronchoscopic Biopsy & Brush Histology",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Ent",
+  "template": "Bronchoscopic Biopsy & Brush Histology"
+ },
+ {
+  "description": "Cervical Circlage (Mcdonalds)",
+  "item_code": "Cervical Circlage (Mcdonalds)",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Obstetrics and Gynaecology",
+  "template": "Cervical Circlage (Mcdonalds)"
+ },
+ {
+  "description": "Cervical Circlage (Shrodkar)",
+  "item_code": "Cervical Circlage (Shrodkar)",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Obstetrics and Gynaecology",
+  "template": "Cervical Circlage (Shrodkar)"
+ },
+ {
+  "description": "Cystoscopy + Eua + Biopsy",
+  "item_code": "Cystoscopy + Eua + Biopsy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Urology",
+  "template": "Cystoscopy + Eua + Biopsy"
+ },
+ {
+  "description": "Cystoscopy +Ureteric Catheterization",
+  "item_code": "Cystoscopy +Ureteric Catheterization",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Urology",
+  "template": "Cystoscopy +Ureteric Catheterization"
+ },
+ {
+  "description": "Dialation & Curettage (D&C)",
+  "item_code": "Dilation & Curettage (D&C)",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Obstetrics and Gynaecology",
+  "template": "Dilation & Curettage (D&C)"
+ },
+ {
+  "description": "Evacuation For Incomplete Abortion",
+  "item_code": "Evacuation For Incomplete Abortion",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Obstetrics and Gynaecology",
+  "template": "Evacuation For Incomplete Abortion"
+ },
+ {
+  "description": "Flap Excision (Dental)",
+  "item_code": "Flap Excision (Dental)",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dental",
+  "template": "Flap Excision (Dental)"
+ },
+ {
+  "description": "Foot One/Two Phalanges Amputation",
+  "is_not_completed": 1,
+  "item_code": "Foot One/Two Phalanges Amputation",
+  "item_group": "Clinical Procedure",
+  "template": "Foot One/Two Phalanges Amputation"
+ },
+ {
+  "description": "In Growing Toe/Nail Excision - Foot",
+  "is_not_completed": 1,
+  "item_code": "In Growing Toe/Nail Excision - Foot",
+  "item_group": "Clinical Procedure",
+  "template": "In Growing Toe/Nail Excision - Foot"
+ },
+ {
+  "description": "Incision & Drainage - Ischio Rectal Abscess",
+  "item_code": "Incision & Drainage - Ischio Rectal Abscess",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Incision & Drainage - Ischio Rectal Abscess"
+ },
+ {
+  "description": "Keloid Excision",
+  "item_code": "Keloid Excision",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Keloid Excision"
+ },
+ {
+  "description": "Laparoscopy & Dye Insufflation",
+  "item_code": "Laparoscopy & Dye Insufflation",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Laparoscopy & Dye Insufflation"
+ },
+ {
+  "description": "Lipoma Excision (Major)",
+  "item_code": "Lipoma Excision (Major)",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Lipoma Excision (Major)"
+ },
+ {
+  "description": "Lipoma Excision (Minor)",
+  "item_code": "Lipoma Excision (Minor)",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Lipoma Excision (Minor)"
+ },
+ {
+  "description": "Manual Vacuum Aspiration (Mva) For Incomplete Abortion",
+  "is_not_completed": 1,
+  "item_code": "Manual Vacuum Aspiration (Mva) For Incomplete Abortion",
+  "item_group": "Clinical Procedure",
+  "template": "Manual Vacuum Aspiration (Mva) For Incomplete Abortion"
+ },
+ {
+  "description": "Plantar Fasciotomy Open - Foot",
+  "is_not_completed": 1,
+  "item_code": "Plantar Fasciotomy Open - Foot",
+  "item_group": "Clinical Procedure",
+  "template": "Plantar Fasciotomy Open - Foot"
+ },
+ {
+  "description": "Plantar Fasciotomy Percutaneous - Foot",
+  "is_not_completed": 1,
+  "item_code": "Plantar Fasciotomy Percutaneous - Foot",
+  "item_group": "Clinical Procedure",
+  "template": "Plantar Fasciotomy Percutaneous - Foot"
+ },
+ {
+  "description": "Suction And Curretage For Molar Pregnancy",
+  "item_code": "Suction And Curretage For Molar Pregnancy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Obstetrics and Gynaecology",
+  "template": "Suction And Curretage For Molar Pregnancy"
+ },
+ {
+  "description": "Tendon Osseo Ligament Operation",
+  "is_not_completed": 1,
+  "item_code": "Tendon Osseo Ligament Operation",
+  "item_group": "Clinical Procedure",
+  "template": "Tendon Osseo Ligament Operation"
+ },
+ {
+  "description": "Third Degree Vaginal Tear Repair",
+  "is_not_completed": 1,
+  "item_code": "Third Degree Vaginal Tear Repair",
+  "item_group": "Clinical Procedure",
+  "template": "Third Degree Vaginal Tear Repair"
+ },
+ {
+  "description": "Abdominal Taping(Ascitic Tapping)",
+  "item_code": "Abdominal Taping(Ascitic Tapping)",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Abdominal Taping(Ascitic Tapping)"
+ },
+ {
+  "description": "Closed Urinary Drainage System",
+  "item_code": "Closed Urinary Drainage System",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General",
+  "template": "Closed Urinary Drainage System"
+ },
+ {
+  "description": "Manual Removal Of Faeces",
+  "item_code": "Manual Removal Of Faeces",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General Surgery",
+  "template": "Manual Removal Of Faeces"
+ },
+ {
+  "description": "Antral Wash Out",
+  "is_not_completed": 1,
+  "item_code": "Antral Wash Out",
+  "item_group": "Clinical Procedure",
+  "template": "Antral Wash Out"
+ },
+ {
+  "description": "Cardiac Monitor -24Hrs",
+  "item_code": "Cardiac Monitor -24Hrs",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Accident And Emergency Care",
+  "template": "Cardiac Monitor -24Hrs"
+ },
+ {
+  "description": "Cardiac Monitor -4Hrs",
+  "item_code": "Cardiac Monitor -4Hrs",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Accident And Emergency Care",
+  "template": "Cardiac Monitor -4Hrs"
+ },
+ {
+  "description": "Catheterization",
+  "item_code": "Catheterization",
+  "item_group": "Clinical Procedure",
+  "template": "Catheterization"
+ },
+ {
+  "description": "Cricothyrotomy",
+  "item_code": "Cricothyrotomy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Ent",
+  "template": "Cricothyrotomy"
+ },
+ {
+  "description": "Venous Cut Down",
+  "item_code": "Venous Cut Down",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Accident And Emergency Care",
+  "template": "Venous Cut Down"
+ },
+ {
+  "description": "Enema Procedure",
+  "item_code": "Enema Procedure",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General",
+  "template": "Enema Procedure"
+ },
+ {
+  "description": "Exchange Blood Transfusion",
+  "is_not_available_inhouse": 1,
+  "item_code": "Exchange Blood Transfusion",
+  "item_group": "Clinical Procedure",
+  "template": "Exchange Blood Transfusion"
+ },
+ {
+  "description": "Feeding Pump Use",
+  "is_not_completed": 1,
+  "item_code": "Feeding Pump Use",
+  "item_group": "Clinical Procedure",
+  "template": "Feeding Pump Use"
+ },
+ {
+  "description": "Gastric Lavage",
+  "item_code": "Gastric Lavage",
+  "item_group": "Clinical Procedure",
+  "medical_department": "General",
+  "template": "Gastric Lavage"
+ },
+ {
+  "description": "Gtn Spray Puff",
+  "is_not_completed": 1,
+  "item_code": "Gtn Spray Puff",
+  "item_group": "Clinical Procedure",
+  "template": "Gtn Spray Puff"
+ },
+ {
+  "description": "Holter Monitor 24Hrs",
+  "is_not_completed": 1,
+  "item_code": "Holter Monitor 24Hrs",
+  "item_group": "Clinical Procedure",
+  "template": "Holter Monitor 24Hrs"
+ },
+ {
+  "description": "Infusion Pump Use",
+  "is_not_completed": 1,
+  "item_code": "Infusion Pump Use",
+  "item_group": "Clinical Procedure",
+  "template": "Infusion Pump Use"
+ },
+ {
+  "description": "Intubation",
+  "is_not_completed": 1,
+  "item_code": "Intubation",
+  "item_group": "Clinical Procedure",
+  "template": "Intubation"
+ },
+ {
+  "description": "Invasive Mechanical Ventilation",
+  "is_not_completed": 1,
+  "item_code": "Invasive Mechanical Ventilation",
+  "item_group": "Clinical Procedure",
+  "template": "Invasive Mechanical Ventilation"
+ },
+ {
+  "description": "Major Burn Wound Dressing Under Ga",
+  "is_not_completed": 1,
+  "item_code": "Major Burn Wound Dressing Under Ga",
+  "item_group": "Clinical Procedure",
+  "template": "Major Burn Wound Dressing Under Ga"
+ },
+ {
+  "description": "Manipulation(Soft Tissue/Joint)",
+  "is_not_completed": 1,
+  "item_code": "Manipulation(Soft Tissue/Joint)",
+  "item_group": "Clinical Procedure",
+  "template": "Manipulation(Soft Tissue/Joint)"
+ },
+ {
+  "description": "Nasogastric Tube (Ngt) For Feeding",
+  "is_not_completed": 1,
+  "item_code": "Nasogastric Tube (Ngt) For Feeding",
+  "item_group": "Clinical Procedure",
+  "template": "Nasogastric Tube (Ngt) For Feeding"
+ },
+ {
+  "description": "Ngt Insertion",
+  "is_not_completed": 1,
+  "item_code": "Ngt Insertion",
+  "item_group": "Clinical Procedure",
+  "template": "Ngt Insertion"
+ },
+ {
+  "description": "Non Invasive Mechanical Ventilation",
+  "is_not_completed": 1,
+  "item_code": "Non Invasive Mechanical Ventilation",
+  "item_group": "Clinical Procedure",
+  "template": "Non Invasive Mechanical Ventilation"
+ },
+ {
+  "description": "Oxygen Administaration-Large Cylinder",
+  "is_not_completed": 1,
+  "item_code": "Oxygen Administaration-Large Cylinder",
+  "item_group": "Clinical Procedure",
+  "template": "Oxygen Administaration-Large Cylinder"
+ },
+ {
+  "description": "Pericardiocentesis",
+  "is_not_completed": 1,
+  "item_code": "Pericardiocentesis",
+  "item_group": "Clinical Procedure",
+  "template": "Pericardiocentesis"
+ },
+ {
+  "description": "Removal Of Catheter",
+  "is_not_completed": 1,
+  "item_code": "Removal Of Catheter",
+  "item_group": "Clinical Procedure",
+  "template": "Removal Of Catheter"
+ },
+ {
+  "description": "Skin Curettage",
+  "is_not_completed": 1,
+  "item_code": "Skin Curettage",
+  "item_group": "Clinical Procedure",
+  "template": "Skin Curettage"
+ },
+ {
+  "description": "Subdural Tapping",
+  "is_not_completed": 1,
+  "item_code": "Subdural Tapping",
+  "item_group": "Clinical Procedure",
+  "template": "Subdural Tapping"
+ },
+ {
+  "description": "Suction Pump Machine Use",
+  "is_not_completed": 1,
+  "item_code": "Suction Pump Machine Use",
+  "item_group": "Clinical Procedure",
+  "template": "Suction Pump Machine Use"
+ },
+ {
+  "description": "Surgical Wound Dressing",
+  "is_not_completed": 1,
+  "item_code": "Surgical Wound Dressing",
+  "item_group": "Clinical Procedure",
+  "template": "Surgical Wound Dressing"
+ },
+ {
+  "description": "Syringe Pump Use",
+  "is_not_completed": 1,
+  "item_code": "Syringe Pump Use",
+  "item_group": "Clinical Procedure",
+  "template": "Syringe Pump Use"
+ },
+ {
+  "description": "Transcutaneous Electrical Nerve Stimulation (Tens)",
+  "is_not_completed": 1,
+  "item_code": "Transcutaneous Electrical Nerve Stimulation (Tens)",
+  "item_group": "Clinical Procedure",
+  "template": "Transcutaneous Electrical Nerve Stimulation (Tens)"
+ },
+ {
+  "description": "Umbilical Vein/Artery Cannulation",
+  "is_not_completed": 1,
+  "item_code": "Umbilical Vein/Artery Cannulation",
+  "item_group": "Clinical Procedure",
+  "template": "Umbilical Vein/Artery Cannulation"
+ },
+ {
+  "description": "Venous Puncture(Canulation)",
+  "is_not_completed": 1,
+  "item_code": "Venous Puncture(Canulation)",
+  "item_group": "Clinical Procedure",
+  "template": "Venous Puncture(Canulation)"
+ },
+ {
+  "description": "Blood Transfusion",
+  "item_code": "Blood Transfusion",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Accident And Emergency Care",
+  "template": "Blood Transfusion"
+ },
+ {
+  "description": "Crape Bandage  - 5 Cm",
+  "item_code": "Crape Bandage  - 5 Cm",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dressing",
+  "template": "Crape Bandage  - 5 Cm"
+ },
+ {
+  "description": "Crape Bandage - 10 Cm",
+  "item_code": "Crape Bandage - 10 Cm",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dressing",
+  "template": "Crape Bandage - 10 Cm"
+ },
+ {
+  "description": "Crape Bandage - 7.5 Cm",
+  "item_code": "Crape Bandage - 7.5 Cm",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dressing",
+  "template": "Crape Bandage - 7.5 Cm"
+ },
+ {
+  "description": "Postnatal Care (Pns)",
+  "is_not_completed": 1,
+  "item_code": "Postnatal Care (Pns)",
+  "item_group": "Clinical Procedure",
+  "template": "Postnatal Care (Pns)"
+ },
+ {
+  "description": "Biventricular Device Interrogation",
+  "is_not_available_inhouse": 1,
+  "item_code": "Biventricular Device Interrogation",
+  "item_group": "Clinical Procedure",
+  "template": "Biventricular Device Interrogation"
+ },
+ {
+  "description": "Audiograph",
+  "item_code": "Audiograph",
+  "item_group": "Clinical Procedure",
+  "template": "Audiograph"
+ },
+ {
+  "description": "Auditory Comprehension Management (Per Session)",
+  "is_not_available_inhouse": 1,
+  "item_code": "Auditory Comprehension Management (Per Session)",
+  "item_group": "Clinical Procedure",
+  "template": "Auditory Comprehension Management (Per Session)"
+ },
+ {
+  "description": "Auditory Training (Per Session)",
+  "is_not_available_inhouse": 1,
+  "item_code": "Auditory Training (Per Session)",
+  "item_group": "Clinical Procedure",
+  "template": "Auditory Training (Per Session)"
+ },
+ {
+  "description": "Augmentative Alternative Communication Training (Per Session)",
+  "is_not_available_inhouse": 1,
+  "item_code": "Augmentative Alternative Communication Training (Per Session)",
+  "item_group": "Clinical Procedure",
+  "template": "Augmentative Alternative Communication Training (Per Session)"
+ },
+ {
+  "description": "Dysphagia Management - Per Session",
+  "item_code": "Dysphagia Management - Per Session",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Ent",
+  "template": "Dysphagia Management - Per Session"
+ },
+ {
+  "description": "Expressive Management - Per Session",
+  "is_not_available_inhouse": 1,
+  "item_code": "Expressive Management - Per Session",
+  "item_group": "Clinical Procedure",
+  "template": "Expressive Management - Per Session"
+ },
+ {
+  "description": "Hearing Aid Trial",
+  "is_not_completed": 1,
+  "item_code": "Hearing Aid Trial",
+  "item_group": "Clinical Procedure",
+  "template": "Hearing Aid Trial"
+ },
+ {
+  "description": "Indwelling Catheter",
+  "is_not_completed": 1,
+  "item_code": "Indwelling Catheter",
+  "item_group": "Healthcare",
+  "template": "Indwelling Catheter"
+ },
+ {
+  "description": "Insulin per dose",
+  "is_not_completed": 1,
+  "item_code": "Insulin per dose",
+  "item_group": "Healthcare",
+  "template": "Insulin per dose"
+ },
+ {
+  "description": "Stomach Washout",
+  "is_not_completed": 1,
+  "item_code": "Stomach Washout",
+  "item_group": "Healthcare",
+  "template": "Stomach Washout"
+ },
+ {
+  "description": "Intra-articular Injection",
+  "is_not_completed": 1,
+  "item_code": "Intra-articular Injection",
+  "item_group": "Clinical Procedure",
+  "template": "Intra-articular Injection"
+ },
+ {
+  "description": "Hysterectomy Sub",
+  "item_code": "Hysterectomy",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Obstetrics and Gynaecology",
+  "template": "Hysterectomy"
+ },
+ {
+  "description": "Acute Heamodialysis",
+  "item_code": "Acute Heamodialysis",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dialysis",
+  "template": "Acute Heamodialysis"
+ },
+ {
+  "description": "Hand Implant Removal (Plates,Screws,Nails,External Fixators)",
+  "item_code": "Hand Implant Removal (Plates,Screws,Nails,External Fixators)",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Orthopaedics",
+  "template": "Hand Implant Removal (Plates,Screws,Nails,External Fixators)"
+ },
+ {
+  "description": "Humerus Implant Removal (Plates,Screws,Nails,External Fixators)",
+  "item_code": "Humerus Implant Removal (Plates,Screws,Nails,External Fixators)",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Orthopaedics",
+  "template": "Humerus Implant Removal (Plates,Screws,Nails,External Fixators)"
+ },
+ {
+  "description": "Radius / Ulna Implant Removal(ExternalFixators,Plates,Nails,Screws)",
+  "item_code": "Radius / Ulna Implant Removal(ExternalFixators,Plates,Nails,Screws)",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Orthopaedics",
+  "template": "Radius / Ulna Implant Removal(ExternalFixators,Plates,Nails,Screws)"
+ },
+ {
+  "description": "Bubble CPAP",
+  "item_code": "Bubble CPAP",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Maternity",
+  "template": "Bubble CPAP"
+ },
+ {
+  "consume_stock": 1,
+  "description": "Frame Repair",
+  "item_code": "Frame Repair",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Eye",
+  "template": "Frame Repair"
+ },
+ {
+  "description": "Chemotherapy Supervision",
+  "item_code": "Chemotherapy Supervision",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Oncology",
+  "template": "Chemotherapy Supervision"
+ },
+ {
+  "description": "Myringotomy",
+  "item_code": "Myringotomy",
+  "item_group": "Surgery 6",
+  "template": "Myringotomy"
+ },
+ {
+  "description": "Kioo Dressing",
+  "item_code": "Kioo Dressing",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dressing",
+  "template": "Kioo Dressing"
+ },
+ {
+  "description": "Kioo Suturing At Opd Level",
+  "item_code": "Kioo Suturing At Opd Level",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dressing",
+  "template": "Kioo Suturing At Opd Level"
+ },
+ {
+  "description": "Kioo Suture Removal",
+  "item_code": "Kioo Suture Removal",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Dressing",
+  "template": "Kioo Suture Removal"
+ },
+ {
+  "description": "Minor Frame Repair",
+  "item_code": "Minor Frame Repair",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Eye",
+  "template": "Minor Frame Repair"
+ },
+ {
+  "description": "Accessories (Eye)",
+  "item_code": "Accessories (Eye)",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Eye",
+  "template": "Accessories (Eye)"
+ },
+ {
+  "description": "Post Stroke Care",
+  "item_code": "Post Stroke Care",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Home Care Service",
+  "template": "Post Stroke Care"
+ },
+ {
+  "description": "Palliative Care",
+  "item_code": "Palliative Care",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Home Care Service",
+  "template": "Palliative Care"
+ },
+ {
+  "description": "Intravenous Medication/Infusion (24 Hrs)",
+  "item_code": "Intravenous Medication/Infusion (24 Hrs)",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Home Care Service",
+  "template": "Intravenous Medication/Infusion (24 Hrs)"
+ },
+ {
+  "description": "Diabetic Counselling Consultation",
+  "item_code": "Diabetic Counselling Consultation",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Home Care Service",
+  "template": "Diabetic Counselling Consultation"
+ },
+ {
+  "description": "Injections (IM/IV)",
+  "item_code": "Injections (IM/IV)",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Home Care Service",
+  "template": "Injections (IM/IV)"
+ },
+ {
+  "description": "Changing Nasal Gastric Tube",
+  "item_code": "Changing Nasal Gastric Tube",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Home Care Service",
+  "template": "Changing Nasal Gastric Tube"
+ },
+ {
+  "description": "Changing Catheter",
+  "item_code": "Changing Catheter",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Home Care Service",
+  "template": "Changing Catheter"
+ },
+ {
+  "description": "Electrocardioversion",
+  "item_code": "Electrocardioversion",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Accident And Emergency Care",
+  "template": "Electrocardioversion"
+ },
+ {
+  "description": "Camp Cataract Surgery",
+  "item_code": "Camp Cataract Surgery",
+  "item_group": "Clinical Procedure",
+  "medical_department": "Eye",
+  "template": "Camp Cataract Surgery"
+ }
+]

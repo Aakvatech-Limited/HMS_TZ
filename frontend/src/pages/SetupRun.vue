@@ -33,6 +33,13 @@
           </span>
         </section>
 
+        <CatalogueChoices
+          v-if="run.data.catalogue"
+          :catalogue="run.data.catalogue"
+          :disabled="run.data.is_running"
+          @save="saveCatalogue"
+        />
+
         <Alert
           v-if="lockReason"
           theme="blue"
@@ -132,6 +139,7 @@
 </template>
 
 <script setup>
+import CatalogueChoices from "@/components/setup/CatalogueChoices.vue";
 import SetupLayout from "@/components/setup/SetupLayout.vue";
 import { serverErrorText, useToast } from "@/composables/useToast";
 import {
@@ -229,6 +237,18 @@ function selectCompany(value) {
   router.replace({ query: { company: value } });
   run.reset();
   run.fetch();
+}
+
+async function saveCatalogue(choices) {
+  try {
+    await call("hms_tz.api.setup_run.save_catalogue_choices", {
+      company: company.value,
+      ...choices,
+    });
+  } catch (error) {
+    showError(serverErrorText(error));
+  }
+  await run.reload();
 }
 
 async function start(fromStep = null) {

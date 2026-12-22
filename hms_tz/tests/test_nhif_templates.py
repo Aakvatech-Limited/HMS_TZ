@@ -249,7 +249,10 @@ class TestNHIFTemplates(FrappeTestCase):
 	def test_the_setup_step_needs_the_downloads_and_creates_sure_proposals_once(self):
 		setting = frappe.db.get_value("HMS TZ Setting", {"company": COMPANY})
 		frappe.db.set_value("HMS TZ Setting", setting, "enable_nhif_api", 0)
-		self.assertEqual(create_nhif_templates(setting, FakeProgress()), "NHIF is off")
+		self.assertEqual(
+			create_nhif_templates(setting, FakeProgress()),
+			"Skipped: the catalogue source is Starter catalogue",
+		)
 		frappe.db.set_value("HMS TZ Setting", setting, "enable_nhif_api", 1)
 		frappe.db.delete("NHIF Price Package")
 		with self.assertRaisesRegex(frappe.ValidationError, "NHIF price package"):
