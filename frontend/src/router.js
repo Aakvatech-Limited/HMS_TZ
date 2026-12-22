@@ -170,9 +170,16 @@ router.beforeEach(async (to, from) => {
   if (!isSetup || to.query.company || from !== START_LOCATION) return true;
   if (!session.isLoggedIn) return true;
 
-  const company = await call("hms_tz.api.setup.get_default_company");
-  if (!company) return true;
-  return { ...to, query: { ...to.query, company }, replace: true };
+  try {
+    const company = await call("hms_tz.api.setup.get_default_company");
+    if (company) {
+      return { ...to, query: { ...to.query, company }, replace: true };
+    }
+  } catch (error) {
+    // The company is a convenience: the page still opens and the user selects one.
+    console.error("Default company lookup failed", error);
+  }
+  return true;
 });
 
 export default router;
