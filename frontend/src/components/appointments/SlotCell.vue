@@ -14,20 +14,30 @@
   >
     <template v-if="kind === 'appointment'">
       <AppointmentCard
-        :appointment="appointments[0]"
-        :has-more="appointments.length > 1"
+        :appointment="ordered[0]"
+        :has-more="ordered.length > 1"
       />
       <!-- stop: the chip opens the list, not the first appointment -->
-      <div v-if="appointments.length > 1" class="more-chip" @click.stop>
+      <button
+        v-if="canRebook"
+        type="button"
+        class="rebook-button"
+        :class="{ 'with-chip': ordered.length > 1 }"
+        :title="`Create appointment for ${practitioner.name} at ${timeSlot.time}`"
+        @click.stop="emit('create', timeSlot.time, practitioner)"
+      >
+        + Add
+      </button>
+      <div v-if="ordered.length > 1" class="more-chip" @click.stop>
         <Popover v-model:open="isListOpen" side="bottom" align="end">
           <template #trigger>
             <button
               type="button"
               tabindex="-1"
               class="rounded-full bg-gray-900 px-1.5 text-xs-bold text-white"
-              :aria-label="`Show all ${appointments.length} appointments`"
+              :aria-label="`Show all ${ordered.length} appointments`"
             >
-              +{{ appointments.length - 1 }}
+              +{{ ordered.length - 1 }}
             </button>
           </template>
           <template #default>
@@ -38,7 +48,7 @@
               @keydown.down.prevent="moveListFocus(1)"
               @keydown.up.prevent="moveListFocus(-1)"
             >
-              <li v-for="appointment in appointments" :key="appointment.name">
+              <li v-for="appointment in ordered" :key="appointment.name">
                 <button
                   ref="listItems"
                   type="button"
@@ -104,12 +114,28 @@ const cell = ref(null);
 const listItems = ref([]);
 const isListOpen = ref(false);
 
+// Uncancelled first: the cell shows the first one and "+N" counts the rest.
+const ordered = computed(() =>
+  [...props.appointments].sort(
+    (a, b) => (a.status === "cancelled") - (b.status === "cancelled")
+  )
+);
+
 const kind = computed(() => {
   if (props.appointments.length) return "appointment";
   if (props.timeSlot.isDuringBreak) return "break";
   if (!props.isPast && props.practitioner.is_available) return "add";
   return "unavailable";
 });
+
+// A cancelled appointment frees its slot, so a future slot with only cancelled ones can be booked again.
+const canRebook = computed(
+  () =>
+    kind.value === "appointment" &&
+    !props.isPast &&
+    props.practitioner.is_available &&
+    ordered.value[0].status === "cancelled"
+);
 
 const unavailableReason = computed(() => {
   if (props.practitioner.status === "Disabled") return "Practitioner disabled";
@@ -121,7 +147,7 @@ const unavailableReason = computed(() => {
 const ariaLabel = computed(() => {
   const prefix = `${props.practitioner.name}, ${props.timeSlot.time}`;
   if (kind.value === "appointment") {
-    const [{ patient_name, status }, ...others] = props.appointments;
+    const [{ patient_name, status }, ...others] = ordered.value;
     const more = others.length ? `, and ${others.length} more` : "";
     return `${prefix}, ${patient_name || "Unknown Patient"}, ${status}${more}`;
   }
@@ -154,12 +180,12 @@ const viewFromList = (appointment) => {
 };
 
 const openFromKeyboard = () => {
-  if (props.appointments.length > 1) openList();
+  if (ordered.value.length > 1) openList();
   else open();
 };
 
 const open = () => {
-  if (kind.value === "appointment") emit("view", props.appointments[0]);
+  if (kind.value === "appointment") emit("view", ordered.value[0]);
   else if (kind.value === "add")
     emit("create", props.timeSlot.time, props.practitioner);
 };
@@ -210,6 +236,30 @@ const open = () => {
   position: absolute;
   right: calc(6px + var(--column-gap));
   bottom: 12px;
+}
+
+.rebook-button.with-chip {
+  right: calc(38px + var(--column-gap));
+}
+
+.rebook-button {
+  position: absolute;
+  right: calc(6px + var(--column-gap));
+  bottom: 12px;
+  padding: 0 6px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 16px;
+  color: #111827;
+  background-color: #ffffff;
+  border: 1px solid #9ca3af;
+  border-radius: 9999px;
+}
+
+.rebook-button:hover {
+  color: #2563eb;
+  border-color: #2563eb;
+  background-color: #eff6ff;
 }
 
 .add-appointment-button:hover {
