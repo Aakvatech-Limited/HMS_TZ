@@ -1,11 +1,10 @@
 import frappe
-from erpnext.controllers.accounts_controller import add_taxes_from_tax_template
 from erpnext.selling.doctype.sales_order.sales_order import make_sales_invoice
-from erpnext.stock.get_item_details import get_item_tax_map
 from frappe import _
 from frappe.query_builder.functions import Count
 from frappe.utils import flt, getdate, today
 
+from hms_tz.api.item_tax import add_item_taxes, apply_item_tax_template
 from hms_tz.nhif.api.sales_order import get_stock_availability
 from hms_tz.nhif.doctype.medication_change_request.medication_change_request import (
 	create_medication_change_request_from_so,
@@ -277,20 +276,6 @@ def check_prices(doc):
 			_("No price on {0} for: {1}").format(doc.selling_price_list, ", ".join(unpriced)),
 			title=_("Missing price"),
 		)
-
-
-def apply_item_tax_template(doc, item_tax_template):
-	"""Set the template and its tax rates on every row, replacing each item's own template."""
-	item_tax_rate = get_item_tax_map(doc.company, item_tax_template, as_json=True)
-	for row in doc.items:
-		row.item_tax_template = item_tax_template
-		row.item_tax_rate = item_tax_rate
-
-
-def add_item_taxes(doc):
-	"""Add the tax rows the items' templates name, as the form does; VFD refuses an invoice without them."""
-	for row in doc.items:
-		add_taxes_from_tax_template(row, doc, db_insert=False)
 
 
 @frappe.whitelist(methods=["POST"])
