@@ -7,6 +7,7 @@ from hms_tz.hms_tz.setup_screens.clinical_procedure_template import ClinicalProc
 from hms_tz.hms_tz.setup_screens.coverage import Coverage
 from hms_tz.hms_tz.setup_screens.coverage_plan import CoveragePlan
 from hms_tz.hms_tz.setup_screens.insurance_company import InsuranceCompany
+from hms_tz.hms_tz.setup_screens.insurer_codes import InsurerCodes
 from hms_tz.hms_tz.setup_screens.jubilee_update import JubileeUpdate
 from hms_tz.hms_tz.setup_screens.lab_test_template import LabTestTemplate
 from hms_tz.hms_tz.setup_screens.medication import Medication
@@ -35,6 +36,7 @@ SCREENS = {
 	"therapy_types": TherapyType,
 	"medications": Medication,
 	"nhif_templates": NHIFTemplateMapping,
+	"insurer_codes": InsurerCodes,
 }
 
 

@@ -58,6 +58,12 @@ export const SETUP_GROUPS = [
         icon: "lucide-check-square",
         step: "Healthcare Service Insurance Coverage",
       },
+      {
+        label: "Insurer codes",
+        route: "InsurerCodes",
+        icon: "lucide-link",
+        step: "Item Customer Detail",
+      },
     ],
   },
   {

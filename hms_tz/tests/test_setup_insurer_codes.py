@@ -1,0 +1,134 @@
+import frappe
+from frappe.tests.utils import FrappeTestCase
+
+from hms_tz.api.setup_records import get_screen
+from hms_tz.hms_tz.doctype.setup_status.setup_status import get_setup_status
+from hms_tz.tests.setup_template_helpers import COMPANY, delete_templates, prepare_company
+
+LAB = "Lab Test Template"
+NHIF_CUSTOMER = "_Test Customer"
+JUBILEE_CUSTOMER = "_Test Customer 1"
+CODES = {"nhif": "T-NHIF-1", "jubilee": "T-JUB-1"}
+TEMPLATES = ("_ICODE-A", "_ICODE-B", "_ICODE-OFF", "_ICODE-NONE")
+
+
+def add_template(code, company_option=None):
+	template = frappe.get_doc(
+		{
+			"doctype": LAB,
+			"lab_test_name": code,
+			"lab_test_code": code,
+			"lab_test_group": "Laboratory",
+			"is_billable": 0,
+		}
+	)
+	if company_option is not None:
+		template.append("company_options", {"company": COMPANY, "is_not_available": company_option})
+	template.flags.ignore_mandatory = True
+	template.insert()
+	return template.item
+
+
+class TestSetupInsurerCodes(FrappeTestCase):
+	def setUp(self):
+		prepare_company()
+		self.setting = frappe.db.get_value("HMS TZ Setting", {"company": COMPANY})
+		frappe.db.set_value(
+			"HMS TZ Setting",
+			self.setting,
+			{"nhif_customer_name": NHIF_CUSTOMER, "jubilee_customer_name": JUBILEE_CUSTOMER},
+		)
+		self.items = {
+			"a": add_template("_ICODE-A", 0),
+			"b": add_template("_ICODE-B", 0),
+			"off": add_template("_ICODE-OFF", 1),
+			"none": add_template("_ICODE-NONE"),
+		}
+		for doctype, code in (
+			("NHIF Price Package", CODES["nhif"]),
+			("Jubilee Price Package", CODES["jubilee"]),
+		):
+			frappe.get_doc({"doctype": doctype, "company": COMPANY, "itemcode": code}).insert()
+		self.addCleanup(self.clean_up)
+		self.screen = get_screen("insurer_codes", COMPANY)
+
+	def clean_up(self):
+		delete_templates(LAB, list(TEMPLATES), list(TEMPLATES))
+		frappe.db.delete("NHIF Price Package", {"company": COMPANY, "itemcode": CODES["nhif"]})
+		frappe.db.delete("Jubilee Price Package", {"company": COMPANY, "itemcode": CODES["jubilee"]})
+
+	def get_codes(self, item):
+		rows = frappe.get_all(
+			"Item Customer Detail",
+			filters={
+				"parenttype": "Item",
+				"parent": item,
+				"customer_name": ["in", [NHIF_CUSTOMER, JUBILEE_CUSTOMER]],
+			},
+			fields=["customer_name", "ref_code"],
+		)
+		return {row.customer_name: row.ref_code for row in rows}
+
+	def test_lists_only_the_services_the_company_offers(self):
+		result = self.screen.get_records()
+		self.assertEqual([record["name"] for record in result["records"]], [self.items["a"], self.items["b"]])
+		self.assertEqual(result["unlinked_count"], 2)
+
+	def test_saving_sets_both_codes_and_shows_them(self):
+		self.screen.save({"nhif_code": CODES["nhif"], "jubilee_code": CODES["jubilee"]}, self.items["a"])
+		self.assertEqual(
+			self.get_codes(self.items["a"]),
+			{NHIF_CUSTOMER: CODES["nhif"], JUBILEE_CUSTOMER: CODES["jubilee"]},
+		)
+		record = self.screen.get_records()["records"][0]
+		self.assertEqual((record["nhif_code"], record["jubilee_code"]), (CODES["nhif"], CODES["jubilee"]))
+
+	def test_a_code_that_was_not_downloaded_is_refused(self):
+		with self.assertRaisesRegex(frappe.ValidationError, "not an item code in the NHIF items"):
+			self.screen.save({"nhif_code": "T-NOPE"}, self.items["a"])
+
+	def test_a_blank_code_removes_the_link(self):
+		self.screen.save({"nhif_code": CODES["nhif"]}, self.items["a"])
+		self.screen.save({"nhif_code": ""}, self.items["a"])
+		self.assertEqual(self.get_codes(self.items["a"]), {})
+
+	def test_a_service_the_company_does_not_offer_is_refused(self):
+		for key in ("off", "none"):
+			with self.assertRaisesRegex(frappe.ValidationError, "is not a service of"):
+				self.screen.save({"nhif_code": CODES["nhif"]}, self.items[key])
+
+	def test_filters_show_the_services_without_a_code(self):
+		self.screen.save({"nhif_code": CODES["nhif"], "jubilee_code": CODES["jubilee"]}, self.items["a"])
+		self.screen.save({"nhif_code": CODES["nhif"]}, self.items["b"])
+		names = lambda status: [  # noqa: E731
+			record["name"] for record in self.screen.get_records({"link_status": status})["records"]
+		]
+		self.assertEqual(names("Unlinked"), [self.items["b"]])
+		self.assertEqual(names("No Jubilee code"), [self.items["b"]])
+		self.assertEqual(names("No NHIF code"), [])
+
+	def test_the_step_is_ticked_when_no_offered_service_lacks_a_code(self):
+		codes = {"nhif_code": CODES["nhif"], "jubilee_code": CODES["jubilee"]}
+		self.screen.save(codes, self.items["a"])
+		self.assertFalse(get_setup_status(self.setting).get_step("Item Customer Detail").completed)
+		self.screen.save(codes, self.items["b"])
+		self.assertTrue(get_setup_status(self.setting).get_step("Item Customer Detail").completed)
+
+	def test_the_screen_needs_an_insurer_customer(self):
+		frappe.db.set_value(
+			"HMS TZ Setting", self.setting, {"nhif_customer_name": "", "jubilee_customer_name": ""}
+		)
+		frappe.clear_document_cache("HMS TZ Setting", self.setting)
+		with self.assertRaisesRegex(frappe.ValidationError, "customer of"):
+			get_screen("insurer_codes", COMPANY).get_records()
+
+	def test_a_code_of_an_insurer_without_a_customer_is_refused(self):
+		frappe.db.set_value("HMS TZ Setting", self.setting, "jubilee_customer_name", "")
+		frappe.clear_document_cache("HMS TZ Setting", self.setting)
+		screen = get_screen("insurer_codes", COMPANY)
+		with self.assertRaisesRegex(frappe.ValidationError, "Set the Jubilee customer"):
+			screen.save({"jubilee_code": CODES["jubilee"]}, self.items["a"])
+		self.assertEqual(
+			[field["fieldname"] for field in get_screen("insurer_codes").fields][-2:],
+			["nhif_code", "jubilee_code"],
+		)
