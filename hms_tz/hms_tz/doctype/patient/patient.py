@@ -342,13 +342,13 @@ def get_patient_billing_info(patient, ip_billing_info=False):
 
 	fields = [
 		"patient",
-		"sum(grand_total) as grand_total",
-		"sum(base_grand_total) as base_grand_total",
+		{"SUM": "grand_total", "as": "grand_total"},
+		{"SUM": "base_grand_total", "as": "base_grand_total"},
 	]
 	patient_grand_total = frappe.get_all("Sales Invoice", filters=filters, fields=fields)
 
 	filters["status"] = ["not in", "Paid"]
-	fields = ["patient", "sum(outstanding_amount) as outstanding_amount"]
+	fields = ["patient", {"SUM": "outstanding_amount", "as": "outstanding_amount"}]
 	patient_total_unpaid = frappe.get_all("Sales Invoice", filters=filters, fields=fields)
 
 	if not company:

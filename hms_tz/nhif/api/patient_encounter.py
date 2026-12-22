@@ -1381,7 +1381,7 @@ def validate_patient_balance_vs_patient_costs(
 		consumable_total = frappe.db.get_all(
 			"Consumable Record",
 			filters=filters,
-			fields=["sum(total_amount) as total"],
+			fields=[{"SUM": "total_amount", "as": "total"}],
 		)
 		return flt(consumable_total[0].total) if consumable_total else 0
 
