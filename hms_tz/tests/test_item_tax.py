@@ -1,3 +1,4 @@
+from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
 
 import frappe
@@ -5,6 +6,7 @@ from frappe.tests.utils import FrappeTestCase
 
 from hms_tz.api.item_tax import (
 	EXEMPT_VFD_TAXCODE,
+	apply_item_tax_template,
 	get_default_item_tax_template,
 	get_exempt_item_tax_template,
 	get_required_exempt_item_tax_template,
@@ -70,3 +72,14 @@ class TestItemTax(FrappeTestCase):
 			set_default_item_tax_template("ACC-SINV-TEST")
 
 		invoice.save.assert_not_called()
+
+	def test_apply_sets_the_template_and_its_rates_on_every_row(self):
+		template = self.make_template(EXEMPT_VFD_TAXCODE)
+		rows = [SimpleNamespace(), SimpleNamespace()]
+		doc = SimpleNamespace(company=self.company, items=rows)
+
+		apply_item_tax_template(doc, template)
+
+		for row in rows:
+			self.assertEqual(row.item_tax_template, template)
+			self.assertEqual(row.item_tax_rate, "{}")

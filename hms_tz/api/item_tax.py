@@ -1,6 +1,6 @@
 import frappe
 from erpnext.controllers.accounts_controller import add_taxes_from_tax_template
-from erpnext.stock.get_item_details import get_item_tax_map
+from erpnext.stock.get_item_details import _get_item_tax_map
 from frappe import _
 
 EXEMPT_VFD_TAXCODE = "5- Exempt"
@@ -39,7 +39,10 @@ def get_default_item_tax_template(company: str) -> str | None:
 
 def apply_item_tax_template(doc, item_tax_template):
 	"""Set the template and its tax rates on every row, replacing each item's own template."""
-	item_tax_rate = get_item_tax_map(doc.company, item_tax_template, as_json=True)
+	# The document is left out so only the template's rates are taken, as on version 15.
+	item_tax_rate = _get_item_tax_map(
+		doc={"company": doc.company}, tax_template=item_tax_template, as_json=True
+	)
 	for row in doc.items:
 		row.item_tax_template = item_tax_template
 		row.item_tax_rate = item_tax_rate
