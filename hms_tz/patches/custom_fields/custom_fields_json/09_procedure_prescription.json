@@ -489,7 +489,7 @@
         "fetch_if_empty": 0,
         "collapsible": 0,
         "non_negative": 0,
-        "reqd": 1,
+        "reqd": 0,
         "unique": 0,
         "is_virtual": 0,
         "read_only": 0,
