@@ -792,7 +792,7 @@ def get_children(doctype, parent, company, is_root=False):
 	parent_fieldname = "parent_" + doctype.lower().replace(" ", "_")
 	fields = ["name as value", "is_group as expandable", "lft", "rgt"]
 	# fields = [ "name", "is_group", "lft", "rgt" ]
-	filters = [[f"ifnull(`{parent_fieldname}`,'')", "=", "" if is_root else parent]]
+	filters = [[parent_fieldname, "is", "not set"] if is_root else [parent_fieldname, "=", parent]]
 
 	if is_root:
 		fields += ["service_unit_type"] if doctype == "Healthcare Service Unit" else []
