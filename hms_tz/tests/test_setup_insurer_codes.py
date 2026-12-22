@@ -1,6 +1,7 @@
 import frappe
 from frappe.tests.utils import FrappeTestCase
 
+from hms_tz.api.setup import get_company_setup
 from hms_tz.api.setup_records import get_screen
 from hms_tz.hms_tz.doctype.setup_status.setup_status import get_setup_status
 from hms_tz.tests.setup_template_helpers import COMPANY, delete_templates, prepare_company
@@ -132,3 +133,8 @@ class TestSetupInsurerCodes(FrappeTestCase):
 			[field["fieldname"] for field in get_screen("insurer_codes").fields][-2:],
 			["nhif_code", "jubilee_code"],
 		)
+
+	def test_the_first_code_in_the_system_does_not_tick_the_step(self):
+		self.screen.save({"nhif_code": CODES["nhif"]}, self.items["a"])
+		get_company_setup(COMPANY)
+		self.assertFalse(get_setup_status(self.setting).get_step("Item Customer Detail").completed)
