@@ -1,0 +1,11 @@
+[
+    {
+        "dt": "Mode of Payment",
+        "fieldname": "price_list",
+        "fieldtype": "Link",
+        "label": "Price List",
+        "options": "Price List",
+        "insert_after": "type",
+        "doctype": "Custom Field"
+    }
+]
