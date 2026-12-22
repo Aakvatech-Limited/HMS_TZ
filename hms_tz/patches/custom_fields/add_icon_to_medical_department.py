@@ -3,7 +3,8 @@ import os
 import re
 
 import frappe
-from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
+
+from hms_tz.patches.custom_fields.create_custom_fields import create_fields_from_json, load_json
 
 # Name fragment to icon; the first match wins, so specific names come before general ones.
 NAME_ICONS = [
@@ -52,21 +53,8 @@ def get_icon_for_name(name):
 
 def execute():
 	"""Add an icon to Medical Department for the Appointments page, and set one on each department by name."""
-	create_custom_fields(
-		{
-			"Medical Department": [
-				{
-					"fieldname": "icon",
-					"label": "Icon",
-					"fieldtype": "Select",
-					"options": "\n" + "\n".join(get_icons()),
-					"insert_after": "department",
-					"description": "Shown on the Appointments page; a stethoscope when empty.",
-				}
-			]
-		},
-		update=True,
-	)
+	# the field is otherwise created after patches, in after_migrate
+	create_fields_from_json(load_json("75_medical_department.json"))
 	for department in frappe.get_all("Medical Department", filters={"icon": ("is", "not set")}, pluck="name"):
 		icon = get_icon_for_name(department)
 		if icon:

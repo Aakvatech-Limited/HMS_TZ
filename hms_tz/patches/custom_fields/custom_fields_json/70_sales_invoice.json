@@ -1,5 +1,24 @@
 [
     {
+        "fieldname": "patient",
+        "label": "Patient",
+        "fieldtype": "Link",
+        "options": "Patient",
+        "insert_after": "naming_series",
+        "dt": "Sales Invoice",
+        "doctype": "Custom Field"
+    },
+    {
+        "fieldname": "patient_name",
+        "label": "Patient Name",
+        "fieldtype": "Data",
+        "fetch_from": "patient.patient_name",
+        "insert_after": "patient",
+        "read_only": 1,
+        "dt": "Sales Invoice",
+        "doctype": "Custom Field"
+    },
+    {
         "fieldname": "hms_tz_request_discount",
         "label": "Request Discount",
         "fieldtype": "Button",
