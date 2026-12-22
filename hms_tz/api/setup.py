@@ -49,6 +49,13 @@ def get_company_setup(company):
 
 
 @frappe.whitelist()
+def get_desk_route():
+	"""Where the setup Desk button goes: the Polyclinic home when that app is installed, else the HMS TZ home."""
+	app = "polyclinic_tz" if "polyclinic_tz" in frappe.get_installed_apps() else "hms_tz"
+	return frappe.get_hooks("add_to_apps_screen", app_name=app)[0]["route"]
+
+
+@frappe.whitelist()
 def get_setup_navigation(company):
 	"""What the setup sidebar marks on each screen: whether its setup step is done, and the NHIF codes to review."""
 	setup = get_company_setup(company)
