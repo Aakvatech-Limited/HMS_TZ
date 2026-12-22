@@ -24,6 +24,28 @@ class TestReception(FrappeTestCase):
 		self.assertEqual(summary["cash_collected"], 0)
 		self.assertTrue(summary["can_make_deposit"])
 
+	def test_summary_needs_no_company_read_but_keeps_company_user_permissions(self):
+		frappe.get_doc(
+			{"doctype": "User", "email": NO_DEPOSIT_USER, "first_name": "No Deposit", "send_welcome_email": 0}
+		).insert(ignore_permissions=True)
+		insert(
+			"User Permission", "_test_up_reception", user=NO_DEPOSIT_USER, allow="Company", for_value=COMPANY
+		)
+		frappe.clear_cache(user=NO_DEPOSIT_USER)
+		frappe.set_user(NO_DEPOSIT_USER)
+
+		self.assertEqual(reception.get_reception_summary(COMPANY)["currency"], "TZS")
+		self.assertRaises(frappe.PermissionError, reception.get_reception_summary, "_Test Other Company")
+
+	def test_summary_without_company_user_permission_needs_company_read(self):
+		frappe.get_doc(
+			{"doctype": "User", "email": NO_DEPOSIT_USER, "first_name": "No Deposit", "send_welcome_email": 0}
+		).insert(ignore_permissions=True)
+		frappe.clear_cache(user=NO_DEPOSIT_USER)
+		frappe.set_user(NO_DEPOSIT_USER)
+
+		self.assertRaises(frappe.PermissionError, reception.get_reception_summary, COMPANY)
+
 	def test_cash_collected_counts_only_todays_deposits_of_the_user(self):
 		deposit = {"company": COMPANY, "docstatus": 1, "payment_type": "Receive", "posting_date": today()}
 		insert("Payment Entry", "_Test Reception PE", base_received_amount=5000, **deposit)
