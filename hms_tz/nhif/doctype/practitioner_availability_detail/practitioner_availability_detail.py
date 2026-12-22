@@ -74,12 +74,12 @@ def get_events(doctype, start, end, field_map, filters=None, fields=None):
 	if field_map.color:
 		fields.append(field_map.color)
 
-	start_date = f"ifnull({field_map.start}, '0001-01-01 00:00:00')"
-	end_date = f"ifnull({field_map.end}, '2199-12-31 00:00:00')"
-
-	filters += [
-		[doctype, start_date, "<=", end],
-		[doctype, end_date, ">=", start],
+	overlaps_range = [
+		[[field_map.start, "is", "not set"], "or", [field_map.start, "<=", end]],
+		"and",
+		[[field_map.end, "is", "not set"], "or", [field_map.end, ">=", start]],
 	]
+	for condition in filters or []:
+		overlaps_range += ["and", condition]
 
-	return frappe.get_list(doctype, fields=fields, filters=filters)
+	return frappe.get_list(doctype, fields=fields, filters=overlaps_range)
