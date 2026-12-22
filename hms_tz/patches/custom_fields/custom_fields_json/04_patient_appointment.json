@@ -842,7 +842,8 @@
         "hide_border": 0,
         "permlevel": 1,
         "columns": 0,
-        "doctype": "Custom Field"
+        "doctype": "Custom Field",
+        "depends_on": "eval:doc.insurance_company && doc.insurance_company!='NHIF';"
     },
     {
         "name": "Patient Appointment-nhif_employer_name",
@@ -983,7 +984,8 @@
         "hide_border": 0,
         "permlevel": 0,
         "columns": 0,
-        "doctype": "Custom Field"
+        "doctype": "Custom Field",
+        "depends_on": "ref_sales_invoice"
     },
     {
         "name": "Patient Appointment-remarks",
@@ -1266,7 +1268,9 @@
         "hide_border": 0,
         "permlevel": 0,
         "columns": 0,
-        "doctype": "Custom Field"
+        "doctype": "Custom Field",
+        "depends_on": "eval: doc.mode_of_payment && !doc.mode_of_payment.includes(\"Cash\")",
+        "mandatory_depends_on": "eval: doc.mode_of_payment && !doc.mode_of_payment.includes(\"Cash\")"
     },
     {
         "name": "Patient Appointment-patient_image2",
@@ -1554,7 +1558,8 @@
         "hide_border": 0,
         "permlevel": 0,
         "columns": 0,
-        "doctype": "Custom Field"
+        "doctype": "Custom Field",
+        "description": "Discount is applied only if the discount percent is defined on Healthcare Insurance Company"
     },
     {
         "name": "Patient Appointment-healthcare_referrer",
@@ -1602,7 +1607,8 @@
         "hide_border": 0,
         "permlevel": 0,
         "columns": 0,
-        "doctype": "Custom Field"
+        "doctype": "Custom Field",
+        "read_only_depends_on": "eval:doc.invoiced || doc.authorization_number;"
     },
     {
         "name": "Patient Appointment-healthcare_referrer_type",
@@ -1697,7 +1703,8 @@
         "hide_border": 0,
         "permlevel": 0,
         "columns": 0,
-        "doctype": "Custom Field"
+        "doctype": "Custom Field",
+        "depends_on": "eval:doc.insurance_company && !doc.authorization_number && doc.practitioner"
     },
     {
         "name": "Patient Appointment-follow_up",
@@ -1887,6 +1894,7 @@
         "hide_border": 0,
         "permlevel": 0,
         "columns": 0,
-        "doctype": "Custom Field"
+        "doctype": "Custom Field",
+        "depends_on": "eval:doc.insurance_company && doc.practitioner"
     }
 ]
