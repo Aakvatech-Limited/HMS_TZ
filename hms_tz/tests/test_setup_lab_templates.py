@@ -1,4 +1,5 @@
 import frappe
+from frappe.permissions import add_user_permission
 from frappe.tests.utils import FrappeTestCase
 
 from hms_tz.api.setup import get_company_setup
@@ -121,6 +122,22 @@ class TestSetupLabTemplates(FrappeTestCase):
 		self.create_without_company_row(CODES[2])
 		get_company_setup(COMPANY)
 		self.assertFalse(get_setup_status(COMPANY).get_step(DOCTYPE).completed)
+
+	def test_assigning_refuses_a_user_limited_to_another_company(self):
+		self.create_without_company_row(CODES[1])
+		user = "_test_lab_setup@example.com"
+		if not frappe.db.exists("User", user):
+			frappe.get_doc(
+				{"doctype": "User", "email": user, "first_name": "Lab Setup", "send_welcome_email": 0}
+			).insert()
+		frappe.get_doc("User", user).add_roles("System Manager", "Healthcare Administrator")
+		add_user_permission("Company", OTHER_COMPANY, user, ignore_permissions=True)
+		self.addCleanup(frappe.set_user, "Administrator")
+		frappe.set_user(user)
+		with self.assertRaises(frappe.PermissionError):
+			self.assign()
+		frappe.set_user("Administrator")
+		self.assertEqual(self.get_company_rows(CODES[1]), {})
 
 	def test_assigning_refuses_a_service_unit_of_another_company(self):
 		self.create_without_company_row(CODES[1])
