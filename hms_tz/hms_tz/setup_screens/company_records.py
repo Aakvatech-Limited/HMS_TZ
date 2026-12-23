@@ -35,6 +35,8 @@ class CompanyRecords:
 	page_length = None
 	# Whether saving ticks the Setup Status step named after the DocType; False for a DocType with no step.
 	has_setup_step = True
+	# Whether one service unit can be given to many records at once.
+	assigns_service_unit = False
 	# Whether users add records here, by hand or by template; False when records only come from an API.
 	has_add_actions = True
 	# Whether records are only viewed here, never added or changed; such a screen also sets has_add_actions False.
@@ -105,16 +107,9 @@ class CompanyRecords:
 
 	def get_records(self, list_filters=None):
 		"""The company's records matching the list filters, at most page_length, and whether more match."""
-		values = {field: value for field, value in (list_filters or {}).items() if value}
-		unknown = set(values) - set(self.list_filters)
-		if unknown:
-			frappe.throw(
-				_("{0} cannot filter the {1}.").format(", ".join(sorted(unknown)), self.plural_label)
-			)
-		conditions = {field: self.get_filter_condition(field, value) for field, value in values.items()}
 		records = frappe.get_all(
 			self.doctype,
-			filters={**conditions, **self.filters},
+			filters=self.get_filters(list_filters),
 			fields=list(dict.fromkeys(["name", self.title_field, *self.fieldnames])),
 			order_by=self.order_by or f"{self.title_field} asc",
 			limit_page_length=(self.page_length + 1) if self.page_length else 0,
@@ -124,6 +119,17 @@ class CompanyRecords:
 		if self.company_table:
 			self.add_company_rows(records)
 		return {"records": records, "has_more": has_more}
+
+	def get_filters(self, list_filters=None):
+		"""The screen's own filters with the conditions of the filled list filters."""
+		values = {field: value for field, value in (list_filters or {}).items() if value}
+		unknown = set(values) - set(self.list_filters)
+		if unknown:
+			frappe.throw(
+				_("{0} cannot filter the {1}.").format(", ".join(sorted(unknown)), self.plural_label)
+			)
+		conditions = {field: self.get_filter_condition(field, value) for field, value in values.items()}
+		return {**conditions, **self.filters}
 
 	def add_company_rows(self, records):
 		"""Set each record's company table fields from the screen company's row; empty when it has none."""
