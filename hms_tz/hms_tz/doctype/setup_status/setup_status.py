@@ -82,20 +82,19 @@ class SetupStatus(Document):
 	def mark_steps_with_records(self):
 		"""Tick each open step whose DocType already has a record for the setting's company.
 
-		A template step is checked every time, as new templates have no service unit yet.
+		A template step is checked every time, as new templates have no service unit yet. Rows are written one
+		by one: the setup page and its sidebar load together, and saving the document would fail for one of them.
 		"""
 		company = frappe.db.get_value("HMS TZ Setting", self.hms_tz_setting, "company")
-		changed = False
 		for row in self.steps:
 			if row.document_type in SCREEN_STEPS or (
 				row.completed and row.document_type not in TEMPLATE_STEPS
 			):
 				continue
 			completed = int(is_step_done(row.document_type, company))
-			changed = changed or completed != row.completed
-			row.completed = completed
-		if changed:
-			self.save(ignore_permissions=True)
+			if completed != row.completed:
+				row.completed = completed
+				frappe.db.set_value(row.doctype, row.name, "completed", completed)
 
 
 def is_step_done(document_type, company):
