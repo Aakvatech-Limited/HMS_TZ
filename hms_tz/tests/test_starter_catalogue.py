@@ -87,11 +87,12 @@ class TestStarterCatalogue(FrappeTestCase):
 		self.assertEqual(self.run_step()[1].added, 1)
 		self.assertFalse(frappe.db.exists(LAB, "_STARTER-HB"))
 
-	def test_the_step_ticks_the_setup_steps_of_the_groups_it_made(self):
+	def test_new_templates_keep_their_setup_steps_open_until_they_have_service_units(self):
 		self.run_step()
 		status = get_setup_status(self.setting)
-		self.assertTrue(status.get_step(LAB).completed)
-		self.assertTrue(status.get_step(THERAPY).completed)
+		status.mark_steps_with_records()
+		self.assertFalse(status.get_step(LAB).completed)
+		self.assertFalse(status.get_step(THERAPY).completed)
 
 	def test_the_step_does_nothing_when_nhif_items_are_the_source(self):
 		frappe.db.set_value("Setup Status", self.setting, "catalogue_source", NHIF_SOURCE)
