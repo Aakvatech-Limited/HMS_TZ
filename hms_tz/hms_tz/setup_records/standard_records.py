@@ -8,8 +8,8 @@ from hms_tz.hms_tz.doctype.setup_status.foundation import get_insurance_accounts
 # The data every setup step ships, kept in one folder for review.
 DATA_DIR = os.path.join(os.path.dirname(os.path.dirname(__file__)), "setup_data")
 
-# Standard record groups in creation order: ward types come before the service unit types, NHIF
-# schemes before the plans that link to them. Each group is one setup runner step. The name
+# Standard record groups in creation order: ward types come before the service unit types and
+# NHIF schemes before the plans that link to them. Each group is one setup runner step. The name
 # field sets each record's name explicitly, because some sites name insurers by naming series.
 STANDARD_RECORDS = [
 	{
