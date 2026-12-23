@@ -12,6 +12,9 @@ import sys
 import frappe
 from frappe.model import table_fields
 
+# Not imported from standard_records, which needs hms_tz installed on the reference site.
+DATA_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "setup_data")
+
 # The field that names each record; names differ only by case on a case-insensitive database.
 TEMPLATE_NAME_FIELDS = {
 	"Lab Test Template": "lab_test_code",
@@ -117,4 +120,4 @@ if __name__ == "__main__":
 	frappe.init(site=site, sites_path=sites_path)
 	frappe.connect()
 	for doctype in TEMPLATE_NAME_FIELDS:
-		export_doctype(doctype, os.path.dirname(os.path.abspath(__file__)))
+		export_doctype(doctype, DATA_DIR)
