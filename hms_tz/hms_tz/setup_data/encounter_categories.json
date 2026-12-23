@@ -1,0 +1,10 @@
+[
+ {
+  "encounter_category": "Appointment",
+  "create_sales_invoice": 0
+ },
+ {
+  "encounter_category": "Direct Cash",
+  "create_sales_invoice": 0
+ }
+]

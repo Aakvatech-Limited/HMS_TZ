@@ -13,7 +13,7 @@ from hms_tz.hms_tz.doctype.setup_status.setup_runner import (
 	sync_run_steps,
 )
 from hms_tz.hms_tz.doctype.setup_status.setup_status import get_setup_status
-from hms_tz.hms_tz.starter_catalogue.creator import SERVICE_GROUPS
+from hms_tz.hms_tz.setup_records.creator import SERVICE_GROUPS
 
 STEP_FIELDS = ("step", "label", "app", "status", "done", "total", "added", "result", "error")
 

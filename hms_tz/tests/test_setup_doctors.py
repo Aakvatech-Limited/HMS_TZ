@@ -10,7 +10,7 @@ from hms_tz.api.setup_records import (
 	save_company_record,
 )
 from hms_tz.hms_tz.doctype.setup_status.setup_status import get_setup_status
-from hms_tz.hms_tz.standard_records.standard_records import StandardRecords
+from hms_tz.hms_tz.setup_records.standard_records import StandardRecords
 from hms_tz.tests.test_standard_records import FakeProgress
 
 COMPANY = "_Test Company"

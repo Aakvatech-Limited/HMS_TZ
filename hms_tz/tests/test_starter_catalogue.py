@@ -15,7 +15,7 @@ from hms_tz.hms_tz.doctype.setup_status.catalogue import (
 	set_catalogue_source,
 )
 from hms_tz.hms_tz.doctype.setup_status.setup_status import get_setup_status
-from hms_tz.hms_tz.starter_catalogue.creator import SERVICE_GROUPS, create_starter_catalogue
+from hms_tz.hms_tz.setup_records.creator import SERVICE_GROUPS, create_starter_catalogue
 from hms_tz.patches.lock_nhif_catalogue_source import execute as lock_nhif_catalogue_source
 from hms_tz.tests.setup_template_helpers import COMPANY, delete_templates, prepare_company
 from hms_tz.tests.test_standard_records import FakeProgress
@@ -52,7 +52,7 @@ class TestStarterCatalogue(FrappeTestCase):
 		self.setting = frappe.db.get_value("HMS TZ Setting", {"company": COMPANY})
 		get_setup_status(self.setting)
 		frappe.db.set_value("Setup Status", self.setting, "catalogue_source", STARTER_SOURCE)
-		patcher = patch("hms_tz.hms_tz.starter_catalogue.creator.load_templates", load_rows)
+		patcher = patch("hms_tz.hms_tz.setup_records.creator.load_templates", load_rows)
 		patcher.start()
 		self.addCleanup(patcher.stop)
 		self.addCleanup(self.delete_test_templates)

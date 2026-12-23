@@ -3,7 +3,7 @@ from unittest.mock import patch
 import frappe
 from frappe.tests.utils import FrappeTestCase
 
-from hms_tz.hms_tz.standard_records.standard_records import StandardRecords, load_records
+from hms_tz.hms_tz.setup_records.standard_records import StandardRecords, load_records
 from hms_tz.nhif.api.practitioner import CONSULTATION_ROOM_TYPE, before_insert
 from hms_tz.tests.test_standard_records import FakeProgress
 

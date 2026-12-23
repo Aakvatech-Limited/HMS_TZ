@@ -5,8 +5,8 @@ from frappe.utils.background_jobs import is_job_enqueued
 from hms_tz.hms_tz.doctype.setup_status.clinic_rules import CLINIC_RULES_STEP
 from hms_tz.hms_tz.doctype.setup_status.foundation import FOUNDATION_STEP
 from hms_tz.hms_tz.doctype.setup_status.setup_status import get_setup_status
-from hms_tz.hms_tz.standard_records.standard_records import get_standard_record_steps
-from hms_tz.hms_tz.starter_catalogue.creator import STARTER_STEP
+from hms_tz.hms_tz.setup_records.creator import STARTER_STEP
+from hms_tz.hms_tz.setup_records.standard_records import get_standard_record_steps
 
 # Steps that Start setup runs in order. Each method takes (hms_tz_setting, progress, **kwargs) and
 # returns a short text of what it holds. A step must only add what is missing and never change

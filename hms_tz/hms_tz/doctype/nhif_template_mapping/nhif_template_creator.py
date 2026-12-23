@@ -13,7 +13,7 @@ from hms_tz.hms_tz.doctype.nhif_template_mapping.nhif_knowledge import (
 	THERAPY,
 	get_knowledge,
 )
-from hms_tz.hms_tz.standard_records.standard_records import create_template_masters
+from hms_tz.hms_tz.setup_records.standard_records import create_template_masters
 
 # Fields each template takes from its name; its controller names the Item after the first item code field.
 NAME_FIELDS = {

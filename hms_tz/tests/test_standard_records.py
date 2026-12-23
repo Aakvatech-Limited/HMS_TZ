@@ -2,7 +2,7 @@ import frappe
 from frappe.tests.utils import FrappeTestCase
 
 from hms_tz.hms_tz.doctype.setup_status.foundation import INSURANCE_ACCOUNTS, Foundation
-from hms_tz.hms_tz.standard_records.standard_records import (
+from hms_tz.hms_tz.setup_records.standard_records import (
 	INSURERS_FILE,
 	PLANS_FILE,
 	STANDARD_RECORDS,
@@ -181,3 +181,20 @@ class TestStandardRecordCreation(FrappeTestCase):
 		frappe.db.delete("Account", {"company": "_Test Company 2", "account_name": "Rejected Claims"})
 		with self.assertRaises(frappe.ValidationError):
 			StandardRecords("_Test Company 2", FakeProgress()).create("Healthcare Insurance Company")
+
+	def test_encounter_categories_are_created_without_a_sales_invoice(self):
+		rows = load_records("encounter_categories.json")
+		self.assertEqual({row["create_sales_invoice"] for row in rows}, {0})
+		names = [row["encounter_category"] for row in rows]
+		for name in names:
+			frappe.delete_doc("Encounter Category", name, force=True, ignore_missing=True)
+		create_for("_Test Company")
+		for row in rows:
+			saved = frappe.db.get_value(
+				"Encounter Category",
+				row["encounter_category"],
+				["encounter_fee", "encounter_fee_item", "create_sales_invoice"],
+				as_dict=True,
+			)
+			expected = {"encounter_fee": 0, "encounter_fee_item": None, "create_sales_invoice": 0}
+			self.assertEqual(saved, expected)

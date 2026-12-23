@@ -4,7 +4,7 @@ from collections import Counter, defaultdict
 import frappe
 
 from hms_tz.hms_tz.doctype.nhif_template_mapping.nhif_knowledge import THERAPY
-from hms_tz.hms_tz.standard_records.standard_records import DATA_DIR, load_records
+from hms_tz.hms_tz.setup_records.standard_records import DATA_DIR, load_records
 
 # Template values that do not come from the name; templates and Items are named after the NHIF item.
 TEMPLATE_FIELDS = {
@@ -67,7 +67,7 @@ DOSAGE_FORMS = {
 def export():
 	"""Write the NHIF template files from the current site, a reference site whose templates carry NHIF codes.
 
-	Run: bench --site <site> execute hms_tz.hms_tz.standard_records.export_nhif_templates.export
+	Run: bench --site <site> execute hms_tz.hms_tz.setup_records.export_nhif_templates.export
 	It only reads the site and writes no prices, companies, accounts or patient data.
 	"""
 	codes = get_template_codes()

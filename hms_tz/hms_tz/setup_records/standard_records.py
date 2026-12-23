@@ -5,7 +5,8 @@ import frappe
 
 from hms_tz.hms_tz.doctype.setup_status.foundation import get_insurance_accounts
 
-DATA_DIR = os.path.dirname(__file__)
+# The data every setup step ships, kept in one folder for review.
+DATA_DIR = os.path.join(os.path.dirname(os.path.dirname(__file__)), "setup_data")
 
 # Standard record groups in creation order: ward types come before the service unit types and
 # NHIF schemes before the plans that link to them. Each group is one setup runner step. The name
@@ -95,6 +96,14 @@ STANDARD_RECORDS = [
 		"name_field": "medication_class",
 		"label": "medication classes",
 	},
+	{
+		"doctype": "Encounter Category",
+		"file": "encounter_categories.json",
+		"name_field": "encounter_category",
+		"label": "encounter categories",
+		# The facility sets its own fee and fee Item, so these required fields stay empty.
+		"ignore_mandatory": True,
+	},
 ]
 
 INSURERS_FILE = "insurance_companies.json"
@@ -107,7 +116,7 @@ def get_standard_record_steps():
 		{
 			"key": group["file"].removesuffix(".json"),
 			"label": group["label"][0].upper() + group["label"][1:],
-			"method": "hms_tz.hms_tz.standard_records.standard_records.create_standard_records",
+			"method": "hms_tz.hms_tz.setup_records.standard_records.create_standard_records",
 			"kwargs": {"doctype": group["doctype"]},
 		}
 		for group in STANDARD_RECORDS
@@ -203,7 +212,9 @@ class StandardRecords:
 		name = values[get_group(doctype)["name_field"]]
 		if frappe.db.exists(doctype, name):
 			return False
-		frappe.get_doc({"doctype": doctype, **values}).insert(ignore_permissions=True, set_name=name)
+		doc = frappe.get_doc({"doctype": doctype, **values})
+		doc.flags.ignore_mandatory = get_group(doctype).get("ignore_mandatory", False)
+		doc.insert(ignore_permissions=True, set_name=name)
 		return True
 
 
