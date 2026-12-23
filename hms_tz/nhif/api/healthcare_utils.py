@@ -496,6 +496,10 @@ def validate_stock_item(
 		qty = 1
 
 	item_info = get_item_info(medication_name=healthcare_service)
+	# Services and non-stock drugs have no stock to check, so their service unit needs no warehouse.
+	if not item_info.get("is_stock"):
+		return True
+
 	stock_qty = 0
 	if healthcare_service_unit:
 		warehouse = get_warehouse_from_service_unit(healthcare_service_unit)
@@ -506,7 +510,7 @@ def validate_stock_item(
 			),
 			method,
 		)
-	if item_info.get("is_stock") and item_info.get("item_code"):
+	if item_info.get("item_code"):
 		stock_qty = get_stock_availability(item_info.get("item_code"), warehouse) or 0
 		if float(qty) > float(stock_qty):
 			# To be removed after few months of stability. 2021-03-18 17:01:46
@@ -645,9 +649,10 @@ def create_delivery_note_from_LRPT(LRPT_doc, patient_encounter_doc):
 		)
 
 
-def get_warehouse_from_service_unit(healthcare_service_unit):
+def get_warehouse_from_service_unit(healthcare_service_unit, item_code=None):
+	"""The unit's warehouse; a unit without one is fine only for a non-stock item."""
 	warehouse = frappe.get_cached_value("Healthcare Service Unit", healthcare_service_unit, "warehouse")
-	if not warehouse:
+	if not warehouse and (not item_code or frappe.get_cached_value("Item", item_code, "is_stock_item")):
 		frappe.throw(_(f"Warehouse is missing in Healthcare Service Unit {healthcare_service_unit}"))
 	return warehouse
 
@@ -941,7 +946,9 @@ def set_healthcare_services(doc, checked_values):
 					)
 
 		if item_line.healthcare_service_unit and not item_line.warehouse:
-			item_line.warehouse = get_warehouse_from_service_unit(item_line.healthcare_service_unit)
+			item_line.warehouse = get_warehouse_from_service_unit(
+				item_line.healthcare_service_unit, item_line.item_code
+			)
 
 	doc.set_missing_values(for_validate=True)
 	doc.save()
