@@ -23,7 +23,7 @@ from hms_tz.hms_tz.doctype.setup_status.catalogue import (
 	get_skip_text,
 	lock_catalogue_source,
 )
-from hms_tz.hms_tz.standard_records.standard_records import create_template_masters
+from hms_tz.hms_tz.setup_records.standard_records import create_template_masters
 
 NHIF_ITEM_FIELDS = ("itemcode", "itemname", "itemtypeid", "servicetypeid", "strength", "dosage")
 
