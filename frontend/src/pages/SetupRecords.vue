@@ -64,6 +64,12 @@
               >
                 · {{ records.data.unlinked_count }} without an insurer code
               </span>
+              <span
+                v-if="records.data.missing_count"
+                class="text-sm font-normal text-orange-600"
+              >
+                · {{ records.data.missing_count }} without a service unit
+              </span>
             </h2>
             <div class="flex flex-wrap items-center gap-2">
               <Dropdown
@@ -78,6 +84,13 @@
                   :loading="isGroupRunning(group, actionRuns)"
                 />
               </Dropdown>
+              <Button
+                v-if="screen.data.assigns_service_unit"
+                label="Assign service unit"
+                icon-left="lucide-map-pin"
+                :disabled="!records.data.settings_complete"
+                @click="openAssign"
+              />
               <template v-if="screen.data.has_add_actions">
                 <Dropdown :options="templateOptions">
                   <Button
@@ -219,6 +232,20 @@
     </main>
 
     <Dialog
+      v-if="screen.data?.assigns_service_unit"
+      v-model:open="assignOpen"
+      title="Assign service unit"
+      :actions="assignActions"
+    >
+      <p class="mb-4 text-base text-gray-700">
+        Every one of the {{ screen.data.plural_label }} matching the current
+        filters that has no service unit for {{ company }} gets this one. Those
+        already set stay as they are.
+      </p>
+      <FieldMap :sections="assignSections" :data="assignment" />
+    </Dialog>
+
+    <Dialog
       v-if="screen.data"
       v-model:open="dialogOpen"
       :title="getDialogTitle(screen.data, editing)"
@@ -330,6 +357,9 @@ const childRows = ref({ fields: [], rows: [], total: 0 });
 const loadingChildRows = ref(false);
 
 const filterData = reactive({});
+const assignment = reactive({});
+const assignOpen = ref(false);
+const assigning = ref(false);
 
 const screen = createResource({
   url: `${API}.get_screen_fields`,
@@ -367,6 +397,64 @@ watch(
 
 function resetFilters() {
   Object.assign(filterData, toSettingForm(screen.data?.list_filters || []));
+}
+
+const assignFields = computed(() =>
+  (screen.data?.fields || []).filter((field) =>
+    ["service_unit", "is_not_available"].includes(field.fieldname)
+  )
+);
+
+const assignSections = computed(() => {
+  const [tab] = getSettingTabs(assignFields.value);
+  if (!tab || !assignment[screen.data.doctype]) return [];
+  return getVisibleSections(tab, assignment, company.value).map((section) => ({
+    ...section,
+    hideLabel: true,
+  }));
+});
+
+const assignActions = computed(() => [
+  {
+    label: "Cancel",
+    variant: "subtle",
+    onClick: () => (assignOpen.value = false),
+  },
+  {
+    label: "Assign",
+    variant: "solid",
+    loading: assigning.value,
+    onClick: assignServiceUnit,
+  },
+]);
+
+function openAssign() {
+  Object.assign(assignment, toSettingForm(assignFields.value));
+  assignOpen.value = true;
+}
+
+async function assignServiceUnit() {
+  const doctype = screen.data.doctype;
+  const values = toSettingValues(assignFields.value, assignment)[doctype];
+  if (!values.service_unit) return showError("Select a service unit");
+  assigning.value = true;
+  try {
+    const count = await call(`${API}.assign_service_unit`, {
+      screen: props.screen,
+      company: company.value,
+      list_filters: filterData[doctype] || {},
+      ...values,
+    });
+    showSuccess(
+      `Service unit assigned to ${getCountText(count, screen.data)}`
+    );
+    assignOpen.value = false;
+    await records.reload();
+  } catch (error) {
+    showError(serverErrorText(error));
+  } finally {
+    assigning.value = false;
+  }
 }
 
 const actionRuns = computed(() => records.data?.action_runs || {});
