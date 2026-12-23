@@ -6,7 +6,7 @@ from frappe.model import table_fields
 
 from hms_tz.hms_tz.doctype.setup_status.catalogue import STARTER_SOURCE, get_skip_text, lock_catalogue_source
 from hms_tz.hms_tz.doctype.setup_status.setup_status import complete_setup_step
-from hms_tz.hms_tz.standard_records.standard_records import create_template_masters
+from hms_tz.hms_tz.setup_records.standard_records import DATA_DIR, create_template_masters
 
 # Service groups in creation order: (DocType, name field, Setup Status check of the facility offering it).
 SERVICE_GROUPS = (
@@ -35,12 +35,12 @@ NAME_ONLY_MASTERS = (
 STARTER_STEP = {
 	"key": "starter_catalogue",
 	"label": "Starter catalogue",
-	"method": "hms_tz.hms_tz.starter_catalogue.creator.create_starter_catalogue",
+	"method": "hms_tz.hms_tz.setup_records.creator.create_starter_catalogue",
 }
 
 
 def load_templates(doctype):
-	return frappe.get_file_json(os.path.join(os.path.dirname(__file__), DATA_FILES[doctype]))
+	return frappe.get_file_json(os.path.join(DATA_DIR, DATA_FILES[doctype]))
 
 
 def create_starter_catalogue(setting, progress):
