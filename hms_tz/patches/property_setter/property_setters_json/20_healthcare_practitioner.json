@@ -82,5 +82,14 @@
         "property_type": "Text",
         "value": "HLC-PRAC-.YYYY.-",
         "doctype": "Property Setter"
+    },
+    {
+        "name": "Healthcare Practitioner-main-autoname",
+        "doctype_or_field": "DocType",
+        "doc_type": "Healthcare Practitioner",
+        "property": "autoname",
+        "property_type": "Data",
+        "value": "format:{first_name} {last_name}",
+        "doctype": "Property Setter"
     }
 ]
