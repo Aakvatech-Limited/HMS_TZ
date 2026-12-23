@@ -410,6 +410,7 @@ const assignSections = computed(() => {
   if (!tab || !assignment[screen.data.doctype]) return [];
   return getVisibleSections(tab, assignment, company.value).map((section) => ({
     ...section,
+    columns: 1,
     hideLabel: true,
   }));
 });
