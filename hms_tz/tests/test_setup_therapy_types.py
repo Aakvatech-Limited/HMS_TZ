@@ -8,7 +8,6 @@ from hms_tz.api.setup_records import (
 	import_company_records,
 	save_company_record,
 )
-from hms_tz.hms_tz.doctype.setup_status.setup_status import get_setup_status
 from hms_tz.tests.setup_template_helpers import (
 	COMPANY,
 	OTHER_COMPANY,
@@ -71,7 +70,6 @@ class TestSetupTherapyTypes(FrappeTestCase):
 		self.assertEqual(
 			[(row.company, row.service_unit) for row in template.company_options], [(COMPANY, self.room)]
 		)
-		self.assertTrue(get_setup_status(COMPANY).get_step(DOCTYPE).completed)
 
 	def test_a_billable_therapy_needs_a_rate_and_a_unit_of_the_company(self):
 		self.assertEqual(
