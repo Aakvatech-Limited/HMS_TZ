@@ -57,7 +57,8 @@ class HealthcareTemplate(CompanyRecords):
 
 	def assign_service_unit(self, service_unit, is_not_available=0, list_filters=None):
 		"""Give the service unit to every listed template that has none; return how many got it."""
-		self.unlocked_setting  # noqa: B018 - throws until the settings page is complete
+		# The rows are written directly, so check here that the user may work on this company.
+		frappe.has_permission("HMS TZ Setting", doc=self.unlocked_setting, throw=True)
 		self.validate_service_unit(service_unit)
 		filters = self.get_filters(list_filters)
 		names = get_templates_without_service_unit(self.doctype, self.company, filters)
