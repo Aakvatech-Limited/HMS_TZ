@@ -59,6 +59,7 @@ def get_screen_fields(screen):
 		"has_add_actions": records.has_add_actions,
 		"is_read_only": records.is_read_only,
 		"has_child_rows": bool(records.child_table),
+		"assigns_service_unit": records.assigns_service_unit,
 		"fields": records.fields,
 		"list_filters": records.list_filter_fields,
 	}
@@ -83,6 +84,16 @@ def get_company_records(screen, company, list_filters=None):
 def save_company_record(screen, company, values, name=None):
 	"""Add a record, or change one of the company's records."""
 	return get_screen(screen, company).save(frappe.parse_json(values), name)
+
+
+@frappe.whitelist(methods=["POST"])
+def assign_service_unit(screen, company, service_unit, is_not_available=0, list_filters=None):
+	"""Give one service unit to every listed template of the company that has none; return how many."""
+	records = get_screen(screen, company)
+	if not records.assigns_service_unit:
+		frappe.throw(_("The {0} screen has no service units.").format(records.plural_label))
+	frappe.has_permission(records.doctype, "write", throw=True)
+	return records.assign_service_unit(service_unit, is_not_available, frappe.parse_json(list_filters))
 
 
 @frappe.whitelist()
