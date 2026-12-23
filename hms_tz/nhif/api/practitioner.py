@@ -1,6 +1,6 @@
 import frappe
 
-from hms_tz.hms_tz.standard_records.standard_records import load_records
+from hms_tz.hms_tz.setup_records.standard_records import load_records
 
 CONSULTATION_ROOM_TYPE = "Consultation"
 
