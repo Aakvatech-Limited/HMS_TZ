@@ -387,7 +387,7 @@ def create_sales_invoice(args):
 				service.get("reference_name"),
 				"healthcare_service_unit",
 			)
-			item.warehouse = get_warehouse_from_service_unit(item.healthcare_service_unit)
+			item.warehouse = get_warehouse_from_service_unit(item.healthcare_service_unit, item.item_code)
 
 	if hasattr(invoice_doc, "enabled_auto_create_delivery_notes"):
 		invoice_doc.enabled_auto_create_delivery_notes = 0
