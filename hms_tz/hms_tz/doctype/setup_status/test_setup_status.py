@@ -54,6 +54,18 @@ class TestSetupStatus(FrappeTestCase):
 		self.assertTrue(self.is_completed("Mode of Payment"))
 		self.assertFalse(self.is_completed("Healthcare Insurance Company"))
 
+	def test_requests_that_load_together_both_mark_the_steps(self):
+		first, second = self.get_status(), self.get_status()
+		for status in (first, second):
+			status.get_step("Medical Department").completed = 0
+		if not frappe.db.exists("Medical Department", "_Test Setup Status Department"):
+			frappe.get_doc(
+				{"doctype": "Medical Department", "department": "_Test Setup Status Department"}
+			).insert()
+		first.mark_steps_with_records()
+		second.mark_steps_with_records()
+		self.assertTrue(self.is_completed("Medical Department"))
+
 	def test_company_root_group_does_not_count_as_a_room(self):
 		frappe.get_doc(
 			{

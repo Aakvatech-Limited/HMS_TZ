@@ -7,7 +7,6 @@ from hms_tz.api.setup_records import (
 	import_company_records,
 	save_company_record,
 )
-from hms_tz.hms_tz.doctype.setup_status.setup_status import get_setup_status
 from hms_tz.tests.setup_template_helpers import (
 	COMPANY,
 	OTHER_COMPANY,
@@ -62,14 +61,13 @@ class TestSetupProcedureTemplates(FrappeTestCase):
 			self.assertIn(fieldname, fields)
 		self.assertNotIn("items", fields)
 
-	def test_a_new_template_gets_its_item_the_company_row_and_ticks_the_step(self):
+	def test_a_new_template_gets_its_item_the_company_row(self):
 		name = self.save(self.values())
 		template = frappe.get_doc(DOCTYPE, name)
 		self.assertEqual((name, template.item), (NAMES[0], NAMES[0]))
 		self.assertEqual(
 			[(row.company, row.service_unit) for row in template.company_options], [(COMPANY, self.theatre)]
 		)
-		self.assertTrue(get_setup_status(COMPANY).get_step(DOCTYPE).completed)
 
 	def test_a_billable_template_needs_a_rate_and_a_unit_of_the_company(self):
 		with self.assertRaisesRegex(frappe.ValidationError, "Rate"):

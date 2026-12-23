@@ -5,6 +5,8 @@ import frappe
 from frappe import _
 from frappe.model.document import Document
 
+from hms_tz.hms_tz.setup_screens.template_coverage import get_templates_without_service_unit
+
 # Setup DocType -> (DocType holding its company link, company field). None counts any record.
 SETUP_STEPS = {
 	"HMS TZ Setting": ("HMS TZ Setting", "company"),
@@ -31,6 +33,13 @@ SETUP_STEPS = {
 
 # Steps ticked by their screen once its work is done, not by the first record of the DocType.
 SCREEN_STEPS = ("Item Customer Detail",)
+
+# Steps done only while every enabled template has a service unit of the company, so they can be unticked.
+TEMPLATE_STEPS = tuple(
+	document_type
+	for document_type, link in SETUP_STEPS.items()
+	if link == ("Healthcare Company Option", "company")
+)
 
 # Each company gets a root group automatically, so only rooms count.
 STEP_FILTERS = {"Healthcare Service Unit": [["is_group", "=", 0]]}
@@ -71,15 +80,29 @@ class SetupStatus(Document):
 			)
 
 	def mark_steps_with_records(self):
-		"""Tick each open step whose DocType already has a record for the setting's company."""
+		"""Tick each open step whose DocType already has a record for the setting's company.
+
+		A template step is checked every time, as new templates have no service unit yet. Rows are written one
+		by one: the setup page and its sidebar load together, and saving the document would fail for one of them.
+		"""
 		company = frappe.db.get_value("HMS TZ Setting", self.hms_tz_setting, "company")
-		open_steps = [
-			row for row in self.steps if not row.completed and row.document_type not in SCREEN_STEPS
-		]
-		for row in open_steps:
-			row.completed = int(has_company_records(row.document_type, company))
-		if any(row.completed for row in open_steps):
-			self.save(ignore_permissions=True)
+		for row in self.steps:
+			if row.document_type in SCREEN_STEPS or (
+				row.completed and row.document_type not in TEMPLATE_STEPS
+			):
+				continue
+			completed = int(is_step_done(row.document_type, company))
+			if completed != row.completed:
+				row.completed = completed
+				frappe.db.set_value(row.doctype, row.name, "completed", completed)
+
+
+def is_step_done(document_type, company):
+	if document_type not in TEMPLATE_STEPS:
+		return has_company_records(document_type, company)
+	return bool(frappe.get_all(document_type, limit=1, pluck="name")) and not (
+		get_templates_without_service_unit(document_type, company)
+	)
 
 
 def has_company_records(document_type, company):

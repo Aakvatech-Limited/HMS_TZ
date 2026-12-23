@@ -1,7 +1,10 @@
 import frappe
+from frappe.permissions import add_user_permission
 from frappe.tests.utils import FrappeTestCase
 
+from hms_tz.api.setup import get_company_setup
 from hms_tz.api.setup_records import (
+	assign_service_unit,
 	get_company_records,
 	get_screen_fields,
 	import_company_records,
@@ -68,14 +71,79 @@ class TestSetupLabTemplates(FrappeTestCase):
 		for fieldname in ("lab_test_template_type", "lab_test_rate", "lab_test_normal_range", "sample"):
 			self.assertIn(fieldname, fields)
 
-	def test_a_new_template_gets_its_item_the_company_row_and_ticks_the_step(self):
+	def test_a_new_template_gets_its_item_and_the_company_row(self):
 		name = self.save(self.values())
 		template = frappe.get_doc(DOCTYPE, name)
 		rows = [(row.company, row.service_unit) for row in template.company_options]
 		self.assertEqual((name, template.item), (CODES[0], CODES[0]))
 		self.assertEqual(rows, [(COMPANY, self.lab)])
 		self.assertTrue(frappe.db.exists("Item", CODES[0]))
+
+	def assign(self, service_unit=None, is_not_available=0, **list_filters):
+		return assign_service_unit(
+			SCREEN, COMPANY, service_unit or self.lab, is_not_available, frappe.as_json(list_filters)
+		)
+
+	def get_company_rows(self, name):
+		rows = frappe.get_doc(DOCTYPE, name).company_options
+		return {row.company: (row.service_unit, row.is_not_available) for row in rows}
+
+	def test_assigning_fills_only_listed_templates_without_a_service_unit(self):
+		self.save(self.values(service_unit=self.other_lab))
+		for code in CODES[1:]:
+			self.create_without_company_row(code)
+		template = frappe.get_doc(DOCTYPE, CODES[1])
+		template.append("company_options", {"company": OTHER_COMPANY, "service_unit": self.foreign_lab})
+		template.save(ignore_permissions=True)
+
+		self.assertEqual(self.assign(lab_test_name="no such template"), 0)
+		self.assertEqual(self.assign(is_not_available=1, lab_test_name="Haemoglobin _TSLAB"), 2)
+
+		self.assertEqual(self.get_company_rows(CODES[0]), {COMPANY: (self.other_lab, 0)})
+		self.assertEqual(
+			self.get_company_rows(CODES[1]),
+			{OTHER_COMPANY: (self.foreign_lab, 0), COMPANY: (self.lab, 1)},
+		)
+		self.assertEqual(self.get_company_rows(CODES[2]), {COMPANY: (self.lab, 1)})
+
+	def test_missing_templates_are_counted_filtered_and_keep_the_step_open(self):
+		self.save(self.values())
+		self.create_without_company_row(CODES[1])
+		self.assertEqual(list(self.get_records(without_service_unit=1)), [CODES[1]])
+		before = get_company_records(SCREEN, COMPANY)["missing_count"]
+		get_company_setup(COMPANY)
+		self.assertFalse(get_setup_status(COMPANY).get_step(DOCTYPE).completed)
+
+		self.assertEqual(self.assign(), before)
+		self.assertEqual(get_company_records(SCREEN, COMPANY)["missing_count"], 0)
+		get_company_setup(COMPANY)
 		self.assertTrue(get_setup_status(COMPANY).get_step(DOCTYPE).completed)
+
+		self.create_without_company_row(CODES[2])
+		get_company_setup(COMPANY)
+		self.assertFalse(get_setup_status(COMPANY).get_step(DOCTYPE).completed)
+
+	def test_assigning_refuses_a_user_limited_to_another_company(self):
+		self.create_without_company_row(CODES[1])
+		user = "_test_lab_setup@example.com"
+		if not frappe.db.exists("User", user):
+			frappe.get_doc(
+				{"doctype": "User", "email": user, "first_name": "Lab Setup", "send_welcome_email": 0}
+			).insert()
+		frappe.get_doc("User", user).add_roles("System Manager", "Healthcare Administrator")
+		add_user_permission("Company", OTHER_COMPANY, user, ignore_permissions=True)
+		self.addCleanup(frappe.set_user, "Administrator")
+		frappe.set_user(user)
+		with self.assertRaises(frappe.PermissionError):
+			self.assign()
+		frappe.set_user("Administrator")
+		self.assertEqual(self.get_company_rows(CODES[1]), {})
+
+	def test_assigning_refuses_a_service_unit_of_another_company(self):
+		self.create_without_company_row(CODES[1])
+		with self.assertRaisesRegex(frappe.ValidationError, "is not one of the service units of"):
+			self.assign(self.foreign_lab)
+		self.assertEqual(self.get_company_rows(CODES[1]), {})
 
 	def test_a_billable_template_needs_a_rate(self):
 		with self.assertRaisesRegex(frappe.ValidationError, "Rate"):
