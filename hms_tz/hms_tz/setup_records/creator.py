@@ -5,7 +5,6 @@ from frappe import _
 from frappe.model import table_fields
 
 from hms_tz.hms_tz.doctype.setup_status.catalogue import STARTER_SOURCE, get_skip_text, lock_catalogue_source
-from hms_tz.hms_tz.doctype.setup_status.setup_status import complete_setup_step
 from hms_tz.hms_tz.setup_records.standard_records import DATA_DIR, create_template_masters
 
 # Service groups in creation order: (DocType, name field, Setup Status check of the facility offering it).
@@ -71,7 +70,6 @@ class StarterCatalogue:
 		for doctype, name_field, _flag in groups:
 			for values in sorted(records[doctype], key=self.is_grouped_test):
 				self.progress.advance(added=int(self.insert(doctype, name_field, values)))
-			complete_setup_step(self.setting, doctype)
 		if self.progress.added:
 			lock_catalogue_source(self.setting, STARTER_SOURCE)
 		total = sum(len(rows) for rows in records.values())
