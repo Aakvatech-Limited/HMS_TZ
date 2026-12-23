@@ -92,11 +92,6 @@
   margin-right: 12px !important;
 }
 
-/* Hide progress bar */
-.Vue-Toastification__progress-bar {
-  display: none !important;
-}
-
 /* Responsive for mobile */
 @media (max-width: 640px) {
   .Vue-Toastification__container {
