@@ -4,21 +4,27 @@
   "description": "Yag Laser Capsulotomy",
   "item_code": "Yag Laser Capsulotomy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Yag Laser Capsulotomy",
   "medical_department": "Eye",
+  "nhif_code": "6242",
   "template": "Yag Laser Capsulotomy"
  },
  {
   "description": "Visual Field Analysis (Vfa)",
   "item_code": "Visual Field Analysis (Vfa)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Eye",
+  "nhif_code": "",
   "template": "Visual Field Analysis (Vfa)"
  },
  {
   "description": "Visual Acuity Testing ( Vat )",
   "item_code": "Visual Acuity Testing ( Vat )",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Eye",
+  "nhif_code": "5260",
   "template": "Visual Acuity Testing ( Vat )"
  },
  {
@@ -26,7 +32,9 @@
   "is_not_completed": 1,
   "item_code": "Tarsoraphy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Tarsoraphy",
   "medical_department": "Eye",
+  "nhif_code": "41086",
   "template": "Tarsoraphy"
  },
  {
@@ -34,7 +42,9 @@
   "is_not_completed": 1,
   "item_code": "Sub Conjunctival Injection",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Sub Conjunctival Injection",
   "medical_department": "Eye",
+  "nhif_code": "",
   "template": "Sub Conjunctival Injection"
  },
  {
@@ -42,7 +52,9 @@
   "is_not_completed": 1,
   "item_code": "Sub Conjunctival / Tenon Injections",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Eye",
+  "nhif_code": "",
   "template": "Sub Conjunctival / Tenon Injections"
  },
  {
@@ -50,7 +62,9 @@
   "is_not_completed": 1,
   "item_code": "Strabismus Assessment",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Strabismus Assessment",
   "medical_department": "Eye",
+  "nhif_code": "",
   "template": "Strabismus Assessment"
  },
  {
@@ -58,7 +72,9 @@
   "is_not_completed": 1,
   "item_code": "Squint Correction",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Squint Correction",
   "medical_department": "Eye",
+  "nhif_code": "6537",
   "template": "Squint Correction"
  },
  {
@@ -66,7 +82,9 @@
   "is_not_completed": 1,
   "item_code": "Retinal Photography",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Retinal Photography",
   "medical_department": "Eye",
+  "nhif_code": "",
   "template": "Retinal Photography"
  },
  {
@@ -74,14 +92,18 @@
   "is_not_completed": 1,
   "item_code": "Reading Distant Glasses",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Eye",
+  "nhif_code": "7103",
   "template": "Reading Distant Glasses"
  },
  {
   "description": "Prp Laser",
   "item_code": "Prp Laser",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Prp Laser",
   "medical_department": "Eye",
+  "nhif_code": "6244",
   "template": "Prp Laser"
  },
  {
@@ -89,7 +111,9 @@
   "is_not_completed": 1,
   "item_code": "Progresive Glasses",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Eye",
+  "nhif_code": "",
   "template": "Progresive Glasses"
  },
  {
@@ -97,7 +121,9 @@
   "is_not_completed": 1,
   "item_code": "Probing",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Probing",
   "medical_department": "Eye",
+  "nhif_code": "6469",
   "template": "Probing"
  },
  {
@@ -105,7 +131,9 @@
   "is_not_completed": 1,
   "item_code": "Phacoemulsification With Foldable Lens",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Phacoemulsification With Foldable Lens",
   "medical_department": "Eye",
+  "nhif_code": "",
   "template": "Phacoemulsification With Foldable Lens"
  },
  {
@@ -113,7 +141,9 @@
   "is_not_completed": 1,
   "item_code": "Pachymetry",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Pachymetry",
   "medical_department": "Eye",
+  "nhif_code": "",
   "template": "Pachymetry"
  },
  {
@@ -121,7 +151,9 @@
   "is_not_completed": 1,
   "item_code": "Lucentis Injection",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Lucentis Injection",
   "medical_department": "Eye",
+  "nhif_code": "",
   "template": "Lucentis Injection"
  },
  {
@@ -129,7 +161,9 @@
   "is_not_completed": 1,
   "item_code": "Laser Trabaculoplasty",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Laser Trabaculoplasty",
   "medical_department": "Eye",
+  "nhif_code": "6245",
   "template": "Laser Trabaculoplasty"
  },
  {
@@ -137,7 +171,9 @@
   "is_not_completed": 1,
   "item_code": "Iris Repair",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Iris Repair",
   "medical_department": "Eye",
+  "nhif_code": "",
   "template": "Iris Repair"
  },
  {
@@ -145,14 +181,18 @@
   "is_not_completed": 1,
   "item_code": "Intra - Occular Injection",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Eye",
+  "nhif_code": "",
   "template": "Intra - Occular Injection"
  },
  {
   "description": "Fundoscopy Eye",
   "item_code": "Fundoscopy Eye",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Fundoscopy Eye",
   "medical_department": "Eye",
+  "nhif_code": "6500",
   "template": "Fundoscopy Eye"
  },
  {
@@ -160,14 +200,18 @@
   "is_not_completed": 1,
   "item_code": "Fundal Photography",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Eye",
+  "nhif_code": "",
   "template": "Fundal Photography"
  },
  {
   "description": "Focal Laser",
   "item_code": "Focal Laser",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Focal Laser",
   "medical_department": "Eye",
+  "nhif_code": "6243",
   "template": "Focal Laser"
  },
  {
@@ -175,7 +219,9 @@
   "is_not_completed": 1,
   "item_code": "Fluorescein Angiography",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Fluorescein Angiography",
   "medical_department": "Eye",
+  "nhif_code": "",
   "template": "Fluorescein Angiography"
  },
  {
@@ -183,7 +229,9 @@
   "is_not_completed": 1,
   "item_code": "Eyelid Reconstruction/Repair",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Eye",
+  "nhif_code": "42047",
   "template": "Eyelid Reconstruction/Repair"
  },
  {
@@ -191,14 +239,18 @@
   "is_not_completed": 1,
   "item_code": "Eyelash Electrolysis",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Eyelash Electrolysis",
   "medical_department": "Eye",
+  "nhif_code": "",
   "template": "Eyelash Electrolysis"
  },
  {
   "description": "Eye Ultrasound (B-Scan)",
   "item_code": "Eye Ultrasound (B-Scan)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Eye",
+  "nhif_code": "5001",
   "template": "Eye Ultrasound (B-Scan)"
  },
  {
@@ -206,140 +258,180 @@
   "is_not_completed": 1,
   "item_code": "Eye Surgical Toilet",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Eye Surgical Toilet",
   "medical_department": "Eye",
+  "nhif_code": "6315",
   "template": "Eye Surgical Toilet"
  },
  {
   "description": "Eye Oct",
   "item_code": "Eye Oct",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Eye Oct",
   "medical_department": "Eye",
+  "nhif_code": "5119",
   "template": "Eye Oct"
  },
  {
   "description": "Eye Excision Biopsy",
   "item_code": "Eye Excision Biopsy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Eye",
+  "nhif_code": "41042",
   "template": "Eye Excision Biopsy"
  },
  {
   "description": "Enucleation",
   "item_code": "Enucleation",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Enucleation",
   "medical_department": "Eye",
+  "nhif_code": "42046",
   "template": "Enucleation"
  },
  {
   "description": "Dacryorhinostomy",
   "item_code": "Dacryorhinostomy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Dacryorhinostomy",
   "medical_department": "Eye",
+  "nhif_code": "",
   "template": "Dacryorhinostomy"
  },
  {
   "description": "Corneal/Scleral Repair",
   "item_code": "Corneal/Scleral Repair",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Eye",
+  "nhif_code": "42032",
   "template": "Corneal/Scleral Repair"
  },
  {
   "description": "Corneal Topography",
   "item_code": "Corneal Topography",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Corneal Topography",
   "medical_department": "Eye",
+  "nhif_code": "",
   "template": "Corneal Topography"
  },
  {
   "description": "Conjunctival Mass Excision",
   "item_code": "Conjunctival Mass Excision",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Conjunctival Mass Excision",
   "medical_department": "Eye",
+  "nhif_code": "41020",
   "template": "Conjunctival Mass Excision"
  },
  {
   "description": "Conjunctival Graft",
   "item_code": "Conjunctival Graft",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Conjunctival Graft",
   "medical_department": "Eye",
+  "nhif_code": "43005",
   "template": "Conjunctival Graft"
  },
  {
   "description": "Conjunctival Flap",
   "item_code": "Conjunctival Flap",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Conjunctival Flap",
   "medical_department": "Eye",
+  "nhif_code": "42029",
   "template": "Conjunctival Flap"
  },
  {
   "description": "Cataract Surgery Without Iol Insertion",
   "item_code": "Cataract Surgery Without Iol Insertion",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Cataract Surgery Without Iol Insertion",
   "medical_department": "Eye",
+  "nhif_code": "43259",
   "template": "Cataract Surgery Without Iol Insertion"
  },
  {
   "description": "Cataract Surgery With Iol Insertion",
   "item_code": "Cataract Surgery With Iol Insertion",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Cataract Surgery With Iol Insertion",
   "medical_department": "Eye",
+  "nhif_code": "43255",
   "template": "Cataract Surgery With Iol Insertion"
  },
  {
   "description": "Avastin Injection",
   "item_code": "Avastin Injection",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Avastin Injection",
   "medical_department": "Eye",
+  "nhif_code": "",
   "template": "Avastin Injection"
  },
  {
   "description": "Xray (Pay) Dental",
   "item_code": "Xray (Pay) Dental",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dental",
+  "nhif_code": "",
   "template": "X-Ray Periapical View"
  },
  {
   "description": "Veneer Per Tooth",
   "item_code": "Veneer Per Tooth",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dental",
+  "nhif_code": "",
   "template": "Veneer Per Tooth"
  },
  {
   "description": "Tooth Extraction Complex",
   "item_code": "Tooth Extraction Complex",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Tooth Extraction Complex",
   "medical_department": "Dental",
+  "nhif_code": "6271",
   "template": "Tooth Extraction Complex"
  },
  {
   "description": "Temporary Filling Tooth X 1 (Tft)",
   "item_code": "Temporary Filling Tooth X 1 (Tft)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dental",
+  "nhif_code": "6517",
   "template": "Temporary Filling Tooth X 1 (Tft)"
  },
  {
   "description": "Suture Removal Dental",
   "item_code": "Suture Removal Dental",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Suture Removal Dental",
   "medical_department": "Dental",
+  "nhif_code": "6157",
   "template": "Suture Removal Dental"
  },
  {
   "description": "Surgical Toilette",
   "item_code": "Bleeding Socket/ Dry Socket Treatment",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dental",
+  "nhif_code": "6207",
   "template": "Bleeding Socket/ Dry Socket Treatment"
  },
  {
   "description": "Splinting Per Tooth",
   "item_code": "Splinting Per Tooth",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Splinting Per Tooth",
   "medical_department": "Dental",
+  "nhif_code": "6267",
   "template": "Splinting Per Tooth"
  },
  {
@@ -347,21 +439,27 @@
   "is_not_completed": 1,
   "item_code": "Simple Abcess Incision & Drainage",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dental",
+  "nhif_code": "41094",
   "template": "Simple Abcess Incision & Drainage"
  },
  {
   "description": "Scaling Upper / Lower Jaw",
   "item_code": "Scaling Upper / Lower Jaw",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dental",
+  "nhif_code": "6503",
   "template": "Scaling Upper / Lower Jaw"
  },
  {
   "description": "Retension Removable Appliance",
   "item_code": "Retension Removable Appliance",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dental",
+  "nhif_code": "",
   "template": "Retension Removable Appliance"
  },
  {
@@ -369,7 +467,9 @@
   "is_not_completed": 1,
   "item_code": "Removable Opthodontic Appliance",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dental",
+  "nhif_code": "6430",
   "template": "Removable Opthodontic Appliance"
  },
  {
@@ -377,35 +477,45 @@
   "is_not_completed": 1,
   "item_code": "Relining  (Denture)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dental",
+  "nhif_code": "",
   "template": "Relining  (Denture)"
  },
  {
   "description": "Reduction (Dislocation) Dental",
   "item_code": "Reduction (Dislocation) Dental",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dental",
+  "nhif_code": "",
   "template": "Reduction (Dislocation) Dental"
  },
  {
   "description": "Pulpotomy",
   "item_code": "Pulpotomy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Pulpotomy",
   "medical_department": "Dental",
+  "nhif_code": "41031",
   "template": "Pulpotomy"
  },
  {
   "description": "Post Extraction Adrenaline Pack",
   "item_code": "Post Extraction Adrenaline Pack",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dental",
+  "nhif_code": "",
   "template": "Post Extraction Adrenaline Pack"
  },
  {
   "description": "Permanent Tooth Filling (Ptf)",
   "item_code": "Permanent Tooth Filling (Ptf)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dental",
+  "nhif_code": "6515",
   "template": "Permanent Tooth Filling (Ptf)"
  },
  {
@@ -413,7 +523,9 @@
   "is_not_completed": 1,
   "item_code": "Partial Denture",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dental",
+  "nhif_code": "",
   "template": "Partial Denture"
  },
  {
@@ -421,14 +533,18 @@
   "is_not_completed": 1,
   "item_code": "Orthodontic Appliance Fixing Per Quadrant ( Apq )",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dental",
+  "nhif_code": "",
   "template": "Orthodontic Appliance Fixing Per Quadrant ( Apq )"
  },
  {
   "description": "Fixed Orthodontic Appliance Per Quadrant",
   "item_code": "Fixed Orthodontic Appliance Per Quadrant",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dental",
+  "nhif_code": "6522",
   "template": "Fixed Orthodontic Appliance Per Quadrant"
  },
  {
@@ -436,14 +552,18 @@
   "is_not_completed": 1,
   "item_code": "Orthodontic Appliance",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dental",
+  "nhif_code": "6438",
   "template": "Orthodontic Appliance"
  },
  {
   "description": "Impressions & Casting",
   "item_code": "Impressions & Casting",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dental",
+  "nhif_code": "6423",
   "template": "Impressions & Casting"
  },
  {
@@ -451,21 +571,27 @@
   "is_not_completed": 1,
   "item_code": "I & D Dental",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dental",
+  "nhif_code": "",
   "template": "I & D Dental"
  },
  {
   "description": "Half Scaling",
   "item_code": "Half Scaling",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Half Scaling",
   "medical_department": "Dental",
+  "nhif_code": "6503",
   "template": "Half Scaling"
  },
  {
   "description": "Full Denture Upper Or Lower Jaw",
   "item_code": "Full Denture Upper Or Lower Jaw",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dental",
+  "nhif_code": "6521",
   "template": "Full Denture Upper Or Lower Jaw"
  },
  {
@@ -473,7 +599,9 @@
   "is_not_completed": 1,
   "item_code": "Floride Vanish Application Per Tooth",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dental",
+  "nhif_code": "6523",
   "template": "Floride Vanish Application Per Tooth"
  },
  {
@@ -481,168 +609,216 @@
   "is_not_completed": 1,
   "item_code": "Filling Tooth With Pin Posterior",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dental",
+  "nhif_code": "6519",
   "template": "Filling Tooth With Pin Posterior"
  },
  {
   "description": "Filling Tooth With Pin Additional",
   "item_code": "Filling Tooth With Pin Additional",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Filling Tooth With Pin Additional",
   "medical_department": "Dental",
+  "nhif_code": "6518",
   "template": "Filling Tooth With Pin Additional"
  },
  {
   "description": "F/F Denture",
   "item_code": "F/F Denture",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dental",
+  "nhif_code": "",
   "template": "F/F Denture"
  },
  {
   "description": "Extraction Permanent Tooth",
   "item_code": "Extraction Permanent Tooth",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Extraction Permanent Tooth",
   "medical_department": "Dental",
+  "nhif_code": "6108",
   "template": "Extraction Permanent Tooth"
  },
  {
   "description": "Extraction Anterior Tooth",
   "item_code": "Extraction Anterior Tooth",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dental",
+  "nhif_code": "",
   "template": "Extraction Anterior Tooth"
  },
  {
   "description": "Expansion Screw For Orthodontic Appliance",
   "item_code": "Expansion Screw For Orthodontic Appliance",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dental",
+  "nhif_code": "6430",
   "template": "Expansion Screw For Orthodontic Appliance"
  },
  {
   "description": "Expansion Screw",
   "item_code": "Expansion Screw",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Expansion Screw",
   "medical_department": "Dental",
+  "nhif_code": "6439",
   "template": "Expansion Screw"
  },
  {
   "description": "Endodontic Treatment Premolar Per Visit",
   "item_code": "Endodontic Treatment Premolar Per Visit",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Endodontic Treatment Premolar Per Visit",
   "medical_department": "Dental",
+  "nhif_code": "6222",
   "template": "Endodontic Treatment Premolar Per Visit"
  },
  {
   "description": "Endodontic Treatment Molar Per Visit",
   "item_code": "Endodontic Treatment Molar Per Visit",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Endodontic Treatment Molar Per Visit",
   "medical_department": "Dental",
+  "nhif_code": "6221",
   "template": "Endodontic Treatment Molar Per Visit"
  },
  {
   "description": "Endodontic Treatment Complex",
   "item_code": "Endodontic Treatment Complex",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Endodontic Treatment Complex",
   "medical_department": "Dental",
+  "nhif_code": "",
   "template": "Endodontic Treatment Complex"
  },
  {
   "description": "Endodontic Treatment - Anterior",
   "item_code": "Endodontic Treatment - Anterior",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dental",
+  "nhif_code": "6220",
   "template": "Endodontic Treatment - Anterior"
  },
  {
   "description": "Duraphat Application",
   "item_code": "Duraphat Application",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dental",
+  "nhif_code": "",
   "template": "Duraphat Application"
  },
  {
   "description": "Diesterma Formation",
   "item_code": "Diesterma Formation",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Diesterma Formation",
   "medical_department": "Dental",
+  "nhif_code": "6448",
   "template": "Diesterma Formation"
  },
  {
   "description": "Diasterma Closure",
   "item_code": "Diasterma Closure",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dental",
+  "nhif_code": "6447",
   "template": "Diasterma Closure"
  },
  {
   "description": "Denture Single Upper Or Lower Jaw",
   "item_code": "Denture Single Upper Or Lower Jaw",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dental",
+  "nhif_code": "",
   "template": "Denture Single Upper Or Lower Jaw"
  },
  {
   "description": "Denture Repair",
   "item_code": "Denture Repair",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dental",
+  "nhif_code": "",
   "template": "Denture Repair"
  },
  {
   "description": "Denture Per Tooth",
   "item_code": "Denture Single Tooth",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dental",
+  "nhif_code": "6424",
   "template": "Denture Single Tooth"
  },
  {
   "description": "Crown Cementation (Per Abutment / Pillar)",
   "item_code": "Crown Cementation (Per Abutment / Pillar)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dental",
+  "nhif_code": "6445",
   "template": "Crown Cementation (Per Abutment / Pillar)"
  },
  {
   "description": "Crown Cementation",
   "item_code": "Crown Cementation",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Crown Cementation",
   "medical_department": "Dental",
+  "nhif_code": "6446",
   "template": "Crown Cementation"
  },
  {
   "description": "Conservation Of Each Deciduous Teeth",
   "item_code": "Conservation Of Each Deciduous Teeth",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dental",
+  "nhif_code": "",
   "template": "Conservation Of Each Deciduous Teeth"
  },
  {
   "description": "Composite Core/Pin",
   "item_code": "Composite Core/Pin",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dental",
+  "nhif_code": "",
   "template": "Composite Core/Pin"
  },
  {
   "description": "Ceramic Single Crown",
   "item_code": "Ceramic Single Crown",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dental",
+  "nhif_code": "",
   "template": "Ceramic Single Crown"
  },
  {
   "description": "Ceramic Crowns",
   "item_code": "Ceramic Crowns",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dental",
+  "nhif_code": "6444",
   "template": "Ceramic Crowns"
  },
  {
   "description": "Bleeding Socket/Dry Socket Treatment",
   "item_code": "Bleeding Socket/Dry Socket Treatment",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dental",
+  "nhif_code": "6207",
   "template": "Bleeding Socket/Dry Socket Treatment"
  },
  {
@@ -650,84 +826,108 @@
   "is_not_completed": 1,
   "item_code": "Archwir (4 Teeth)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dental",
+  "nhif_code": "",
   "template": "Archwir (4 Teeth)"
  },
  {
   "description": "Application Of Open/Close Coil",
   "item_code": "Application Of Open/Close Coil",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dental",
+  "nhif_code": "",
   "template": "Application Of Open/Close Coil"
  },
  {
   "description": "Amalgam Cl ii",
   "item_code": "Amalgam Cl ii",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dental",
+  "nhif_code": "",
   "template": "Amalgam Cl ii"
  },
  {
   "description": "Additional Tooth",
   "item_code": "Additional Tooth",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dental",
+  "nhif_code": "",
   "template": "Additional Tooth"
  },
  {
   "description": "Additional Denture Per 1 Unit",
   "item_code": "Additional Tooth to Denture",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dental",
+  "nhif_code": "",
   "template": "Additional Tooth to Denture"
  },
  {
   "description": "Additional Ceramic Crown",
   "item_code": "Additional Ceramic Crown",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dental",
+  "nhif_code": "",
   "template": "Additional Ceramic Crown"
  },
  {
   "description": "Additional Acrylic Crown",
   "item_code": "Additional Acrylic Crown",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dental",
+  "nhif_code": "",
   "template": "Additional Acrylic Crown"
  },
  {
   "description": "Activation Per Visit",
   "item_code": "Activation Per Visit",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dental",
+  "nhif_code": "",
   "template": "Activation Per Visit"
  },
  {
   "description": "Activation Charges (12 Wks)",
   "item_code": "Activation Charges (12 Wks)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dental",
+  "nhif_code": "",
   "template": "Activation Charges (12 Wks)"
  },
  {
   "description": "Acrylic Crown",
   "item_code": "Acrylic Crown",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dental",
+  "nhif_code": "6443",
   "template": "Acrylic Crown"
  },
  {
   "description": "Abutment Preparation Per Unit",
   "item_code": "Abutment Preparation Per Unit",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dental",
+  "nhif_code": "6442",
   "template": "Abutment Preparation Per Unit"
  },
  {
   "description": "Disimpaction & Minor Surgical",
   "item_code": "Disimpaction & Minor Surgical",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dental",
+  "nhif_code": "",
   "template": "Disimpaction & Minor Surgical"
  },
  {
@@ -735,7 +935,9 @@
   "is_not_completed": 1,
   "item_code": "Resusitation/Defibrillation/Elecrocardicoversion (Rde)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dialysis",
+  "nhif_code": "",
   "template": "Resusitation/Defibrillation/Elecrocardicoversion (Rde)"
  },
  {
@@ -743,7 +945,9 @@
   "is_not_completed": 1,
   "item_code": "Removal Of Chronic Catheter Procedure (Rcp)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dialysis",
+  "nhif_code": "",
   "template": "Removal Of Chronic Catheter Procedure (Rcp)"
  },
  {
@@ -751,7 +955,9 @@
   "is_not_completed": 1,
   "item_code": "Kidney Biopsy (Kby)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dialysis",
+  "nhif_code": "41058",
   "template": "Kidney Biopsy (Kby)"
  },
  {
@@ -759,14 +965,18 @@
   "is_not_completed": 1,
   "item_code": "Foley Catheter Insertion Procedure (Fip)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dialysis",
+  "nhif_code": "12039",
   "template": "Foley Catheter Insertion Procedure (Fip)"
  },
  {
   "description": "Clouser Of Renal Fistula (Cof)",
   "item_code": "Clouser Of Renal Fistula (Cof)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dialysis",
+  "nhif_code": "7302",
   "template": "Closure Of Renal Fistula (Cof)"
  },
  {
@@ -774,28 +984,36 @@
   "is_not_available_inhouse": 1,
   "item_code": "Avf Dressing For New Avf Bundle",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dialysis",
+  "nhif_code": "",
   "template": "Avf Dressing For New Avf Bundle"
  },
  {
   "description": "Chronic Hemodialysis (Chs)",
   "item_code": "Chronic Hemodialysis (Chs)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dialysis",
+  "nhif_code": "6234",
   "template": "Chronic Hemodialysis (Chs)"
  },
  {
   "description": "Cather Insertion- Temporary Hemodialysis Catheter (Cth)",
   "item_code": "Cather Insertion- Temporary Hemodialysis Catheter (Cth)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dialysis",
+  "nhif_code": "6233",
   "template": "Catheter Insertion- Temporary Haemodialysis (Material & Procedure)"
  },
  {
   "description": "Cather Insertion- Permanent Hemodialysis Catheter (Cph)",
   "item_code": "Catheter Insertion- Permanent Haemodialysis (Material & Procedure)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dialysis",
+  "nhif_code": "6412",
   "template": "Catheter Insertion- Permanent Haemodialysis (Material & Procedure)"
  },
  {
@@ -803,7 +1021,9 @@
   "is_not_completed": 1,
   "item_code": "Tube Suction Yankauer",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dressing",
+  "nhif_code": "12022",
   "template": "Tube Suction Yankauer"
  },
  {
@@ -811,7 +1031,9 @@
   "is_not_completed": 1,
   "item_code": "Tube Nasal Feeding Ch5,Ch8, Ch14",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dressing",
+  "nhif_code": "12019",
   "template": "Tube Nasal Feeding Ch5,Ch8, Ch14"
  },
  {
@@ -819,7 +1041,9 @@
   "is_not_completed": 1,
   "item_code": "Suturing At Opd Level",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Suturing At Opd Level",
   "medical_department": "Dressing",
+  "nhif_code": "6526",
   "template": "Suturing At Opd Level"
  },
  {
@@ -827,7 +1051,9 @@
   "is_not_completed": 1,
   "item_code": "Suture Per Piece Dressing",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dressing",
+  "nhif_code": "",
   "template": "Suture Per Piece Dressing"
  },
  {
@@ -835,14 +1061,18 @@
   "is_not_completed": 1,
   "item_code": "Surgical Blade",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dressing",
+  "nhif_code": "",
   "template": "Surgical Blade"
  },
  {
   "description": "Sofrattulle Per Piece",
   "item_code": "Sofrattulle Per Piece",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dressing",
+  "nhif_code": "6533",
   "template": "Sofrattulle Per Piece"
  },
  {
@@ -850,7 +1080,9 @@
   "is_not_completed": 1,
   "item_code": "Scalp Vein 21G,23G.25G",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dressing",
+  "nhif_code": "",
   "template": "Scalp Vein 21G,23G.25G"
  },
  {
@@ -858,7 +1090,9 @@
   "is_not_completed": 1,
   "item_code": "Removal Of Catheter  (Dressing)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dressing",
+  "nhif_code": "",
   "template": "Removal Of Catheter  (Dressing)"
  },
  {
@@ -866,14 +1100,18 @@
   "is_not_completed": 1,
   "item_code": "Reduction Of Shoulder/Elbow/Knee Joint",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dressing",
+  "nhif_code": "",
   "template": "Reduction Of Shoulder/Elbow/Knee Joint"
  },
  {
   "description": "Pop  Fingure/Toe",
   "item_code": "Pop  Fingure/Toe",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dressing",
+  "nhif_code": "",
   "template": "Pop  Fingure/Toe"
  },
  {
@@ -881,7 +1119,9 @@
   "is_not_completed": 1,
   "item_code": "I V Giving Set X 5 Sets",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dressing",
+  "nhif_code": "",
   "template": "I V Giving Set X 5 Sets"
  },
  {
@@ -889,77 +1129,99 @@
   "is_not_completed": 1,
   "item_code": "Syringe Disposable Insulin With Needle 1Cc",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dressing",
+  "nhif_code": "",
   "template": "Syringe Disposable Insulin With Needle 1Cc"
  },
  {
   "description": "Removal Of Suture",
   "item_code": "Removal Of Suture",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Removal Of Suture",
   "medical_department": "Dressing",
+  "nhif_code": "6157",
   "template": "Removal Of Suture"
  },
  {
   "description": "Pop Distal Humeral Fracture ( Adult )",
   "item_code": "Pop Distal Humeral Fracture (Adult)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dressing",
+  "nhif_code": "6144",
   "template": "Pop Distal Humeral Fracture (Adult)"
  },
  {
   "description": "Pop Above Knee ( Children )",
   "item_code": "Pop Above Knee (Children)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dressing",
+  "nhif_code": "6150",
   "template": "Pop Above Knee (Children)"
  },
  {
   "description": "Pop Above Knee ( Adult )",
   "item_code": "Pop Above Knee (Adult)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dressing",
+  "nhif_code": "6137",
   "template": "Pop Above Knee (Adult)"
  },
  {
   "description": "Pop  Below Knee ( Children )",
   "item_code": "Pop Below Knee (Children)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dressing",
+  "nhif_code": "6152",
   "template": "Pop Below Knee (Children)"
  },
  {
   "description": "Pop  Below Knee ( Adult )",
   "item_code": "Pop  Below Knee ( Adult )",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dressing",
+  "nhif_code": "6139",
   "template": "Pop Below Knee (Adult)"
  },
  {
   "description": "Pop  Below Elbow ( Children )",
   "item_code": "Pop Below Elbow (Children)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dressing",
+  "nhif_code": "6151",
   "template": "Pop Below Elbow (Children)"
  },
  {
   "description": "Pop  Below Elbow ( Adult )",
   "item_code": "Pop Below Elbow (Adult)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dressing",
+  "nhif_code": "6138",
   "template": "Pop Below Elbow (Adult)"
  },
  {
   "description": "Pop  Above Elbow ( Children )",
   "item_code": "Pop Above Elbow (Children)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dressing",
+  "nhif_code": "6149",
   "template": "Pop Above Elbow (Children)"
  },
  {
   "description": "Pop  Above Elbow ( Adult )",
   "item_code": "Pop Above Elbow (Adult)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dressing",
+  "nhif_code": "6278",
   "template": "Pop Above Elbow (Adult)"
  },
  {
@@ -967,7 +1229,9 @@
   "is_not_completed": 1,
   "item_code": "Nasal Packing",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dressing",
+  "nhif_code": "6529",
   "template": "Nasal Packing"
  },
  {
@@ -975,7 +1239,9 @@
   "is_not_completed": 1,
   "item_code": "Incision And Drainage (Ind) Dressing",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dressing",
+  "nhif_code": "",
   "template": "Incision And Drainage (Ind) Dressing"
  },
  {
@@ -983,49 +1249,63 @@
   "is_not_completed": 1,
   "item_code": "I V Giving Set",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dressing",
+  "nhif_code": "12014",
   "template": "I V Giving Set"
  },
  {
   "description": "Ear Wax Removal (Ear Syringing - Per 1 Ear )",
   "item_code": "Ear Wax Removal (Ear Syringing - Per 1 Ear )",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dressing",
+  "nhif_code": "6133",
   "template": "Ear Wax Removal (Ear Syringing - Per 1 Ear )"
  },
  {
   "description": "Ear Wax Removal (Ear Syringing - Both Ears)",
   "item_code": "Ear Wax Removal (Ear Syringing - Both Ears)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dressing",
+  "nhif_code": "6495",
   "template": "Ear Wax Removal (Ear Syringing - Both Ears)"
  },
  {
   "description": "Dressing Of Diabetic Foot/Bed Sores/Pyayosites",
   "item_code": "Major Wound Dressing (Diabetic/ Extensive Bed sores/Pyomyositis & Cancerous Wounds)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dressing",
+  "nhif_code": "6335",
   "template": "Major Wound Dressing (Diabetic/ Extensive Bed sores/Pyomyositis & Cancerous Wounds)"
  },
  {
   "description": "Dressing",
   "item_code": "Dressing",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Dressing",
   "medical_department": "Dressing",
+  "nhif_code": "6157",
   "template": "Dressing"
  },
  {
   "description": "Back Slab On Legs",
   "item_code": "Back Slab On Legs",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Back Slab On Legs",
   "medical_department": "Dressing",
+  "nhif_code": "6535",
   "template": "Back Slab On Legs"
  },
  {
   "description": "Back Slab In Hand",
   "item_code": "Back Slab In Hand",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Back Slab In Hand",
   "medical_department": "Dressing",
+  "nhif_code": "6534",
   "template": "Back Slab In Hand"
  },
  {
@@ -1033,7 +1313,9 @@
   "is_not_completed": 1,
   "item_code": "Otoscopy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Endoscopy Unit",
+  "nhif_code": "6528",
   "template": "Otoscopy"
  },
  {
@@ -1041,7 +1323,9 @@
   "is_not_completed": 1,
   "item_code": "Ochiopexy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Endoscopy Unit",
+  "nhif_code": "",
   "template": "Ochiopexy"
  },
  {
@@ -1049,14 +1333,18 @@
   "is_not_completed": 1,
   "item_code": "Sigmoidoscopy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Endoscopy Unit",
+  "nhif_code": "6511",
   "template": "Sigmoidoscopy"
  },
  {
   "description": "Proctoscopy",
   "item_code": "Proctoscopy - Flexible",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Endoscopy Unit",
+  "nhif_code": "6524",
   "template": "Proctoscopy - Flexible"
  },
  {
@@ -1064,7 +1352,9 @@
   "is_not_completed": 1,
   "item_code": "Laryngoscopy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Endoscopy Unit",
+  "nhif_code": "6506",
   "template": "Laryngoscopy"
  },
  {
@@ -1072,28 +1362,36 @@
   "is_not_completed": 1,
   "item_code": "Fibre Optic Nasolaryngoscopy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Endoscopy Unit",
+  "nhif_code": "6228",
   "template": "Fibre Optic Nasolaryngoscopy"
  },
  {
   "description": "Endoscopy/Ogd/ Enteroscopy /Gastroduodenoscopy With Or Without Biopsy",
   "item_code": "Endoscopy/Ogd/ Enteroscopy /Gastroduodenoscopy With Or Without Biopsy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Endoscopy Unit",
+  "nhif_code": "5386",
   "template": "Endoscopy/Ogd/ Enteroscopy /Gastroduodenoscopy With Or Without Biopsy"
  },
  {
   "description": "Colonoscopy",
   "item_code": "Colonoscopy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Colonoscopy",
   "medical_department": "Endoscopy Unit",
+  "nhif_code": "6565",
   "template": "Colonoscopy"
  },
  {
   "description": "Bronchoscopy",
   "item_code": "Bronchoscopy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Endoscopy Unit",
+  "nhif_code": "6208",
   "template": "Bronchoscopy"
  },
  {
@@ -1101,7 +1399,9 @@
   "is_not_completed": 1,
   "item_code": "Twins",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Maternity",
+  "nhif_code": "",
   "template": "Twins"
  },
  {
@@ -1109,7 +1409,9 @@
   "is_not_completed": 1,
   "item_code": "Pns",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Maternity",
+  "nhif_code": "",
   "template": "Pns"
  },
  {
@@ -1117,14 +1419,18 @@
   "is_not_completed": 1,
   "item_code": "Labour Room Charge",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Maternity",
+  "nhif_code": "",
   "template": "Labour Room Charge"
  },
  {
   "description": "Incubator Phototherapy",
   "item_code": "Incubator Phototherapy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Incubator Phototherapy",
   "medical_department": "Maternity",
+  "nhif_code": "",
   "template": "Incubator Phototherapy"
  },
  {
@@ -1132,7 +1438,9 @@
   "is_not_completed": 1,
   "item_code": "Incubator Care Per Day",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Maternity",
+  "nhif_code": "",
   "template": "Incubator Care Per Day"
  },
  {
@@ -1140,7 +1448,9 @@
   "is_not_completed": 1,
   "item_code": "Incubator Baby Warmer",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Incubator Baby Warmer",
   "medical_department": "Maternity",
+  "nhif_code": "",
   "template": "Incubator Baby Warmer"
  },
  {
@@ -1148,7 +1458,9 @@
   "is_not_completed": 1,
   "item_code": "In - Patient Ante-Natal Registration",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Maternity",
+  "nhif_code": "",
   "template": "In - Patient Ante-Natal Registration"
  },
  {
@@ -1156,7 +1468,9 @@
   "is_not_completed": 1,
   "item_code": "Fetel Monitor",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Maternity",
+  "nhif_code": "",
   "template": "Fetel Monitor"
  },
  {
@@ -1164,21 +1478,27 @@
   "is_not_completed": 1,
   "item_code": "Breech",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Maternity",
+  "nhif_code": "6118",
   "template": "Breech"
  },
  {
   "description": "Baby Care Per Day",
   "item_code": "Baby Care Per Day",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Maternity",
+  "nhif_code": "",
   "template": "Baby Care Per Day"
  },
  {
   "description": "Air Mattress 24 Hrs",
   "item_code": "Air Mattress 24 Hrs",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Air Mattress 24 Hrs",
   "medical_department": "Maternity",
+  "nhif_code": "",
   "template": "Air Mattress 24 Hrs"
  },
  {
@@ -1186,7 +1506,9 @@
   "is_not_completed": 1,
   "item_code": "Vaccum Delivery",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Maternity",
+  "nhif_code": "",
   "template": "Vaccum Delivery"
  },
  {
@@ -1194,28 +1516,36 @@
   "is_not_completed": 1,
   "item_code": "Pericardiocentesis (Maternity)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Maternity",
+  "nhif_code": "",
   "template": "Pericardiocentesis (Maternity)"
  },
  {
   "description": "Oxygen Cylinder/Supply",
   "item_code": "Oxygen Cylinder/Supply",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Maternity",
+  "nhif_code": "",
   "template": "Oxygen Cylinder/Supply"
  },
  {
   "description": "Normal Delivery Without Episiotomy",
   "item_code": "Normal Delivery Without Episiotomy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Normal Delivery Without Episiotomy",
   "medical_department": "Maternity",
+  "nhif_code": "6118",
   "template": "Normal Delivery Without Episiotomy"
  },
  {
   "description": "Normal Delivery With Episiotomy",
   "item_code": "Normal Delivery With Episiotomy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Normal Delivery With Episiotomy",
   "medical_department": "Maternity",
+  "nhif_code": "6118",
   "template": "Normal Delivery With Episiotomy"
  },
  {
@@ -1223,7 +1553,9 @@
   "is_not_completed": 1,
   "item_code": "Intubation-Endotracheal (Maternity)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Maternity",
+  "nhif_code": "",
   "template": "Intubation-Endotracheal (Maternity)"
  },
  {
@@ -1231,21 +1563,27 @@
   "is_not_completed": 1,
   "item_code": "Implant/Removal Insertion Procedure",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Maternity",
+  "nhif_code": "6240",
   "template": "Implant/Removal Insertion Procedure"
  },
  {
   "description": "Chest Tube With Underwater Seal Drainage (Theater)",
   "item_code": "Chest Tube With Underwater Seal Drainage (Maternity)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "General Surgery",
+  "nhif_code": "41089",
   "template": "Chest Tube With Underwater Seal Drainage (Theater)"
  },
  {
   "description": "Central Line Insertion Procedure (Maternity)",
   "item_code": "Central Line Insertion Procedure",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Maternity",
+  "nhif_code": "6340",
   "template": "Central Line Insertion Procedure"
  },
  {
@@ -1253,14 +1591,18 @@
   "is_not_completed": 1,
   "item_code": "Video Strohoscope",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "",
   "template": "Video Strohoscope"
  },
  {
   "description": "Uretic Reimplantation Unilateral",
   "item_code": "Ureteric Reimplantation Unilateral",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Urology",
+  "nhif_code": "43056",
   "template": "Ureteric Reimplantation Unilateral"
  },
  {
@@ -1268,7 +1610,9 @@
   "is_not_completed": 1,
   "item_code": "Urethrallithotomy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Urethrallithotomy",
   "medical_department": "Theater",
+  "nhif_code": "",
   "template": "Urethrallithotomy"
  },
  {
@@ -1276,7 +1620,9 @@
   "is_not_completed": 1,
   "item_code": "Urethralculteneus Fistula Closure",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Urethralculteneus Fistula Closure",
   "medical_department": "Theater",
+  "nhif_code": "",
   "template": "Urethralculteneus Fistula Closure"
  },
  {
@@ -1284,7 +1630,9 @@
   "is_not_completed": 1,
   "item_code": "Trans Urethral Ejaculatory Duct Excision",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "",
   "template": "Trans Urethral Ejaculatory Duct Excision"
  },
  {
@@ -1292,14 +1640,18 @@
   "is_not_completed": 1,
   "item_code": "Suturing Major",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "",
   "template": "Suturing Major"
  },
  {
   "description": "Stitch Sinus Exploration",
   "item_code": "Stitch Sinus Exploration",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Stitch Sinus Exploration",
   "medical_department": "General Surgery",
+  "nhif_code": "",
   "template": "Stitch Sinus Exploration"
  },
  {
@@ -1307,7 +1659,9 @@
   "is_not_completed": 1,
   "item_code": "Stent Removal",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "43247",
   "template": "Stent Removal"
  },
  {
@@ -1315,7 +1669,9 @@
   "is_not_completed": 1,
   "item_code": "Split Skin Smear",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "",
   "template": "Split Skin Smear"
  },
  {
@@ -1323,7 +1679,9 @@
   "is_not_completed": 1,
   "item_code": "Subcutaneous Hemangioma",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "",
   "template": "Subcutaneous Hemangioma"
  },
  {
@@ -1331,7 +1689,9 @@
   "is_not_completed": 1,
   "item_code": "Sinus Exploration",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "",
   "template": "Sinus Exploration"
  },
  {
@@ -1339,7 +1699,9 @@
   "is_not_completed": 1,
   "item_code": "Simple Vulvectomy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Simple Vulvectomy",
   "medical_department": "Theater",
+  "nhif_code": "",
   "template": "Simple Vulvectomy"
  },
  {
@@ -1347,7 +1709,9 @@
   "is_not_available_inhouse": 1,
   "item_code": "Rubber Banding",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "",
   "template": "Rubber Banding"
  },
  {
@@ -1355,35 +1719,45 @@
   "is_not_completed": 1,
   "item_code": "Removal Of Lipoma From Forehead Under Local",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "",
   "template": "Removal Of Lipoma From Forehead Under Local"
  },
  {
   "description": "Removal Of Foreign Body Upper/Lower Limb Under Local A",
   "item_code": "Removal Of Foreign Body Upper/Lower Limb Under Local A",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "",
   "template": "Removal Of Foreign Body Upper/Lower Limb Under Local A"
  },
  {
   "description": "Removal Of Foreign Body - Throat",
   "item_code": "Removal Of Foreign Body - Throat",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "General Surgery",
+  "nhif_code": "",
   "template": "Removal Of Foreign Body - Throat"
  },
  {
   "description": "Removal Of Foreign Body - Nose",
   "item_code": "Removal Of Foreign Body - Nose Under GA",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "General Surgery",
+  "nhif_code": "6123",
   "template": "Removal Of Foreign Body - Nose Under GA"
  },
  {
   "description": "Removal Of Foreign Body - Bronchaitise",
   "item_code": "Removal Of Foreign Body - Bronchaitise",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "",
   "template": "Removal Of Foreign Body - Bronchaitise"
  },
  {
@@ -1391,7 +1765,9 @@
   "is_not_completed": 1,
   "item_code": "Removal Of Fb Pin Palm",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "",
   "template": "Removal Of Fb Pin Palm"
  },
  {
@@ -1399,7 +1775,9 @@
   "is_not_completed": 1,
   "item_code": "Removal Of Cysts And Tumors",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Removal Of Cysts And Tumors",
   "medical_department": "Theater",
+  "nhif_code": "",
   "template": "Removal Of Cysts And Tumors"
  },
  {
@@ -1407,7 +1785,9 @@
   "is_not_completed": 1,
   "item_code": "Release Of Trigger Finger",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Release Of Trigger Finger",
   "medical_department": "Theater",
+  "nhif_code": "",
   "template": "Release Of Trigger Finger"
  },
  {
@@ -1415,14 +1795,18 @@
   "is_not_completed": 1,
   "item_code": "Reduction Of Shoulder Joint",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "",
   "template": "Reduction Of Shoulder Joint"
  },
  {
   "description": "Radical Gastrectomy",
   "item_code": "Radical Gastrectomy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Radical Gastrectomy",
   "medical_department": "General Surgery",
+  "nhif_code": "42048",
   "template": "Radical Gastrectomy"
  },
  {
@@ -1430,7 +1814,9 @@
   "is_not_completed": 1,
   "item_code": "Pyelolithotomy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Pyelolithotomy",
   "medical_department": "Theater",
+  "nhif_code": "",
   "template": "Pyelolithotomy"
  },
  {
@@ -1438,7 +1824,9 @@
   "is_not_completed": 1,
   "item_code": "Punch Biopsy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "",
   "template": "Punch Biopsy"
  },
  {
@@ -1446,7 +1834,9 @@
   "is_not_completed": 1,
   "item_code": "Proximal Repair",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "",
   "template": "Proximal Repair"
  },
  {
@@ -1454,7 +1844,9 @@
   "is_not_completed": 1,
   "item_code": "Pre-Aricular Fistula Excision",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "",
   "template": "Pre-Aricular Fistula Excision"
  },
  {
@@ -1462,14 +1854,18 @@
   "is_not_completed": 1,
   "item_code": "Pleurectomy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Pleurectomy",
   "medical_department": "Theater",
+  "nhif_code": "",
   "template": "Pleurectomy"
  },
  {
   "description": "Pleural Tap / Aspiration",
   "item_code": "Pleural Tap / Aspiration",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "General Surgery",
+  "nhif_code": "6119",
   "template": "Pleural Tap / Aspiration"
  },
  {
@@ -1477,7 +1873,9 @@
   "is_not_completed": 1,
   "item_code": "Papilloma / Warts",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "",
   "template": "Papilloma / Warts"
  },
  {
@@ -1485,14 +1883,18 @@
   "is_not_completed": 1,
   "item_code": "Open Reduction - Orn",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "",
   "template": "Open Reduction - Orn"
  },
  {
   "description": "Nail Removal",
   "item_code": "Nail Removal",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Nail Removal",
   "medical_department": "General Surgery",
+  "nhif_code": "",
   "template": "Nail Removal"
  },
  {
@@ -1500,7 +1902,9 @@
   "is_not_completed": 1,
   "item_code": "Mva",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "",
   "template": "Mva"
  },
  {
@@ -1508,7 +1912,9 @@
   "is_not_completed": 1,
   "item_code": "Melanoma",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "",
   "template": "Melanoma"
  },
  {
@@ -1516,7 +1922,9 @@
   "is_not_completed": 1,
   "item_code": "Meatoplasty",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Meatoplasty",
   "medical_department": "Theater",
+  "nhif_code": "",
   "template": "Meatoplasty"
  },
  {
@@ -1524,7 +1932,9 @@
   "is_not_completed": 1,
   "item_code": "Laparoscopic Adnesiolysis (Lys)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "",
   "template": "Laparoscopic Adnesiolysis (Lys)"
  },
  {
@@ -1532,7 +1942,9 @@
   "is_not_completed": 1,
   "item_code": "Internal Circlage",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "",
   "template": "Internal Circlage"
  },
  {
@@ -1540,7 +1952,9 @@
   "is_not_completed": 1,
   "item_code": "Inguinal Orchectomy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Inguinal Orchectomy",
   "medical_department": "Theater",
+  "nhif_code": "",
   "template": "Inguinal Orchectomy"
  },
  {
@@ -1548,7 +1962,9 @@
   "is_not_completed": 1,
   "item_code": "Incision And Drainage (I & D) Theater",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "",
   "template": "Incision And Drainage (I & D) Theater"
  },
  {
@@ -1556,7 +1972,9 @@
   "is_not_completed": 1,
   "item_code": "Implant And Removal Post-Orif",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "",
   "template": "Implant And Removal Post-Orif"
  },
  {
@@ -1564,7 +1982,9 @@
   "is_not_completed": 1,
   "item_code": "I/D Of Whitlow",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "",
   "template": "I/D Of Whitlow"
  },
  {
@@ -1572,7 +1992,9 @@
   "is_not_completed": 1,
   "item_code": "I/D Of Retro Pharyngeal Abscess",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "",
   "template": "I/D Of Retro Pharyngeal Abscess"
  },
  {
@@ -1580,7 +2002,9 @@
   "is_not_completed": 1,
   "item_code": "I/D Of Peritonsillar Abscess",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "",
   "template": "I/D Of Peritonsillar Abscess"
  },
  {
@@ -1588,7 +2012,9 @@
   "is_not_completed": 1,
   "item_code": "I/D Of Breast Abscess",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "",
   "template": "I/D Of Breast Abscess"
  },
  {
@@ -1596,7 +2022,9 @@
   "is_not_completed": 1,
   "item_code": "I/D Of Abscess - Small",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "",
   "template": "I/D Of Abscess - Small"
  },
  {
@@ -1604,7 +2032,9 @@
   "is_not_completed": 1,
   "item_code": "Hysteroscopy ( Hty )",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "",
   "template": "Hysteroscopy ( Hty )"
  },
  {
@@ -1612,7 +2042,9 @@
   "is_not_completed": 1,
   "item_code": "Hip Surgery",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Hip Surgery",
   "medical_department": "Theater",
+  "nhif_code": "",
   "template": "Hip Surgery"
  },
  {
@@ -1620,7 +2052,9 @@
   "is_not_completed": 1,
   "item_code": "G1A 8048 S  Reload  Stepler Device",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "",
   "template": "G1A 8048 S  Reload  Stepler Device"
  },
  {
@@ -1628,7 +2062,9 @@
   "is_not_completed": 1,
   "item_code": "G1A 60385 Reload Stepler Device",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "",
   "template": "G1A 60385 Reload Stepler Device"
  },
  {
@@ -1636,7 +2072,9 @@
   "is_not_completed": 1,
   "item_code": "Fibroma Excision",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "",
   "template": "Fibroma Excision"
  },
  {
@@ -1644,119 +2082,153 @@
   "is_not_completed": 1,
   "item_code": "Eystocele Repair",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "",
   "template": "Eystocele Repair"
  },
  {
   "description": "Excision Under Local - Palotid Cystic",
   "item_code": "Excision - Parotid Cystic",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "41090",
   "template": "Excision - Parotid Cystic"
  },
  {
   "description": "Excision On Bladder Diverticulation",
   "item_code": "Excision On Bladder Diverticulation",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Excision On Bladder Diverticulation",
   "medical_department": "General Surgery",
+  "nhif_code": "42131",
   "template": "Excision On Bladder Diverticulation"
  },
  {
   "description": "Excision Of Sebaceous Cysts / Lipoma",
   "item_code": "Excision Of Sebaceous Cysts / Lipoma",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "General Surgery",
+  "nhif_code": "",
   "template": "Excision Of Sebaceous Cysts / Lipoma"
  },
  {
   "description": "Excision Of Rectal Polyps",
   "item_code": "Excision Of Rectal Polyps",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Excision Of Rectal Polyps",
   "medical_department": "Urology",
+  "nhif_code": "42131",
   "template": "Excision Of Rectal Polyps"
  },
  {
   "description": "Excision Of Ganglion Hand / Warts",
   "item_code": "Excision Of Ganglion",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Excision Of Ganglion",
   "medical_department": "General Surgery",
+  "nhif_code": "",
   "template": "Excision Of Ganglion"
  },
  {
   "description": "Excision Of Ductal Papilloma",
   "item_code": "Excision Of Ductal Papilloma",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Excision Of Ductal Papilloma",
   "medical_department": "General Surgery",
+  "nhif_code": "41090",
   "template": "Excision Of Ductal Papilloma"
  },
  {
   "description": "Excision For Axillary Mass Under Local",
   "item_code": "Excision For Axillary Mass Under Local Anesthesia",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Excision For Axillary Mass Under Local Anesthesia",
   "medical_department": "Theater",
+  "nhif_code": "",
   "template": "Excision For Axillary Mass Under Local Anesthesia"
  },
  {
   "description": "Epispadas Repair",
   "item_code": "Epispadas Repair",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Epispadas Repair",
   "medical_department": "General Surgery",
+  "nhif_code": "",
   "template": "Epispadas Repair"
  },
  {
   "description": "Cystolapaxy",
   "item_code": "Cystolapaxy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Cystolapaxy",
   "medical_department": "Theater",
+  "nhif_code": "",
   "template": "Cystolapaxy"
  },
  {
   "description": "Cervical Node Excision",
   "item_code": "Cervical Node Excision",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "General Surgery",
+  "nhif_code": "41065",
   "template": "Cervical Node Excision"
  },
  {
   "description": "Cauterization Of Septal Varices Under L A",
   "item_code": "Cauterization Of Septal Varices Under L A",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Cauterization Of Septal Varices Under L A",
   "medical_department": "General Surgery",
+  "nhif_code": "41009",
   "template": "Cauterization Of Septal Varices Under L A"
  },
  {
   "description": "Aspiration Of Peritoneal Fluid",
   "item_code": "Aspiration Of Peritoneal Fluid",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "General Surgery",
+  "nhif_code": "",
   "template": "Aspiration Of Peritoneal Fluid"
  },
  {
   "description": "Wrist Orif",
   "item_code": "Wrist Orif",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Orthopaedics",
+  "nhif_code": "42223",
   "template": "Wrist Orif"
  },
  {
   "description": "Wertheim Hysterectomy",
   "item_code": "Wertheim Hysterectomy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Obstetrics and Gynaecology",
+  "nhif_code": "43061",
   "template": "Wertheim Hysterectomy"
  },
  {
   "description": "Vvf Repair",
   "item_code": "Vescal Vaginal Fistula Repair (VVF)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Urology",
+  "nhif_code": "43248",
   "template": "Vescal Vaginal Fistula Repair (VVF)"
  },
  {
   "description": "Video Nasolaryngoscopy",
   "item_code": "Video Nasolaryngoscopy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Video Nasolaryngoscopy",
   "medical_department": "Endoscopy Unit",
+  "nhif_code": "6273",
   "template": "Video Nasolaryngoscopy"
  },
  {
@@ -1764,7 +2236,9 @@
   "is_not_completed": 1,
   "item_code": "Varicose Vein Surgery + Skin Grafting",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "42130",
   "template": "Varicose Vein Surgery + Skin Grafting"
  },
  {
@@ -1772,7 +2246,9 @@
   "is_not_completed": 1,
   "item_code": "Varicose Vein Stripping  (Low)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "42129",
   "template": "Varicose Vein Stripping  (Low)"
  },
  {
@@ -1780,7 +2256,9 @@
   "is_not_completed": 1,
   "item_code": "Vagotomy Bypass / Antidy + Bypass",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "42127",
   "template": "Vagotomy Bypass / Antidy + Bypass"
  },
  {
@@ -1788,14 +2266,18 @@
   "is_not_completed": 1,
   "item_code": "Vaginal Hysterectomy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Vaginal Hysterectomy",
   "medical_department": "Theater",
+  "nhif_code": "43058",
   "template": "Vaginal Hysterectomy"
  },
  {
   "description": "Urethroplasty",
   "item_code": "Urethroplasty",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Urethroplasty",
   "medical_department": "Urology",
+  "nhif_code": "43154",
   "template": "Urethroplasty"
  },
  {
@@ -1803,7 +2285,9 @@
   "is_not_completed": 1,
   "item_code": "Urethral Warts Electrofulguration",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "",
   "template": "Urethral Warts Electrofulguration"
  },
  {
@@ -1811,14 +2295,18 @@
   "is_not_completed": 1,
   "item_code": "Ureterolithotomy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Ureterolithotomy",
   "medical_department": "Theater",
+  "nhif_code": "42126",
   "template": "Ureterolithotomy"
  },
  {
   "description": "Underwater Seal Drainage",
   "item_code": "Underwater Seal Drainage",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Underwater Seal Drainage",
   "medical_department": "General Surgery",
+  "nhif_code": "41089",
   "template": "Underwater Seal Drainage"
  },
  {
@@ -1826,7 +2314,9 @@
   "is_not_completed": 1,
   "item_code": "Tympanoplasty I-Iv",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "43055",
   "template": "Tympanoplasty I-Iv"
  },
  {
@@ -1834,7 +2324,9 @@
   "is_not_completed": 1,
   "item_code": "Turbinectomy (Nasal Obstruction )",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "42125",
   "template": "Turbinectomy (Nasal Obstruction )"
  },
  {
@@ -1842,7 +2334,9 @@
   "is_not_completed": 1,
   "item_code": "Tubal Surgery",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "",
   "template": "Tubal Surgery"
  },
  {
@@ -1850,14 +2344,18 @@
   "is_not_completed": 1,
   "item_code": "Tru-Cut Biopsy Of Prostate",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Urology",
+  "nhif_code": "6205",
   "template": "Tru-Cut Biopsy Of Prostate"
  },
  {
   "description": "Trausurethral Resection Of Prostate (Turp)",
   "item_code": "Trausurethral Resection Of Prostate (Turp)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Urology",
+  "nhif_code": "42122",
   "template": "Trausurethral Resection Of Prostate (Turp)"
  },
  {
@@ -1865,14 +2363,18 @@
   "is_not_completed": 1,
   "item_code": "Trans Antral Ligation Of Vessels",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Trans Antral Ligation Of Vessels",
   "medical_department": "Theater",
+  "nhif_code": "43053",
   "template": "Trans Antral Ligation Of Vessels"
  },
  {
   "description": "Total Laparoscopic Hysterectomy (Lhy)(Tlh)",
   "item_code": "Total Laparascopic Hysterescopy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "General Surgery",
+  "nhif_code": "43014",
   "template": "Total Laparoscopic Hysterectomy (Lhy)(Tlh)"
  },
  {
@@ -1880,63 +2382,81 @@
   "is_not_completed": 1,
   "item_code": "Total Cystectomy + Urinary Diversion",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "43048",
   "template": "Total Cystectomy + Urinary Diversion"
  },
  {
   "description": "Tonsillectomy",
   "item_code": "Tonsillectomy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Tonsillectomy",
   "medical_department": "Ent",
+  "nhif_code": "42118",
   "template": "Tonsillectomy"
  },
  {
   "description": "Tongue Tie Release",
   "item_code": "Tongue Tie Release",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Tongue Tie Release",
   "medical_department": "Ent",
+  "nhif_code": "6457",
   "template": "Tongue Tie Release"
  },
  {
   "description": "Tibia Plateau 41-C Orif & Bone Graft",
   "item_code": "Tibia Plateau 41-C Orif & Bone Graft",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Orthopaedics",
+  "nhif_code": "43125",
   "template": "Tibia Plateau 41-C Orif & Bone Graft"
  },
  {
   "description": "Tibia Plateau 41-A & B Orif & Bone Graft",
   "item_code": "Tibia Plateau 41-A & B Orif & Bone Graft",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Orthopaedics",
+  "nhif_code": "43124",
   "template": "Tibia Plateau 41-A & B Orif & Bone Graft"
  },
  {
   "description": "Tibia Plateau 41-A & B Orif",
   "item_code": "Tibia Plateau 41-A & B Orif",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Orthopaedics",
+  "nhif_code": "42211",
   "template": "Tibia Plateau 41-A & B Orif"
  },
  {
   "description": "Tibia Plateau 41- C Orif",
   "item_code": "Tibia Plateau 41- C Orif",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Orthopaedics",
+  "nhif_code": "42212",
   "template": "Tibia Plateau 41- C Orif"
  },
  {
   "description": "Thyroidectomy",
   "item_code": "Thyroidectomy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Thyroidectomy",
   "medical_department": "General Surgery",
+  "nhif_code": "42117",
   "template": "Thyroidectomy"
  },
  {
   "description": "Thyroglossal Cyst Excision",
   "item_code": "Thyroglossal Cyst Excision",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "42116",
   "template": "Thyroglossal Cyst Excision"
  },
  {
@@ -1945,7 +2465,9 @@
   "is_not_completed": 1,
   "item_code": "Thyroglossal Cyst / Fistula Excision",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "42116",
   "template": "Thyroglossal Cyst / Fistula Excision"
  },
  {
@@ -1953,14 +2475,18 @@
   "is_not_completed": 1,
   "item_code": "Thymomectomy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "42114",
   "template": "Thymomectomy"
  },
  {
   "description": "Thoracotomy + Lung Lobectomy",
   "item_code": "Thoracotomy + Lung Lobectomy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "General Surgery",
+  "nhif_code": "43046",
   "template": "Thoracotomy + Lung Lobectomy"
  },
  {
@@ -1968,14 +2494,18 @@
   "is_not_completed": 1,
   "item_code": "Thoracostomy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Thoracostomy",
   "medical_department": "Theater",
+  "nhif_code": "6527",
   "template": "Thoracostomy"
  },
  {
   "description": "Testicular Biopsy",
   "item_code": "Testicular Biopsy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Urology",
+  "nhif_code": "41087",
   "template": "Testicular Biopsy"
  },
  {
@@ -1983,7 +2513,9 @@
   "is_not_completed": 1,
   "item_code": "Talus Orif",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "42205",
   "template": "Talus Orif"
  },
  {
@@ -1991,21 +2523,27 @@
   "is_not_completed": 1,
   "item_code": "Syndactyl Release / Seperation",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "42112",
   "template": "Syndactyl Release / Seperation"
  },
  {
   "description": "Surgical Toilet Debridement",
   "item_code": "Surgical Toilet Debridement",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Surgical Toilet Debridement",
   "medical_department": "General Surgery",
+  "nhif_code": "42204",
   "template": "Surgical Toilet Debridement"
  },
  {
   "description": "Surgical Toilet And Suture Under La",
   "item_code": "Surgical Toilet And Suture Under La",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Surgical Toilet And Suture Under La",
   "medical_department": "General Surgery",
+  "nhif_code": "41084",
   "template": "Surgical Toilet And Suture Under La"
  },
  {
@@ -2013,14 +2551,18 @@
   "is_not_completed": 1,
   "item_code": "Surgical Toilet And Suture Under Ga",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Surgical Toilet And Suture Under Ga",
   "medical_department": "Theater",
+  "nhif_code": "6315",
   "template": "Surgical Toilet And Suture Under Ga"
  },
  {
   "description": "Suprapubic Cystotomy - Spc",
   "item_code": "Suprapubic Cystotomy - Spc",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "General Surgery",
+  "nhif_code": "6293",
   "template": "Suprapubic Cystotomy - Spc"
  },
  {
@@ -2028,7 +2570,9 @@
   "is_not_completed": 1,
   "item_code": "Supraglottiv Laryngectomy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "43044",
   "template": "Supraglottiv Laryngectomy"
  },
  {
@@ -2036,7 +2580,9 @@
   "is_not_completed": 1,
   "item_code": "Supracondylar Fracture Orif- In Children",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "42203",
   "template": "Supracondylar Fracture Orif- In Children"
  },
  {
@@ -2044,7 +2590,9 @@
   "is_not_completed": 1,
   "item_code": "Superficial Parotidectomy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Superficial Parotidectomy",
   "medical_department": "Theater",
+  "nhif_code": "42111",
   "template": "Superficial Parotidectomy"
  },
  {
@@ -2052,7 +2600,9 @@
   "is_not_completed": 1,
   "item_code": "Subtrochanteric Fracture Of Femur-Type A-Orif",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "43122",
   "template": "Subtrochanteric Fracture Of Femur-Type A-Orif"
  },
  {
@@ -2060,7 +2610,9 @@
   "is_not_completed": 1,
   "item_code": "Subtrochanteric Femoral Fracture-Type C-Orif",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "43121",
   "template": "Subtrochanteric Femoral Fracture-Type C-Orif"
  },
  {
@@ -2068,7 +2620,9 @@
   "is_not_completed": 1,
   "item_code": "Subtrochanteric Femoral Fracture-Type B- Orif",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "43120",
   "template": "Subtrochanteric Femoral Fracture-Type B- Orif"
  },
  {
@@ -2076,14 +2630,18 @@
   "is_not_completed": 1,
   "item_code": "Submandibular Excision",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "42110",
   "template": "Submandibular Excision"
  },
  {
   "description": "Strabismus Surgery",
   "item_code": "Strabismus Surgery",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Strabismus Surgery",
   "medical_department": "Eye",
+  "nhif_code": "43043",
   "template": "Strabismus Surgery"
  },
  {
@@ -2091,14 +2649,18 @@
   "is_not_completed": 1,
   "item_code": "Splenectomy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Splenectomy",
   "medical_department": "Theater",
+  "nhif_code": "42109",
   "template": "Splenectomy"
  },
  {
   "description": "Sloughectomy",
   "item_code": "Sloughectomy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Sloughectomy",
   "medical_department": "General Surgery",
+  "nhif_code": "41081",
   "template": "Sloughectomy"
  },
  {
@@ -2106,14 +2668,18 @@
   "is_not_completed": 1,
   "item_code": "Sling Procedure For Incontinece",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "42108",
   "template": "Sling Procedure For Incontinece"
  },
  {
   "description": "Skin Biopsy",
   "item_code": "Skin Biopsy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "General Surgery",
+  "nhif_code": "41079",
   "template": "Skin Biopsy"
  },
  {
@@ -2121,28 +2687,36 @@
   "is_not_completed": 1,
   "item_code": "Sinusectomy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Sinusectomy",
   "medical_department": "Theater",
+  "nhif_code": "42106",
   "template": "Sinusectomy"
  },
  {
   "description": "Simple Cervical Tear Repair",
   "item_code": "Simple Cervical Tear Repair",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Simple Cervical Tear Repair",
   "medical_department": "Obstetrics and Gynaecology",
+  "nhif_code": "41078",
   "template": "Simple Cervical Tear Repair"
  },
  {
   "description": "Sequestrectomy Osteomylitis ( Complete)",
   "item_code": "Sequestrectomy Osteomylitis ( Complete)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Orthopaedics",
+  "nhif_code": "42103",
   "template": "Sequestrectomy Osteomylitis ( Complete)"
  },
  {
   "description": "Scrotoplasty",
   "item_code": "Scrotoplasty",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Scrotoplasty",
   "medical_department": "Urology",
+  "nhif_code": "43041",
   "template": "Scrotoplasty"
  },
  {
@@ -2150,7 +2724,9 @@
   "is_not_completed": 1,
   "item_code": "Sclerotherapy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "41077",
   "template": "Sclerotherapy"
  },
  {
@@ -2158,7 +2734,9 @@
   "is_not_completed": 1,
   "item_code": "Scaphoid Fracture Orif",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "42199",
   "template": "Scaphoid Fracture Orif"
  },
  {
@@ -2166,7 +2744,9 @@
   "is_not_completed": 1,
   "item_code": "Salivary Duct Stone Removal",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Salivary Duct Stone Removal",
   "medical_department": "Theater",
+  "nhif_code": "42102",
   "template": "Salivary Duct Stone Removal"
  },
  {
@@ -2174,7 +2754,9 @@
   "is_not_completed": 1,
   "item_code": "Repair Of Cystocele",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "42033",
   "template": "Repair Of Cystocele"
  },
  {
@@ -2182,7 +2764,9 @@
   "is_not_completed": 1,
   "item_code": "Removal Of Implant",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "",
   "template": "Removal Of Implant"
  },
  {
@@ -2190,14 +2774,18 @@
   "is_not_completed": 1,
   "item_code": "Removal Of Foreign Body - Nose - Under La",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "6121",
   "template": "Removal Of Foreign Body - Nose - Under La"
  },
  {
   "description": "Removal Of Foreign Body - Ear",
   "item_code": "Removal Of Foreign Body - Ear",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "General Surgery",
+  "nhif_code": "6122",
   "template": "Removal Of Foreign Body - Ear"
  },
  {
@@ -2205,7 +2793,9 @@
   "is_not_completed": 1,
   "item_code": "Removal Of Fb Under Ga (Broncoscope)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "6264",
   "template": "Removal Of Fb Under Ga (Broncoscope)"
  },
  {
@@ -2213,21 +2803,27 @@
   "is_not_completed": 1,
   "item_code": "Removal Of Dj Stent",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "43247",
   "template": "Removal Of Dj Stent"
  },
  {
   "description": "Rectocele Repair",
   "item_code": "Rectocele Repair",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Rectocele Repair",
   "medical_department": "General Surgery",
+  "nhif_code": "42100",
   "template": "Rectocele Repair"
  },
  {
   "description": "Rectal Biopsy",
   "item_code": "Rectal Biopsy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "General Surgery",
+  "nhif_code": "41076",
   "template": "Rectal Biopsy"
  },
  {
@@ -2235,14 +2831,18 @@
   "is_not_completed": 1,
   "item_code": "Radical Vulvectomy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Radical Vulvectomy",
   "medical_department": "Theater",
+  "nhif_code": "43039",
   "template": "Radical Vulvectomy"
  },
  {
   "description": "Pyeloplasty - Puj",
   "item_code": "Pyeloplasty - Puj",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "",
   "template": "Pyeloplasty - Puj"
  },
  {
@@ -2250,14 +2850,18 @@
   "is_not_completed": 1,
   "item_code": "Prostatectomy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "43034",
   "template": "Prostatectomy"
  },
  {
   "description": "Prolene Mesh",
   "item_code": "Prolene Mesh",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Prolene Mesh",
   "medical_department": "Theater",
+  "nhif_code": "12252",
   "template": "Prolene Mesh"
  },
  {
@@ -2265,7 +2869,9 @@
   "is_not_completed": 1,
   "item_code": "Priapism Operation ( Shunting )",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "42097",
   "template": "Priapism Operation ( Shunting )"
  },
  {
@@ -2273,35 +2879,45 @@
   "is_not_completed": 1,
   "item_code": "Portal Systemic Shunt Procedure",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "43033",
   "template": "Portal Systemic Shunt Procedure"
  },
  {
   "description": "Polypectomy Cervical",
   "item_code": "Polypectomy Cervical",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Polypectomy Cervical",
   "medical_department": "Obstetrics and Gynaecology",
+  "nhif_code": "41073",
   "template": "Polypectomy Cervical"
  },
  {
   "description": "Polypectomy",
   "item_code": "Polypectomy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Polypectomy",
   "medical_department": "Endoscopy Unit",
+  "nhif_code": "41072",
   "template": "Polypectomy"
  },
  {
   "description": "Pleurodesis",
   "item_code": "Pleurodesis",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Pleurodesis",
   "medical_department": "General Surgery",
+  "nhif_code": "41071",
   "template": "Pleurodesis"
  },
  {
   "description": "Pleural Biopsy",
   "item_code": "Pleural Biopsy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "General Surgery",
+  "nhif_code": "41070",
   "template": "Pleural Biopsy"
  },
  {
@@ -2309,7 +2925,9 @@
   "is_not_completed": 1,
   "item_code": "Plastic Surgery - Ssg & Flap",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "43031",
   "template": "Plastic Surgery - Ssg & Flap"
  },
  {
@@ -2317,7 +2935,9 @@
   "is_not_completed": 1,
   "item_code": "Phallanges - Orif",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "42196",
   "template": "Phallanges - Orif"
  },
  {
@@ -2325,14 +2945,18 @@
   "is_not_completed": 1,
   "item_code": "Phaeco - Emulsification Surgery",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "43030",
   "template": "Phaeco - Emulsification Surgery"
  },
  {
   "description": "Perineal Repair ( Old Unrepaired Tears )",
   "item_code": "Perineal Repair ( Old Unrepaired Tears )",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Obstetrics and Gynaecology",
+  "nhif_code": "41069",
   "template": "Perineal Repair ( Old Unrepaired Tears )"
  },
  {
@@ -2340,14 +2964,18 @@
   "is_not_completed": 1,
   "item_code": "Pelvic Reconstruction Surgery",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Pelvic Reconstruction Surgery",
   "medical_department": "Theater",
+  "nhif_code": "43029",
   "template": "Pelvic Reconstruction Surgery"
  },
  {
   "description": "Pelvic Exenteration",
   "item_code": "Pelvic Exenteration",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Pelvic Exenteration",
   "medical_department": "Theater",
+  "nhif_code": "43028",
   "template": "Pelvic Exenteration"
  },
  {
@@ -2355,7 +2983,9 @@
   "is_not_completed": 1,
   "item_code": "Patella Fractures Orif (Wiring Otc)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "42194",
   "template": "Patella Fractures Orif (Wiring Otc)"
  },
  {
@@ -2363,7 +2993,9 @@
   "is_not_completed": 1,
   "item_code": "Para Pharyngeal Tumuor Excision",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Para Pharyngeal Tumuor Excision",
   "medical_department": "Theater",
+  "nhif_code": "43026",
   "template": "Para Pharyngeal Tumuor Excision"
  },
  {
@@ -2371,7 +3003,9 @@
   "is_not_completed": 1,
   "item_code": "Pancreatic (Or) Cyst Drainage  ( Cystogastrostomy )",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "",
   "template": "Pancreatic (Or) Cyst Drainage  ( Cystogastrostomy )"
  },
  {
@@ -2379,7 +3013,9 @@
   "is_not_completed": 1,
   "item_code": "Orif Spinal Fractures And Dislocation With Stabilization",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "43111",
   "template": "Orif Spinal Fractures And Dislocation With Stabilization"
  },
  {
@@ -2387,14 +3023,18 @@
   "is_not_completed": 1,
   "item_code": "Orif Fractures & Dislocation But With Decompression",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "43110",
   "template": "Orif Fractures & Dislocation But With Decompression"
  },
  {
   "description": "Orchidopexy",
   "item_code": "Orchidopexy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Urology",
+  "nhif_code": "42091",
   "template": "Orchidopexy"
  },
  {
@@ -2402,14 +3042,18 @@
   "is_not_completed": 1,
   "item_code": "Open Reduction -Zygomatic Arch",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "42088",
   "template": "Open Reduction -Zygomatic Arch"
  },
  {
   "description": "Open Prostatectomy",
   "item_code": "Open Prostatectomy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Open Prostatectomy",
   "medical_department": "Urology",
+  "nhif_code": "43034",
   "template": "Open Prostatectomy"
  },
  {
@@ -2417,7 +3061,9 @@
   "is_not_completed": 1,
   "item_code": "Open Chest Drainage ( Chest Window )",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "42086",
   "template": "Open Chest Drainage ( Chest Window )"
  },
  {
@@ -2425,7 +3071,9 @@
   "is_not_completed": 1,
   "item_code": "Olecranon Fracture Orif",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "42191",
   "template": "Olecranon Fracture Orif"
  },
  {
@@ -2433,14 +3081,18 @@
   "is_not_completed": 1,
   "item_code": "Nephrostomy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Nephrostomy",
   "medical_department": "Theater",
+  "nhif_code": "6452",
   "template": "Nephrostomy"
  },
  {
   "description": "Nephrolithotomy",
   "item_code": "Nephrolithotomy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Nephrolithotomy",
   "medical_department": "Urology",
+  "nhif_code": "42085",
   "template": "Nephrolithotomy"
  },
  {
@@ -2448,7 +3100,9 @@
   "is_not_completed": 1,
   "item_code": "Nephrectomy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Nephrectomy",
   "medical_department": "Theater",
+  "nhif_code": "42084",
   "template": "Nephrectomy"
  },
  {
@@ -2456,14 +3110,18 @@
   "is_not_completed": 1,
   "item_code": "Nasal Polypectomy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Nasal Polypectomy",
   "medical_department": "Theater",
+  "nhif_code": "42083",
   "template": "Nasal Polypectomy"
  },
  {
   "description": "Myomectomy",
   "item_code": "Myomectomy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Myomectomy",
   "medical_department": "Obstetrics and Gynaecology",
+  "nhif_code": "42081",
   "template": "Myomectomy"
  },
  {
@@ -2471,7 +3129,9 @@
   "is_not_completed": 1,
   "item_code": "Meatotomy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Meatotomy",
   "medical_department": "General Surgery",
+  "nhif_code": "41067",
   "template": "Meatotomy"
  },
  {
@@ -2479,14 +3139,18 @@
   "is_not_completed": 1,
   "item_code": "Mastectomy Modified",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Mastectomy Modified",
   "medical_department": "Theater",
+  "nhif_code": "42076",
   "template": "Mastectomy Modified"
  },
  {
   "description": "Mastectomy - Simple",
   "item_code": "Mastectomy - Simple",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "General Surgery",
+  "nhif_code": "42078",
   "template": "Mastectomy - Simple"
  },
  {
@@ -2494,28 +3158,36 @@
   "is_not_completed": 1,
   "item_code": "Manual Removal Of Placenta",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Manual Removal Of Placenta",
   "medical_department": "Theater",
+  "nhif_code": "6114",
   "template": "Manual Removal Of Placenta"
  },
  {
   "description": "Mandibular Grafting",
   "item_code": "Mandibular Grafting",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Mandibular Grafting",
   "medical_department": "Theater",
+  "nhif_code": "42075",
   "template": "Mandibular Grafting"
  },
  {
   "description": "Manchester Operation",
   "item_code": "Manchester Operation",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Manchester Operation",
   "medical_department": "Theater",
+  "nhif_code": "43022",
   "template": "Manchester Operation"
  },
  {
   "description": "Lymph Node Biopsy",
   "item_code": "Lymph Node Biopsy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "General Surgery",
+  "nhif_code": "41065",
   "template": "Lymph Node Biopsy"
  },
  {
@@ -2523,14 +3195,18 @@
   "is_not_completed": 1,
   "item_code": "Lung Lobectomy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Lung Lobectomy",
   "medical_department": "Theater",
+  "nhif_code": "43021",
   "template": "Lung Lobectomy"
  },
  {
   "description": "Lumbar Puncture",
   "item_code": "Lumbar Puncture",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Lumbar Puncture",
   "medical_department": "General Surgery",
+  "nhif_code": "6113",
   "template": "Lumbar Puncture"
  },
  {
@@ -2538,7 +3214,9 @@
   "is_not_completed": 1,
   "item_code": "Lid Rotation ( Trp )",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "41061",
   "template": "Lid Rotation ( Trp )"
  },
  {
@@ -2546,7 +3224,9 @@
   "is_not_completed": 1,
   "item_code": "Leep Procedure",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "41060",
   "template": "Leep Procedure"
  },
  {
@@ -2554,21 +3234,27 @@
   "is_not_completed": 1,
   "item_code": "Lateral Rhinotomy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "43016",
   "template": "Lateral Rhinotomy"
  },
  {
   "description": "Laparotomy For Other Condition",
   "item_code": "Laparotomy For Other Condition",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Laparotomy For Other Condition",
   "medical_department": "General Surgery",
+  "nhif_code": "42072",
   "template": "Laparotomy For Other Condition"
  },
  {
   "description": "Laparotomy - Peritonitis / Infection",
   "item_code": "Laparotomy - Peritonitis / Infection",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "General Surgery",
+  "nhif_code": "42069",
   "template": "Laparotomy - Peritonitis / Infection"
  },
  {
@@ -2576,7 +3262,9 @@
   "is_not_completed": 1,
   "item_code": "Laparotomy - Perforation Of Viscera",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "42068",
   "template": "Laparotomy - Perforation Of Viscera"
  },
  {
@@ -2584,14 +3272,18 @@
   "is_not_completed": 1,
   "item_code": "Laparotomy - Peptic Ulcer Operation",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "42067",
   "template": "Laparotomy - Peptic Ulcer Operation"
  },
  {
   "description": "Laparotomy - Intestinal Obstruction",
   "item_code": "Laparotomy - Intestinal Obstruction",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "General Surgery",
+  "nhif_code": "42066",
   "template": "Laparotomy - Intestinal Obstruction"
  },
  {
@@ -2599,7 +3291,9 @@
   "is_not_completed": 1,
   "item_code": "Laparoscopic Tubal Surgery (Lts)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "",
   "template": "Laparoscopic Tubal Surgery (Lts)"
  },
  {
@@ -2607,7 +3301,9 @@
   "is_not_completed": 1,
   "item_code": "Laparoscopic (Tubal Ovarian Mass)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Obstetrics and Gynaecology",
+  "nhif_code": "43237",
   "template": "Laparoscopic (Tubal Ovarian Mass)"
  },
  {
@@ -2615,42 +3311,54 @@
   "is_not_completed": 1,
   "item_code": "Laparoscopic Ovarian Drill (Lod )",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "43239",
   "template": "Laparoscopic Ovarian Drill (Lod )"
  },
  {
   "description": "Laparoscopic Myomectomy (Lmy)",
   "item_code": "Laparoscopic Myomectomy (Lmy)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Obstetrics and Gynaecology",
+  "nhif_code": "43015",
   "template": "Laparoscopic Myomectomy (Lmy)"
  },
  {
   "description": "Laparoscopic Diagnostic",
   "item_code": "Laparoscopic Diagnostic",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Laparoscopic Diagnostic",
   "medical_department": "General Surgery",
+  "nhif_code": "43226",
   "template": "Laparoscopic Diagnostic"
  },
  {
   "description": "Laparoscopic Cystectomy ( Lcy)",
   "item_code": "Laparoscopic Cystectomy ( Lcy)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "General Surgery",
+  "nhif_code": "43238",
   "template": "Laparoscopic Cystectomy ( Lcy)"
  },
  {
   "description": "Laparoscopic Bilateral Tubal Ligation (Btl)",
   "item_code": "Laparoscopic Bilateral Tubal Ligation (Btl)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Obstetrics and Gynaecology",
+  "nhif_code": "42065",
   "template": "Laparoscopic Bilateral Tubal Ligation (Btl)"
  },
  {
   "description": "Keloid Exciosion - Major",
   "item_code": "Keloid Exciosion - Major",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "General Surgery",
+  "nhif_code": "42064",
   "template": "Keloid Exciosion - Major"
  },
  {
@@ -2658,7 +3366,9 @@
   "is_not_completed": 1,
   "item_code": "Intracapsular Femoral Neck 31 B Orif",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "43094",
   "template": "Intracapsular Femoral Neck 31 B Orif"
  },
  {
@@ -2666,28 +3376,36 @@
   "is_not_completed": 1,
   "item_code": "Intracapsular Femoral Head 31 C Orif",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "43093",
   "template": "Intracapsular Femoral Head 31 C Orif"
  },
  {
   "description": "Insertion And Removal Of Implant",
   "item_code": "Insertion And Removal Of Implant",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Insertion And Removal Of Implant",
   "medical_department": "Obstetrics and Gynaecology",
+  "nhif_code": "6240",
   "template": "Insertion And Removal Of Implant"
  },
  {
   "description": "Incision & Drainage - Liver Abscess ( Open )",
   "item_code": "Incision & Drainage - Liver Abscess ( Open )",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "General Surgery",
+  "nhif_code": "42062",
   "template": "Incision & Drainage - Liver Abscess ( Open )"
  },
  {
   "description": "Incision & Drainage - Abscess",
   "item_code": "Incision & Drainage - Abscess",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "General Surgery",
+  "nhif_code": "41094",
   "template": "Incision & Drainage - Abscess"
  },
  {
@@ -2695,7 +3413,9 @@
   "is_not_completed": 1,
   "item_code": "I+D Head & Neck Masses",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "",
   "template": "I+D Head & Neck Masses"
  },
  {
@@ -2703,28 +3423,36 @@
   "is_not_completed": 1,
   "item_code": "I / D ( Dental Abcess )",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "41049",
   "template": "I / D ( Dental Abcess )"
  },
  {
   "description": "Hysterectomy And Bso",
   "item_code": "Hysterectomy And Bso",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Hysterectomy And Bso",
   "medical_department": "Obstetrics and Gynaecology",
+  "nhif_code": "42061",
   "template": "Hysterectomy And Bso"
  },
  {
   "description": "Hysterectomy",
   "item_code": "Hysterectomy (TAH)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "General Surgery",
+  "nhif_code": "42060",
   "template": "Hysterectomy (TAH)"
  },
  {
   "description": "Hydrocoelectomy",
   "item_code": "Hydrocelectomy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Hydrocelectomy",
   "medical_department": "General Surgery",
+  "nhif_code": "42059",
   "template": "Hydrocelectomy"
  },
  {
@@ -2732,7 +3460,9 @@
   "is_not_completed": 1,
   "item_code": "Humerus Simple Orif",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "42181",
   "template": "Humerus Simple Orif"
  },
  {
@@ -2740,42 +3470,54 @@
   "is_not_completed": 1,
   "item_code": "Humerous Implant Removal",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "42180",
   "template": "Humerous Implant Removal"
  },
  {
   "description": "Herniotomy Paediatric",
   "item_code": "Herniotomy Paediatric",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Herniotomy Paediatric",
   "medical_department": "General Surgery",
+  "nhif_code": "42058",
   "template": "Herniotomy Paediatric"
  },
  {
   "description": "Hernia Repair - Umbilical",
   "item_code": "Hernia Repair - Umbilical",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "General Surgery",
+  "nhif_code": "42057",
   "template": "Hernia Repair - Umbilical"
  },
  {
   "description": "Hernia Repair - Inguinal",
   "item_code": "Hernia Repair - Inguinal",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "General Surgery",
+  "nhif_code": "42056",
   "template": "Hernia Repair - Inguinal"
  },
  {
   "description": "Hernia Repair - Incisional",
   "item_code": "Hernia Repair - Incisional",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "General Surgery",
+  "nhif_code": "42055",
   "template": "Hernia Repair - Incisional"
  },
  {
   "description": "Hernia Repair - Epigastric",
   "item_code": "Hernia Repair - Epigastric",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "General Surgery",
+  "nhif_code": "42054",
   "template": "Hernia Repair - Epigastric"
  },
  {
@@ -2783,7 +3525,9 @@
   "is_not_completed": 1,
   "item_code": "Hernia Repair - Diaphragmatic",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "42053",
   "template": "Hernia Repair - Diaphragmatic"
  },
  {
@@ -2791,28 +3535,36 @@
   "is_not_completed": 1,
   "item_code": "Hemicolectomy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Hemicolectomy",
   "medical_department": "Theater",
+  "nhif_code": "42052",
   "template": "Hemicolectomy"
  },
  {
   "description": "Haemorrhoidectomy",
   "item_code": "Haemorrhoidectomy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Haemorrhoidectomy",
   "medical_department": "General Surgery",
+  "nhif_code": "41091",
   "template": "Haemorrhoidectomy"
  },
  {
   "description": "Gingivectomy Each Tooth",
   "item_code": "Gingivectomy Each Tooth",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dental",
+  "nhif_code": "41047",
   "template": "Gingivectomy Each Tooth"
  },
  {
   "description": "Gastrostomy",
   "item_code": "Gastrostomy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Gastrostomy",
   "medical_department": "General Surgery",
+  "nhif_code": "42051",
   "template": "Gastrostomy"
  },
  {
@@ -2820,21 +3572,27 @@
   "is_not_completed": 1,
   "item_code": "Gastrojejunostomy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Gastrojejunostomy",
   "medical_department": "Theater",
+  "nhif_code": "42050",
   "template": "Gastrojejunostomy"
  },
  {
   "description": "Gastrestomy - Total",
   "item_code": "Gastrectomy - Total",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "General Surgery",
+  "nhif_code": "42048",
   "template": "Gastrectomy - Total"
  },
  {
   "description": "Gastrectomy + Bypass",
   "item_code": "Gastrectomy + Bypass",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "General Surgery",
+  "nhif_code": "42049",
   "template": "Gastrectomy + Bypass"
  },
  {
@@ -2842,7 +3600,9 @@
   "is_not_completed": 1,
   "item_code": "Fracture Radius Or Uina Orif",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "42174",
   "template": "Fracture Radius Or Uina Orif"
  },
  {
@@ -2850,7 +3610,9 @@
   "is_not_completed": 1,
   "item_code": "Fracture Metacarpals Orif",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "42173",
   "template": "Fracture Metacarpals Orif"
  },
  {
@@ -2858,7 +3620,9 @@
   "is_not_completed": 1,
   "item_code": "Fracture Head Of Humerus Orif",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "42172",
   "template": "Fracture Head Of Humerus Orif"
  },
  {
@@ -2866,21 +3630,27 @@
   "is_not_completed": 1,
   "item_code": "Fracture Both Radius And Uina- Orif",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "42171",
   "template": "Fracture Both Radius And Uina- Orif"
  },
  {
   "description": "Foreign Body Removal ( Interstital ) Eye",
   "item_code": "Foreign Body Removal ( Interstital ) Eye",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Eye",
+  "nhif_code": "6110",
   "template": "Foreign Body Removal ( Interstital ) Eye"
  },
  {
   "description": "Fistulectomy",
   "item_code": "Fistulectomy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Fistulectomy",
   "medical_department": "General Surgery",
+  "nhif_code": "41045",
   "template": "Fistulectomy"
  },
  {
@@ -2888,14 +3658,18 @@
   "is_not_completed": 1,
   "item_code": "Fistula Or Canal Probing",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Fistula Or Canal Probing",
   "medical_department": "Theater",
+  "nhif_code": "6230",
   "template": "Fistula Or Canal Probing"
  },
  {
   "description": "Fissurectomy",
   "item_code": "Fissurectomy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Fissurectomy",
   "medical_department": "General Surgery",
+  "nhif_code": "41044",
   "template": "Fissurectomy"
  },
  {
@@ -2903,7 +3677,9 @@
   "is_not_completed": 1,
   "item_code": "Fine Needle Aspiration Cytology",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Fine Needle Aspiration Cytology",
   "medical_department": "Theater",
+  "nhif_code": "5092",
   "template": "Fine Needle Aspiration Cytology"
  },
  {
@@ -2911,7 +3687,9 @@
   "is_not_completed": 1,
   "item_code": "Femoral Shaft (Supracondylar) 33 C Orif",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "43090",
   "template": "Femoral Shaft (Supracondylar) 33 C Orif"
  },
  {
@@ -2919,84 +3697,108 @@
   "is_not_completed": 1,
   "item_code": "Femoral Shaft (Diaphyseal) 32-A & B K -Nail Orif",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "42162",
   "template": "Femoral Shaft (Diaphyseal) 32-A & B K -Nail Orif"
  },
  {
   "description": "Extraction Of Impacted Tooth",
   "item_code": "Extraction Of Impacted Tooth",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dental",
+  "nhif_code": "41041",
   "template": "Extraction Of Impacted Tooth"
  },
  {
   "description": "Extracapsular Trochanteric 31-A-Orif",
   "item_code": "Extracapsular Trochanteric 31-A-Orif",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Orthopaedics",
+  "nhif_code": "43086",
   "template": "Extracapsular Trochanteric 31-A-Orif"
  },
  {
   "description": "Excision Of Endometrial Implants",
   "item_code": "Excision Of Endometrial Implants",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Obstetrics and Gynaecology",
+  "nhif_code": "42043",
   "template": "Excision Of Endometrial Implants"
  },
  {
   "description": "Excision Of Cervical Stump",
   "item_code": "Excision Of Cervical Stump",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Excision Of Cervical Stump",
   "medical_department": "Obstetrics and Gynaecology",
+  "nhif_code": "42042",
   "template": "Excision Of Cervical Stump"
  },
  {
   "description": "Excision Of Benign Vulval Tumuor",
   "item_code": "Excision Of Benign Vulval Tumuor",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Excision Of Benign Vulval Tumuor",
   "medical_department": "Obstetrics and Gynaecology",
+  "nhif_code": "41039",
   "template": "Excision Of Benign Vulval Tumuor"
  },
  {
   "description": "Excision Laryngeal Fissure",
   "item_code": "Excision Laryngeal Fissure",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Excision Laryngeal Fissure",
   "medical_department": "Ent",
+  "nhif_code": "42073",
   "template": "Excision Laryngeal Fissure"
  },
  {
   "description": "Excision Biopsy ( Tumor )(Small)",
   "item_code": "Excision Biopsy ( Tumor )(Small)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "General Surgery",
+  "nhif_code": "41040",
   "template": "Excision Biopsy ( Tumor )(Small)"
  },
  {
   "description": "Eua & Wedge Biopsy - Cervix",
   "item_code": "Eua & Wedge Biopsy - Cervix",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Obstetrics and Gynaecology",
+  "nhif_code": "41037",
   "template": "Eua & Wedge Biopsy - Cervix"
  },
  {
   "description": "Esophagoscopy & Dilatation",
   "item_code": "Esophagoscopy & Dilatation",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Endoscopy Unit",
+  "nhif_code": "41035",
   "template": "Esophagoscopy & Dilatation"
  },
  {
   "description": "Esophageal Stenting",
   "item_code": "Esophageal Stenting",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Esophageal Stenting",
   "medical_department": "Theater",
+  "nhif_code": "41036",
   "template": "Esophageal Stenting"
  },
  {
   "description": "Ercp - Endoscopic Retrograde Cholangio Pancreatography",
   "item_code": "Ercp - Endoscopic Retrograde Cholangio Pancreatography",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Endocrinology",
+  "nhif_code": "43146",
   "template": "Ercp - Endoscopic Retrograde Cholangio Pancreatography"
  },
  {
@@ -3004,175 +3806,225 @@
   "is_not_available_inhouse": 1,
   "item_code": "Ercp + Stenting",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Endocrinology",
+  "nhif_code": "",
   "template": "Ercp + Stenting"
  },
  {
   "description": "Ercp + Sphincterotomy",
   "item_code": "Ercp + Sphincterotomy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "General Surgery",
+  "nhif_code": "42041",
   "template": "Ercp + Sphincterotomy"
  },
  {
   "description": "Epicectomy",
   "item_code": "Epicectomy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Epicectomy",
   "medical_department": "Theater",
+  "nhif_code": "41034",
   "template": "Epicectomy"
  },
  {
   "description": "Enterocele Repair",
   "item_code": "Enterocele Repair",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Enterocele Repair",
   "medical_department": "General Surgery",
+  "nhif_code": "42040",
   "template": "Enterocele Repair"
  },
  {
   "description": "Ectopic Pregnancy Operation",
   "item_code": "Ectopic Pregnancy Operation",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Ectopic Pregnancy Operation",
   "medical_department": "Theater",
+  "nhif_code": "42038",
   "template": "Ectopic Pregnancy Operation"
  },
  {
   "description": "Dvu ( Direct Visial Urethrotomy )",
   "item_code": "Dvu ( Direct Visial Urethrotomy )",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Urology",
+  "nhif_code": "42037",
   "template": "Dvu ( Direct Visial Urethrotomy )"
  },
  {
   "description": "Distal Shunting",
   "item_code": "Distal Shunting",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Distal Shunting",
   "medical_department": "General Surgery",
+  "nhif_code": "43103",
   "template": "Distal Shunting"
  },
  {
   "description": "Direct Laryngoscopy + Biopsy",
   "item_code": "Direct Laryngoscopy + Biopsy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Ent",
+  "nhif_code": "6215",
   "template": "Direct Laryngoscopy + Biopsy"
  },
  {
   "description": "Dermoid Cyst Excision ( Eye )",
   "item_code": "Dermoid Cyst Excision ( Eye )",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Eye",
+  "nhif_code": "41028",
   "template": "Dermoid Cyst Excision ( Eye )"
  },
  {
   "description": "Dental Tumour Excision",
   "item_code": "Dental Tumour Excision",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Dental Tumour Excision",
   "medical_department": "Dental",
+  "nhif_code": "42036",
   "template": "Dental Tumour Excision"
  },
  {
   "description": "Dental Cystectomy",
   "item_code": "Dental Cystectomy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Dental Cystectomy",
   "medical_department": "Dental",
+  "nhif_code": "42035",
   "template": "Dental Cystectomy"
  },
  {
   "description": "Debulking Procedures For Pelvic Malignancy",
   "item_code": "Debulking Procedures For Pelvic Malignancy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Obstetrics and Gynaecology",
+  "nhif_code": "43010",
   "template": "Debulking Procedures For Pelvic Malignancy"
  },
  {
   "description": "Cystoscopy",
   "item_code": "Cystoscopy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Cystoscopy",
   "medical_department": "Urology",
+  "nhif_code": "41022",
   "template": "Cystoscopy"
  },
  {
   "description": "Cystolithotomy / Vesicostomy",
   "item_code": "Cystolithotomy / Vesicostomy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Urology",
+  "nhif_code": "42034",
   "template": "Cystolithotomy / Vesicostomy"
  },
  {
   "description": "Cystectomy",
   "item_code": "Cystectomy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Cystectomy",
   "medical_department": "General Surgery",
+  "nhif_code": "43008",
   "template": "Cystectomy"
  },
  {
   "description": "Cryotherapy Of Cervix, Eye, Skin Etc",
   "item_code": "Cryotherapy Of Cervix, Eye, Skin Etc",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "General Surgery",
+  "nhif_code": "43007",
   "template": "Cryotherapy Of Cervix, Eye, Skin Etc"
  },
  {
   "description": "Corneal / Scleral F.B Removal Under Ga",
   "item_code": "Corneal / Scleral F.B Removal Under Ga",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Eye",
+  "nhif_code": "41021",
   "template": "Corneal / Scleral F.B Removal Under Ga"
  },
  {
   "description": "Corn Removal",
   "item_code": "Corn Removal",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Corn Removal",
   "medical_department": "Dermatology",
+  "nhif_code": "",
   "template": "Corn Removal"
  },
  {
   "description": "Cone Biopsy",
   "item_code": "Cone Biopsy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "General Surgery",
+  "nhif_code": "41019",
   "template": "Cone Biopsy"
  },
  {
   "description": "Colpotomy",
   "item_code": "Colpotomy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Colpotomy",
   "medical_department": "Obstetrics and Gynaecology",
+  "nhif_code": "41018",
   "template": "Colpotomy"
  },
  {
   "description": "Colposcopy",
   "item_code": "Colposcopy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Colposcopy",
   "medical_department": "Obstetrics and Gynaecology",
+  "nhif_code": "41017",
   "template": "Colposcopy"
  },
  {
   "description": "Colostomy Revision",
   "item_code": "Colostomy Revision",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Colostomy Revision",
   "medical_department": "General Surgery",
+  "nhif_code": "42026",
   "template": "Colostomy Revision"
  },
  {
   "description": "Colostomy Defunction",
   "item_code": "Colostomy Defunction",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Colostomy Defunction",
   "medical_department": "General Surgery",
+  "nhif_code": "42025",
   "template": "Colostomy Defunction"
  },
  {
   "description": "Colostomy Closure - Non Laparotomy",
   "item_code": "Colostomy Closure - Non-Laparotomy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "General Surgery",
+  "nhif_code": "42024",
   "template": "Colostomy Closure - Non-Laparotomy"
  },
  {
   "description": "Colostomy Closure - Laparotomy",
   "item_code": "Colostomy Closure - Laparotomy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "General Surgery",
+  "nhif_code": "42023",
   "template": "Colostomy Closure - Laparotomy"
  },
  {
@@ -3180,161 +4032,207 @@
   "is_not_available_inhouse": 1,
   "item_code": "Club Foot Corrective Surgery Eta And Pmr Foot",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Orthopaedics",
+  "nhif_code": "42151",
   "template": "Club Foot Corrective Surgery Eta And Pmr Foot"
  },
  {
   "description": "Closed Reduction Dislocation / Fracture",
   "item_code": "Closed Reduction Dislocation / Fracture",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Orthopaedics",
+  "nhif_code": "6140",
   "template": "Closed Reduction Dislocation / Fracture"
  },
  {
   "description": "Cleft Lip Repair",
   "item_code": "Cleft Lip Repair",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Cleft Lip Repair",
   "medical_department": "General Surgery",
+  "nhif_code": "42022",
   "template": "Cleft Lip Repair"
  },
  {
   "description": "Clavicle Fracture Orif",
   "item_code": "Clavicle Fracture Orif",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Clavicle Fracture Orif",
   "medical_department": "Orthopaedics",
+  "nhif_code": "42149",
   "template": "Clavicle Fracture Orif"
  },
  {
   "description": "Circumcision Child",
   "item_code": "Circumcision Child",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Circumcision Child",
   "medical_department": "General Surgery",
+  "nhif_code": "43205",
   "template": "Circumcision Child"
  },
  {
   "description": "Circumcision By Plastibel Method Đ Neonatal",
   "item_code": "Circumcision By Plastibel Method Đ Neonatal",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "General Surgery",
+  "nhif_code": "",
   "template": "Circumcision By Plastibel Method Đ Neonatal"
  },
  {
   "description": "Circumcision  Adult",
   "item_code": "Circumcision Adult",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Circumcision Adult",
   "medical_department": "General Surgery",
+  "nhif_code": "41016",
   "template": "Circumcision Adult"
  },
  {
   "description": "Cholecystojejunostomy",
   "item_code": "Cholecystojejunostomy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Cholecystojejunostomy",
   "medical_department": "Gastroenterology",
+  "nhif_code": "42021",
   "template": "Cholecystojejunostomy"
  },
  {
   "description": "Cholecystectomy + Cbd Exploration",
   "item_code": "Cholecystectomy + Cbd Exploration",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Gastroenterology",
+  "nhif_code": "42020",
   "template": "Cholecystectomy + Cbd Exploration"
  },
  {
   "description": "Cholecystectomy",
   "item_code": "Cholecystectomy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Cholecystectomy",
   "medical_department": "General Surgery",
+  "nhif_code": "42019",
   "template": "Cholecystectomy"
  },
  {
   "description": "Chalazion Excision",
   "item_code": "Chalazion Excision",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Chalazion Excision",
   "medical_department": "Eye",
+  "nhif_code": "41014",
   "template": "Chalazion Excision"
  },
  {
   "description": "Cervical Tear Repair (Extensive)",
   "item_code": "Cervical Tear Repair (Extensive)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Obstetrics and Gynaecology",
+  "nhif_code": "41013",
   "template": "Cervical Tear Repair (Extensive)"
  },
  {
   "description": "Cauterization Warts Or Bleeding Vessels (Electrical)",
   "item_code": "Cauterization Warts Or Bleeding Vessels (Electrical)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "General Surgery",
+  "nhif_code": "41009",
   "template": "Cauterization Warts Or Bleeding Vessels (Electrical)"
  },
  {
   "description": "Carpal Bone Fracture Orif",
   "item_code": "Carpal Bone Fracture Orif",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Carpal Bone Fracture Orif",
   "medical_department": "Orthopaedics",
+  "nhif_code": "42148",
   "template": "Carpal Bone Fracture Orif"
  },
  {
   "description": "Burst Abdomen - Repair",
   "item_code": "Burst Abdomen - Repair",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "General Surgery",
+  "nhif_code": "42015",
   "template": "Burst Abdomen - Repair"
  },
  {
   "description": "Bronchoscopy, Biopsy & Brush Cytology",
   "item_code": "Bronchoscopy, Biopsy & Brush Cytology",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Ent",
+  "nhif_code": "6208",
   "template": "Bronchoscopy, Biopsy & Brush Cytology"
  },
  {
   "description": "Bronchoscopic Stenting",
   "item_code": "Bronchoscopic Stenting",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Bronchoscopic Stenting",
   "medical_department": "General Surgery",
+  "nhif_code": "6563",
   "template": "Bronchoscopic Stenting"
  },
  {
   "description": "Breast Lumpectomy",
   "item_code": "Breast Lumpectomy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Breast Lumpectomy",
   "medical_department": "General Surgery",
+  "nhif_code": "42013",
   "template": "Breast Lumpectomy"
  },
  {
   "description": "Biopsy Incision",
   "item_code": "Biopsy Incision",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "General Surgery",
+  "nhif_code": "41006",
   "template": "Biopsy Incision"
  },
  {
   "description": "Bilateral Tubal Ligation (Btl)",
   "item_code": "Bilateral Tubal Ligation (Btl)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Obstetrics and Gynaecology",
+  "nhif_code": "41093",
   "template": "Bilateral Tubal Ligation (Btl)"
  },
  {
   "description": "Laparotomy (Tubal Ovarian Mass)",
   "item_code": "Laparotomy (Tubal Ovarian Mass)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Obstetrics and Gynaecology",
+  "nhif_code": "42009",
   "template": "Laparotomy (Tubal Ovarian Mass)"
  },
  {
   "description": "Bilateral Insertion Of Dj Stent ( Bis )",
   "item_code": "Bilateral Insertion Of Dj Stent ( Bis )",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Urology",
+  "nhif_code": "43244",
   "template": "Bilateral Insertion Of Dj Stent ( Bis )"
  },
  {
   "description": "Band Ligation",
   "item_code": "Band Ligation",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Band Ligation",
   "medical_department": "Endoscopy Unit",
+  "nhif_code": "6562",
   "template": "Band Ligation"
  },
  {
@@ -3342,90 +4240,116 @@
   "is_not_available_inhouse": 1,
   "item_code": "Arytenoidectomy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Theater",
+  "nhif_code": "42007",
   "template": "Arytenoidectomy"
  },
  {
   "description": "Arterial-Venous Fistula  Av Fistula ( Avf )",
   "item_code": "Arterial-Venous Fistula  Av Fistula ( Avf )",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Vascular Surgery",
+  "nhif_code": "7302",
   "template": "Arterial-Venous Fistula  Av Fistula ( Avf )"
  },
  {
   "description": "Archillis Tendon Repair",
   "item_code": "Archillis Tendon Repair",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "General Surgery",
+  "nhif_code": "42138",
   "template": "Archillis Tendon Repair"
  },
  {
   "description": "Appendicectomy",
   "item_code": "Appendicectomy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Appendicectomy",
   "medical_department": "General Surgery",
+  "nhif_code": "42006",
   "template": "Appendicectomy"
  },
  {
   "description": "Anterior Colon Resection",
   "item_code": "Anterior Colon Resection",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Anterior Colon Resection",
   "medical_department": "General Surgery",
+  "nhif_code": "43002",
   "template": "Anterior Colon Resection"
  },
  {
   "description": "Anal Dilatation ( Lords Manouvure )",
   "item_code": "Anal Dilatation ( Lords Manouvure )",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "General Surgery",
+  "nhif_code": "41003",
   "template": "Anal Dilatation ( Lords Manouvure )"
  },
  {
   "description": "Amputation Of Digits Or Disarticulation",
   "item_code": "Amputation Of Digits Or Disarticulation",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Amputation Of Digits Or Disarticulation",
   "medical_department": "Orthopaedics",
+  "nhif_code": "41002",
   "template": "Amputation Of Digits Or Disarticulation"
  },
  {
   "description": "Amputation Below Knee",
   "item_code": "Amputation Below Knee",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Amputation Below Knee",
   "medical_department": "Orthopaedics",
+  "nhif_code": "42004",
   "template": "Amputation Below Knee"
  },
  {
   "description": "Amputation - Above Knee",
   "item_code": "Amputation - Above Knee",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Orthopaedics",
+  "nhif_code": "42003",
   "template": "Amputation - Above Knee"
  },
  {
   "description": "Adenotomy",
   "item_code": "Adenotomy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Adenotomy",
   "medical_department": "Ent",
+  "nhif_code": "",
   "template": "Adenotomy"
  },
  {
   "description": "Acetabular Fracture Orif",
   "item_code": "Acetabular Fracture Orif",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Acetabular Fracture Orif",
   "medical_department": "Orthopaedics",
+  "nhif_code": "43066",
   "template": "Acetabular Fracture Orif"
  },
  {
   "description": "Scalling Full Mouth",
   "item_code": "Scalling Full Mouth",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Scalling Full Mouth",
+  "nhif_code": "6503",
   "template": "Scalling Full Mouth"
  },
  {
   "description": "Bleeeding/Dry Socket Treatment",
   "item_code": "Bleeding/Dry Socket Treatment",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dental",
+  "nhif_code": "6207",
   "template": "Bleeding/Dry Socket Treatment"
  },
  {
@@ -3433,6 +4357,8 @@
   "is_not_completed": 1,
   "item_code": "Suture Removal",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Suture Removal",
+  "nhif_code": "",
   "template": "Suture Removal"
  },
  {
@@ -3440,79 +4366,103 @@
   "is_not_completed": 1,
   "item_code": "Tf (Large)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
+  "nhif_code": "",
   "template": "Tf (Large)"
  },
  {
   "description": "Reling Cotecture",
   "item_code": "Reling Cotecture",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Reling Cotecture",
   "medical_department": "Dental",
+  "nhif_code": "",
   "template": "Reling Cotecture"
  },
  {
   "description": "Removal Othodontic Appliance Per Jaw",
   "item_code": "Removal Orthodontic Appliance Per Jaw",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
+  "nhif_code": "",
   "template": "Removal Orthodontic Appliance Per Jaw"
  },
  {
   "description": "Compositte Filing (Ii)",
   "item_code": "Composite Filling (ii)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
+  "nhif_code": "6515",
   "template": "Composite Filling (ii)"
  },
  {
   "description": "Compositte Filing (I)",
   "item_code": "Compositte Filing (I)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
+  "nhif_code": "6515",
   "template": "Compositte Filing (I)"
  },
  {
   "description": "Extraction-Deciduos Tooth",
   "item_code": "Extraction-Deciduos Tooth",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dental",
+  "nhif_code": "6107",
   "template": "Extraction-Deciduos Tooth"
  },
  {
   "description": "Simple I  &  D",
   "item_code": "Simple I & D",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
+  "nhif_code": "41094",
   "template": "Simple I & D"
  },
  {
   "description": "Orclasp Additional Tooth(For Partial Denture)",
   "item_code": "Clasp Additional To Denture",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dental",
+  "nhif_code": "",
   "template": "Clasp Additional To Denture"
  },
  {
   "description": "X-Ray Bitewing View",
   "item_code": "X-Ray Bitewing View",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dental",
+  "nhif_code": "5290",
   "template": "X-Ray Bitewing View"
  },
  {
   "description": "X-Ray Periapical  View",
   "item_code": "X-Ray Periapical  View",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dental",
+  "nhif_code": "5295",
   "template": "X-Ray Periapical  View"
  },
  {
   "description": "Conjuctival Foreign Body Removal-Major",
   "item_code": "Conjuctival Foreign Body Removal-Major",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Eye",
+  "nhif_code": "6109",
   "template": "Conjuctival Foreign Body Removal-Major"
  },
  {
   "description": "Conjuctival Foreign Body Removal-Minor",
   "item_code": "Conjuctival Foreign Body Removal-Minor",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Eye",
+  "nhif_code": "6109",
   "template": "Conjuctival Foreign Body Removal-Minor"
  },
  {
@@ -3520,6 +4470,8 @@
   "is_not_available_inhouse": 1,
   "item_code": "Corneal Graft",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Corneal Graft",
+  "nhif_code": "",
   "template": "Corneal Graft"
  },
  {
@@ -3527,13 +4479,17 @@
   "is_not_available_inhouse": 1,
   "item_code": "Eye Lash Electrolysis",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Eye Lash Electrolysis",
+  "nhif_code": "",
   "template": "Eye Lash Electrolysis"
  },
  {
   "description": "Eye Refraction",
   "item_code": "Eye Refraction",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Eye Refraction",
   "medical_department": "Eye",
+  "nhif_code": "6277",
   "template": "Eye Refraction"
  },
  {
@@ -3541,6 +4497,8 @@
   "is_not_completed": 1,
   "item_code": "Intra Ocular Coherence Tomography(Oct) .",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
+  "nhif_code": "",
   "template": "Intra Ocular Coherence Tomography(Oct) ."
  },
  {
@@ -3548,6 +4506,8 @@
   "is_not_completed": 1,
   "item_code": "Lid Repair",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Lid Repair",
+  "nhif_code": "",
   "template": "Lid Repair"
  },
  {
@@ -3555,68 +4515,88 @@
   "is_not_completed": 1,
   "item_code": "Low Vision Assesment",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
+  "nhif_code": "",
   "template": "Low Vision Assesment"
  },
  {
   "description": "Caesarean Section And Btl",
   "item_code": "Caesarean Section And Btl",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Caesarean Section And Btl",
   "medical_department": "Obstetrics and Gynaecology",
+  "nhif_code": "42016",
   "template": "Caesarean Section And Btl"
  },
  {
   "description": "Adenotonsillectomy",
   "item_code": "Adenotonsillectomy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Adenotonsillectomy",
   "medical_department": "Ent",
+  "nhif_code": "",
   "template": "Adenotonsillectomy"
  },
  {
   "description": "Av Fistular",
   "item_code": "Creation of Av Fistula",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Creation Of Av Fistula",
+  "nhif_code": "7302",
   "template": "Creation of Av Fistula"
  },
  {
   "description": "Bladder Neck Incision",
   "item_code": "Bladder Neck Incision",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Bladder Neck Incision",
   "medical_department": "Urology",
+  "nhif_code": "43008",
   "template": "Bladder Neck Incision"
  },
  {
   "description": "Bso (Orchidectomy)",
   "item_code": "Bso (Orchidectomy)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Urology",
+  "nhif_code": "42090",
   "template": "Bso (Orchidectomy)"
  },
  {
   "description": "Cleft Lip/Palate Repair",
   "item_code": "Cleft Lip/Palate Repair",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "General Surgery",
+  "nhif_code": "42224",
   "template": "Cleft Lip/Palate Repair"
  },
  {
   "description": "Contracture Release (Major)",
   "item_code": "Contracture Release (Major)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Orthopaedics",
+  "nhif_code": "42030",
   "template": "Contracture Release (Major)"
  },
  {
   "description": "Corneal/Scleral F.B Removal (Intra Occular)",
   "item_code": "Corneal/Scleral F.B Removal (Intra Occular)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Eye",
+  "nhif_code": "43258",
   "template": "Corneal/Scleral F.B Removal (Intra Occular)"
  },
  {
   "description": "Cystocele Repair",
   "item_code": "Cystocele Repair",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Cystocele Repair",
   "medical_department": "Urology",
+  "nhif_code": "42033",
   "template": "Cystocele Repair"
  },
  {
@@ -3624,26 +4604,34 @@
   "is_not_completed": 1,
   "item_code": "Vericoselectomy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Vericoselectomy",
+  "nhif_code": "",
   "template": "Vericoselectomy"
  },
  {
   "description": "Eye Anterior Chamber Washout",
   "item_code": "Eye Anterior Chamber Washout",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Eye Anterior Chamber Washout",
   "medical_department": "Eye",
+  "nhif_code": "42045",
   "template": "Eye Anterior Chamber Washout"
  },
  {
   "description": "Hemiarthroplasty",
   "item_code": "Hemiarthroplasty",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Hemiarthroplasty",
+  "nhif_code": "",
   "template": "Hemiarthroplasty"
  },
  {
   "description": "Ingrowing Toe Nail",
   "item_code": "Ingrowing Toe Nail",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Ingrowing Toe Nail",
   "medical_department": "General Surgery",
+  "nhif_code": "41105",
   "template": "Ingrowing Toe Nail"
  },
  {
@@ -3651,20 +4639,26 @@
   "is_not_completed": 1,
   "item_code": "Joint  Aspiration",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
+  "nhif_code": "",
   "template": "Joint Aspiration"
  },
  {
   "description": "Kelloid Excision (Minor)",
   "item_code": "Kelloid Excision ( Minor )",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "General Surgery",
+  "nhif_code": "41057",
   "template": "Kelloid Excision (Minor)"
  },
  {
   "description": "Laparotomy Colonic Resection",
   "item_code": "Laparotomy & Colonic Resection",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "General Surgery",
+  "nhif_code": "42070",
   "template": "Laparotomy & Colonic Resection"
  },
  {
@@ -3672,6 +4666,8 @@
   "is_not_completed": 1,
   "item_code": "Laryngeal  Fissure",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
+  "nhif_code": "",
   "template": "Laryngeal  Fissure"
  },
  {
@@ -3679,12 +4675,16 @@
   "is_not_completed": 1,
   "item_code": "Liver Trauma Surgical Repair",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Liver Trauma Surgical Repair",
+  "nhif_code": "",
   "template": "Liver Trauma Surgical Repair"
  },
  {
   "description": "Modified  Radical Mastoidectomy",
   "item_code": "Modified Radical Mastoidectomy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Modified  Radical Mastoidectomy",
+  "nhif_code": "",
   "template": "Modified  Radical Mastoidectomy"
  },
  {
@@ -3692,24 +4692,32 @@
   "is_not_completed": 1,
   "item_code": "Multiple Warts For Excision",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Multiple Warts For Excision",
+  "nhif_code": "",
   "template": "Multiple Warts For Excision"
  },
  {
   "description": "Myringotomy  +  Gromments Insertion",
   "item_code": "Myringotomy + Gromments Insertion",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
+  "nhif_code": "42082",
   "template": "Myringotomy  +  Gromments Insertion"
  },
  {
   "description": "Ovarian Cystectomy",
   "item_code": "Ovarian Cystectomy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Ovarian Cystectomy",
+  "nhif_code": "",
   "template": "Ovarian Cystectomy"
  },
  {
   "description": "Ovarian Drill",
   "item_code": "Ovarian Drilling",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
+  "nhif_code": "42093",
   "template": "Ovarian Drill"
  },
  {
@@ -3717,6 +4725,8 @@
   "is_not_completed": 1,
   "item_code": "Pancreaticor Cyst Drainage (Cystogastrostomy)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
+  "nhif_code": "",
   "template": "Pancreaticor Cyst Drainage (Cystogastrostomy)"
  },
  {
@@ -3724,6 +4734,8 @@
   "is_not_completed": 1,
   "item_code": "Pneumonectomy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Pneumonectomy",
+  "nhif_code": "",
   "template": "Pneumonectomy"
  },
  {
@@ -3731,6 +4743,8 @@
   "is_not_completed": 1,
   "item_code": "Proximal Shunting",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Proximal Shunting",
+  "nhif_code": "",
   "template": "Proximal Shunting"
  },
  {
@@ -3738,6 +4752,8 @@
   "is_not_completed": 1,
   "item_code": "Reduction Shoulder Joint",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Reduction Shoulder Joint",
+  "nhif_code": "",
   "template": "Reduction Shoulder Joint"
  },
  {
@@ -3745,6 +4761,8 @@
   "is_not_completed": 1,
   "item_code": "Removal  Of Foreign Body  -Ear Under Ga",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
+  "nhif_code": "",
   "template": "Removal  Of Foreign Body  -Ear Under Ga"
  },
  {
@@ -3752,6 +4770,8 @@
   "is_not_completed": 1,
   "item_code": "Removal  Of Foreign Body  Nose",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
+  "nhif_code": "",
   "template": "Removal  Of Foreign Body  Nose"
  },
  {
@@ -3759,6 +4779,8 @@
   "is_not_completed": 1,
   "item_code": "Removal Of Implant Obs/Gyn",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
+  "nhif_code": "",
   "template": "Removal Of Implant Obs/Gyn"
  },
  {
@@ -3766,6 +4788,8 @@
   "is_not_completed": 1,
   "item_code": "Repare Of Icisional Hernia",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Repare Of Icisional Hernia",
+  "nhif_code": "",
   "template": "Repare Of Icisional Hernia"
  },
  {
@@ -3773,6 +4797,8 @@
   "is_not_completed": 1,
   "item_code": "Sebaceous Cyst",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Sebaceous Cyst",
+  "nhif_code": "",
   "template": "Sebaceous Cyst"
  },
  {
@@ -3780,20 +4806,26 @@
   "is_not_completed": 1,
   "item_code": "Sequestrectomy Osteomylitis",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Sequestrectomy Osteomylitis",
+  "nhif_code": "",
   "template": "Sequestrectomy Osteomylitis"
  },
  {
   "description": "Skin Grafting (Major)",
   "item_code": "Skin Grafting (Major)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "General Surgery",
+  "nhif_code": "42107",
   "template": "Skin Grafting (Major)"
  },
  {
   "description": "Skin Grafting (Minor)",
   "item_code": "Skin Grafting (Minor)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "General Surgery",
+  "nhif_code": "41080",
   "template": "Skin Grafting (Minor)"
  },
  {
@@ -3801,6 +4833,8 @@
   "is_not_completed": 1,
   "item_code": "Stich Sinus Explorarition",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Stich Sinus Explorarition",
+  "nhif_code": "",
   "template": "Stich Sinus Explorarition"
  },
  {
@@ -3808,18 +4842,24 @@
   "is_not_completed": 1,
   "item_code": "Suprapubic Catheterization",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
+  "nhif_code": "41024",
   "template": "Suprapubic Catheterization"
  },
  {
   "description": "Suprapubic Catheterization Under Ga",
   "item_code": "Suprapubic Catheterization Under Ga",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Suprapubic Catheterization Under Ga",
+  "nhif_code": "",
   "template": "Suprapubic Catheterization Under Ga"
  },
  {
   "description": "Suprapubic Catheterization Under-La",
   "item_code": "Suprapubic Catheterization Under-La",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
+  "nhif_code": "",
   "template": "Suprapubic Catheterization Under-La"
  },
  {
@@ -3827,20 +4867,26 @@
   "is_not_completed": 1,
   "item_code": "Thoracotomy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Thoracotomy",
+  "nhif_code": "",
   "template": "Thoracotomy"
  },
  {
   "description": "Tracheostomy",
   "item_code": "Tracheostomy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Tracheostomy",
   "medical_department": "Ent",
+  "nhif_code": "42120",
   "template": "Tracheostomy"
  },
  {
   "description": "Transurethral Resection Of Bladder Tumour (Turbt)",
   "item_code": "Transurethral Resection Of Bladder Tumour (Turbt)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Urology",
+  "nhif_code": "42121",
   "template": "Transurethral Resection Of Bladder Tumour (Turbt)"
  },
  {
@@ -3848,6 +4894,8 @@
   "is_not_completed": 1,
   "item_code": "Ureterorenoscope",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Ureterorenoscope",
+  "nhif_code": "",
   "template": "Ureterorenoscope"
  },
  {
@@ -3855,6 +4903,8 @@
   "is_not_completed": 1,
   "item_code": "Vagotomy + Gastrojujumectomy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
+  "nhif_code": "",
   "template": "Vagotomy + Gastrojujumectomy"
  },
  {
@@ -3862,6 +4912,8 @@
   "is_not_completed": 1,
   "item_code": "Vertical  Hemilaryngectomy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
+  "nhif_code": "",
   "template": "Vertical  Hemilaryngectomy"
  },
  {
@@ -3869,13 +4921,17 @@
   "is_not_completed": 1,
   "item_code": "Warts For Coutry",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Warts For Coutry",
+  "nhif_code": "",
   "template": "Warts For Coutry"
  },
  {
   "description": "Wide Excision (Major) - Tumour",
   "item_code": "Wide Excision (Major) - Tumour",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "General Surgery",
+  "nhif_code": "42131",
   "template": "Wide Excision (Major) - Tumour"
  },
  {
@@ -3883,6 +4939,8 @@
   "is_not_completed": 1,
   "item_code": "Wide Excision (Minor)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
+  "nhif_code": "41090",
   "template": "Wide Excision (Minor)"
  },
  {
@@ -3890,27 +4948,35 @@
   "is_not_available_inhouse": 1,
   "item_code": "Band Ligation (Hemorrhoids)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
+  "nhif_code": "",
   "template": "Band Ligation (Hemorrhoids)"
  },
  {
   "description": "Caesarian Section (C/S)",
   "item_code": "Caesarian Section (C/S)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Obstetrics and Gynaecology",
+  "nhif_code": "42017",
   "template": "Caesarian Section (C/S)"
  },
  {
   "description": "Calcaneum Orif (Open Reduction & Internal Fixation)",
   "item_code": "Calcaneum Orif (Open Reduction & Internal Fixation)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Orthopaedics",
+  "nhif_code": "42146",
   "template": "Calcaneum Orif (Open Reduction & Internal Fixation)"
  },
  {
   "description": "Hypospadias Repair (One Stage)",
   "item_code": "Hypospadias Repair (One Stage)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "General Surgery",
+  "nhif_code": "43013",
   "template": "Hypospadias Repair (One Stage)"
  },
  {
@@ -3918,6 +4984,8 @@
   "is_not_completed": 1,
   "item_code": "Open Reduction-Temporo-Mandibular Joint (Tmj)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
+  "nhif_code": "",
   "template": "Open Reduction-Temporo-Mandibular Joint (Tmj)"
  },
  {
@@ -3925,97 +4993,125 @@
   "is_not_completed": 1,
   "item_code": "Percutaneous Endoscopic Gastrotomy (Peg)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
+  "nhif_code": "42095",
   "template": "Percutaneous Endoscopic Gastrotomy (Peg)"
  },
  {
   "description": "Tonsillectomy/Adenoidectomy/Adenoido-Tonsillectomy",
   "item_code": "Tonsillectomy/Adenoidectomy/Adenoido-Tonsillectomy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Ent",
+  "nhif_code": "42118",
   "template": "Tonsillectomy/Adenoidectomy/Adenoido-Tonsillectomy"
  },
  {
   "description": "Amputation Stump Revision Soft Tissue",
   "item_code": "Amputation Stump Revision Soft Tissue",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Amputation Stump Revision Soft Tissue",
   "medical_department": "Orthopaedics",
+  "nhif_code": "41095",
   "template": "Amputation Stump Revision Soft Tissue"
  },
  {
   "description": "Amputation Stump Revision Soft Tissue & Bone",
   "item_code": "Amputation Stump Revision Soft Tissue & Bone",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Orthopaedics",
+  "nhif_code": "41096",
   "template": "Amputation Stump Revision Soft Tissue & Bone"
  },
  {
   "description": "Bartholin's Cyst/Abscessmarsuplization (Ga)",
   "item_code": "Bartholin's Cyst/Abscess Marsupialization (Ga)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Obstetrics and Gynaecology",
+  "nhif_code": "43203",
   "template": "Bartholin'S Cyst/Abscess Marsupialization (Ga)"
  },
  {
   "description": "Bone Marrow Aspiration Biopsy & Cytology",
   "item_code": "Bone Marrow Aspiration Biopsy & Cytology",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Haematology",
+  "nhif_code": "43204",
   "template": "Bone Marrow Aspiration Biopsy & Cytology"
  },
  {
   "description": "Bronchoscopic Biopsy & Brush Histology",
   "item_code": "Bronchoscopic Biopsy & Brush Histology",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Ent",
+  "nhif_code": "6208",
   "template": "Bronchoscopic Biopsy & Brush Histology"
  },
  {
   "description": "Cervical Circlage (Mcdonalds)",
   "item_code": "Cervical Circlage (Mcdonalds)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Obstetrics and Gynaecology",
+  "nhif_code": "41010",
   "template": "Cervical Circlage (Mcdonalds)"
  },
  {
   "description": "Cervical Circlage (Shrodkar)",
   "item_code": "Cervical Circlage (Shrodkar)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Obstetrics and Gynaecology",
+  "nhif_code": "41011",
   "template": "Cervical Circlage (Shrodkar)"
  },
  {
   "description": "Cystoscopy + Eua + Biopsy",
   "item_code": "Cystoscopy + Eua + Biopsy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Urology",
+  "nhif_code": "41023",
   "template": "Cystoscopy + Eua + Biopsy"
  },
  {
   "description": "Cystoscopy +Ureteric Catheterization",
   "item_code": "Cystoscopy +Ureteric Catheterization",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Urology",
+  "nhif_code": "41024",
   "template": "Cystoscopy +Ureteric Catheterization"
  },
  {
   "description": "Dialation & Curettage (D&C)",
   "item_code": "Dilation & Curettage (D&C)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Obstetrics and Gynaecology",
+  "nhif_code": "43209",
   "template": "Dilation & Curettage (D&C)"
  },
  {
   "description": "Evacuation For Incomplete Abortion",
   "item_code": "Evacuation For Incomplete Abortion",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Evacuation For Incomplete Abortion",
   "medical_department": "Obstetrics and Gynaecology",
+  "nhif_code": "41068",
   "template": "Evacuation For Incomplete Abortion"
  },
  {
   "description": "Flap Excision (Dental)",
   "item_code": "Flap Excision (Dental)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dental",
+  "nhif_code": "41046",
   "template": "Flap Excision (Dental)"
  },
  {
@@ -4023,6 +5119,8 @@
   "is_not_completed": 1,
   "item_code": "Foot One/Two Phalanges Amputation",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
+  "nhif_code": "",
   "template": "Foot One/Two Phalanges Amputation"
  },
  {
@@ -4030,41 +5128,53 @@
   "is_not_completed": 1,
   "item_code": "In Growing Toe/Nail Excision - Foot",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
+  "nhif_code": "",
   "template": "In Growing Toe/Nail Excision - Foot"
  },
  {
   "description": "Incision & Drainage - Ischio Rectal Abscess",
   "item_code": "Incision & Drainage - Ischio Rectal Abscess",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "General Surgery",
+  "nhif_code": "41052",
   "template": "Incision & Drainage - Ischio Rectal Abscess"
  },
  {
   "description": "Keloid Excision",
   "item_code": "Keloid Excision",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "General Surgery",
+  "nhif_code": "43210",
   "template": "Keloid Excision"
  },
  {
   "description": "Laparoscopy & Dye Insufflation",
   "item_code": "Laparoscopy & Dye Insufflation",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "General Surgery",
+  "nhif_code": "41059",
   "template": "Laparoscopy & Dye Insufflation"
  },
  {
   "description": "Lipoma Excision (Major)",
   "item_code": "Lipoma Excision (Major)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "General Surgery",
+  "nhif_code": "41062",
   "template": "Lipoma Excision (Major)"
  },
  {
   "description": "Lipoma Excision (Minor)",
   "item_code": "Lipoma Excision (Minor)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "General Surgery",
+  "nhif_code": "41063",
   "template": "Lipoma Excision (Minor)"
  },
  {
@@ -4072,6 +5182,8 @@
   "is_not_completed": 1,
   "item_code": "Manual Vacuum Aspiration (Mva) For Incomplete Abortion",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
+  "nhif_code": "",
   "template": "Manual Vacuum Aspiration (Mva) For Incomplete Abortion"
  },
  {
@@ -4079,6 +5191,8 @@
   "is_not_completed": 1,
   "item_code": "Plantar Fasciotomy Open - Foot",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
+  "nhif_code": "",
   "template": "Plantar Fasciotomy Open - Foot"
  },
  {
@@ -4086,13 +5200,17 @@
   "is_not_completed": 1,
   "item_code": "Plantar Fasciotomy Percutaneous - Foot",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
+  "nhif_code": "",
   "template": "Plantar Fasciotomy Percutaneous - Foot"
  },
  {
   "description": "Suction And Curretage For Molar Pregnancy",
   "item_code": "Suction And Curretage For Molar Pregnancy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Suction And Curretage For Molar Pregnancy",
   "medical_department": "Obstetrics and Gynaecology",
+  "nhif_code": "41083",
   "template": "Suction And Curretage For Molar Pregnancy"
  },
  {
@@ -4100,6 +5218,8 @@
   "is_not_completed": 1,
   "item_code": "Tendon Osseo Ligament Operation",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Tendon Osseo Ligament Operation",
+  "nhif_code": "",
   "template": "Tendon Osseo Ligament Operation"
  },
  {
@@ -4107,27 +5227,35 @@
   "is_not_completed": 1,
   "item_code": "Third Degree Vaginal Tear Repair",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Third Degree Vaginal Tear Repair",
+  "nhif_code": "41088",
   "template": "Third Degree Vaginal Tear Repair"
  },
  {
   "description": "Abdominal Taping(Ascitic Tapping)",
   "item_code": "Abdominal Taping(Ascitic Tapping)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "General Surgery",
+  "nhif_code": "6102",
   "template": "Abdominal Taping(Ascitic Tapping)"
  },
  {
   "description": "Closed Urinary Drainage System",
   "item_code": "Closed Urinary Drainage System",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "General",
+  "nhif_code": "6531",
   "template": "Closed Urinary Drainage System"
  },
  {
   "description": "Manual Removal Of Faeces",
   "item_code": "Manual Removal Of Faeces",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Manual Removal Of Faeces",
   "medical_department": "General Surgery",
+  "nhif_code": "5030",
   "template": "Manual Removal Of Faeces"
  },
  {
@@ -4135,47 +5263,61 @@
   "is_not_completed": 1,
   "item_code": "Antral Wash Out",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Antral Wash Out",
+  "nhif_code": "",
   "template": "Antral Wash Out"
  },
  {
   "description": "Cardiac Monitor -24Hrs",
   "item_code": "Cardiac Monitor -24Hrs",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Accident And Emergency Care",
+  "nhif_code": "",
   "template": "Cardiac Monitor -24Hrs"
  },
  {
   "description": "Cardiac Monitor -4Hrs",
   "item_code": "Cardiac Monitor -4Hrs",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Accident And Emergency Care",
+  "nhif_code": "",
   "template": "Cardiac Monitor -4Hrs"
  },
  {
   "description": "Catheterization",
   "item_code": "Catheterization",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Catheterization",
+  "nhif_code": "",
   "template": "Catheterization"
  },
  {
   "description": "Cricothyrotomy",
   "item_code": "Cricothyrotomy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Cricothyrotomy",
   "medical_department": "Ent",
+  "nhif_code": "6532",
   "template": "Cricothyrotomy"
  },
  {
   "description": "Venous Cut Down",
   "item_code": "Venous Cut Down",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Venous Cut Down",
   "medical_department": "Accident And Emergency Care",
+  "nhif_code": "6104",
   "template": "Venous Cut Down"
  },
  {
   "description": "Enema Procedure",
   "item_code": "Enema Procedure",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "General",
+  "nhif_code": "",
   "template": "Enema Procedure"
  },
  {
@@ -4183,6 +5325,8 @@
   "is_not_available_inhouse": 1,
   "item_code": "Exchange Blood Transfusion",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Exchange Blood Transfusion",
+  "nhif_code": "",
   "template": "Exchange Blood Transfusion"
  },
  {
@@ -4190,13 +5334,17 @@
   "is_not_completed": 1,
   "item_code": "Feeding Pump Use",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Feeding Pump Use",
+  "nhif_code": "",
   "template": "Feeding Pump Use"
  },
  {
   "description": "Gastric Lavage",
   "item_code": "Gastric Lavage",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Gastric Lavage",
   "medical_department": "General",
+  "nhif_code": "60369",
   "template": "Gastric Lavage"
  },
  {
@@ -4204,6 +5352,8 @@
   "is_not_completed": 1,
   "item_code": "Gtn Spray Puff",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Gtn Spray Puff",
+  "nhif_code": "",
   "template": "Gtn Spray Puff"
  },
  {
@@ -4211,6 +5361,8 @@
   "is_not_completed": 1,
   "item_code": "Holter Monitor 24Hrs",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Holter Monitor 24hrs",
+  "nhif_code": "",
   "template": "Holter Monitor 24Hrs"
  },
  {
@@ -4218,6 +5370,8 @@
   "is_not_completed": 1,
   "item_code": "Infusion Pump Use",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Infusion Pump Use",
+  "nhif_code": "",
   "template": "Infusion Pump Use"
  },
  {
@@ -4225,6 +5379,8 @@
   "is_not_completed": 1,
   "item_code": "Intubation",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Intubation",
+  "nhif_code": "",
   "template": "Intubation"
  },
  {
@@ -4232,6 +5388,8 @@
   "is_not_completed": 1,
   "item_code": "Invasive Mechanical Ventilation",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Invasive Mechanical Ventilation",
+  "nhif_code": "",
   "template": "Invasive Mechanical Ventilation"
  },
  {
@@ -4239,6 +5397,8 @@
   "is_not_completed": 1,
   "item_code": "Major Burn Wound Dressing Under Ga",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Major Burn Wound Dressing Under Ga",
+  "nhif_code": "",
   "template": "Major Burn Wound Dressing Under Ga"
  },
  {
@@ -4246,6 +5406,8 @@
   "is_not_completed": 1,
   "item_code": "Manipulation(Soft Tissue/Joint)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
+  "nhif_code": "",
   "template": "Manipulation(Soft Tissue/Joint)"
  },
  {
@@ -4253,6 +5415,8 @@
   "is_not_completed": 1,
   "item_code": "Nasogastric Tube (Ngt) For Feeding",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
+  "nhif_code": "",
   "template": "Nasogastric Tube (Ngt) For Feeding"
  },
  {
@@ -4260,6 +5424,8 @@
   "is_not_completed": 1,
   "item_code": "Ngt Insertion",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Ngt Insertion",
+  "nhif_code": "",
   "template": "Ngt Insertion"
  },
  {
@@ -4267,6 +5433,8 @@
   "is_not_completed": 1,
   "item_code": "Non Invasive Mechanical Ventilation",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Non Invasive Mechanical Ventilation",
+  "nhif_code": "",
   "template": "Non Invasive Mechanical Ventilation"
  },
  {
@@ -4274,6 +5442,8 @@
   "is_not_completed": 1,
   "item_code": "Oxygen Administaration-Large Cylinder",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
+  "nhif_code": "",
   "template": "Oxygen Administaration-Large Cylinder"
  },
  {
@@ -4281,6 +5451,8 @@
   "is_not_completed": 1,
   "item_code": "Pericardiocentesis",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Pericardiocentesis",
+  "nhif_code": "",
   "template": "Pericardiocentesis"
  },
  {
@@ -4288,6 +5460,8 @@
   "is_not_completed": 1,
   "item_code": "Removal Of Catheter",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Removal Of Catheter",
+  "nhif_code": "",
   "template": "Removal Of Catheter"
  },
  {
@@ -4295,6 +5469,8 @@
   "is_not_completed": 1,
   "item_code": "Skin Curettage",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Skin Curettage",
+  "nhif_code": "",
   "template": "Skin Curettage"
  },
  {
@@ -4302,6 +5478,8 @@
   "is_not_completed": 1,
   "item_code": "Subdural Tapping",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Subdural Tapping",
+  "nhif_code": "",
   "template": "Subdural Tapping"
  },
  {
@@ -4309,6 +5487,8 @@
   "is_not_completed": 1,
   "item_code": "Suction Pump Machine Use",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
+  "nhif_code": "",
   "template": "Suction Pump Machine Use"
  },
  {
@@ -4316,6 +5496,8 @@
   "is_not_completed": 1,
   "item_code": "Surgical Wound Dressing",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Surgical Wound Dressing",
+  "nhif_code": "",
   "template": "Surgical Wound Dressing"
  },
  {
@@ -4323,6 +5505,8 @@
   "is_not_completed": 1,
   "item_code": "Syringe Pump Use",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
+  "nhif_code": "",
   "template": "Syringe Pump Use"
  },
  {
@@ -4330,6 +5514,8 @@
   "is_not_completed": 1,
   "item_code": "Transcutaneous Electrical Nerve Stimulation (Tens)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
+  "nhif_code": "",
   "template": "Transcutaneous Electrical Nerve Stimulation (Tens)"
  },
  {
@@ -4337,6 +5523,8 @@
   "is_not_completed": 1,
   "item_code": "Umbilical Vein/Artery Cannulation",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
+  "nhif_code": "",
   "template": "Umbilical Vein/Artery Cannulation"
  },
  {
@@ -4344,34 +5532,44 @@
   "is_not_completed": 1,
   "item_code": "Venous Puncture(Canulation)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
+  "nhif_code": "",
   "template": "Venous Puncture(Canulation)"
  },
  {
   "description": "Blood Transfusion",
   "item_code": "Blood Transfusion",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Blood Transfusion",
   "medical_department": "Accident And Emergency Care",
+  "nhif_code": "6569",
   "template": "Blood Transfusion"
  },
  {
   "description": "Crape Bandage  - 5 Cm",
   "item_code": "Crape Bandage  - 5 Cm",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dressing",
+  "nhif_code": "12023",
   "template": "Crape Bandage  - 5 Cm"
  },
  {
   "description": "Crape Bandage - 10 Cm",
   "item_code": "Crape Bandage - 10 Cm",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dressing",
+  "nhif_code": "12023",
   "template": "Crape Bandage - 10 Cm"
  },
  {
   "description": "Crape Bandage - 7.5 Cm",
   "item_code": "Crape Bandage - 7.5 Cm",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dressing",
+  "nhif_code": "12023",
   "template": "Crape Bandage - 7.5 Cm"
  },
  {
@@ -4379,6 +5577,8 @@
   "is_not_completed": 1,
   "item_code": "Postnatal Care (Pns)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
+  "nhif_code": "",
   "template": "Postnatal Care (Pns)"
  },
  {
@@ -4386,12 +5586,16 @@
   "is_not_available_inhouse": 1,
   "item_code": "Biventricular Device Interrogation",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
+  "nhif_code": "",
   "template": "Biventricular Device Interrogation"
  },
  {
   "description": "Audiograph",
   "item_code": "Audiograph",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Audiograph",
+  "nhif_code": "5317",
   "template": "Audiograph"
  },
  {
@@ -4399,6 +5603,8 @@
   "is_not_available_inhouse": 1,
   "item_code": "Auditory Comprehension Management (Per Session)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
+  "nhif_code": "",
   "template": "Auditory Comprehension Management (Per Session)"
  },
  {
@@ -4406,6 +5612,8 @@
   "is_not_available_inhouse": 1,
   "item_code": "Auditory Training (Per Session)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
+  "nhif_code": "",
   "template": "Auditory Training (Per Session)"
  },
  {
@@ -4413,13 +5621,17 @@
   "is_not_available_inhouse": 1,
   "item_code": "Augmentative Alternative Communication Training (Per Session)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
+  "nhif_code": "",
   "template": "Augmentative Alternative Communication Training (Per Session)"
  },
  {
   "description": "Dysphagia Management - Per Session",
   "item_code": "Dysphagia Management - Per Session",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Ent",
+  "nhif_code": "",
   "template": "Dysphagia Management - Per Session"
  },
  {
@@ -4427,6 +5639,8 @@
   "is_not_available_inhouse": 1,
   "item_code": "Expressive Management - Per Session",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
+  "nhif_code": "",
   "template": "Expressive Management - Per Session"
  },
  {
@@ -4434,6 +5648,8 @@
   "is_not_completed": 1,
   "item_code": "Hearing Aid Trial",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
+  "nhif_code": "",
   "template": "Hearing Aid Trial"
  },
  {
@@ -4441,6 +5657,8 @@
   "is_not_completed": 1,
   "item_code": "Indwelling Catheter",
   "item_group": "Healthcare",
+  "jubilee_item_name": "",
+  "nhif_code": "",
   "template": "Indwelling Catheter"
  },
  {
@@ -4448,6 +5666,8 @@
   "is_not_completed": 1,
   "item_code": "Insulin per dose",
   "item_group": "Healthcare",
+  "jubilee_item_name": "",
+  "nhif_code": "",
   "template": "Insulin per dose"
  },
  {
@@ -4455,6 +5675,8 @@
   "is_not_completed": 1,
   "item_code": "Stomach Washout",
   "item_group": "Healthcare",
+  "jubilee_item_name": "",
+  "nhif_code": "",
   "template": "Stomach Washout"
  },
  {
@@ -4462,48 +5684,62 @@
   "is_not_completed": 1,
   "item_code": "Intra-articular Injection",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
+  "nhif_code": "6505",
   "template": "Intra-articular Injection"
  },
  {
   "description": "Hysterectomy Sub",
   "item_code": "Hysterectomy",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Hysterectomy",
   "medical_department": "Obstetrics and Gynaecology",
+  "nhif_code": "42060",
   "template": "Hysterectomy"
  },
  {
   "description": "Acute Heamodialysis",
   "item_code": "Acute Heamodialysis",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Acute Heamodialysis",
   "medical_department": "Dialysis",
+  "nhif_code": "6234",
   "template": "Acute Heamodialysis"
  },
  {
   "description": "Hand Implant Removal (Plates,Screws,Nails,External Fixators)",
   "item_code": "Hand Implant Removal (Plates,Screws,Nails,External Fixators)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Orthopaedics",
+  "nhif_code": "42176",
   "template": "Hand Implant Removal (Plates,Screws,Nails,External Fixators)"
  },
  {
   "description": "Humerus Implant Removal (Plates,Screws,Nails,External Fixators)",
   "item_code": "Humerus Implant Removal (Plates,Screws,Nails,External Fixators)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Orthopaedics",
+  "nhif_code": "42180",
   "template": "Humerus Implant Removal (Plates,Screws,Nails,External Fixators)"
  },
  {
   "description": "Radius / Ulna Implant Removal(ExternalFixators,Plates,Nails,Screws)",
   "item_code": "Radius / Ulna Implant Removal(ExternalFixators,Plates,Nails,Screws)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Orthopaedics",
+  "nhif_code": "42198",
   "template": "Radius / Ulna Implant Removal(ExternalFixators,Plates,Nails,Screws)"
  },
  {
   "description": "Bubble CPAP",
   "item_code": "Bubble CPAP",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Bubble Cpap",
   "medical_department": "Maternity",
+  "nhif_code": "",
   "template": "Bubble CPAP"
  },
  {
@@ -4511,118 +5747,152 @@
   "description": "Frame Repair",
   "item_code": "Frame Repair",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Eye",
+  "nhif_code": "",
   "template": "Frame Repair"
  },
  {
   "description": "Chemotherapy Supervision",
   "item_code": "Chemotherapy Supervision",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Oncology",
+  "nhif_code": "",
   "template": "Chemotherapy Supervision"
  },
  {
   "description": "Myringotomy",
   "item_code": "Myringotomy",
   "item_group": "Surgery 6",
+  "jubilee_item_name": "",
+  "nhif_code": "",
   "template": "Myringotomy"
  },
  {
   "description": "Kioo Dressing",
   "item_code": "Kioo Dressing",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dressing",
+  "nhif_code": "",
   "template": "Kioo Dressing"
  },
  {
   "description": "Kioo Suturing At Opd Level",
   "item_code": "Kioo Suturing At Opd Level",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dressing",
+  "nhif_code": "",
   "template": "Kioo Suturing At Opd Level"
  },
  {
   "description": "Kioo Suture Removal",
   "item_code": "Kioo Suture Removal",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Dressing",
+  "nhif_code": "",
   "template": "Kioo Suture Removal"
  },
  {
   "description": "Minor Frame Repair",
   "item_code": "Minor Frame Repair",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "Minor Frame Repair",
   "medical_department": "Eye",
+  "nhif_code": "",
   "template": "Minor Frame Repair"
  },
  {
   "description": "Accessories (Eye)",
   "item_code": "Accessories (Eye)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Eye",
+  "nhif_code": "",
   "template": "Accessories (Eye)"
  },
  {
   "description": "Post Stroke Care",
   "item_code": "Post Stroke Care",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Home Care Service",
+  "nhif_code": "",
   "template": "Post Stroke Care"
  },
  {
   "description": "Palliative Care",
   "item_code": "Palliative Care",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Home Care Service",
+  "nhif_code": "",
   "template": "Palliative Care"
  },
  {
   "description": "Intravenous Medication/Infusion (24 Hrs)",
   "item_code": "Intravenous Medication/Infusion (24 Hrs)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Home Care Service",
+  "nhif_code": "",
   "template": "Intravenous Medication/Infusion (24 Hrs)"
  },
  {
   "description": "Diabetic Counselling Consultation",
   "item_code": "Diabetic Counselling Consultation",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Home Care Service",
+  "nhif_code": "",
   "template": "Diabetic Counselling Consultation"
  },
  {
   "description": "Injections (IM/IV)",
   "item_code": "Injections (IM/IV)",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Home Care Service",
+  "nhif_code": "",
   "template": "Injections (IM/IV)"
  },
  {
   "description": "Changing Nasal Gastric Tube",
   "item_code": "Changing Nasal Gastric Tube",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Home Care Service",
+  "nhif_code": "",
   "template": "Changing Nasal Gastric Tube"
  },
  {
   "description": "Changing Catheter",
   "item_code": "Changing Catheter",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Home Care Service",
+  "nhif_code": "",
   "template": "Changing Catheter"
  },
  {
   "description": "Electrocardioversion",
   "item_code": "Electrocardioversion",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Accident And Emergency Care",
+  "nhif_code": "6218",
   "template": "Electrocardioversion"
  },
  {
   "description": "Camp Cataract Surgery",
   "item_code": "Camp Cataract Surgery",
   "item_group": "Clinical Procedure",
+  "jubilee_item_name": "",
   "medical_department": "Eye",
+  "nhif_code": "",
   "template": "Camp Cataract Surgery"
  }
 ]
