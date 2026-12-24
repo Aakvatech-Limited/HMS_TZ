@@ -1,12 +1,34 @@
+import os
 from functools import cached_property
 
-from hms_tz.hms_tz.setup_records.creator import SERVICE_GROUPS, load_templates
+import frappe
 
+from hms_tz.hms_tz.setup_records.standard_records import DATA_DIR
+
+# Service groups in creation order: (DocType, name field, Setup Status check of the facility offering it).
+SERVICE_GROUPS = (
+	("Lab Test Template", "lab_test_code", "offers_lab_tests"),
+	("Radiology Examination Template", "procedure_name", "offers_radiology"),
+	("Clinical Procedure Template", "template", "offers_procedures"),
+	("Therapy Type", "therapy_type", "offers_therapies"),
+	("Medication", "medication_name", "offers_medications"),
+)
+DATA_FILES = {
+	"Lab Test Template": "lab.json",
+	"Radiology Examination Template": "radiology.json",
+	"Clinical Procedure Template": "procedure.json",
+	"Medication": "medication.json",
+	"Therapy Type": "therapy.json",
+}
 NAME_FIELDS = {doctype: name_field for doctype, name_field, _flag in SERVICE_GROUPS}
 
 
+def load_templates(doctype):
+	return frappe.get_file_json(os.path.join(DATA_DIR, DATA_FILES[doctype]))
+
+
 class CatalogueEntries:
-	"""The starter file rows of the services, which hold their NHIF code and Jubilee item name."""
+	"""The starter file rows of the services, which hold their details, NHIF code and Jubilee item name."""
 
 	@cached_property
 	def rows(self):
