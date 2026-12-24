@@ -16,6 +16,25 @@
       variant="outline"
       :class="field.highlight && 'rounded-4 ring-2 ring-orange-400 shadow-md'"
     />
+    <Link
+      v-else-if="field.search_method"
+      class="form-control"
+      :value="data[section.doctype][field.name]"
+      :doctype="field.options || section.doctype"
+      :search-method="field.search_method"
+      :filters="field.filters"
+      :page-length="SEARCH_PAGE_LENGTH"
+      :placeholder="`Search by name or code`"
+      @change="(value) => setSearched(field, value)"
+      @select="(option) => setDetail(field, option.description)"
+    >
+      <template #item-label="{ option }">
+        <div class="min-w-0">
+          <p class="truncate">{{ option.description }}</p>
+          <p class="text-xs text-gray-600">{{ option.value }}</p>
+        </div>
+      </template>
+    </Link>
     <Select
       v-else-if="field.type === 'Select'"
       :options="field.options"
@@ -85,6 +104,18 @@ const props = defineProps({
   section: Object,
   data: Object,
 });
+
+const SEARCH_PAGE_LENGTH = 20;
+
+function setSearched(field, value) {
+  props.data[props.section.doctype][field.name] = value;
+  if (!value) setDetail(field, "");
+}
+
+// The field that names the picked value, such as the item of a code.
+function setDetail(field, text) {
+  if (field.detail) props.data[props.section.doctype][field.detail] = text;
+}
 </script>
 
 <style scoped>

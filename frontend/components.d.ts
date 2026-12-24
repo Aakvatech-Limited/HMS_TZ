@@ -32,6 +32,7 @@ declare module 'vue' {
     Fields: typeof import('./src/components/controls/Fields.vue')['default']
     InvoiceDetail: typeof import('./src/components/appointments/reception/InvoiceDetail.vue')['default']
     JubileeAuthorizationSection: typeof import('./src/components/appointments/create/JubileeAuthorizationSection.vue')['default']
+    JubileeMatches: typeof import('./src/components/setup/JubileeMatches.vue')['default']
     Link: typeof import('./src/components/controls/Link.vue')['default']
     MakePaymentsDialog: typeof import('./src/components/appointments/reception/MakePaymentsDialog.vue')['default']
     MyInvoicesDialog: typeof import('./src/components/appointments/reception/MyInvoicesDialog.vue')['default']

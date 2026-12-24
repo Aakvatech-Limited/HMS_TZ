@@ -1,5 +1,6 @@
 import frappe
 from frappe import _
+from frappe.utils import cint
 
 from hms_tz.api.setup import get_company_setup
 from hms_tz.hms_tz.setup_screens.appointment_type import AppointmentType
@@ -60,6 +61,7 @@ def get_screen_fields(screen):
 		"is_read_only": records.is_read_only,
 		"has_child_rows": bool(records.child_table),
 		"assigns_service_unit": records.assigns_service_unit,
+		"proposes_codes": records.proposes_codes,
 		"fields": records.fields,
 		"list_filters": records.list_filter_fields,
 	}
@@ -124,3 +126,30 @@ def get_record_child_rows(screen, company, name, start=0):
 	records = get_screen(screen, company)
 	frappe.has_permission(records.doctype, "read", doc=name, throw=True)
 	return records.get_child_rows(name, start)
+
+
+@frappe.whitelist(methods=["POST"])
+def get_code_matches(company: str):
+	"""Jubilee codes proposed for the company's services that have none."""
+	screen = get_screen("insurer_codes", company)
+	frappe.has_permission(screen.doctype, "read", throw=True)
+	return screen.get_matches()
+
+
+@frappe.whitelist(methods=["POST"])
+def link_code_matches(company: str, codes: str | dict):
+	"""Link the accepted {item: Jubilee code} proposals."""
+	screen = get_screen("insurer_codes", company)
+	frappe.has_permission(screen.doctype, "write", throw=True)
+	return screen.link_matches(frappe.parse_json(codes))
+
+
+@frappe.whitelist(methods=["GET", "POST"])
+def search_jubilee_items(txt: str = "", filters: str | dict | None = None, page_length: str | int = 20):
+	"""Picker rows of Jubilee items; filters hold the company, the service and its service_type."""
+	filters = frappe.parse_json(filters) or {}
+	screen = get_screen("insurer_codes", filters.get("company"))
+	frappe.has_permission(screen.doctype, "read", throw=True)
+	return screen.jubilee_items.search(
+		txt, filters.get("service"), filters.get("service_type"), cint(page_length)
+	)

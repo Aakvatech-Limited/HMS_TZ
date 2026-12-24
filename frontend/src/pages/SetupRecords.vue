@@ -84,6 +84,12 @@
                   :loading="isGroupRunning(group, actionRuns)"
                 />
               </Dropdown>
+              <JubileeMatches
+                v-if="screen.data.proposes_codes"
+                :company="company"
+                :disabled="!records.data.settings_complete"
+                @linked="records.reload()"
+              />
               <Button
                 v-if="screen.data.assigns_service_unit"
                 label="Assign service unit"
@@ -300,6 +306,7 @@
 
 <script setup>
 import FieldMap from "@/components/controls/FieldMap.vue";
+import JubileeMatches from "@/components/setup/JubileeMatches.vue";
 import SetupLayout from "@/components/setup/SetupLayout.vue";
 import { serverErrorText, useToast } from "@/composables/useToast";
 import {
