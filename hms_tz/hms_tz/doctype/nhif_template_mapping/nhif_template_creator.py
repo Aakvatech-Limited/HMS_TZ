@@ -13,7 +13,12 @@ from hms_tz.hms_tz.doctype.nhif_template_mapping.nhif_knowledge import (
 	THERAPY,
 	get_knowledge,
 )
-from hms_tz.hms_tz.setup_records.standard_records import create_template_masters, get_nhif_customer
+from hms_tz.hms_tz.setup_records.standard_records import (
+	create_template_masters,
+	get_coded_items,
+	get_nhif_customer,
+)
+from hms_tz.hms_tz.setup_records.template_details import TemplateDetails
 
 # Fields each template takes from its name; its controller names the Item after the first item code field.
 NAME_FIELDS = {
@@ -33,7 +38,7 @@ class NHIFTemplateCreator:
 	"""Creates what a confirmed NHIF Template Mapping proposes, and puts the NHIF code on each Item.
 
 	A code that an Item already holds creates nothing. A template or Item that already exists is only given the
-	NHIF code; nothing else of it changes. Templates are inserted with missing mandatory values, which users complete on the template screens.
+	NHIF code; nothing else of it changes. A new template takes the details of its starter row. Templates are inserted with missing mandatory values, which users complete on the template screens.
 	"""
 
 	def __init__(self, company):
@@ -42,6 +47,7 @@ class NHIFTemplateCreator:
 		if not self.customer:
 			frappe.throw(_("Set the NHIF customer of {0} in its HMS TZ Setting first.").format(company))
 		create_template_masters(company)
+		self.details = TemplateDetails()
 
 	def create(self, mapping):
 		"""Create or map the mapping's records and return them as created_records rows."""
@@ -97,7 +103,9 @@ class NHIFTemplateCreator:
 		if frappe.db.exists(doctype, name):
 			self.add_code(frappe.db.get_value(doctype, name, "item"), code)
 			return get_record(doctype, name, "Mapped")
-		template = frappe.get_doc({"doctype": doctype, **self.get_template_values(doctype, name, values)})
+		values = self.get_template_values(doctype, name, values)
+		values.update(self.details.get_missing(doctype, name, code, values))
+		template = frappe.get_doc({"doctype": doctype, **values})
 		template.flags.ignore_mandatory = True
 		template.insert(ignore_permissions=True)
 		item = frappe.db.get_value(doctype, template.name, "item")
@@ -198,12 +206,7 @@ class NHIFTemplateCreator:
 	@property
 	def coded_items(self):
 		"""{Item: NHIF code} of the Items that hold one."""
-		rows = frappe.get_all(
-			"Item Customer Detail",
-			filters={"parenttype": "Item", "customer_name": self.customer, "ref_code": ["is", "set"]},
-			fields=["parent", "ref_code"],
-		)
-		return {row.parent: row.ref_code for row in rows}
+		return get_coded_items(self.customer)
 
 	def add_code(self, item, code):
 		"""Put the NHIF code on the Item for the NHIF customer; an Item holds one NHIF code."""
