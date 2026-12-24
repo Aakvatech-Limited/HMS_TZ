@@ -17,12 +17,7 @@ from hms_tz.hms_tz.doctype.nhif_template_mapping.nhif_knowledge import (
 	get_knowledge,
 )
 from hms_tz.hms_tz.doctype.nhif_template_mapping.nhif_template_creator import NHIFTemplateCreator
-from hms_tz.hms_tz.doctype.setup_status.catalogue import (
-	NHIF_SOURCE,
-	check_source_allowed,
-	get_skip_text,
-	lock_catalogue_source,
-)
+from hms_tz.hms_tz.setup_records.creator import has_uncoded_starter_templates
 from hms_tz.hms_tz.setup_records.standard_records import create_template_masters
 
 NHIF_ITEM_FIELDS = ("itemcode", "itemname", "itemtypeid", "servicetypeid", "strength", "dosage")
@@ -51,7 +46,6 @@ class NHIFTemplateMapping(Document):
 
 def classify_new_nhif_items(company):
 	"""Add a mapping for each active NHIF item of the company's price package that has none yet."""
-	check_source_allowed(company, NHIF_SOURCE)
 	create_template_masters(company)
 	classifier = NHIFClassifier(extra_entries=get_confirmed_entries())
 	items = get_new_nhif_items(company)
@@ -107,10 +101,7 @@ def get_confirmed_entries():
 def create_mappings(company, names):
 	"""Create the records of the mappings; a failed mapping keeps its error and the others go on."""
 	creator = NHIFTemplateCreator(company)
-	statuses = [create_mapping(creator, name) for name in names]
-	if "Created" in statuses:
-		lock_catalogue_source(frappe.db.get_value("HMS TZ Setting", {"company": company}), NHIF_SOURCE)
-	return statuses
+	return [create_mapping(creator, name) for name in names]
 
 
 def create_mapping(creator, name):
@@ -158,10 +149,11 @@ def retry_failed(company):
 
 
 def create_nhif_templates(setting, progress):
-	"""Setup runner step: classify the company's NHIF items, then create every sure proposal."""
-	skipped = get_skip_text(setting, NHIF_SOURCE)
-	if skipped:
-		return skipped
+	"""Setup runner step: classify the company's NHIF items, then create every sure proposal.
+
+	Where the starter catalogue already made services without an NHIF code, the proposals are only listed,
+	as creating them could make a service twice.
+	"""
 	company = frappe.db.get_value("HMS TZ Setting", setting, "company")
 	if not frappe.db.get_value("HMS TZ Setting", setting, "enable_nhif_api"):
 		return _("NHIF is off")
@@ -172,15 +164,17 @@ def create_nhif_templates(setting, progress):
 			)
 		)
 	classify_new_nhif_items(company)
+	creator = NHIFTemplateCreator(company)
+	if has_uncoded_starter_templates(creator):
+		return _(
+			"Starter catalogue templates exist, so nothing was created. Accept the proposals on the NHIF templates page: {0}"
+		).format(get_summary())
 	names = frappe.get_all(
 		"NHIF Template Mapping", filters={"status": "Proposed"}, pluck="name", order_by="nhif_code asc"
 	)
 	progress.set_total(len(names))
-	creator = NHIFTemplateCreator(company)
 	for name in names:
 		progress.advance(added=int(create_mapping(creator, name) == "Created"))
-	if progress.added:
-		lock_catalogue_source(setting, NHIF_SOURCE)
 	return get_summary()
 
 
