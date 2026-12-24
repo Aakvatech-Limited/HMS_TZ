@@ -35,7 +35,7 @@ def make_row(service_unit="_Test MCR Pharmacy A", quantity=2, **values):
 	)
 
 
-def get_warehouse_from_service_unit(service_unit):
+def get_warehouse_from_service_unit(service_unit, item_code=None):
 	return SERVICE_UNIT_WAREHOUSE[service_unit]
 
 

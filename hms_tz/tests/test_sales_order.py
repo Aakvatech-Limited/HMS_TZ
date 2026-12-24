@@ -51,7 +51,7 @@ def get_cached_value(doctype, name, fieldname, *args, **kwargs):
 	return name, name
 
 
-def get_warehouse_from_service_unit(service_unit):
+def get_warehouse_from_service_unit(service_unit, item_code=None):
 	if service_unit not in SERVICE_UNIT_WAREHOUSE:
 		frappe.throw(f"Warehouse is missing in Healthcare Service Unit {service_unit}")
 	return SERVICE_UNIT_WAREHOUSE[service_unit]

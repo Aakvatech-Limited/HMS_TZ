@@ -205,9 +205,7 @@ class MedicationChangeRequest(Document):
 			self.insurance_company = encounter_doc.insurance_company
 
 		for row in encounter_doc.drug_prescription:
-			if self.delivery_note and self.warehouse != get_warehouse_from_service_unit(
-				row.healthcare_service_unit
-			):
+			if self.delivery_note and self.warehouse != get_drug_warehouse(row):
 				continue
 
 			self.set_drugs(
@@ -567,7 +565,7 @@ class MedicationChangeRequest(Document):
 				"dosage_info": dosage_info,
 				"qty": row.quantity - row.quantity_returned,
 				"delivery_date": nowdate(),
-				"warehouse": get_warehouse_from_service_unit(row.healthcare_service_unit),
+				"warehouse": get_drug_warehouse(row),
 				"reference_dt": row.get("doctype"),
 				"reference_dn": row.get("name"),
 				"healthcare_practitioner": encounter_doc.get("practitioner"),
@@ -594,7 +592,7 @@ class MedicationChangeRequest(Document):
 		dn_doc.hms_tz_original_items = []
 
 		for row in encounter_doc.drug_prescription:
-			warehouse = get_warehouse_from_service_unit(row.healthcare_service_unit)
+			warehouse = get_drug_warehouse(row)
 			if warehouse != dn_doc.set_warehouse:
 				continue
 
@@ -795,9 +793,16 @@ def set_amount(self, row, mop=""):
 		row.amount = get_mop_amount(item_code, mop, self.company, self.patient)
 
 
+def get_drug_warehouse(row):
+	item_code = frappe.get_cached_value("Medication", row.drug_code, "item")
+	return get_warehouse_from_service_unit(row.healthcare_service_unit, item_code)
+
+
 @frappe.whitelist()
 def validate_healthcare_service_unit(warehouse, item, method):
-	if warehouse != get_warehouse_from_service_unit(item.healthcare_service_unit):
+	drug_warehouse = get_drug_warehouse(item)
+	# A non-stock drug may have a service unit without a warehouse.
+	if drug_warehouse and warehouse != drug_warehouse:
 		msgThrow(
 			_(
 				f"Please change healthcare service unit: {frappe.bold(item.healthcare_service_unit)}, \
@@ -821,9 +826,7 @@ def get_items_on_change_of_delivery_note(name, encounter, delivery_note):
 	doc.drug_prescription = []
 	doc.original_pharmacy_prescription = []
 	for item_line in patient_encounter_doc.drug_prescription:
-		if delivery_note_doc.set_warehouse != get_warehouse_from_service_unit(
-			item_line.healthcare_service_unit
-		):
+		if delivery_note_doc.set_warehouse != get_drug_warehouse(item_line):
 			continue
 
 		doc.set_drugs(

@@ -98,7 +98,7 @@ def get_items_from_encounter(doc):
 					{
 						"dosage_info": dosage_info,
 						"qty": row.quantity - row.quantity_returned,
-						"warehouse": get_warehouse_from_service_unit(row.healthcare_service_unit),
+						"warehouse": get_warehouse_from_service_unit(row.healthcare_service_unit, item_code),
 					}
 				)
 				drug_items.append(new_row)
