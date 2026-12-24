@@ -122,8 +122,21 @@ class TestSetupInsurerCodes(FrappeTestCase):
 			"HMS TZ Setting", self.setting, {"nhif_customer_name": "", "jubilee_customer_name": ""}
 		)
 		frappe.clear_document_cache("HMS TZ Setting", self.setting)
-		with self.assertRaisesRegex(frappe.ValidationError, "customer of"):
+		with (
+			patch("hms_tz.hms_tz.setup_screens.insurer_codes.get_nhif_customer", return_value=None),
+			self.assertRaisesRegex(frappe.ValidationError, "customer of"),
+		):
 			get_screen("insurer_codes", COMPANY).get_records()
+
+	def test_an_unset_nhif_customer_is_that_of_the_nhif_insurer(self):
+		frappe.db.set_value("HMS TZ Setting", self.setting, "nhif_customer_name", "")
+		frappe.clear_document_cache("HMS TZ Setting", self.setting)
+		customer = frappe.db.get_value(
+			"Healthcare Insurance Company",
+			{"company": COMPANY, "insurance_company_name": ["like", "NHIF%"]},
+			"customer",
+		)
+		self.assertEqual(get_screen("insurer_codes", COMPANY).insurers["nhif_code"][0], customer)
 
 	def test_a_code_of_an_insurer_without_a_customer_is_refused(self):
 		frappe.db.set_value("HMS TZ Setting", self.setting, "jubilee_customer_name", "")
@@ -251,3 +264,12 @@ class TestSetupInsurerCodes(FrappeTestCase):
 		self.screen.save({"jubilee_code": CODES["jubilee"]}, self.items["a"])
 		self.add_jubilee_item("T-CLOSE", "_ICODEs-A")
 		self.assertEqual(self.get_update_matches(), [])
+
+	def test_an_unlisted_code_left_unchanged_does_not_block_the_other(self):
+		self.screen.save({"jubilee_code": CODES["jubilee"]}, self.items["a"])
+		frappe.db.delete("Jubilee Price Package", {"company": COMPANY, "itemcode": CODES["jubilee"]})
+		self.screen.save({"nhif_code": CODES["nhif"], "jubilee_code": CODES["jubilee"]}, self.items["a"])
+		self.assertEqual(
+			self.get_codes(self.items["a"]),
+			{NHIF_CUSTOMER: CODES["nhif"], JUBILEE_CUSTOMER: CODES["jubilee"]},
+		)
