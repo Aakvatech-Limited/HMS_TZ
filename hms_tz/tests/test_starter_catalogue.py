@@ -4,11 +4,10 @@ import frappe
 from frappe.tests.utils import FrappeTestCase
 
 from hms_tz.api.setup_run import save_catalogue_choices
-from hms_tz.hms_tz.doctype.nhif_template_mapping.nhif_template_mapping import (
-	create_nhif_templates,
-)
+from hms_tz.hms_tz.doctype.nhif_template_mapping.nhif_template_creator import NHIFTemplateCreator
+from hms_tz.hms_tz.doctype.nhif_template_mapping.nhif_template_mapping import create_nhif_templates
 from hms_tz.hms_tz.doctype.setup_status.setup_status import get_setup_status
-from hms_tz.hms_tz.setup_records.creator import create_starter_catalogue
+from hms_tz.hms_tz.setup_records.creator import StarterCatalogue, create_starter_catalogue
 from hms_tz.tests.setup_template_helpers import COMPANY, delete_templates, prepare_company
 from hms_tz.tests.test_standard_records import FakeProgress
 
@@ -100,6 +99,13 @@ class TestStarterCatalogue(FrappeTestCase):
 
 	def test_a_new_template_takes_the_nhif_code_of_its_row(self):
 		self.run_step()
+		self.assertEqual(self.get_nhif_codes("_STARTER-HB"), ["T-STARTER-HB"])
+
+	def test_an_item_that_holds_another_code_keeps_it(self):
+		self.run_step()
+		catalogue = StarterCatalogue(self.setting, FakeProgress())
+		catalogue.nhif = NHIFTemplateCreator(COMPANY)
+		catalogue.add_nhif_code(LAB, "_STARTER-HB", "T-OTHER")
 		self.assertEqual(self.get_nhif_codes("_STARTER-HB"), ["T-STARTER-HB"])
 
 	def test_a_service_whose_nhif_code_an_item_holds_is_not_created(self):
