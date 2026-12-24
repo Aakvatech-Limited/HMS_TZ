@@ -130,9 +130,67 @@ class TestSetupInsurerCodes(FrappeTestCase):
 		with self.assertRaisesRegex(frappe.ValidationError, "Set the Jubilee customer"):
 			screen.save({"jubilee_code": CODES["jubilee"]}, self.items["a"])
 		self.assertEqual(
-			[field["fieldname"] for field in get_screen("insurer_codes").fields][-2:],
-			["nhif_code", "jubilee_code"],
+			[field["fieldname"] for field in get_screen("insurer_codes").fields][-3:],
+			["nhif_code", "jubilee_code", "jubilee_item"],
 		)
+
+	def add_jubilee_item(self, code, name, category="Lab Fees"):
+		frappe.get_doc(
+			{
+				"doctype": "Jubilee Price Package",
+				"company": COMPANY,
+				"itemcode": code,
+				"itemname": f"1:{name}-{category} - ( 700 TZS )",
+				"cleanname": name,
+			}
+		).insert()
+		self.addCleanup(frappe.db.delete, "Jubilee Price Package", {"company": COMPANY, "itemcode": code})
+
+	def get_match_codes(self):
+		matches = get_screen("insurer_codes", COMPANY).get_matches()["matches"]
+		return {match["name"]: match["jubilee_code"] for match in matches}
+
+	def test_the_item_with_the_service_name_is_proposed(self):
+		self.add_jubilee_item("T-MATCH", "_icode a")
+		self.add_jubilee_item("T-DRUG", "_ICODE-B", "Prescription")
+		self.assertEqual(self.get_match_codes(), {self.items["a"]: "T-MATCH"})
+
+	def test_two_items_with_the_service_name_are_not_proposed(self):
+		self.add_jubilee_item("T-ONE", "_ICODE-A")
+		self.add_jubilee_item("T-TWO", "_icode a")
+		self.assertEqual(self.get_match_codes(), {})
+
+	def test_a_count_and_a_share_are_not_the_same_test(self):
+		self.add_jubilee_item("T-PLAIN", "_ICODE-A%")
+		self.assertEqual(self.get_match_codes(), {})
+
+	def test_a_close_name_is_proposed_apart_from_the_same_name(self):
+		self.add_jubilee_item("T-CLOSE", "_ICODEs-A")
+		self.add_jubilee_item("T-SAME", "_ICODE-B")
+		matches = get_screen("insurer_codes", COMPANY).get_matches()["matches"]
+		self.assertEqual(
+			[(match["jubilee_code"], match["is_exact"]) for match in matches],
+			[("T-SAME", True), ("T-CLOSE", False)],
+		)
+
+	def test_another_strength_is_not_a_close_name(self):
+		self.add_jubilee_item("T-STRENGTH", "_ICODE-A 5mg")
+		self.assertEqual(self.get_match_codes(), {})
+
+	def test_linking_matches_skips_the_ones_that_fail(self):
+		self.add_jubilee_item("T-MATCH", "_ICODE-A")
+		result = self.screen.link_matches({self.items["a"]: "T-MATCH", self.items["b"]: "T-NOPE"})
+		self.assertEqual(result["linked"], 1)
+		self.assertEqual([error["service"] for error in result["errors"]], ["_ICODE-B"])
+		self.assertEqual(self.get_codes(self.items["a"]), {JUBILEE_CUSTOMER: "T-MATCH"})
+		record = self.screen.get_records()["records"][0]
+		self.assertEqual(record["jubilee_item"], "_ICODE-A-Lab Fees - ( 700 TZS )")
+
+	def test_search_finds_items_by_words_or_code(self):
+		self.add_jubilee_item("T-ALP", "Alkaline Phosphatase")
+		items = self.screen.jubilee_items
+		for text in ("phosphatase alk", "t-alp"):
+			self.assertEqual([row["value"] for row in items.search(text)], ["T-ALP"])
 
 	def test_the_first_code_in_the_system_does_not_tick_the_step(self):
 		self.screen.save({"nhif_code": CODES["nhif"]}, self.items["a"])
