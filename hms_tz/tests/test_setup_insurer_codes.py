@@ -5,8 +5,9 @@ from frappe.tests.utils import FrappeTestCase
 
 from hms_tz.api.setup import get_company_setup
 from hms_tz.api.setup_records import get_screen
+from hms_tz.hms_tz.doctype.nhif_template_mapping.nhif_template_creator import create_service_item
 from hms_tz.hms_tz.doctype.setup_status.setup_status import get_setup_status
-from hms_tz.tests.setup_template_helpers import COMPANY, delete_templates, prepare_company
+from hms_tz.tests.setup_template_helpers import COMPANY, delete_items, delete_templates, prepare_company
 
 LAB = "Lab Test Template"
 NHIF_CUSTOMER = "_Test Customer"
@@ -214,7 +215,8 @@ class TestSetupInsurerCodes(FrappeTestCase):
 
 	def use_rows(self, *rows):
 		patcher = patch(
-			"hms_tz.hms_tz.setup_records.catalogue_entries.load_templates", return_value=list(rows)
+			"hms_tz.hms_tz.setup_records.catalogue_entries.load_templates",
+			lambda doctype: list(rows) if doctype == LAB else [],
 		)
 		patcher.start()
 		self.addCleanup(patcher.stop)
@@ -273,3 +275,18 @@ class TestSetupInsurerCodes(FrappeTestCase):
 			self.get_codes(self.items["a"]),
 			{NHIF_CUSTOMER: CODES["nhif"], JUBILEE_CUSTOMER: CODES["jubilee"]},
 		)
+
+	def test_consultation_items_are_listed_and_take_the_jubilee_consultation(self):
+		rows = [{"item_name": "_ICODE Consultation", "nhif_code": "T-CONS", "jubilee_item_name": "Gp"}]
+		patcher = patch(
+			"hms_tz.hms_tz.setup_records.catalogue_entries.load_templates",
+			lambda doctype: rows if doctype == "Consultation" else [],
+		)
+		patcher.start()
+		self.addCleanup(patcher.stop)
+		create_service_item("_ICODE Consultation", "Services")
+		self.addCleanup(delete_items, ["_ICODE Consultation"])
+		self.add_jubilee_item("T-GP", "Gp", "Consultation")
+		records = get_screen("insurer_codes", COMPANY).get_records({"service_type": "Consultation"})
+		self.assertEqual([record["name"] for record in records["records"]], ["_ICODE Consultation"])
+		self.assertEqual(self.get_match_codes(), {"_ICODE Consultation": "T-GP"})
