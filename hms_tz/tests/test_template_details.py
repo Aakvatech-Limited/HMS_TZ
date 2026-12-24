@@ -59,6 +59,8 @@ class TestTemplateDetails(FrappeTestCase):
 		template = frappe.get_doc(LAB, NAME)
 		self.assertEqual((template.m_min_range, template.m_max_range), (0, 99))
 		self.assertFalse(template.lab_test_normal_range)
+		self.assertEqual(template.lab_test_template_type, "Single")
+		self.assertFalse(template.descriptive_test_templates)
 
 	def test_a_template_without_a_row_is_left_alone(self):
 		self.assertFalse(TemplateDetails().fill(LAB, NAME))
