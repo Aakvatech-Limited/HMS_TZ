@@ -31,9 +31,10 @@
             <tr>
               <th class="w-10 px-3 py-2">
                 <Checkbox
-                  :model-value="selected.size === matches.length"
-                  aria-label="Select all"
-                  @update:model-value="selectAll"
+                  :model-value="isEverySameNameTicked"
+                  :disabled="!sameNames.length"
+                  aria-label="Select all same names"
+                  @update:model-value="selectSameNames"
                 />
               </th>
               <th class="px-3 py-2 font-medium">Service</th>
@@ -76,6 +77,7 @@
 
 <script setup>
 import { serverErrorText, useToast } from "@/composables/useToast";
+import { getSameNames } from "@/data/setupRecords";
 import { Badge, Checkbox, Dialog, call } from "frappe-ui";
 import { computed, reactive, ref } from "vue";
 
@@ -95,6 +97,13 @@ const linking = ref(false);
 const matches = ref([]);
 const total = ref(0);
 const selected = reactive(new Set());
+
+const sameNames = computed(() => getSameNames(matches.value));
+const isEverySameNameTicked = computed(
+  () =>
+    sameNames.value.length > 0 &&
+    sameNames.value.every((name) => selected.has(name))
+);
 
 const actions = computed(() => [
   {
@@ -119,8 +128,7 @@ async function open() {
     });
     matches.value = result.matches;
     total.value = result.total;
-    selected.clear();
-    for (const match of matches.value) select(match.name, match.is_exact);
+    selectSameNames(true);
     isOpen.value = true;
   } catch (error) {
     showError(serverErrorText(error));
@@ -134,9 +142,10 @@ function select(name, isSelected) {
   else selected.delete(name);
 }
 
-function selectAll(isSelected) {
+// Unticking clears everything, including close names ticked by hand.
+function selectSameNames(isSelected) {
   selected.clear();
-  if (isSelected) matches.value.forEach((match) => selected.add(match.name));
+  if (isSelected) sameNames.value.forEach((name) => selected.add(name));
 }
 
 async function link() {
