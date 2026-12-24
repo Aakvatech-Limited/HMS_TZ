@@ -37,6 +37,8 @@ class CompanyRecords:
 	has_setup_step = True
 	# Whether one service unit can be given to many records at once.
 	assigns_service_unit = False
+	# Whether the screen proposes insurer codes for the user to accept together.
+	proposes_codes = False
 	# Whether users add records here, by hand or by template; False when records only come from an API.
 	has_add_actions = True
 	# Whether records are only viewed here, never added or changed; such a screen also sets has_add_actions False.
