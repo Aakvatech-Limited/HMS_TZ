@@ -1463,6 +1463,7 @@ def create_plan(patient_encounter_docs, therapies, therapy_map=None):
 		doc = frappe.new_doc("Therapy Plan")
 		doc.patient = encounter_doc.patient
 		doc.company = encounter_doc.company
+		doc.practitioner = encounter_doc.practitioner
 		doc.start_date = encounter_doc.encounter_date
 		doc.hms_tz_appointment = encounter_doc.appointment
 		doc.hms_tz_patient_age = encounter_doc.patient_age
