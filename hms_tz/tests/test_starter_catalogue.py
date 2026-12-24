@@ -8,13 +8,15 @@ from hms_tz.hms_tz.doctype.nhif_template_mapping.nhif_template_creator import NH
 from hms_tz.hms_tz.doctype.nhif_template_mapping.nhif_template_mapping import create_nhif_templates
 from hms_tz.hms_tz.doctype.setup_status.setup_status import get_setup_status
 from hms_tz.hms_tz.setup_records.creator import StarterCatalogue, create_starter_catalogue
-from hms_tz.tests.setup_template_helpers import COMPANY, delete_templates, prepare_company
+from hms_tz.tests.setup_template_helpers import COMPANY, delete_items, delete_templates, prepare_company
 from hms_tz.tests.test_standard_records import FakeProgress
 
 LAB = "Lab Test Template"
 THERAPY = "Therapy Type"
 CUSTOMER = "_Test Customer"
+CONSULTATION = "_Starter follow up consultation of the general practitioner"
 STARTER_ROWS = {
+	"Consultation": [{"item_name": CONSULTATION, "nhif_code": "T-STARTER-GP"}],
 	LAB: [
 		{
 			"lab_test_code": "_STARTER-HB",
@@ -55,6 +57,7 @@ class TestStarterCatalogue(FrappeTestCase):
 	def delete_test_templates(self):
 		for doctype, names in NAMES.items():
 			delete_templates(doctype, names, names)
+		delete_items([CONSULTATION])
 
 	def run_step(self):
 		progress = FakeProgress()
@@ -62,8 +65,8 @@ class TestStarterCatalogue(FrappeTestCase):
 
 	def test_creates_templates_without_price_or_company_options_and_never_again(self):
 		result, progress = self.run_step()
-		self.assertEqual(result, "2 starter templates in 5 service groups")
-		self.assertEqual(progress.added, 2)
+		self.assertEqual(result, "2 starter templates in 5 service groups, 1 consultation items")
+		self.assertEqual(progress.added, 3)
 		template = frappe.get_doc(LAB, "_STARTER-HB")
 		self.assertTrue(template.item)
 		self.assertEqual((template.is_billable, template.company_options), (0, []))
@@ -79,7 +82,7 @@ class TestStarterCatalogue(FrappeTestCase):
 
 	def test_only_offered_service_groups_are_created(self):
 		frappe.db.set_value("Setup Status", self.setting, "offers_lab_tests", 0)
-		self.assertEqual(self.run_step()[1].added, 1)
+		self.assertEqual(self.run_step()[1].added, 2)
 		self.assertFalse(frappe.db.exists(LAB, "_STARTER-HB"))
 
 	def test_new_templates_keep_their_setup_steps_open_until_they_have_service_units(self):
@@ -100,6 +103,17 @@ class TestStarterCatalogue(FrappeTestCase):
 	def test_a_new_template_takes_the_nhif_code_of_its_row(self):
 		self.run_step()
 		self.assertEqual(self.get_nhif_codes("_STARTER-HB"), ["T-STARTER-HB"])
+
+	def test_a_consultation_item_takes_its_code_and_fills_the_visit_type(self):
+		frappe.db.set_value("Appointment Type", "Normal Visit", "gp_followup_item", None)
+		self.run_step()
+		self.assertEqual(
+			frappe.get_all("Item Customer Detail", filters={"parent": CONSULTATION}, pluck="ref_code"),
+			["T-STARTER-GP"],
+		)
+		self.assertEqual(
+			frappe.db.get_value("Appointment Type", "Normal Visit", "gp_followup_item"), CONSULTATION
+		)
 
 	def test_an_item_that_holds_another_code_keeps_it(self):
 		self.run_step()

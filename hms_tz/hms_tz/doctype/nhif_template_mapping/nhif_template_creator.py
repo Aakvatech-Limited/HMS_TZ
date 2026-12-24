@@ -164,26 +164,10 @@ class NHIFTemplateCreator:
 		"""A service Item for consultations and charges, filling the empty visit type fields it belongs to."""
 		action = "Mapped"
 		if not frappe.db.exists("Item", name):
-			frappe.get_doc(
-				{
-					"doctype": "Item",
-					"item_code": name,
-					"item_name": name,
-					"description": name,
-					"item_group": self.knowledge.get_item_group("Item"),
-					"stock_uom": DEFAULT_UOM,
-					"is_stock_item": 0,
-					"is_sales_item": 1,
-					"include_item_in_manufacturing": 0,
-				}
-			).insert(ignore_permissions=True)
+			create_service_item(name, self.knowledge.get_item_group("Item"))
 			action = "Created"
 		self.add_code(name, code)
-		for link in links:
-			if frappe.db.exists(link["doctype"], link["name"]) and not frappe.db.get_value(
-				link["doctype"], link["name"], link["field"]
-			):
-				frappe.db.set_value(link["doctype"], link["name"], link["field"], name)
+		fill_links(name, links)
 		return get_record("Item", name, action)
 
 	def get_codes(self, item):
@@ -220,6 +204,32 @@ class NHIFTemplateCreator:
 		item_doc = frappe.get_doc("Item", item)
 		item_doc.append("customer_items", {"customer_name": self.customer, "ref_code": code})
 		item_doc.save(ignore_permissions=True)
+
+
+def create_service_item(name, item_group):
+	frappe.get_doc(
+		{
+			"doctype": "Item",
+			"item_code": name,
+			"item_name": name,
+			"description": name,
+			"item_group": item_group,
+			"stock_uom": DEFAULT_UOM,
+			"is_stock_item": 0,
+			"is_sales_item": 1,
+			"include_item_in_manufacturing": 0,
+		}
+		# Setup checked the user's permission before it queued the job that creates the records.
+	).insert(ignore_permissions=True)
+
+
+def fill_links(item, links):
+	"""Name the Item in the empty fields it belongs to, such as the follow-up item of a visit type."""
+	for link in links:
+		if frappe.db.exists(link["doctype"], link["name"]) and not frappe.db.get_value(
+			link["doctype"], link["name"], link["field"]
+		):
+			frappe.db.set_value(link["doctype"], link["name"], link["field"], item)
 
 
 def get_record(doctype, name, action):

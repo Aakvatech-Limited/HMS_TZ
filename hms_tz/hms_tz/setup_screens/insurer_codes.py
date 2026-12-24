@@ -6,8 +6,8 @@ from frappe.utils import strip_html
 
 from hms_tz.api.setup import FIELD_KEYS
 from hms_tz.hms_tz.doctype.setup_status.setup_status import complete_setup_step
-from hms_tz.hms_tz.setup_records.catalogue_entries import CatalogueEntries
-from hms_tz.hms_tz.setup_records.standard_records import get_nhif_customer
+from hms_tz.hms_tz.setup_records.catalogue_entries import CONSULTATION, CatalogueEntries
+from hms_tz.hms_tz.setup_records.standard_records import get_coded_items, get_nhif_customer
 from hms_tz.hms_tz.setup_screens.company_records import CompanyRecords
 from hms_tz.hms_tz.setup_screens.jubilee_items import JubileeItems
 
@@ -20,6 +20,7 @@ SERVICE_DOCTYPES = (
 	"Therapy Type",
 	"Medication",
 )
+SERVICE_TYPES = (*SERVICE_DOCTYPES, CONSULTATION)
 # Insurer key -> HMS TZ Setting field of the insurer's customer, DocType of its downloaded items, label.
 INSURERS = {
 	"nhif_code": ("nhif_customer_name", "NHIF Price Package", "NHIF"),
@@ -36,7 +37,7 @@ SEARCH_METHOD = "hms_tz.api.setup_records.search_jubilee_items"
 class InsurerCodes(CompanyRecords):
 	"""Setup screen that links each service the company offers to its NHIF and Jubilee item code.
 
-	A service is an Item of an offered template. An insurer code is a row of the Item's customer items for the
+	A service is an Item of an offered template, or a consultation Item. An insurer code is a row of the Item's customer items for the
 	insurer's customer, so insurers can pay for the service. Codes are checked against the item list the
 	Insurance page downloaded for the company.
 	"""
@@ -82,9 +83,7 @@ class InsurerCodes(CompanyRecords):
 		options = "\n".join(("", *(_(status) for status in LINK_STATUSES)))
 		return [
 			self.get_field("service", "Service", "Data"),
-			self.get_field(
-				"service_type", "Service type", "Select", options="\n".join(("", *SERVICE_DOCTYPES))
-			),
+			self.get_field("service_type", "Service type", "Select", options="\n".join(("", *SERVICE_TYPES))),
 			self.get_field("link_status", "Link status", "Select", options=options),
 		]
 
@@ -119,7 +118,18 @@ class InsurerCodes(CompanyRecords):
 			):
 				if template.item:
 					services[template.item] = {"service": template.name, "service_type": doctype}
+		for item in self.get_consultation_items():
+			services.setdefault(item, {"service": item, "service_type": CONSULTATION})
 		return services
+
+	def get_consultation_items(self):
+		"""Enabled Items named as a consultation row or holding its NHIF code, as NHIF built ones do."""
+		rows = self.catalogue.get_rows(CONSULTATION).values()
+		codes = {row["nhif_code"] for row in rows}
+		coded = get_coded_items(get_nhif_customer(self.company))
+		names = [row["item_name"] for row in rows]
+		names += [item for item, code in coded.items() if code in codes]
+		return frappe.get_all("Item", filters={"name": ["in", names or [""]], "disabled": 0}, pluck="name")
 
 	def get_codes(self, items):
 		"""{item: {insurer key: code}} of the items that have a code."""

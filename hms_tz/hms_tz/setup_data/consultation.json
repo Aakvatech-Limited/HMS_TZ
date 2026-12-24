@@ -1,0 +1,27 @@
+[
+ {
+  "item_name": "General Practitioner Consultation",
+  "jubilee_item_name": "Gp",
+  "nhif_code": "10001"
+ },
+ {
+  "item_name": "Specialist Consultation",
+  "jubilee_item_name": "Specialist",
+  "nhif_code": "10002"
+ },
+ {
+  "item_name": "Super Specialist Consultation",
+  "jubilee_item_name": "Super Specialist",
+  "nhif_code": "10003"
+ },
+ {
+  "item_name": "General Practitioner Consultation Fee for Fast track",
+  "jubilee_item_name": "",
+  "nhif_code": "163675"
+ },
+ {
+  "item_name": "Medical Officer/Dental Surgeon follow up consultation fee",
+  "jubilee_item_name": "",
+  "nhif_code": "163698"
+ }
+]
