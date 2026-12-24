@@ -1,6 +1,8 @@
 """Writes the starter catalogue files from a reference site; needs only frappe, so any bench can run it.
 
-python export_catalogue.py <site> <sites folder>
+python export_catalogue.py <site> <sites folder> [--codes]
+
+With --codes the rows stay as they are; only their NHIF code and Jubilee item name are filled.
 """
 
 import html
@@ -95,6 +97,56 @@ def get_values(doc):
 	return values
 
 
+def get_insurer_codes(customer_field):
+	"""{Item: code} of the Items' rows for the insurer customers that the HMS TZ Settings name."""
+	customers = frappe.get_all("HMS TZ Setting", pluck=customer_field)
+	rows = frappe.get_all(
+		"Item Customer Detail",
+		filters={"parenttype": "Item", "customer_name": ["in", list(filter(None, customers)) or [""]]},
+		fields=["parent", "ref_code"],
+	)
+	return {row.parent: row.ref_code for row in rows if row.ref_code}
+
+
+def get_insurer_values(doctype):
+	"""{lower-case template name: its NHIF code and Jubilee item name} from the Items of the templates."""
+	name_field = TEMPLATE_NAME_FIELDS[doctype]
+	nhif_codes = get_insurer_codes("nhif_customer_name")
+	jubilee_codes = get_insurer_codes("jubilee_customer_name")
+	jubilee_names = dict(
+		frappe.get_all("Jubilee Price Package", fields=["itemcode", "cleanname"], as_list=True)
+	)
+	templates = frappe.get_all(doctype, filters={"disabled": 0}, fields=[name_field, "item"])
+	return {
+		row[name_field].strip().lower(): {
+			"nhif_code": nhif_codes.get(row.item, ""),
+			"jubilee_item_name": html.unescape(jubilee_names.get(jubilee_codes.get(row.item)) or "").strip(),
+		}
+		for row in templates
+	}
+
+
+def write_rows(file_name, rows):
+	with open(file_name, "w") as file:
+		json.dump(rows, file, indent=1, ensure_ascii=False, sort_keys=True)
+		file.write("\n")
+
+
+def add_insurer_values(doctype, directory):
+	"""Fill the NHIF code and Jubilee item name of the file's rows; a value the site lacks is kept."""
+	file_name = os.path.join(directory, DATA_FILES[doctype])
+	with open(file_name) as file:
+		rows = json.load(file)
+	values = get_insurer_values(doctype)
+	for row in rows:
+		found = values.get(row[TEMPLATE_NAME_FIELDS[doctype]].strip().lower(), {})
+		for key in ("nhif_code", "jubilee_item_name"):
+			row[key] = found.get(key) or row.get(key, "")
+	write_rows(file_name, rows)
+	for key in ("nhif_code", "jubilee_item_name"):
+		print(f"{doctype}: {sum(bool(row[key]) for row in rows)} of {len(rows)} rows have {key}")
+
+
 def export_doctype(doctype, directory):
 	name_field = TEMPLATE_NAME_FIELDS[doctype]
 	names = frappe.get_all(doctype, filters={"disabled": 0}, pluck="name", order_by="creation asc")
@@ -108,16 +160,15 @@ def export_doctype(doctype, directory):
 			continue
 		seen.add(key)
 		rows.append(get_values(doc))
-	file_name = os.path.join(directory, DATA_FILES[doctype])
-	with open(file_name, "w") as file:
-		json.dump(rows, file, indent=1, ensure_ascii=False, sort_keys=True)
-		file.write("\n")
+	write_rows(os.path.join(directory, DATA_FILES[doctype]), rows)
 	print(f"{doctype}: {len(rows)} of {len(names)}")
+	add_insurer_values(doctype, directory)
 
 
 if __name__ == "__main__":
 	site, sites_path = sys.argv[1:3]
+	write = add_insurer_values if "--codes" in sys.argv[3:] else export_doctype
 	frappe.init(site=site, sites_path=sites_path)
 	frappe.connect()
 	for doctype in TEMPLATE_NAME_FIELDS:
-		export_doctype(doctype, DATA_DIR)
+		write(doctype, DATA_DIR)
