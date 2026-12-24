@@ -6,6 +6,7 @@ from frappe.utils import strip_html
 
 from hms_tz.api.setup import FIELD_KEYS
 from hms_tz.hms_tz.doctype.setup_status.setup_status import complete_setup_step
+from hms_tz.hms_tz.setup_records.catalogue_entries import CatalogueEntries
 from hms_tz.hms_tz.setup_screens.company_records import CompanyRecords
 from hms_tz.hms_tz.setup_screens.jubilee_items import JubileeItems
 
@@ -23,7 +24,8 @@ INSURERS = {
 	"nhif_code": ("nhif_customer_name", "NHIF Price Package", "NHIF"),
 	"jubilee_code": ("jubilee_customer_name", "Jubilee Price Package", "Jubilee"),
 }
-LINK_STATUSES = ("Unlinked", "No NHIF code", "No Jubilee code")
+UNLISTED_STATUS = "Jubilee code not listed"
+LINK_STATUSES = ("Unlinked", "No NHIF code", "No Jubilee code", UNLISTED_STATUS)
 FIELD_DEFAULTS = dict.fromkeys(FIELD_KEYS, None) | {"reqd": 0}
 # Most matches proposed at once, so linking them stays within one request.
 MATCH_LIMIT = 200
@@ -147,26 +149,52 @@ class InsurerCodes(CompanyRecords):
 		]
 		if "jubilee_code" in self.insurers:
 			for record in records:
-				record["jubilee_item"] = self.jubilee_items.get_label(record["jubilee_code"])
+				self.describe_jubilee_code(record)
 		return records
 
+	def describe_jubilee_code(self, record):
+		code = record["jubilee_code"]
+		record["is_unlisted"] = self.jubilee_items.is_unlisted(code)
+		record["jubilee_item"] = self.jubilee_items.get_label(code)
+		if record["is_unlisted"]:
+			record["jubilee_item"] = _("Not listed in the Jubilee items")
+
+	@cached_property
+	def catalogue(self):
+		return CatalogueEntries()
+
 	def get_matches(self):
-		"""Proposed Jubilee codes of services without one, those of the same name first, then of a close name."""
+		"""Jubilee codes to set or replace by item name, those sure to be right first."""
 		if "jubilee_code" not in self.insurers:
 			return {"matches": [], "total": 0}
-		matches = [self.get_match(record) for record in self.get_all_records() if not record["jubilee_code"]]
-		matches = sorted(filter(None, matches), key=lambda match: not match["is_exact"])
+		matches = filter(None, map(self.get_match, self.get_all_records()))
+		matches = sorted(matches, key=lambda match: not match["is_certain"])
 		return {"matches": matches[:MATCH_LIMIT], "total": len(matches)}
 
 	def get_match(self, record):
-		service, service_type = record["service"], record["service_type"]
-		code = self.jubilee_items.get_exact_code(service, service_type)
+		"""The item named as the service's starter file row says, else as the service is named.
+
+		A code that the items still list may have been picked by hand, so only the same name proposes
+		to replace it, and not as a sure match.
+		"""
+		service, service_type, current = record["service"], record["service_type"], record["jubilee_code"]
+		entry = self.catalogue.find(service_type, service, record.get("nhif_code")) or {}
+		name = entry.get("jubilee_item_name") or service
+		is_listed = current in self.jubilee_items.items
+		code = self.jubilee_items.get_exact_code(name, service_type)
 		is_exact = bool(code)
-		code = code or self.jubilee_items.get_close_code(service, service_type)
-		if not code:
+		if not code and not is_listed:
+			code = self.jubilee_items.get_close_code(name, service_type)
+		if not code or code == current:
 			return None
-		label = self.jubilee_items.get_label(code)
-		return {**record, "jubilee_code": code, "jubilee_item": label, "is_exact": is_exact}
+		return {
+			**record,
+			"current_code": current,
+			"jubilee_code": code,
+			"jubilee_item": self.jubilee_items.get_label(code),
+			"is_exact": is_exact,
+			"is_certain": is_exact and not is_listed,
+		}
 
 	def link_matches(self, codes):
 		"""Set the Jubilee code of each {item: code}; a service that cannot be saved is reported and skipped."""
@@ -200,6 +228,7 @@ class InsurerCodes(CompanyRecords):
 			"records": shown[: self.page_length],
 			"has_more": has_more,
 			"unlinked_count": sum(self.is_unlinked(record) for record in records),
+			"unlisted_count": sum(record.get("is_unlisted", False) for record in records),
 		}
 
 	def matches(self, record, filters):
@@ -214,6 +243,8 @@ class InsurerCodes(CompanyRecords):
 			return "nhif_code" in self.insurers and not record.get("nhif_code")
 		if status == _("No Jubilee code"):
 			return "jubilee_code" in self.insurers and not record.get("jubilee_code")
+		if status == _(UNLISTED_STATUS):
+			return record.get("is_unlisted", False)
 		return True
 
 	def is_unlinked(self, record):
