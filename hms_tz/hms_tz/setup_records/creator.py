@@ -4,8 +4,12 @@ import frappe
 from frappe import _
 from frappe.model import table_fields
 
-from hms_tz.hms_tz.doctype.setup_status.catalogue import STARTER_SOURCE, get_skip_text, lock_catalogue_source
-from hms_tz.hms_tz.setup_records.standard_records import DATA_DIR, create_template_masters
+from hms_tz.hms_tz.doctype.nhif_template_mapping.nhif_template_creator import NHIFTemplateCreator
+from hms_tz.hms_tz.setup_records.standard_records import (
+	DATA_DIR,
+	create_template_masters,
+	get_nhif_customer,
+)
 
 # Service groups in creation order: (DocType, name field, Setup Status check of the facility offering it).
 SERVICE_GROUPS = (
@@ -43,17 +47,28 @@ def load_templates(doctype):
 
 
 def create_starter_catalogue(setting, progress):
-	"""Setup runner step: add the missing starter templates of the service groups the facility offers."""
-	skipped = get_skip_text(setting, STARTER_SOURCE)
-	if skipped:
-		return skipped
+	"""Setup runner step: add the missing starter templates of the service groups, unless NHIF is on."""
+	if frappe.db.get_value("HMS TZ Setting", setting, "enable_nhif_api"):
+		return _("Skipped: NHIF is on, so templates are built from NHIF items")
 	return StarterCatalogue(setting, progress).create()
 
 
-class StarterCatalogue:
-	"""Creates starter templates with no price, company options or insurer code; the facility adds those.
+def has_uncoded_starter_templates(nhif):
+	"""Whether a service of the starter files exists without an NHIF code."""
+	coded = nhif.coded_items
+	for doctype, name_field, _flag in SERVICE_GROUPS:
+		names = [values[name_field] for values in load_templates(doctype)]
+		items = frappe.get_all(doctype, filters={"name": ["in", names or [""]]}, pluck="item")
+		if any(item and item not in coded for item in items):
+			return True
+	return False
 
-	A template that exists is never changed, so edits made before a run again are kept.
+
+class StarterCatalogue:
+	"""Creates starter templates with their NHIF code, and no price or company options; the facility adds those.
+
+	A template that exists is never changed, so edits made before a run again are kept. A service whose NHIF
+	code an Item held before the run is not created.
 	"""
 
 	def __init__(self, setting, progress):
@@ -61,17 +76,21 @@ class StarterCatalogue:
 		self.progress = progress
 		self.status = frappe.get_doc("Setup Status", setting)
 		self.masters = set()
+		self.nhif = None
+		self.held_codes = set()
 
 	def create(self):
-		create_template_masters(frappe.db.get_value("HMS TZ Setting", self.setting, "company"))
+		company = frappe.db.get_value("HMS TZ Setting", self.setting, "company")
+		create_template_masters(company)
+		if get_nhif_customer(company):
+			self.nhif = NHIFTemplateCreator(company)
+			self.held_codes = set(self.nhif.coded_items.values())
 		groups = [group for group in SERVICE_GROUPS if self.status.get(group[2])]
 		records = {doctype: load_templates(doctype) for doctype, _name_field, _flag in groups}
 		self.progress.set_total(sum(len(rows) for rows in records.values()))
 		for doctype, name_field, _flag in groups:
 			for values in sorted(records[doctype], key=self.is_grouped_test):
 				self.progress.advance(added=int(self.insert(doctype, name_field, values)))
-		if self.progress.added:
-			lock_catalogue_source(self.setting, STARTER_SOURCE)
 		total = sum(len(rows) for rows in records.values())
 		return _("{0} starter templates in {1} service groups").format(total, len(groups))
 
@@ -80,7 +99,8 @@ class StarterCatalogue:
 		return values.get("lab_test_template_type") == "Grouped"
 
 	def insert(self, doctype, name_field, values):
-		if frappe.db.exists(doctype, values[name_field]):
+		code = values.get("nhif_code")
+		if frappe.db.exists(doctype, values[name_field]) or code in self.held_codes:
 			return False
 		point_of_care = frappe.get_meta(doctype).get_field("points_of_care")
 		if point_of_care and point_of_care.default:
@@ -88,7 +108,14 @@ class StarterCatalogue:
 		doc = frappe.get_doc({"doctype": doctype, "is_billable": 0, **self.get_values(doctype, values)})
 		doc.flags.ignore_mandatory = True
 		doc.insert(ignore_permissions=True)
+		self.add_nhif_code(doctype, doc.name, code)
 		return True
+
+	def add_nhif_code(self, doctype, name, code):
+		"""Put the code on the template's Item, unless it took an existing Item that holds a code."""
+		item = frappe.db.get_value(doctype, name, "item") if self.nhif and code else None
+		if item and not self.nhif.get_codes(item):
+			self.nhif.add_code(item, code)
 
 	def get_values(self, doctype, values):
 		"""The values that the DocType still has, with links to records that exist or that this step creates."""

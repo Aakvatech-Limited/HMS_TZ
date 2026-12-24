@@ -1,12 +1,6 @@
 import frappe
 
 from hms_tz.api.setup import get_company_setup
-from hms_tz.hms_tz.doctype.setup_status.catalogue import (
-	SOURCES,
-	get_catalogue_source,
-	get_used_source,
-	set_catalogue_source,
-)
 from hms_tz.hms_tz.doctype.setup_status.setup_runner import (
 	is_setup_running,
 	start_setup,
@@ -37,12 +31,9 @@ def get_setup_run(company):
 
 
 def get_catalogue_values(status):
-	"""The catalogue choices of the setting: the source, the one that is locked in, and the groups offered."""
-	setting = status.hms_tz_setting
+	"""Whether NHIF is on, which decides the source of the templates, and the service groups offered."""
 	return {
-		"source": get_catalogue_source(setting),
-		"sources": list(SOURCES),
-		"used_source": get_used_source(setting),
+		"nhif_enabled": frappe.db.get_value("HMS TZ Setting", status.hms_tz_setting, "enable_nhif_api"),
 		"groups": [
 			{"fieldname": flag, "label": doctype, "offered": status.get(flag)}
 			for doctype, _name_field, flag in SERVICE_GROUPS
@@ -51,8 +42,8 @@ def get_catalogue_values(status):
 
 
 @frappe.whitelist(methods=["POST"])
-def save_catalogue_choices(company, source=None, offers=None):
-	"""Save the catalogue source and which service groups the facility offers."""
+def save_catalogue_choices(company: str, offers: str | dict | None = None):
+	"""Save which service groups the facility offers."""
 	frappe.has_permission("HMS TZ Setting", "write", throw=True)
 	setting = frappe.db.get_value("HMS TZ Setting", {"company": company}, pluck="name")
 	if not setting:
@@ -64,8 +55,6 @@ def save_catalogue_choices(company, source=None, offers=None):
 			frappe.throw(frappe._("{0} is not a service group.").format(flag))
 		status.set(flag, int(bool(offered)))
 	status.save(ignore_permissions=True)
-	if source:
-		set_catalogue_source(setting, source)
 
 
 def get_step_values(row):

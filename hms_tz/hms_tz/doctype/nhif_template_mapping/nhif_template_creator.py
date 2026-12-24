@@ -13,7 +13,7 @@ from hms_tz.hms_tz.doctype.nhif_template_mapping.nhif_knowledge import (
 	THERAPY,
 	get_knowledge,
 )
-from hms_tz.hms_tz.setup_records.standard_records import create_template_masters
+from hms_tz.hms_tz.setup_records.standard_records import create_template_masters, get_nhif_customer
 
 # Fields each template takes from its name; its controller names the Item after the first item code field.
 NAME_FIELDS = {
@@ -32,19 +32,22 @@ MAX_NAME_LENGTH = 140
 class NHIFTemplateCreator:
 	"""Creates what a confirmed NHIF Template Mapping proposes, and puts the NHIF code on each Item.
 
-	A template or Item that already exists is only given the NHIF code; nothing else of it changes. Templates
-	are inserted with missing mandatory values, which users complete on the template screens.
+	A code that an Item already holds creates nothing. A template or Item that already exists is only given the
+	NHIF code; nothing else of it changes. Templates are inserted with missing mandatory values, which users complete on the template screens.
 	"""
 
 	def __init__(self, company):
 		self.knowledge = get_knowledge()
-		self.customer = frappe.db.get_value("HMS TZ Setting", {"company": company}, "nhif_customer_name")
+		self.customer = get_nhif_customer(company)
 		if not self.customer:
 			frappe.throw(_("Set the NHIF customer of {0} in its HMS TZ Setting first.").format(company))
 		create_template_masters(company)
 
 	def create(self, mapping):
 		"""Create or map the mapping's records and return them as created_records rows."""
+		item = self.find_item(mapping.nhif_code)
+		if item:
+			return [self.add_item(item, mapping.nhif_code, self.get_links(mapping))]
 		if self.is_known(mapping):
 			return [self.add_known(row, mapping) for row in self.knowledge.rows_by_code[mapping.nhif_code]]
 		if mapping.proposed_doctype in TEMPLATE_DOCTYPES:
@@ -52,11 +55,19 @@ class NHIFTemplateCreator:
 			values = self.get_new_values(mapping)
 			return [self.add_template(mapping.proposed_doctype, name, values, mapping.nhif_code)]
 		if mapping.proposed_doctype == CONSULTATION:
-			links = filter(None, [self.knowledge.get_consultation_link(mapping.nhif_item_name)])
-			return [self.add_item(self.get_new_name(mapping), mapping.nhif_code, links)]
+			return [self.add_item(self.get_new_name(mapping), mapping.nhif_code, self.get_links(mapping))]
 		if mapping.proposed_doctype in (BED, ITEM_ONLY):
 			return [self.add_item(self.get_new_name(mapping), mapping.nhif_code)]
 		frappe.throw(_("{0} creates nothing.").format(mapping.proposed_doctype))
+
+	def get_links(self, mapping):
+		"""The visit type fields the Item of the mapping belongs in."""
+		if self.is_known(mapping):
+			rows = self.knowledge.rows_by_code[mapping.nhif_code]
+			return [link for row in rows for link in row.get("links", [])]
+		if mapping.proposed_doctype == CONSULTATION:
+			return list(filter(None, [self.knowledge.get_consultation_link(mapping.nhif_item_name)]))
+		return []
 
 	def is_known(self, mapping):
 		"""Whether the shipped rows of the code apply: the user has not proposed something else for it."""
@@ -175,6 +186,24 @@ class NHIFTemplateCreator:
 			pluck="ref_code",
 		)
 		return [code for code in codes if code]
+
+	def find_item(self, code):
+		"""An Item that already holds the NHIF code, or None."""
+		return frappe.db.get_value(
+			"Item Customer Detail",
+			{"parenttype": "Item", "customer_name": self.customer, "ref_code": code},
+			"parent",
+		)
+
+	@property
+	def coded_items(self):
+		"""{Item: NHIF code} of the Items that hold one."""
+		rows = frappe.get_all(
+			"Item Customer Detail",
+			filters={"parenttype": "Item", "customer_name": self.customer, "ref_code": ["is", "set"]},
+			fields=["parent", "ref_code"],
+		)
+		return {row.parent: row.ref_code for row in rows}
 
 	def add_code(self, item, code):
 		"""Put the NHIF code on the Item for the NHIF customer; an Item holds one NHIF code."""

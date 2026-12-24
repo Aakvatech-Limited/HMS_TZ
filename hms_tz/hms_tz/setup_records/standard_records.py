@@ -218,6 +218,16 @@ class StandardRecords:
 		return True
 
 
+def get_nhif_customer(company):
+	"""The NHIF customer of the HMS TZ Setting, else the customer of the company's NHIF insurer."""
+	customer = frappe.db.get_value("HMS TZ Setting", {"company": company}, "nhif_customer_name")
+	return customer or frappe.db.get_value(
+		"Healthcare Insurance Company",
+		{"company": company, "insurance_company_name": ["like", "NHIF%"]},
+		"customer",
+	)
+
+
 def get_schedule_values(row):
 	"""A schedule row of the data file as Practitioner Schedule values, with one time slot per slot_minutes."""
 	slot = timedelta(minutes=row["slot_minutes"])

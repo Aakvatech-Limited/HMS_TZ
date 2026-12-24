@@ -7,6 +7,7 @@ from frappe.utils import strip_html
 from hms_tz.api.setup import FIELD_KEYS
 from hms_tz.hms_tz.doctype.setup_status.setup_status import complete_setup_step
 from hms_tz.hms_tz.setup_records.catalogue_entries import CatalogueEntries
+from hms_tz.hms_tz.setup_records.standard_records import get_nhif_customer
 from hms_tz.hms_tz.setup_screens.company_records import CompanyRecords
 from hms_tz.hms_tz.setup_screens.jubilee_items import JubileeItems
 
@@ -89,12 +90,14 @@ class InsurerCodes(CompanyRecords):
 
 	@cached_property
 	def insurers(self):
-		"""The insurers whose customer the company's HMS TZ Setting names, as insurer key -> (customer, items DocType, label)."""
+		"""The insurers with a customer for the company, as insurer key -> (customer, items DocType, label)."""
 		setting = frappe.get_cached_doc("HMS TZ Setting", self.company)
+		customers = {key: setting.get(field) for key, (field, _items, _label) in INSURERS.items()}
+		customers["nhif_code"] = get_nhif_customer(self.company)
 		insurers = {
-			key: (setting.get(field), items_doctype, label)
-			for key, (field, items_doctype, label) in INSURERS.items()
-			if setting.get(field)
+			key: (customers[key], items_doctype, label)
+			for key, (_field, items_doctype, label) in INSURERS.items()
+			if customers[key]
 		}
 		if not insurers:
 			frappe.throw(
@@ -275,7 +278,12 @@ class InsurerCodes(CompanyRecords):
 			complete_setup_step(self.unlocked_setting, STEP)
 
 	def set_code(self, item, customer, items_doctype, label, code):
-		"""Replace the Item's row for the insurer's customer with the code; a blank code removes the row."""
+		"""Replace the Item's row for the insurer's customer with the code; a blank code removes the row.
+
+		An unchanged code is left as it is, so one that is no longer listed does not block the other.
+		"""
+		if code in [row.ref_code for row in item.customer_items if row.customer_name == customer]:
+			return
 		if code and not frappe.db.exists(items_doctype, {"company": self.company, "itemcode": code}):
 			frappe.throw(
 				_("{0} is not an item code in the {1} items downloaded for {2}.").format(
