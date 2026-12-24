@@ -5,13 +5,14 @@ from functools import cached_property
 import frappe
 from rapidfuzz import fuzz, process
 
-# Template DocType -> the category Jubilee writes in the names of its items for such services.
+# Service type -> the category Jubilee writes in the names of its items for such services.
 CATEGORIES = {
 	"Lab Test Template": "Lab Fees",
 	"Radiology Examination Template": "X-Ray",
 	"Clinical Procedure Template": "Procedure Fees",
 	"Therapy Type": "Procedure Fees",
 	"Medication": "Prescription",
+	"Consultation": "Consultation",
 }
 # "#", "%" and "+" after a word tell tests apart, such as ALY# (count) and ALY% (share).
 WORDS = re.compile(r"\d+(?:\.\d+)?|[a-z]+[#%+]?")
