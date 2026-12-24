@@ -130,7 +130,7 @@ def get_record_child_rows(screen, company, name, start=0):
 
 @frappe.whitelist(methods=["POST"])
 def get_code_matches(company: str):
-	"""Jubilee codes proposed for the company's services that have none."""
+	"""Jubilee codes proposed to set or replace on the company's services."""
 	screen = get_screen("insurer_codes", company)
 	frappe.has_permission(screen.doctype, "read", throw=True)
 	return screen.get_matches()
