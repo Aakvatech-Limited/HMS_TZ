@@ -7,12 +7,14 @@
     "particulars": "Ascitic fluid culture"
    }
   ],
+  "jubilee_item_name": "",
   "lab_test_code": "Ascitic fluid CULTURE",
   "lab_test_description": "Ascitic fluid",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Ascitic fluid CULTURE",
   "lab_test_template_type": "Descriptive",
   "legend_print_position": "Bottom",
+  "nhif_code": "",
   "sensitivity": 1
  },
  {
@@ -23,12 +25,14 @@
     "particulars": "Stool culture"
    }
   ],
+  "jubilee_item_name": "Stool Culture",
   "lab_test_code": "Stool Culture",
   "lab_test_description": "Stool Culture",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Stool Culture",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": "5217"
  },
  {
   "abbr": "0",
@@ -38,12 +42,14 @@
     "particulars": "Pleural Fluid Culture"
    }
   ],
+  "jubilee_item_name": "Pleural Fluid Culture",
   "lab_test_code": "Pleural Fluid CULTURE",
   "lab_test_description": "Pleural Fluid CULTURE",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Pleural Fluid CULTURE",
   "lab_test_template_type": "Descriptive",
   "legend_print_position": "Bottom",
+  "nhif_code": "5155",
   "sensitivity": 1
  },
  {
@@ -54,12 +60,14 @@
     "particulars": "Celebro Spinal Fluid culture"
    }
   ],
+  "jubilee_item_name": "",
   "lab_test_code": "CSF CULTURE",
   "lab_test_description": "CSF",
   "lab_test_group": "Laboratory",
   "lab_test_name": "CSF CULTURE",
   "lab_test_template_type": "Descriptive",
   "legend_print_position": "Bottom",
+  "nhif_code": "510016",
   "sensitivity": 1
  },
  {
@@ -70,12 +78,14 @@
     "particulars": "Sputum culture"
    }
   ],
+  "jubilee_item_name": "Sputum Culture",
   "lab_test_code": "SPUTUM CULTURE",
   "lab_test_description": "SPUTUM CULTURE",
   "lab_test_group": "Laboratory",
   "lab_test_name": "SPUTUM CULTURE",
   "lab_test_template_type": "Descriptive",
   "legend_print_position": "Bottom",
+  "nhif_code": "5215",
   "sensitivity": 1
  },
  {
@@ -83,6 +93,7 @@
   "department": "Clinical Chemistry",
   "f_max_range": 40.0,
   "f_min_range": 15.0,
+  "jubilee_item_name": "",
   "lab_test_code": "CSF: Protein",
   "lab_test_description": "CSF: Protein",
   "lab_test_group": "Laboratory",
@@ -92,6 +103,7 @@
   "legend_print_position": "Bottom",
   "m_max_range": 40.0,
   "m_min_range": 15.0,
+  "nhif_code": "5061",
   "sample_details": "15 40"
  },
  {
@@ -100,6 +112,7 @@
   "f_max_range": 70.0,
   "f_min_range": 50.0,
   "is_not_available_inhouse": 1,
+  "jubilee_item_name": "",
   "lab_test_code": "CSF: Glucose",
   "lab_test_description": "CSF: Glucose",
   "lab_test_group": "Laboratory",
@@ -108,13 +121,15 @@
   "lab_test_uom": "mg / dl",
   "legend_print_position": "Bottom",
   "m_max_range": 70.0,
-  "m_min_range": 50.0
+  "m_min_range": 50.0,
+  "nhif_code": "5059"
  },
  {
   "abbr": "0",
   "department": "Clinical Chemistry",
   "f_max_range": 72.0,
   "f_min_range": 36.0,
+  "jubilee_item_name": "Total Iron Binding Capacity",
   "lab_test_code": "TIBC",
   "lab_test_description": "Total Iron Binding Capacity",
   "lab_test_group": "Laboratory",
@@ -123,13 +138,15 @@
   "lab_test_uom": "umol/L",
   "legend_print_position": "Bottom",
   "m_max_range": 72.0,
-  "m_min_range": 36.0
+  "m_min_range": 36.0,
+  "nhif_code": "5226"
  },
  {
   "abbr": "0",
   "department": "Endocrinology",
   "f_max_range": 6.6,
   "f_min_range": 4.4,
+  "jubilee_item_name": "",
   "lab_test_code": "HBA1C",
   "lab_test_description": "Glycosylated Heamoglobin",
   "lab_test_group": "Laboratory",
@@ -138,13 +155,15 @@
   "lab_test_uom": "%",
   "legend_print_position": "Bottom",
   "m_max_range": 6.6,
-  "m_min_range": 4.4
+  "m_min_range": 4.4,
+  "nhif_code": "5102"
  },
  {
   "abbr": "0",
   "department": "Immunology",
   "f_max_range": 4.0,
   "is_not_available_inhouse": 1,
+  "jubilee_item_name": "Toxoplasmosis Igm",
   "lab_test_code": "Toxo IgM",
   "lab_test_description": "Toxoplasmosis IgM",
   "lab_test_group": "Laboratory",
@@ -152,13 +171,15 @@
   "lab_test_template_type": "Single",
   "lab_test_uom": "IU/mL",
   "legend_print_position": "Bottom",
-  "m_max_range": 4.0
+  "m_max_range": 4.0,
+  "nhif_code": "5229"
  },
  {
   "abbr": "0",
   "department": "Immunology",
   "f_max_range": 2.0,
   "is_not_available_inhouse": 1,
+  "jubilee_item_name": "Toxoplasmosis Igg",
   "lab_test_code": "Toxo IgG",
   "lab_test_description": "Toxoplasmosis IgG",
   "lab_test_group": "Laboratory",
@@ -166,12 +187,14 @@
   "lab_test_template_type": "Single",
   "lab_test_uom": "UI/mL",
   "legend_print_position": "Bottom",
-  "m_max_range": 2.0
+  "m_max_range": 2.0,
+  "nhif_code": "5228"
  },
  {
   "abbr": "0",
   "department": "Endocrinology",
   "f_max_range": 1.0,
+  "jubilee_item_name": "Testosterone",
   "lab_test_code": "TESTOSTERONE",
   "lab_test_description": "testosterone TESTOSTERONE",
   "lab_test_group": "Laboratory",
@@ -180,19 +203,22 @@
   "lab_test_uom": "ng / ml",
   "legend_print_position": "Bottom",
   "m_max_range": 10.5,
-  "m_min_range": 2.0
+  "m_min_range": 2.0,
+  "nhif_code": "5221"
  },
  {
   "abbr": "0",
   "department": "Immunology",
   "f_max_range": 4.0,
+  "jubilee_item_name": "Human Chorionic Gonadotropin",
   "lab_test_code": "HCG",
   "lab_test_description": "HUMAN CHORIONIC GONADOTROP",
   "lab_test_group": "Laboratory",
   "lab_test_name": "HCG",
   "lab_test_template_type": "Single",
   "lab_test_uom": "mIU/mL",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": "5034"
  },
  {
   "abbr": "0",
@@ -200,6 +226,7 @@
   "f_max_range": 20.0,
   "f_min_range": 5.21,
   "is_not_available_inhouse": 1,
+  "jubilee_item_name": "Folic Acid",
   "lab_test_code": "FOLATE",
   "lab_test_description": "FOLIC ACID",
   "lab_test_group": "Laboratory",
@@ -208,7 +235,8 @@
   "lab_test_uom": "ng / ml",
   "legend_print_position": "Bottom",
   "m_max_range": 20.0,
-  "m_min_range": 5.21
+  "m_min_range": 5.21,
+  "nhif_code": "5188"
  },
  {
   "abbr": "0",
@@ -216,6 +244,7 @@
   "f_max_range": 17.2,
   "f_min_range": 8.9,
   "is_not_available_inhouse": 1,
+  "jubilee_item_name": "Free Thyroxine",
   "lab_test_code": "FT4",
   "lab_test_description": "FREE THYROXINE",
   "lab_test_group": "Laboratory",
@@ -224,7 +253,8 @@
   "lab_test_uom": "pg / ml",
   "legend_print_position": "Bottom",
   "m_max_range": 17.2,
-  "m_min_range": 8.9
+  "m_min_range": 8.9,
+  "nhif_code": "5452"
  },
  {
   "abbr": "0",
@@ -232,6 +262,7 @@
   "f_max_range": 4.18,
   "f_min_range": 1.21,
   "is_not_available_inhouse": 1,
+  "jubilee_item_name": "Free Triiodothyronine",
   "lab_test_code": "FT3",
   "lab_test_description": "Free Triiodothyronine",
   "lab_test_group": "Laboratory",
@@ -240,12 +271,14 @@
   "lab_test_uom": "pg / ml",
   "legend_print_position": "Bottom",
   "m_max_range": 4.18,
-  "m_min_range": 1.21
+  "m_min_range": 1.21,
+  "nhif_code": "5223"
  },
  {
   "abbr": "0",
   "department": "Clinical Chemistry",
   "f_max_range": 10.0,
+  "jubilee_item_name": "",
   "lab_test_code": "CRP",
   "lab_test_description": "C-REACTIVE PROTEIN",
   "lab_test_group": "Laboratory",
@@ -254,12 +287,14 @@
   "lab_test_uom": "mg/L",
   "legend_print_position": "Bottom",
   "m_max_range": 10.0,
+  "nhif_code": "SHM999999",
   "sample_details": "< 10"
  },
  {
   "abbr": "0",
   "department": "Haematology",
   "f_max_range": 0.5,
+  "jubilee_item_name": "",
   "lab_test_code": "D-DIMER",
   "lab_test_description": "D - DIMER",
   "lab_test_group": "Laboratory",
@@ -267,12 +302,14 @@
   "lab_test_template_type": "Single",
   "lab_test_uom": "mg/L",
   "legend_print_position": "Bottom",
-  "m_max_range": 0.5
+  "m_max_range": 0.5,
+  "nhif_code": "5074"
  },
  {
   "abbr": "0",
   "department": "Clinical Chemistry",
   "f_max_range": 450.0,
+  "jubilee_item_name": "Lactic Acid Dehydrogenase",
   "lab_test_code": "LDH",
   "lab_test_description": "LACTIC ACID DEHYDROGENASE",
   "lab_test_group": "Laboratory",
@@ -280,12 +317,14 @@
   "lab_test_template_type": "Single",
   "lab_test_uom": "IU/L",
   "legend_print_position": "Bottom",
-  "m_max_range": 450.0
+  "m_max_range": 450.0,
+  "nhif_code": "5191"
  },
  {
   "abbr": "0",
   "department": "Clinical Chemistry",
   "f_max_range": 150.0,
+  "jubilee_item_name": "",
   "lab_test_code": "CPK - Total",
   "lab_test_description": "CREATINE PHOSPHOKINASE (CPK)",
   "lab_test_group": "Laboratory",
@@ -293,12 +332,14 @@
   "lab_test_template_type": "Single",
   "lab_test_uom": "IU/L",
   "legend_print_position": "Bottom",
-  "m_max_range": 150.0
+  "m_max_range": 150.0,
+  "nhif_code": "5185"
  },
  {
   "abbr": "0",
   "department": "Clinical Chemistry",
   "f_max_range": 5.0,
+  "jubilee_item_name": "",
   "lab_test_code": "CK - MB",
   "lab_test_description": "<div class=\"ql-editor read-mode\"><p>Creatine Kinase-MB</p></div>",
   "lab_test_group": "Laboratory",
@@ -306,12 +347,14 @@
   "lab_test_template_type": "Single",
   "lab_test_uom": "ng / ml",
   "legend_print_position": "Bottom",
-  "m_max_range": 5.0
+  "m_max_range": 5.0,
+  "nhif_code": "5185"
  },
  {
   "abbr": "0",
   "department": "Clinical Chemistry",
   "f_max_range": 50.0,
+  "jubilee_item_name": "Gamma Gt",
   "lab_test_code": "Gamma GT",
   "lab_test_description": "Gamma GT",
   "lab_test_group": "Laboratory",
@@ -319,7 +362,8 @@
   "lab_test_template_type": "Single",
   "lab_test_uom": "IU/L",
   "legend_print_position": "Bottom",
-  "m_max_range": 50.0
+  "m_max_range": 50.0,
+  "nhif_code": "5096"
  },
  {
   "abbr": "0",
@@ -329,6 +373,7 @@
   "f_max_range": 2000.0,
   "f_min_range": 110.0,
   "i_max_range": 160.0,
+  "jubilee_item_name": "Vitamin B12",
   "lab_test_code": "VITAMIN B12",
   "lab_test_description": "VITAMIN B12",
   "lab_test_group": "Laboratory",
@@ -337,13 +382,15 @@
   "lab_test_uom": "pg / ml",
   "legend_print_position": "Bottom",
   "m_max_range": 2000.0,
-  "m_min_range": 110.0
+  "m_min_range": 110.0,
+  "nhif_code": "5207"
  },
  {
   "abbr": "0",
   "department": "Endocrinology",
   "f_max_range": 100.0,
   "f_min_range": 30.0,
+  "jubilee_item_name": "Vitamin D",
   "lab_test_code": "Vitamin D",
   "lab_test_description": "Vitamin D",
   "lab_test_group": "Laboratory",
@@ -353,13 +400,15 @@
   "lab_test_uom": "ng / ml",
   "legend_print_position": "Bottom",
   "m_max_range": 100.0,
-  "m_min_range": 30.0
+  "m_min_range": 30.0,
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Clinical Chemistry",
   "f_max_range": 1.03,
   "f_min_range": 0.66,
+  "jubilee_item_name": "Serum Magnesium",
   "lab_test_code": "Serum Magnesium",
   "lab_test_description": "Serum Magnesium",
   "lab_test_group": "Laboratory",
@@ -368,7 +417,8 @@
   "lab_test_uom": "mmol/L",
   "legend_print_position": "Bottom",
   "m_max_range": 1.03,
-  "m_min_range": 0.66
+  "m_min_range": 0.66,
+  "nhif_code": "5193"
  },
  {
   "abbr": "0",
@@ -377,6 +427,7 @@
   "department": "Clinical Chemistry",
   "f_max_range": 26.85,
   "f_min_range": 7.16,
+  "jubilee_item_name": "Serum Iron",
   "lab_test_code": "Serum Iron",
   "lab_test_description": "Serum Iron",
   "lab_test_group": "Laboratory",
@@ -385,13 +436,15 @@
   "lab_test_uom": "umol/L",
   "legend_print_position": "Bottom",
   "m_max_range": 31.3,
-  "m_min_range": 11.6
+  "m_min_range": 11.6,
+  "nhif_code": "5190"
  },
  {
   "abbr": "0",
   "department": "Clinical Chemistry",
   "f_max_range": 232.0,
   "f_min_range": 13.0,
+  "jubilee_item_name": "",
   "lab_test_code": "SFER",
   "lab_test_description": "S . FERRITIN",
   "lab_test_group": "Laboratory",
@@ -401,6 +454,7 @@
   "legend_print_position": "Bottom",
   "m_max_range": 350.0,
   "m_min_range": 25.0,
+  "nhif_code": "5187",
   "sample": "Blood",
   "sample_qty": 2.0,
   "sample_uom": "ml"
@@ -409,28 +463,33 @@
   "abbr": "0",
   "department": "Pathology",
   "is_not_available_inhouse": 1,
+  "jubilee_item_name": "",
   "lab_test_code": "BS",
   "lab_test_description": "Bile Salt",
   "lab_test_group": "Laboratory",
   "lab_test_name": "BS",
   "lab_test_template_type": "Single",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Pathology",
   "is_not_available_inhouse": 1,
+  "jubilee_item_name": "Bile Pigment",
   "lab_test_code": "BP",
   "lab_test_description": "Bile Pigment",
   "lab_test_group": "Laboratory",
   "lab_test_name": "BP",
   "lab_test_template_type": "Single",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Haematology",
   "f_max_range": 20.0,
+  "jubilee_item_name": "Esr",
   "lab_test_code": "ESR",
   "lab_test_description": "Erythrocyte Sedimentation Rate",
   "lab_test_group": "Laboratory",
@@ -438,13 +497,15 @@
   "lab_test_template_type": "Single",
   "lab_test_uom": "mm / hr",
   "legend_print_position": "Bottom",
-  "m_max_range": 15.0
+  "m_max_range": 15.0,
+  "nhif_code": "5086"
  },
  {
   "abbr": "0",
   "department": "Endocrinology",
   "f_max_range": 150.0,
   "f_min_range": 32.4,
+  "jubilee_item_name": "Cortisol Pm",
   "lab_test_code": "Cortisol",
   "lab_test_description": "Cortisol",
   "lab_test_group": "Laboratory",
@@ -453,13 +514,15 @@
   "lab_test_uom": "ng / ml",
   "legend_print_position": "Bottom",
   "m_max_range": 150.0,
-  "m_min_range": 32.4
+  "m_min_range": 32.4,
+  "nhif_code": "5183"
  },
  {
   "abbr": "0",
   "department": "Haematology",
   "f_max_range": 10.8,
   "f_min_range": 4.3,
+  "jubilee_item_name": "Wbc",
   "lab_test_code": "TLC",
   "lab_test_description": "Total Leukocyte Count",
   "lab_test_group": "Laboratory",
@@ -468,13 +531,15 @@
   "lab_test_uom": "Cells / cumm",
   "legend_print_position": "Bottom",
   "m_max_range": 10.8,
-  "m_min_range": 4.3
+  "m_min_range": 4.3,
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Haematology",
   "f_max_range": 47.0,
   "f_min_range": 37.0,
+  "jubilee_item_name": "",
   "lab_test_code": "PCV",
   "lab_test_description": "Packed Cell Volume",
   "lab_test_group": "Laboratory",
@@ -483,13 +548,15 @@
   "lab_test_uom": "%",
   "legend_print_position": "Bottom",
   "m_max_range": 52.0,
-  "m_min_range": 40.0
+  "m_min_range": 40.0,
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Haematology",
   "f_max_range": 100.0,
   "f_min_range": 80.0,
+  "jubilee_item_name": "",
   "lab_test_code": "MCV",
   "lab_test_description": "Microtic Cell Volume",
   "lab_test_group": "Laboratory",
@@ -498,13 +565,15 @@
   "lab_test_uom": "Micron",
   "legend_print_position": "Bottom",
   "m_max_range": 100.0,
-  "m_min_range": 80.0
+  "m_min_range": 80.0,
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Clinical Chemistry",
   "f_max_range": 50.0,
   "f_min_range": 1.0,
+  "jubilee_item_name": "",
   "lab_test_code": "SGOT",
   "lab_test_description": "SGOT / AST",
   "lab_test_group": "Laboratory",
@@ -513,12 +582,14 @@
   "lab_test_uom": "IU/L",
   "legend_print_position": "Bottom",
   "m_max_range": 50.0,
-  "m_min_range": 1.0
+  "m_min_range": 1.0,
+  "nhif_code": "5029"
  },
  {
   "abbr": "0",
   "department": "Clinical Chemistry",
   "f_max_range": 10.0,
+  "jubilee_item_name": "",
   "lab_test_code": "PPBS",
   "lab_test_description": "Blood Sugar (PP)",
   "lab_test_group": "Laboratory",
@@ -526,7 +597,8 @@
   "lab_test_template_type": "Single",
   "lab_test_uom": "mmol/L",
   "legend_print_position": "Bottom",
-  "m_max_range": 10.0
+  "m_max_range": 10.0,
+  "nhif_code": "5098"
  },
  {
   "abbr": "0",
@@ -534,6 +606,7 @@
   "f_max_range": 30.0,
   "f_min_range": 10.0,
   "is_not_available_inhouse": 1,
+  "jubilee_item_name": "",
   "lab_test_code": "VLDV",
   "lab_test_description": "Very low-density lipoprotein (VLDL)",
   "lab_test_group": "Laboratory",
@@ -543,7 +616,8 @@
   "lab_test_uom": "mg / dl",
   "legend_print_position": "Bottom",
   "m_max_range": 30.0,
-  "m_min_range": 10.0
+  "m_min_range": 10.0,
+  "nhif_code": "5261"
  },
  {
   "abbr": "0",
@@ -554,6 +628,7 @@
   "f_min_range": 11.0,
   "i_max_range": 22.0,
   "i_min_range": 17.0,
+  "jubilee_item_name": "",
   "lab_test_code": "HGB",
   "lab_test_description": "Haemoglobin",
   "lab_test_group": "Laboratory",
@@ -562,18 +637,21 @@
   "lab_test_uom": "gm/dl",
   "legend_print_position": "Bottom",
   "m_max_range": 16.0,
-  "m_min_range": 12.0
+  "m_min_range": 12.0,
+  "nhif_code": "5105"
  },
  {
   "abbr": "0",
   "department": "Clinical Chemistry",
   "is_not_available_inhouse": 1,
+  "jubilee_item_name": "",
   "lab_test_code": "UAC",
   "lab_test_description": "Urine Acetone",
   "lab_test_group": "Laboratory",
   "lab_test_name": "UAC",
   "lab_test_template_type": "Single",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": ""
  },
  {
   "abbr": "0",
@@ -581,6 +659,7 @@
   "department": "Clinical Chemistry",
   "f_max_range": 7.0,
   "i_max_range": 7.0,
+  "jubilee_item_name": "",
   "lab_test_code": "Random Blood Glucose (RBG)",
   "lab_test_description": "Sugar",
   "lab_test_group": "Laboratory",
@@ -588,13 +667,15 @@
   "lab_test_template_type": "Single",
   "lab_test_uom": "mmol/L",
   "legend_print_position": "Bottom",
-  "m_max_range": 7.0
+  "m_max_range": 7.0,
+  "nhif_code": "5098"
  },
  {
   "abbr": "0",
   "department": "Clinical Chemistry",
   "f_max_range": 110.0,
   "f_min_range": 92.0,
+  "jubilee_item_name": "",
   "lab_test_code": "Serum Chloride (Cl)",
   "lab_test_description": "Chloride (Cl)",
   "lab_test_group": "Laboratory",
@@ -604,6 +685,7 @@
   "legend_print_position": "Bottom",
   "m_max_range": 110.0,
   "m_min_range": 92.0,
+  "nhif_code": "5179",
   "sample": "Serum",
   "sample_qty": 1.0,
   "sample_uom": "ml"
@@ -613,6 +695,7 @@
   "department": "Clinical Chemistry",
   "f_max_range": 80.0,
   "f_min_range": 60.0,
+  "jubilee_item_name": "Serum Protein",
   "lab_test_code": "Serum Protein",
   "lab_test_description": "Protein",
   "lab_test_group": "Laboratory",
@@ -621,13 +704,15 @@
   "lab_test_uom": "g / L",
   "legend_print_position": "Bottom",
   "m_max_range": 80.0,
-  "m_min_range": 60.0
+  "m_min_range": 60.0,
+  "nhif_code": "5450"
  },
  {
   "abbr": "0",
   "department": "Clinical Chemistry",
   "f_max_range": 5.5,
   "f_min_range": 3.5,
+  "jubilee_item_name": "",
   "lab_test_code": "Serum Potassium (K)",
   "lab_test_description": "Potassium (K)",
   "lab_test_group": "Laboratory",
@@ -637,6 +722,7 @@
   "legend_print_position": "Bottom",
   "m_max_range": 5.5,
   "m_min_range": 3.5,
+  "nhif_code": "5197",
   "sample": "Serum",
   "sample_details": "Collect together with other serum",
   "sample_qty": 1.0,
@@ -647,6 +733,7 @@
   "department": "Clinical Chemistry",
   "f_max_range": 150.0,
   "f_min_range": 135.0,
+  "jubilee_item_name": "",
   "lab_test_code": "Serum Sodium (Na)",
   "lab_test_description": "Sodium (Na)",
   "lab_test_group": "Laboratory",
@@ -655,13 +742,15 @@
   "lab_test_uom": "mmol/L",
   "legend_print_position": "Bottom",
   "m_max_range": 150.0,
-  "m_min_range": 135.0
+  "m_min_range": 135.0,
+  "nhif_code": "5202"
  },
  {
   "abbr": "0",
   "department": "Clinical Chemistry",
   "f_max_range": 52.0,
   "f_min_range": 36.0,
+  "jubilee_item_name": "",
   "lab_test_code": "ALB",
   "lab_test_description": "Albumin",
   "lab_test_group": "Laboratory",
@@ -670,13 +759,15 @@
   "lab_test_uom": "g / L",
   "legend_print_position": "Bottom",
   "m_max_range": 52.0,
-  "m_min_range": 36.0
+  "m_min_range": 36.0,
+  "nhif_code": "5004"
  },
  {
   "abbr": "0",
   "department": "Clinical Chemistry",
   "f_max_range": 150.0,
   "f_min_range": 1.0,
+  "jubilee_item_name": "Alkaline Phosphatase",
   "lab_test_code": "ALP",
   "lab_test_description": "Alkaline Phosphatase",
   "lab_test_group": "Laboratory",
@@ -685,13 +776,15 @@
   "lab_test_uom": "IU/L",
   "legend_print_position": "Bottom",
   "m_max_range": 150.0,
-  "m_min_range": 1.0
+  "m_min_range": 1.0,
+  "nhif_code": "5422"
  },
  {
   "abbr": "0",
   "department": "Clinical Chemistry",
   "f_max_range": 50.0,
   "f_min_range": 1.0,
+  "jubilee_item_name": "",
   "lab_test_code": "SGPT",
   "lab_test_description": "SGPT / ALT",
   "lab_test_group": "Laboratory",
@@ -700,13 +793,15 @@
   "lab_test_uom": "IU/L",
   "legend_print_position": "Bottom",
   "m_max_range": 50.0,
-  "m_min_range": 1.0
+  "m_min_range": 1.0,
+  "nhif_code": "5010"
  },
  {
   "abbr": "0",
   "department": "Haematology",
   "f_max_range": 300.0,
   "f_min_range": 100.0,
+  "jubilee_item_name": "",
   "lab_test_code": "PLT",
   "lab_test_description": "Platelet Count",
   "lab_test_group": "Laboratory",
@@ -715,7 +810,8 @@
   "lab_test_uom": "Lakhs Cells / cumm",
   "legend_print_position": "Bottom",
   "m_max_range": 300.0,
-  "m_min_range": 100.0
+  "m_min_range": 100.0,
+  "nhif_code": "5154"
  },
  {
   "abbr": "0",
@@ -724,6 +820,7 @@
   "department": "Haematology",
   "f_max_range": 5.0,
   "f_min_range": 3.5,
+  "jubilee_item_name": "",
   "lab_test_code": "RBC",
   "lab_test_description": "RBC Count",
   "lab_test_group": "Laboratory",
@@ -732,13 +829,15 @@
   "lab_test_uom": "Million Cells / cumm",
   "legend_print_position": "Bottom",
   "m_max_range": 5.5,
-  "m_min_range": 4.5
+  "m_min_range": 4.5,
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Clinical Chemistry",
   "f_max_range": 120.0,
   "f_min_range": 60.0,
+  "jubilee_item_name": "Creatinine",
   "lab_test_code": "CRE",
   "lab_test_description": "Creatinine",
   "lab_test_group": "Laboratory",
@@ -747,13 +846,15 @@
   "lab_test_uom": "ummol/L",
   "legend_print_position": "Bottom",
   "m_max_range": 120.0,
-  "m_min_range": 60.0
+  "m_min_range": 60.0,
+  "nhif_code": "5208"
  },
  {
   "abbr": "0",
   "department": "Clinical Chemistry",
   "f_max_range": 6.5,
   "f_min_range": 2.5,
+  "jubilee_item_name": "",
   "lab_test_code": "UREA",
   "lab_test_description": "Blood Urea",
   "lab_test_group": "Laboratory",
@@ -762,7 +863,8 @@
   "lab_test_uom": "mmol/L",
   "legend_print_position": "Bottom",
   "m_max_range": 6.5,
-  "m_min_range": 2.5
+  "m_min_range": 2.5,
+  "nhif_code": "5042"
  },
  {
   "abbr": "0",
@@ -771,6 +873,7 @@
   "department": "Haematology",
   "f_max_range": 36.0,
   "f_min_range": 32.0,
+  "jubilee_item_name": "",
   "lab_test_code": "MCHC",
   "lab_test_description": "Mean Corpuscular Hemoglobin Concentration",
   "lab_test_group": "Laboratory",
@@ -779,12 +882,14 @@
   "lab_test_uom": "%",
   "legend_print_position": "Bottom",
   "m_max_range": 36.0,
-  "m_min_range": 32.0
+  "m_min_range": 32.0,
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Haematology",
   "is_not_available_inhouse": 1,
+  "jubilee_item_name": "",
   "lab_test_code": "ANA-E",
   "lab_test_description": "ANA (ELISA)",
   "lab_test_group": "Laboratory",
@@ -792,7 +897,8 @@
   "lab_test_normal_range": "Negative    :   < 0.9\r\nBorderline :   0.9 - 1.1\r\nPositive      :    > 1.1",
   "lab_test_template_type": "Single",
   "lab_test_uom": "U/ml",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": ""
  },
  {
   "abbr": "0",
@@ -801,6 +907,7 @@
   "department": "Haematology",
   "f_max_range": 36.3,
   "f_min_range": 26.1,
+  "jubilee_item_name": "",
   "lab_test_code": "APTT",
   "lab_test_description": "APTT",
   "lab_test_group": "Laboratory",
@@ -809,12 +916,14 @@
   "lab_test_uom": "sec",
   "legend_print_position": "Bottom",
   "m_max_range": 36.3,
-  "m_min_range": 26.1
+  "m_min_range": 26.1,
+  "nhif_code": "5151"
  },
  {
   "abbr": "0",
   "department": "Haematology",
   "is_not_available_inhouse": 1,
+  "jubilee_item_name": "",
   "lab_test_code": "ANTI PL",
   "lab_test_description": "ANTI PHOSPHOLIPID",
   "lab_test_group": "Laboratory",
@@ -822,11 +931,13 @@
   "lab_test_normal_range": "Negative  :  < 10\r\nPositive    :  > 10",
   "lab_test_template_type": "Single",
   "lab_test_uom": "U/ml",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": "5018"
  },
  {
   "abbr": "0",
   "department": "Endocrinology",
+  "jubilee_item_name": "",
   "lab_test_code": "E2 ECLIA",
   "lab_test_description": "Estradiol",
   "lab_test_group": "Laboratory",
@@ -834,6 +945,7 @@
   "lab_test_template_type": "Compound",
   "lab_test_uom": "pg / ml",
   "legend_print_position": "Bottom",
+  "nhif_code": "5087",
   "normal_test_templates": [
    {
     "allow_blank": 1,
@@ -878,6 +990,7 @@
   "department": "Endocrinology",
   "f_max_range": 322.8,
   "f_min_range": 72.6,
+  "jubilee_item_name": "Cortisol Am",
   "lab_test_code": "Cortisol - 8 AM",
   "lab_test_description": "Cortisol - 8 AM",
   "lab_test_group": "Laboratory",
@@ -886,12 +999,14 @@
   "lab_test_uom": "ng / ml",
   "legend_print_position": "Bottom",
   "m_max_range": 322.8,
-  "m_min_range": 72.6
+  "m_min_range": 72.6,
+  "nhif_code": "5183"
  },
  {
   "abbr": "0",
   "department": "Haematology",
   "is_not_available_inhouse": 1,
+  "jubilee_item_name": "",
   "lab_test_code": "HOMOCYSTEINE",
   "lab_test_description": "HOMOCYSTEINE",
   "lab_test_group": "Laboratory",
@@ -899,12 +1014,14 @@
   "lab_test_normal_range": "5.46 - 16.20",
   "lab_test_template_type": "Single",
   "lab_test_uom": "umol/L",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Immunology",
   "f_max_range": 5.093,
+  "jubilee_item_name": "Carcinoembryonic Antigen",
   "lab_test_code": "CEA (ECLIA)",
   "lab_test_description": "CEA (ECLIA)",
   "lab_test_group": "Laboratory",
@@ -912,12 +1029,14 @@
   "lab_test_template_type": "Single",
   "lab_test_uom": "ng / ml",
   "legend_print_position": "Bottom",
-  "m_max_range": 5.093
+  "m_max_range": 5.093,
+  "nhif_code": "5050"
  },
  {
   "abbr": "0",
   "department": "Immunology",
   "f_max_range": 10.9,
+  "jubilee_item_name": "",
   "lab_test_code": "AFP (ECLIA)",
   "lab_test_description": "AFP (ECLIA)",
   "lab_test_group": "Laboratory",
@@ -925,12 +1044,14 @@
   "lab_test_template_type": "Single",
   "lab_test_uom": "ng / ml",
   "legend_print_position": "Bottom",
-  "m_max_range": 10.9
+  "m_max_range": 10.9,
+  "nhif_code": "5009"
  },
  {
   "abbr": "0",
   "department": "Haematology",
   "is_not_available_inhouse": 1,
+  "jubilee_item_name": "",
   "lab_test_code": "C - ANCA",
   "lab_test_description": "C - ANCA",
   "lab_test_group": "Laboratory",
@@ -938,12 +1059,14 @@
   "lab_test_normal_range": "Negative    :    < 5\r\nPositive      :    > 5",
   "lab_test_template_type": "Single",
   "lab_test_uom": "U/ml",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": "5023"
  },
  {
   "abbr": "0",
   "department": "Haematology",
   "is_not_available_inhouse": 1,
+  "jubilee_item_name": "",
   "lab_test_code": "P - ANCA",
   "lab_test_description": "P - ANCA",
   "lab_test_group": "Laboratory",
@@ -951,12 +1074,14 @@
   "lab_test_normal_range": "Negative    :    < 5\r\nPositive      :    > 5",
   "lab_test_template_type": "Single",
   "lab_test_uom": "U/ml",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": "5023"
  },
  {
   "abbr": "0",
   "department": "Clinical Chemistry",
   "is_not_available_inhouse": 1,
+  "jubilee_item_name": "",
   "lab_test_code": "Serum C3 Level",
   "lab_test_description": "SERUM C3 LEVEL",
   "lab_test_group": "Laboratory",
@@ -964,7 +1089,8 @@
   "lab_test_normal_range": "Neonates  :   70 - 196\r\nAdults        :   90 - 180",
   "lab_test_template_type": "Single",
   "lab_test_uom": "mg / dl",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": ""
  },
  {
   "abbr": "0",
@@ -973,6 +1099,7 @@
   "department": "Clinical Chemistry",
   "f_max_range": 1.62,
   "f_min_range": 0.81,
+  "jubilee_item_name": "Phosphorus",
   "lab_test_code": "Ph",
   "lab_test_description": "Phosphorus",
   "lab_test_group": "Laboratory",
@@ -981,12 +1108,14 @@
   "lab_test_uom": "mmol/L",
   "legend_print_position": "Bottom",
   "m_max_range": 1.62,
-  "m_min_range": 0.81
+  "m_min_range": 0.81,
+  "nhif_code": "5196"
  },
  {
   "abbr": "0",
   "department": "Clinical Chemistry",
   "is_not_available_inhouse": 1,
+  "jubilee_item_name": "",
   "lab_test_code": "mALB",
   "lab_test_description": "MicroAlbumin",
   "lab_test_group": "Laboratory",
@@ -994,11 +1123,13 @@
   "lab_test_normal_range": "0 - 20 mg / L",
   "lab_test_template_type": "Single",
   "lab_test_uom": "mg/L",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Immunology",
+  "jubilee_item_name": "",
   "lab_test_code": "Prostate-Specific Antigen (Free)",
   "lab_test_description": "PSA",
   "lab_test_group": "Laboratory",
@@ -1006,24 +1137,28 @@
   "lab_test_template_type": "Single",
   "lab_test_uom": "ng / ml",
   "legend_print_position": "Bottom",
-  "m_max_range": 2.0
+  "m_max_range": 2.0,
+  "nhif_code": "5159"
  },
  {
   "abbr": "0",
   "department": "Haematology",
   "is_not_available_inhouse": 1,
+  "jubilee_item_name": "",
   "lab_test_code": "ACCP",
   "lab_test_description": "ANTI CYCLIC CITRULINATED PEPTIDE",
   "lab_test_group": "Laboratory",
   "lab_test_name": "ACCP",
   "lab_test_normal_range": "Negative                      :   < 20\r\nWeak Positive            :   20 - 39\r\nModerate Positive    :   40 - 59\r\nStrong Positive          :   > 60",
   "lab_test_template_type": "Single",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Clinical Chemistry",
   "f_max_range": 6.0,
+  "jubilee_item_name": "",
   "lab_test_code": "FBS",
   "lab_test_description": "Blood Sugar (Fasting)",
   "lab_test_group": "Laboratory",
@@ -1031,13 +1166,15 @@
   "lab_test_template_type": "Single",
   "lab_test_uom": "mmol/L",
   "legend_print_position": "Bottom",
-  "m_max_range": 6.0
+  "m_max_range": 6.0,
+  "nhif_code": "5098"
  },
  {
   "abbr": "0",
   "department": "Clinical Chemistry",
   "f_max_range": 2.6,
   "f_min_range": 2.0,
+  "jubilee_item_name": "Calcium",
   "lab_test_code": "Ca",
   "lab_test_description": "Calcium Ca++",
   "lab_test_group": "Laboratory",
@@ -1046,13 +1183,15 @@
   "lab_test_uom": "mmol/L",
   "legend_print_position": "Bottom",
   "m_max_range": 2.6,
-  "m_min_range": 2.0
+  "m_min_range": 2.0,
+  "nhif_code": "5176"
  },
  {
   "abbr": "0",
   "department": "Endocrinology",
   "f_max_range": 2.15,
   "f_min_range": 0.69,
+  "jubilee_item_name": "T3",
   "lab_test_code": "T3",
   "lab_test_description": "Triiodothyronine (T3)",
   "lab_test_group": "Laboratory",
@@ -1061,13 +1200,15 @@
   "lab_test_uom": "ng / ml",
   "legend_print_position": "Bottom",
   "m_max_range": 2.15,
-  "m_min_range": 0.69
+  "m_min_range": 0.69,
+  "nhif_code": "5223"
  },
  {
   "abbr": "0",
   "department": "Endocrinology",
   "f_max_range": 127.0,
   "f_min_range": 52.0,
+  "jubilee_item_name": "T4",
   "lab_test_code": "T4",
   "lab_test_description": "Thyroxine T4",
   "lab_test_group": "Laboratory",
@@ -1076,13 +1217,15 @@
   "lab_test_uom": "ng / dl",
   "legend_print_position": "Bottom",
   "m_max_range": 127.0,
-  "m_min_range": 52.0
+  "m_min_range": 52.0,
+  "nhif_code": "5452"
  },
  {
   "abbr": "0",
   "department": "Endocrinology",
   "f_max_range": 5.0,
   "f_min_range": 0.25,
+  "jubilee_item_name": "Thyroid Stimulating Hormone",
   "lab_test_code": "Thyroid Stimulating Hormone",
   "lab_test_description": "Thyroid-stimulating Hormone (TSH, Thyrotropin)",
   "lab_test_group": "Laboratory",
@@ -1091,13 +1234,15 @@
   "lab_test_uom": "ulU / ml",
   "legend_print_position": "Bottom",
   "m_max_range": 5.0,
-  "m_min_range": 0.25
+  "m_min_range": 0.25,
+  "nhif_code": "5451"
  },
  {
   "abbr": "0",
   "department": "Clinical Chemistry",
   "f_max_range": 0.4,
   "f_min_range": 0.1,
+  "jubilee_item_name": "Uric Acid",
   "lab_test_code": "UA",
   "lab_test_description": "Uric Acid",
   "lab_test_group": "Laboratory",
@@ -1106,12 +1251,14 @@
   "lab_test_uom": "mmol/L",
   "legend_print_position": "Bottom",
   "m_max_range": 0.4,
-  "m_min_range": 0.1
+  "m_min_range": 0.1,
+  "nhif_code": "5236"
  },
  {
   "abbr": "0",
   "department": "Clinical Chemistry",
   "f_max_range": 5.0,
+  "jubilee_item_name": "Bilirubin Direct",
   "lab_test_code": "BILD",
   "lab_test_description": "Direct / Conjugated Bilirubin",
   "lab_test_group": "Laboratory",
@@ -1119,13 +1266,15 @@
   "lab_test_template_type": "Single",
   "lab_test_uom": "umol/L",
   "legend_print_position": "Bottom",
-  "m_max_range": 5.0
+  "m_max_range": 5.0,
+  "nhif_code": "5036"
  },
  {
   "abbr": "0",
   "department": "Clinical Chemistry",
   "f_max_range": 17.0,
   "f_min_range": 5.0,
+  "jubilee_item_name": "Bilirubin Total",
   "lab_test_code": "BILT",
   "lab_test_description": "Bilirubin Total",
   "lab_test_group": "Laboratory",
@@ -1135,13 +1284,15 @@
   "lab_test_uom": "umol/L",
   "legend_print_position": "Bottom",
   "m_max_range": 17.0,
-  "m_min_range": 5.0
+  "m_min_range": 5.0,
+  "nhif_code": "5037"
  },
  {
   "abbr": "0",
   "department": "Clinical Chemistry",
   "f_max_range": 2.2,
   "f_min_range": 1.2,
+  "jubilee_item_name": "Serum Hdl Cholesterol",
   "lab_test_code": "Serum HDL Cholesterol",
   "lab_test_description": "High-density Lipoprotein (HDL)",
   "lab_test_group": "Laboratory",
@@ -1150,12 +1301,14 @@
   "lab_test_uom": "mmol/L",
   "legend_print_position": "Bottom",
   "m_max_range": 1.8,
-  "m_min_range": 0.9
+  "m_min_range": 0.9,
+  "nhif_code": "5104"
  },
  {
   "abbr": "0",
   "department": "Clinical Chemistry",
   "f_max_range": 4.2,
+  "jubilee_item_name": "",
   "lab_test_code": "LDL",
   "lab_test_description": "Low-density Lipoprotein (LDL)",
   "lab_test_group": "Laboratory",
@@ -1163,13 +1316,15 @@
   "lab_test_template_type": "Single",
   "lab_test_uom": "mmol/L",
   "legend_print_position": "Bottom",
-  "m_max_range": 4.2
+  "m_max_range": 4.2,
+  "nhif_code": "5122"
  },
  {
   "abbr": "0",
   "department": "Haematology",
   "f_max_range": 34.0,
   "f_min_range": 27.0,
+  "jubilee_item_name": "",
   "lab_test_code": "MCH",
   "lab_test_description": "Mean Corpuscular Hemoglobin",
   "lab_test_group": "Laboratory",
@@ -1178,7 +1333,8 @@
   "lab_test_uom": "Microgram",
   "legend_print_position": "Bottom",
   "m_max_range": 34.0,
-  "m_min_range": 27.0
+  "m_min_range": 27.0,
+  "nhif_code": ""
  },
  {
   "abbr": "0",
@@ -1188,6 +1344,7 @@
     "particulars": "KOH Test"
    }
   ],
+  "jubilee_item_name": "Koh Test",
   "lab_test_code": "KOH Test",
   "lab_test_description": "KOH",
   "lab_test_group": "Laboratory",
@@ -1203,7 +1360,8 @@
   ],
   "lab_test_name": "KOH Test",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": "5213"
  },
  {
   "abbr": "0",
@@ -1213,6 +1371,7 @@
     "particulars": "Gram's Stain"
    }
   ],
+  "jubilee_item_name": "",
   "lab_test_code": "Gram's Stain",
   "lab_test_description": "Gram's Stain",
   "lab_test_group": "Laboratory",
@@ -1240,7 +1399,8 @@
   ],
   "lab_test_name": "Gram's Stain",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": ""
  },
  {
   "abbr": "0",
@@ -1250,16 +1410,19 @@
     "particulars": "CRYPTOCOCCAL ANTIGEN TEST"
    }
   ],
+  "jubilee_item_name": "",
   "lab_test_code": "CrAg",
   "lab_test_description": "CRYPTOCOCCUS NEOFORMANS ANTIGEN",
   "lab_test_group": "Laboratory",
   "lab_test_name": "CrAg",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": "5056"
  },
  {
   "abbr": "0",
   "department": "Clinical Chemistry",
+  "jubilee_item_name": "Serum Electrolytes",
   "lab_test_code": "SE",
   "lab_test_description": "Serum Electrolytes",
   "lab_test_group": "Laboratory",
@@ -1285,7 +1448,8 @@
   ],
   "lab_test_name": "SE",
   "lab_test_template_type": "Grouped",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": ""
  },
  {
   "abbr": "0",
@@ -1295,16 +1459,19 @@
     "particulars": "HIV (VIDAS)"
    }
   ],
+  "jubilee_item_name": "",
   "lab_test_code": "HIVC",
   "lab_test_description": "HIV (CARD)",
   "lab_test_group": "Laboratory",
   "lab_test_name": "HIVC",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Haematology",
+  "jubilee_item_name": "",
   "lab_test_code": "DLC",
   "lab_test_description": "Differential Leukocyte Count",
   "lab_test_group": "Laboratory",
@@ -1342,7 +1509,8 @@
   ],
   "lab_test_name": "DLC",
   "lab_test_template_type": "Compound",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": ""
  },
  {
   "abbr": "0",
@@ -1352,6 +1520,7 @@
     "particulars": "Rheumatoid Factor"
    }
   ],
+  "jubilee_item_name": "Rheumatoid Factor",
   "lab_test_code": "Ra",
   "lab_test_description": "Rheumatoid Factor",
   "lab_test_group": "Laboratory",
@@ -1359,7 +1528,8 @@
   "lab_test_normal_range": "Less than 20 IU/ml",
   "lab_test_template_type": "Descriptive",
   "lab_test_uom": "IU / ml",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": "5329"
  },
  {
   "abbr": "0",
@@ -1399,6 +1569,7 @@
     "particulars": "Leucocytes"
    }
   ],
+  "jubilee_item_name": "Urine Routine Examination",
   "lab_test_code": "Urine",
   "lab_test_description": "Urine Routine Examination / Urinalysis",
   "lab_test_group": "Laboratory",
@@ -1419,6 +1590,7 @@
   "lab_test_name": "URE",
   "lab_test_template_type": "Descriptive",
   "legend_print_position": "Bottom",
+  "nhif_code": "5237",
   "normal_test_templates": [
    {
     "allow_blank": 1,
@@ -1469,6 +1641,7 @@
  {
   "abbr": "0",
   "department": "Haematology",
+  "jubilee_item_name": "",
   "lab_test_code": "CBC",
   "lab_test_description": "Complete Haemogram / Complete Blood Count",
   "lab_test_group": "Laboratory",
@@ -1618,6 +1791,7 @@
   "lab_test_name": "Full Blood Picture",
   "lab_test_template_type": "Grouped",
   "legend_print_position": "Bottom",
+  "nhif_code": "5091",
   "sample": "Blood",
   "sample_qty": 2.0,
   "sample_uom": "ml"
@@ -1627,6 +1801,7 @@
   "department": "Clinical Chemistry",
   "f_max_range": 2000.0,
   "f_min_range": 110.0,
+  "jubilee_item_name": "",
   "lab_test_code": "Vitamin B12 - Above 60",
   "lab_test_description": "Vitamin B12 - Above 60",
   "lab_test_group": "Laboratory",
@@ -1634,13 +1809,15 @@
   "lab_test_template_type": "Single",
   "legend_print_position": "Bottom",
   "m_max_range": 2000.0,
-  "m_min_range": 110.0
+  "m_min_range": 110.0,
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Haematology",
   "f_max_range": 1.3,
   "f_min_range": 1.0,
+  "jubilee_item_name": "",
   "lab_test_code": "Prothrombin Time / INR",
   "lab_test_description": "Prothrombin INR",
   "lab_test_group": "Laboratory",
@@ -1648,7 +1825,8 @@
   "lab_test_template_type": "Single",
   "legend_print_position": "Bottom",
   "m_max_range": 1.3,
-  "m_min_range": 1.0
+  "m_min_range": 1.0,
+  "nhif_code": "5162"
  },
  {
   "abbr": "0",
@@ -1658,12 +1836,14 @@
     "particulars": "VDRL"
    }
   ],
+  "jubilee_item_name": "Vdrl",
   "lab_test_code": "VDRL",
   "lab_test_description": "VDRL",
   "lab_test_group": "Laboratory",
   "lab_test_name": "VDRL",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": ""
  },
  {
   "abbr": "0",
@@ -1673,12 +1853,14 @@
     "particulars": "Hepatitis B"
    }
   ],
+  "jubilee_item_name": "Hepatitis B",
   "lab_test_code": "Hepatitis B",
   "lab_test_description": "Hepatitis B",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Hepatitis B",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": ""
  },
  {
   "abbr": "0",
@@ -1688,18 +1870,21 @@
     "particulars": "Hepatitis C"
    }
   ],
+  "jubilee_item_name": "Hepatitis C",
   "lab_test_code": "Hepatitis C",
   "lab_test_description": "Hepatitis C",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Hepatitis C",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Clinical Chemistry",
   "f_max_range": 6.5,
   "f_min_range": 2.5,
+  "jubilee_item_name": "",
   "lab_test_code": "BUN - POST",
   "lab_test_description": "BUN - POST",
   "lab_test_group": "Laboratory",
@@ -1708,7 +1893,8 @@
   "lab_test_uom": "mmol/L",
   "legend_print_position": "Bottom",
   "m_max_range": 6.5,
-  "m_min_range": 2.5
+  "m_min_range": 2.5,
+  "nhif_code": "5042"
  },
  {
   "abbr": "0",
@@ -1724,12 +1910,14 @@
     "particulars": "CKMB"
    }
   ],
+  "jubilee_item_name": "",
   "lab_test_code": "Cardiac Triple Marker (CMT)",
   "lab_test_description": "CARDIAC TRIPLE MARKER (CMT)",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Cardiac Triple Marker (CMT)",
   "lab_test_template_type": "Descriptive",
   "legend_print_position": "Bottom",
+  "nhif_code": "5185",
   "sample": "Blood",
   "sample_details": "to collect blood",
   "sample_qty": 2.0,
@@ -1743,12 +1931,14 @@
     "particulars": "H Pylori Rapid"
    }
   ],
+  "jubilee_item_name": "H Pylori Rapid",
   "lab_test_code": "H Pylori Rapid",
   "lab_test_description": "H Pylori Rapid",
   "lab_test_group": "Laboratory",
   "lab_test_name": "H Pylori Rapid",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": "5101"
  },
  {
   "abbr": "0",
@@ -1758,12 +1948,14 @@
     "particulars": "H Pylori Stool"
    }
   ],
+  "jubilee_item_name": "H Pylori Stool",
   "lab_test_code": "H Pylori Stool",
   "lab_test_description": "H Pylori Stool",
   "lab_test_group": "Laboratory",
   "lab_test_name": "H Pylori Stool",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": "5100"
  },
  {
   "abbr": "0",
@@ -1773,12 +1965,14 @@
     "particulars": "Stool for Occult Blood"
    }
   ],
+  "jubilee_item_name": "Stool For Occult Blood",
   "lab_test_code": "Stool for Occult Blood",
   "lab_test_description": "Stool for Occult Blood",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Stool for Occult Blood",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": "5218"
  },
  {
   "abbr": "0",
@@ -1791,12 +1985,14 @@
     "particulars": "Salmonella typhi H"
    }
   ],
+  "jubilee_item_name": "",
   "lab_test_code": "Widal Test",
   "lab_test_description": "Widal Test",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Widal Test",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": ""
  },
  {
   "abbr": "0",
@@ -1806,12 +2002,14 @@
     "particulars": "Group Type"
    }
   ],
+  "jubilee_item_name": "Blood Grouping",
   "lab_test_code": "Blood Grouping",
   "lab_test_description": "Blood Grouping",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Blood Grouping",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": "5041"
  },
  {
   "abbr": "0",
@@ -1821,11 +2019,13 @@
     "particulars": "MALARIA PARASITE"
    }
   ],
+  "jubilee_item_name": "",
   "lab_test_code": "Blood For Malaria Parasite-Slide Method",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Blood For Malaria Parasite-Slide Method",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": "5129"
  },
  {
   "abbr": "0",
@@ -1835,11 +2035,13 @@
     "particulars": "Malaria Antigen Test"
    }
   ],
+  "jubilee_item_name": "Malaria Antigen Test",
   "lab_test_code": "MRDT",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Malaria Antigen Test",
   "lab_test_template_type": "Descriptive",
   "legend_print_position": "Bottom",
+  "nhif_code": "5318",
   "sample": "Blood",
   "sample_details": "for smear and microscope",
   "sample_qty": 3.0,
@@ -1862,11 +2064,13 @@
     "particulars": "Helminth Ova/Cyst"
    }
   ],
+  "jubilee_item_name": "Stool Routine",
   "lab_test_code": "Stool Routine",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Stool Routine",
   "lab_test_template_type": "Descriptive",
   "legend_print_position": "Bottom",
+  "nhif_code": "5216",
   "normal_test_templates": [
    {
     "allow_blank": 1,
@@ -1891,6 +2095,7 @@
   "department": "Clinical Chemistry",
   "f_max_range": 5.2,
   "f_min_range": 1.0,
+  "jubilee_item_name": "Total Cholestrol",
   "lab_test_code": "Total Cholestrol",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Total Cholestrol",
@@ -1898,7 +2103,8 @@
   "lab_test_uom": "mmol/L",
   "legend_print_position": "Bottom",
   "m_max_range": 5.2,
-  "m_min_range": 1.0
+  "m_min_range": 1.0,
+  "nhif_code": "5180"
  },
  {
   "abbr": "0",
@@ -1908,70 +2114,84 @@
     "particulars": "Urine Pregnancy Test"
    }
   ],
+  "jubilee_item_name": "Urine For Pregnancy Test",
   "lab_test_code": "Urine For Pregnancy Test",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Urine For Pregnancy Test",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": "5244"
  },
  {
   "abbr": "0",
   "department": "Biochemistry",
+  "jubilee_item_name": "Acid Phosphate",
   "lab_test_code": "Acid Phosphate",
   "lab_test_description": "Acid Phosphate",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Acid Phosphate",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Clinical Chemistry",
+  "jubilee_item_name": "",
   "lab_test_code": "Albumin/Glubulin-Ag Ratio",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Albumin/Glubulin-Ag Ratio",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": "5004"
  },
  {
   "abbr": "0",
   "department": "Biochemistry",
   "is_not_available_inhouse": 1,
+  "jubilee_item_name": "",
   "lab_test_code": "Antibodies -Ti- Human Immune Virus (Hiv): Elisa",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Antibodies -Ti- Human Immune Virus (Hiv): Elisa",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Biochemistry",
   "is_not_available_inhouse": 1,
+  "jubilee_item_name": "Antinuclear Antibody",
   "lab_test_code": "Antinuclear Antibody",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Antinuclear Antibody",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": "5024"
  },
  {
   "abbr": "0",
   "department": "Histology",
   "is_not_available_inhouse": 1,
+  "jubilee_item_name": "Ascitic Fluid Cytology",
   "lab_test_code": "Ascitic Fluid Cytology",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Ascitic Fluid Cytology",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Biochemistry",
   "is_not_available_inhouse": 1,
+  "jubilee_item_name": "",
   "lab_test_code": "Ascitic Fluid For Ada Test",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Ascitic Fluid For Ada Test",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": "5405"
  },
  {
   "abbr": "0",
@@ -1981,31 +2201,37 @@
     "particulars": "Gram's Stain"
    }
   ],
+  "jubilee_item_name": "",
   "lab_test_code": "Ascitic Fluid Gram stain",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Ascitic Fluid Gram stain",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": "5407"
  },
  {
   "abbr": "0",
   "department": "Clinical Chemistry",
   "is_not_available_inhouse": 1,
+  "jubilee_item_name": "Ascitic Fluid Protein",
   "lab_test_code": "Ascitic Fluid Protein",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Ascitic Fluid Protein",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": "5382"
  },
  {
   "abbr": "0",
   "department": "Clinical Chemistry",
   "is_not_available_inhouse": 1,
+  "jubilee_item_name": "Ascitic Fluid Sugar",
   "lab_test_code": "Ascitic Fluid Sugar",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Ascitic Fluid Sugar",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": "5408"
  },
  {
   "abbr": "0",
@@ -2015,11 +2241,13 @@
     "particulars": "ZN STAIN"
    }
   ],
+  "jubilee_item_name": "Ascitic Fluid Zn Stain",
   "lab_test_code": "Ascitic Fluid Zn Stain",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Ascitic Fluid Zn Stain",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": "5409"
  },
  {
   "abbr": "0",
@@ -2029,27 +2257,32 @@
     "particulars": "ASOT"
    }
   ],
+  "jubilee_item_name": "",
   "lab_test_code": "ASOT (Anti Streptolysin O Test)",
   "lab_test_group": "Laboratory",
   "lab_test_name": "ASOT (Anti Streptolysin O Test)",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": "5028"
  },
  {
   "abbr": "0",
   "department": "Microbiology",
   "is_not_available_inhouse": 1,
+  "jubilee_item_name": "Bacteriological Culture",
   "lab_test_code": "Bacteriological Culture",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Bacteriological Culture",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Haematology",
   "f_max_range": 9.0,
   "f_min_range": 1.0,
+  "jubilee_item_name": "",
   "lab_test_code": "Bleeding & Clotting Time",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Bleeding & Clotting Time",
@@ -2059,6 +2292,7 @@
   "legend_print_position": "Bottom",
   "m_max_range": 9.0,
   "m_min_range": 1.0,
+  "nhif_code": "5039",
   "normal_test_templates": [
    {
     "lab_test_event": "Bleeding Time",
@@ -2075,79 +2309,95 @@
  {
   "abbr": "0",
   "department": "Microbiology",
+  "jubilee_item_name": "Blood Culture Aerobic",
   "lab_test_code": "Blood Culture Aerobic",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Blood Culture Aerobic",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": "5040"
  },
  {
   "abbr": "0",
   "department": "Microbiology",
+  "jubilee_item_name": "Blood Culture Anaerobic",
   "lab_test_code": "Blood Culture Anaerobic",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Blood Culture Anaerobic",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": "5040"
  },
  {
   "abbr": "0",
   "department": "Microbiology",
   "is_not_available_inhouse": 1,
+  "jubilee_item_name": "",
   "lab_test_code": "Blood Cultre: Pyogenic Bactec",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Blood Cultre: Pyogenic Bactec",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Microbiology",
   "is_not_available_inhouse": 1,
+  "jubilee_item_name": "",
   "lab_test_code": "Blood Cultre: Tb  Bactec",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Blood Cultre: Tb  Bactec",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Microbiology",
   "is_not_available_inhouse": 1,
+  "jubilee_item_name": "Blood Culture Anaerobic",
   "lab_test_code": "Blood Culture; Aerobic Aa Ped",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Blood Culture; Aerobic Aa Ped",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": "5040"
  },
  {
   "abbr": "0",
   "department": "Microbiology",
   "is_not_available_inhouse": 1,
+  "jubilee_item_name": "",
   "lab_test_code": "Blood Culture And Sensitivity",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Blood Culture And Sensitivity",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": "5040"
  },
  {
   "abbr": "0",
   "department": "Haematology",
+  "jubilee_item_name": "Blood For Cross Match Per Unit",
   "lab_test_code": "Blood For Cross Match Per Unit",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Blood For Cross Match Per Unit",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": "5041"
  },
  {
   "abbr": "0",
   "department": "Biochemistry",
+  "jubilee_item_name": "Arterial Blood Gases",
   "lab_test_code": "Arterial Blood Gases",
   "lab_test_description": "Arterial Blood Gasses",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Arterial Blood Gases",
   "lab_test_template_type": "Compound",
   "legend_print_position": "Bottom",
+  "nhif_code": "5026",
   "normal_test_templates": [
    {
     "lab_test_event": "pH",
@@ -2178,30 +2428,36 @@
  {
   "abbr": "0",
   "department": "Parasitology",
+  "jubilee_item_name": "",
   "lab_test_code": "Blood Slide Thic &Thin",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Blood Slide Thic &Thin",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Haematology",
   "is_not_available_inhouse": 1,
+  "jubilee_item_name": "Bone Marrow Aspiration And Analysis",
   "lab_test_code": "Bone Marrow Aspiration And Analysis",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Bone Marrow Aspiration And Analysis",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": "43204"
  },
  {
   "abbr": "0",
   "department": "Biochemistry",
+  "jubilee_item_name": "",
   "lab_test_code": "Brain Natriuetic Peptide(Bnp)",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Brain Natriuetic Peptide(Bnp)",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": ""
  },
  {
   "abbr": "0",
@@ -2209,6 +2465,7 @@
   "f_max_range": 1532.0,
   "f_min_range": 401.0,
   "is_not_available_inhouse": 1,
+  "jubilee_item_name": "",
   "lab_test_code": "Cd4 / Cd8 Count",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Cd4 / Cd8 Count",
@@ -2216,16 +2473,19 @@
   "lab_test_uom": "cells/uL",
   "legend_print_position": "Bottom",
   "m_max_range": 1532.0,
-  "m_min_range": 401.0
+  "m_min_range": 401.0,
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Microbiology",
+  "jubilee_item_name": "",
   "lab_test_code": "Cerebro Spinal Fluid(Csf): Gram Stain",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Cerebro Spinal Fluid(Csf): Gram Stain",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": "5058"
  },
  {
   "abbr": "0",
@@ -2236,11 +2496,13 @@
     "particulars": "INDIA INK"
    }
   ],
+  "jubilee_item_name": "Cerebro Spinal Fluid India Ink",
   "lab_test_code": "Cerebro Spinal Fluid India ink",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Cerebro Spinal Fluid India ink",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": "5058"
  },
  {
   "abbr": "0",
@@ -2250,34 +2512,40 @@
     "particulars": "ZN STAIN"
    }
   ],
+  "jubilee_item_name": "Cerebro Spinal Fluid Zn Stain",
   "lab_test_code": "Cerebro Spinal Fluid Zn Stain",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Cerebro Spinal Fluid Zn Stain",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": "5058"
  },
  {
   "abbr": "0",
   "department": "Biochemistry",
   "is_not_available_inhouse": 1,
+  "jubilee_item_name": "",
   "lab_test_code": "Chloride-24Hrs  Urine",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Chloride-24Hrs  Urine",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": "5411"
  },
  {
   "abbr": "0",
   "department": "Immunology",
   "f_max_range": 2.0,
   "is_not_available_inhouse": 1,
+  "jubilee_item_name": "Cmv Igg",
   "lab_test_code": "Cmv Igg",
   "lab_test_description": "Cmv IgG",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Cmv Igg",
   "lab_test_template_type": "Single",
   "legend_print_position": "Bottom",
-  "m_max_range": 2.0
+  "m_max_range": 2.0,
+  "nhif_code": "5073"
  },
  {
   "abbr": "0",
@@ -2285,6 +2553,7 @@
   "f_max_range": 4.2,
   "f_min_range": 2.0,
   "is_not_available_inhouse": 1,
+  "jubilee_item_name": "Cmv Igm",
   "lab_test_code": "Cmv Igm",
   "lab_test_description": "CMV IgM",
   "lab_test_group": "Laboratory",
@@ -2292,13 +2561,15 @@
   "lab_test_template_type": "Single",
   "legend_print_position": "Bottom",
   "m_max_range": 4.2,
-  "m_min_range": 2.0
+  "m_min_range": 2.0,
+  "nhif_code": "5073"
  },
  {
   "abbr": "0",
   "department": "Haematology",
   "f_max_range": 11.0,
   "f_min_range": 4.0,
+  "jubilee_item_name": "",
   "lab_test_code": "Clotting Time",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Clotting Time",
@@ -2306,17 +2577,20 @@
   "lab_test_uom": "Minutes",
   "legend_print_position": "Bottom",
   "m_max_range": 11.0,
-  "m_min_range": 4.0
+  "m_min_range": 4.0,
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Serology",
   "is_not_available_inhouse": 1,
+  "jubilee_item_name": "Complete Hepatitis Profile",
   "lab_test_code": "Complete Hepatitis Profile",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Complete Hepatitis Profile",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": ""
  },
  {
   "abbr": "0",
@@ -2326,11 +2600,13 @@
     "particulars": "Ascitic fluid culture"
    }
   ],
+  "jubilee_item_name": "Culture And Sesitivity For Ascitic Fluid",
   "lab_test_code": "Culture And Sesitivity For Ascitic Fluid",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Culture And Sesitivity For Ascitic Fluid",
   "lab_test_template_type": "Descriptive",
   "legend_print_position": "Bottom",
+  "nhif_code": "5163",
   "sensitivity": 1
  },
  {
@@ -2341,11 +2617,13 @@
     "particulars": "Catheter tips culture"
    }
   ],
+  "jubilee_item_name": "Culture And Sesitivity For Catheter Tips",
   "lab_test_code": "Culture And Sesitivity For Catheter Tips",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Culture And Sesitivity For Catheter Tips",
   "lab_test_template_type": "Descriptive",
   "legend_print_position": "Bottom",
+  "nhif_code": "5163",
   "sensitivity": 1
  },
  {
@@ -2356,11 +2634,13 @@
     "particulars": "CSF fluid culture"
    }
   ],
+  "jubilee_item_name": "Culture And Sesitivity For Cs Fluid",
   "lab_test_code": "Culture And Sesitivity For Cs Fluid",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Culture And Sesitivity For Cs Fluid",
   "lab_test_template_type": "Descriptive",
   "legend_print_position": "Bottom",
+  "nhif_code": "5060",
   "sensitivity": 1
  },
  {
@@ -2371,21 +2651,25 @@
     "particulars": "Ear swab culture"
    }
   ],
+  "jubilee_item_name": "Culture And Sesitivity For Ear Swab",
   "lab_test_code": "Culture And Sesitivity For Ear Swab",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Culture And Sesitivity For Ear Swab",
   "lab_test_template_type": "Descriptive",
   "legend_print_position": "Bottom",
+  "nhif_code": "5163",
   "sensitivity": 1
  },
  {
   "abbr": "0",
   "department": "Microbiology",
+  "jubilee_item_name": "Culture And Sesitivity For Faeces",
   "lab_test_code": "Culture And Sesitivity For Faeces",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Culture And Sesitivity For Faeces",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": "5217"
  },
  {
   "abbr": "0",
@@ -2395,11 +2679,13 @@
     "particulars": "HVS"
    }
   ],
+  "jubilee_item_name": "",
   "lab_test_code": "Culture And Sesitivity For High Vaginal Swab-Hvs",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Culture And Sesitivity For High Vaginal Swab-Hvs",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": "5113"
  },
  {
   "abbr": "0",
@@ -2409,11 +2695,13 @@
     "particulars": "Nasal swab culture"
    }
   ],
+  "jubilee_item_name": "Culture And Sesitivity For Nasal Swab",
   "lab_test_code": "Culture And Sesitivity For Nasal Swab",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Culture And Sesitivity For Nasal Swab",
   "lab_test_template_type": "Descriptive",
   "legend_print_position": "Bottom",
+  "nhif_code": "5163",
   "sensitivity": 1
  },
  {
@@ -2424,11 +2712,13 @@
     "particulars": "Pleural fluid culture"
    }
   ],
+  "jubilee_item_name": "Culture And Sesitivity For Pleural Fluid",
   "lab_test_code": "Culture And Sesitivity For Pleural Fluid",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Culture And Sesitivity For Pleural Fluid",
   "lab_test_template_type": "Descriptive",
   "legend_print_position": "Bottom",
+  "nhif_code": "5155",
   "sensitivity": 1
  },
  {
@@ -2439,11 +2729,13 @@
     "particulars": "Pus culture"
    }
   ],
+  "jubilee_item_name": "",
   "lab_test_code": "Culture And Sensitivity For Pus",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Culture And Sensitivity For Pus",
   "lab_test_template_type": "Descriptive",
   "legend_print_position": "Bottom",
+  "nhif_code": "5163",
   "sensitivity": 1
  },
  {
@@ -2454,11 +2746,13 @@
     "particulars": "Sputum culture"
    }
   ],
+  "jubilee_item_name": "Culture And Sesitivity For Sputum",
   "lab_test_code": "Culture And Sesitivity For Sputum",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Culture And Sesitivity For Sputum",
   "lab_test_template_type": "Descriptive",
   "legend_print_position": "Bottom",
+  "nhif_code": "5215",
   "sensitivity": 1
  },
  {
@@ -2469,11 +2763,13 @@
     "particulars": "Throat swab"
    }
   ],
+  "jubilee_item_name": "Culture And Sesitivity For Throat Swab",
   "lab_test_code": "Culture And Sesitivity For Throat Swab",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Culture And Sesitivity For Throat Swab",
   "lab_test_template_type": "Descriptive",
   "legend_print_position": "Bottom",
+  "nhif_code": "5222",
   "sensitivity": 1
  },
  {
@@ -2484,11 +2780,13 @@
     "particulars": "Urethral swab culture"
    }
   ],
+  "jubilee_item_name": "Culture And Sesitivity For Urethral Swab",
   "lab_test_code": "Culture And Sesitivity For Urethral Swab",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Culture And Sesitivity For Urethral Swab",
   "lab_test_template_type": "Descriptive",
   "legend_print_position": "Bottom",
+  "nhif_code": "5163",
   "sensitivity": 1
  },
  {
@@ -2500,11 +2798,13 @@
     "particulars": "Urine culture"
    }
   ],
+  "jubilee_item_name": "Culture And Sesitivity For Urine",
   "lab_test_code": "Culture And Sesitivity For Urine",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Culture And Sesitivity For Urine",
   "lab_test_template_type": "Descriptive",
   "legend_print_position": "Bottom",
+  "nhif_code": "5242",
   "sample": "Urine",
   "sample_qty": 3.0,
   "sample_uom": "ml",
@@ -2524,30 +2824,36 @@
     "particulars": "IgM"
    }
   ],
+  "jubilee_item_name": "",
   "lab_test_code": "Dengue Fever Tst/Gg/Igm",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Dengue Fever Tst/Gg/Igm",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Histology",
   "is_not_available_inhouse": 1,
+  "jubilee_item_name": "Fnac Test",
   "lab_test_code": "Fnac Test",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Fnac Test",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Endocrinology",
+  "jubilee_item_name": "",
   "lab_test_code": "Fsh",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Fsh",
   "lab_test_template_type": "Compound",
   "legend_print_position": "Bottom",
+  "nhif_code": "5090",
   "normal_test_templates": [
    {
     "allow_blank": 1,
@@ -2588,20 +2894,24 @@
   "abbr": "0",
   "department": "Biochemistry",
   "is_not_available_inhouse": 1,
+  "jubilee_item_name": "Gad Antibodies",
   "lab_test_code": "Gad Antibodies",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Gad Antibodies",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Biochemistry",
+  "jubilee_item_name": "",
   "lab_test_code": "Glucose-Tolerance Test-Gtt",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Glucose-Tolerance Test-Gtt",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": "5148"
  },
  {
   "abbr": "0",
@@ -2611,11 +2921,13 @@
     "particulars": "Sickling test"
    }
   ],
+  "jubilee_item_name": "",
   "lab_test_code": "Sickling Test (Slide Method)",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Sickling Test (Slide Method)",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": "5210"
  },
  {
   "abbr": "0",
@@ -2626,6 +2938,7 @@
   "f_min_range": 11.0,
   "i_max_range": 22.0,
   "i_min_range": 17.0,
+  "jubilee_item_name": "Hgb",
   "lab_test_code": "Hemoglobin Estimation (Hb)",
   "lab_test_description": "HGB",
   "lab_test_group": "Laboratory",
@@ -2634,7 +2947,8 @@
   "lab_test_uom": "gm %",
   "legend_print_position": "Bottom",
   "m_max_range": 18.0,
-  "m_min_range": 14.0
+  "m_min_range": 14.0,
+  "nhif_code": "5105"
  },
  {
   "abbr": "0",
@@ -2644,21 +2958,25 @@
     "particulars": "Histology Report"
    }
   ],
+  "jubilee_item_name": "Histology",
   "lab_test_code": "Histology",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Histology",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Serology",
   "is_not_available_inhouse": 1,
+  "jubilee_item_name": "Hiv Resistance Test",
   "lab_test_code": "Hiv Resistance Test",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Hiv Resistance Test",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": ""
  },
  {
   "abbr": "0",
@@ -2669,6 +2987,7 @@
   "f_min_range": 0.5,
   "i_max_range": 3.5,
   "i_min_range": 1.1,
+  "jubilee_item_name": "Serum Lactate",
   "lab_test_code": "Serum Lactate",
   "lab_test_description": "Serum Lactate",
   "lab_test_group": "Laboratory",
@@ -2677,16 +2996,19 @@
   "lab_test_uom": "mmol/L",
   "legend_print_position": "Bottom",
   "m_max_range": 2.2,
-  "m_min_range": 0.5
+  "m_min_range": 0.5,
+  "nhif_code": "5449"
  },
  {
   "abbr": "0",
   "department": "Endocrinology",
+  "jubilee_item_name": "",
   "lab_test_code": "Lh-Luteinizing Hormone",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Lh-Luteinizing Hormone",
   "lab_test_template_type": "Compound",
   "legend_print_position": "Bottom",
+  "nhif_code": "5128",
   "normal_test_templates": [
    {
     "allow_blank": 1,
@@ -2724,21 +3046,25 @@
   "abbr": "0",
   "department": "Biochemistry",
   "is_not_available_inhouse": 1,
+  "jubilee_item_name": "Lipase",
   "lab_test_code": "Lipase",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Lipase",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Histology",
   "is_not_available_inhouse": 1,
+  "jubilee_item_name": "Pap Smear",
   "lab_test_code": "Pap Smear",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Pap Smear",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": "5008"
  },
  {
   "abbr": "0",
@@ -2748,49 +3074,59 @@
     "particulars": "Gram's Stain"
    }
   ],
+  "jubilee_item_name": "Pericadial Fluid Gram Stain",
   "lab_test_code": "Pericadial Fluid Gram Stain",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Pericadial Fluid Gram Stain",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": "5418"
  },
  {
   "abbr": "0",
   "department": "Clinical Chemistry",
   "is_not_available_inhouse": 1,
+  "jubilee_item_name": "Pericadial Fluid Protein",
   "lab_test_code": "Pericadial Fluid Protein",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Pericadial Fluid Protein",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": "5419"
  },
  {
   "abbr": "0",
   "department": "Clinical Chemistry",
   "is_not_available_inhouse": 1,
+  "jubilee_item_name": "Pericadial Fluid Sugar",
   "lab_test_code": "Pericadial Fluid Sugar",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Pericadial Fluid Sugar",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": "5420"
  },
  {
   "abbr": "0",
   "department": "Microbiology",
+  "jubilee_item_name": "Pericadial Fluid Zn Stain",
   "lab_test_code": "Pericadial Fluid Zn Stain",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Pericadial Fluid Zn Stain",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": "5421"
  },
  {
   "abbr": "0",
   "department": "Haematology",
+  "jubilee_item_name": "Peripheral Smear",
   "lab_test_code": "Peripheral Smear",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Peripheral Smear",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": "5091"
  },
  {
   "abbr": "0",
@@ -2800,11 +3136,13 @@
     "particulars": "Gram's Stain"
    }
   ],
+  "jubilee_item_name": "Pleural Fluid Gram Stain",
   "lab_test_code": "Pleural Fluid Gram Stain",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Pleural Fluid Gram Stain",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": ""
  },
  {
   "abbr": "0",
@@ -2815,11 +3153,13 @@
    }
   ],
   "is_not_available_inhouse": 1,
+  "jubilee_item_name": "Pleural Fluid Protein",
   "lab_test_code": "Pleural Fluid Protein",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Pleural Fluid Protein",
   "lab_test_template_type": "Single",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": ""
  },
  {
   "abbr": "0",
@@ -2830,11 +3170,13 @@
    }
   ],
   "is_not_available_inhouse": 1,
+  "jubilee_item_name": "Pleural Fluid Sugar",
   "lab_test_code": "Pleural Fluid Sugar",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Pleural Fluid Sugar",
   "lab_test_template_type": "Single",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": ""
  },
  {
   "abbr": "0",
@@ -2844,16 +3186,19 @@
     "particulars": "ZN STAIN"
    }
   ],
+  "jubilee_item_name": "Pleural Fluid Zn Stain",
   "lab_test_code": "Pleural Fluid Zn Stain",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Pleural Fluid Zn Stain",
   "lab_test_template_type": "Descriptive",
   "legend_print_position": "Bottom",
+  "nhif_code": "",
   "sensitivity": 1
  },
  {
   "abbr": "0",
   "department": "Endocrinology",
+  "jubilee_item_name": "",
   "lab_test_code": "Progesterone",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Progesterone",
@@ -2861,6 +3206,7 @@
   "lab_test_template_type": "Single",
   "lab_test_uom": "ng/mL",
   "legend_print_position": "Bottom",
+  "nhif_code": "5157",
   "normal_test_templates": [
    {
     "allow_blank": 1,
@@ -2912,11 +3258,13 @@
  {
   "abbr": "0",
   "department": "Endocrinology",
+  "jubilee_item_name": "Prolactin",
   "lab_test_code": "Prolactin",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Prolactin",
   "lab_test_template_type": "Compound",
   "legend_print_position": "Bottom",
+  "nhif_code": "5158",
   "normal_test_templates": [
    {
     "allow_blank": 1,
@@ -2941,33 +3289,39 @@
  {
   "abbr": "0",
   "department": "Microbiology",
+  "jubilee_item_name": "",
   "lab_test_code": "Pus -Zn- Stain",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Pus -Zn- Stain",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Haematology",
   "is_not_available_inhouse": 1,
+  "jubilee_item_name": "",
   "lab_test_code": "Reticulocyte Count",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Reticulocyte Count",
   "lab_test_template_type": "Single",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Clinical Chemistry",
   "f_max_range": 1.7,
+  "jubilee_item_name": "Serum Triglycerides",
   "lab_test_code": "Serum Triglycerides",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Serum Triglycerides",
   "lab_test_template_type": "Single",
   "lab_test_uom": "mmol/L",
   "legend_print_position": "Bottom",
-  "m_max_range": 1.7
+  "m_max_range": 1.7,
+  "nhif_code": "5425"
  },
  {
   "abbr": "0",
@@ -3025,17 +3379,20 @@
     "particulars": "Comments"
    }
   ],
+  "jubilee_item_name": "",
   "lab_test_code": "Semen Analysis",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Semen Analysis",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": "5174"
  },
  {
   "abbr": "0",
   "department": "Clinical Chemistry",
   "f_max_range": 90.0,
   "f_min_range": 1.0,
+  "jubilee_item_name": "Serum Amylase",
   "lab_test_code": "Serum Amylase",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Serum Amylase",
@@ -3043,47 +3400,56 @@
   "lab_test_uom": "IU/L",
   "legend_print_position": "Bottom",
   "m_max_range": 90.0,
-  "m_min_range": 1.0
+  "m_min_range": 1.0,
+  "nhif_code": "5423"
  },
  {
   "abbr": "0",
   "department": "Microbiology",
+  "jubilee_item_name": "Sputum Afb 2 Days",
   "lab_test_code": "Sputum Afb 2 Days",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Sputum Afb 2 Days",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Microbiology",
+  "jubilee_item_name": "Afb Staining",
   "lab_test_code": "AFB Staining",
   "lab_test_group": "Laboratory",
   "lab_test_name": "AFB Staining",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": "5003"
  },
  {
   "abbr": "0",
   "department": "Clinical Chemistry",
   "is_not_available_inhouse": 1,
+  "jubilee_item_name": "",
   "lab_test_code": "Transferrin Saturation(%)",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Transferrin Saturation(%)",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Biochemistry",
   "f_max_range": 0.1,
+  "jubilee_item_name": "Troponin I",
   "lab_test_code": "Troponin I",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Troponin I",
   "lab_test_template_type": "Single",
   "lab_test_uom": "ng / ml",
   "legend_print_position": "Bottom",
-  "m_max_range": 0.1
+  "m_max_range": 0.1,
+  "nhif_code": "5205"
  },
  {
   "abbr": "0",
@@ -3093,15 +3459,18 @@
     "particulars": "Gram's Stain"
    }
   ],
+  "jubilee_item_name": "Urethal Smear For Gram Stain",
   "lab_test_code": "Urethal Smear For Gram Stain",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Urethal Smear For Gram Stain",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Biochemistry",
+  "jubilee_item_name": "Urine Electrolyte",
   "lab_test_code": "Urine Electrolyte",
   "lab_test_group": "Laboratory",
   "lab_test_groups": [
@@ -3123,78 +3492,93 @@
   ],
   "lab_test_name": "Urine Electrolyte",
   "lab_test_template_type": "Grouped",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Biochemistry",
   "is_not_available_inhouse": 1,
+  "jubilee_item_name": "Urine For Microalbuminiemia",
   "lab_test_code": "Urine For Microalbuminiemia",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Urine For Microalbuminiemia",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Serology",
+  "jubilee_item_name": "",
   "lab_test_code": "Viral Load - Hiv",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Viral Load - Hiv",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Microbiology",
+  "jubilee_item_name": "",
   "lab_test_code": "Wet Preparation",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Wet Preparation",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": "5388"
  },
  {
   "abbr": "0",
   "department": "Parasitology",
   "is_not_available_inhouse": 1,
+  "jubilee_item_name": "Zn Stain For Mycobacterium Leprae",
   "lab_test_code": "Zn Stain For Mycobacterium Leprae",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Zn Stain For Mycobacterium Leprae",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Laboratory",
   "is_not_available_inhouse": 1,
+  "jubilee_item_name": "Anti Thrombin 3",
   "lab_test_code": "Anti Thrombin 3",
   "lab_test_description": "Anti Thrombin 3",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Anti Thrombin 3",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Laboratory",
   "is_not_available_inhouse": 1,
+  "jubilee_item_name": "Ana Test",
   "lab_test_code": "Ana Test",
   "lab_test_description": "Ana Test",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Ana Test",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Laboratory",
   "is_not_available_inhouse": 1,
+  "jubilee_item_name": "Autoimmune Panel Complete",
   "lab_test_code": "Autoimmune Panel Complete",
   "lab_test_description": "Autoimmune Panel Complete",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Autoimmune Panel Complete",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": ""
  },
  {
   "abbr": "0",
@@ -3204,18 +3588,21 @@
     "particulars": "UPJP POSITIVE"
    }
   ],
+  "jubilee_item_name": "",
   "lab_test_code": "Urine For Bence Johns Proteins (UPJP)",
   "lab_test_description": "Bence Jones Protein",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Urine For Bence Johns Proteins (UPJP)",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": "5243"
  },
  {
   "abbr": "0",
   "department": "Laboratory",
   "f_max_range": 10.0,
   "f_min_range": 4.0,
+  "jubilee_item_name": "Wbc",
   "lab_test_code": "WBC",
   "lab_test_description": "<div class=\"ql-editor read-mode\"><p>white Blood Cell</p></div>",
   "lab_test_group": "Laboratory",
@@ -3223,12 +3610,14 @@
   "lab_test_template_type": "Single",
   "legend_print_position": "Bottom",
   "m_max_range": 10.0,
-  "m_min_range": 4.0
+  "m_min_range": 4.0,
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Laboratory",
   "f_max_range": 0.1,
+  "jubilee_item_name": "",
   "lab_test_code": "BAS#",
   "lab_test_description": "BAS#",
   "lab_test_group": "Laboratory",
@@ -3237,12 +3626,14 @@
   "lab_test_template_type": "Single",
   "lab_test_uom": "Cells / cumm",
   "legend_print_position": "Bottom",
-  "m_max_range": 0.1
+  "m_max_range": 0.1,
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Laboratory",
   "f_max_range": 0.1,
+  "jubilee_item_name": "",
   "lab_test_code": "BAS%",
   "lab_test_description": "BAS%",
   "lab_test_group": "Laboratory",
@@ -3251,13 +3642,15 @@
   "lab_test_template_type": "Single",
   "lab_test_uom": "%",
   "legend_print_position": "Bottom",
-  "m_max_range": 0.1
+  "m_max_range": 0.1,
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Laboratory",
   "f_max_range": 7.0,
   "f_min_range": 2.0,
+  "jubilee_item_name": "",
   "lab_test_code": "NEU#",
   "lab_test_description": "NEU#",
   "lab_test_group": "Laboratory",
@@ -3267,13 +3660,15 @@
   "lab_test_uom": "Cells / cumm",
   "legend_print_position": "Bottom",
   "m_max_range": 7.0,
-  "m_min_range": 2.0
+  "m_min_range": 2.0,
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Laboratory",
   "f_max_range": 70.0,
   "f_min_range": 50.0,
+  "jubilee_item_name": "",
   "lab_test_code": "NEU%",
   "lab_test_description": "NEU%",
   "lab_test_group": "Laboratory",
@@ -3283,13 +3678,15 @@
   "lab_test_uom": "%",
   "legend_print_position": "Bottom",
   "m_max_range": 70.0,
-  "m_min_range": 50.0
+  "m_min_range": 50.0,
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Laboratory",
   "f_max_range": 0.5,
   "f_min_range": 0.02,
+  "jubilee_item_name": "",
   "lab_test_code": "EOS#",
   "lab_test_description": "EOS#",
   "lab_test_group": "Laboratory",
@@ -3299,13 +3696,15 @@
   "lab_test_uom": "Cells / cumm",
   "legend_print_position": "Bottom",
   "m_max_range": 0.5,
-  "m_min_range": 0.02
+  "m_min_range": 0.02,
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Laboratory",
   "f_max_range": 5.0,
   "f_min_range": 0.5,
+  "jubilee_item_name": "",
   "lab_test_code": "EOS%",
   "lab_test_description": "EOS%",
   "lab_test_group": "Laboratory",
@@ -3315,13 +3714,15 @@
   "lab_test_uom": "%",
   "legend_print_position": "Bottom",
   "m_max_range": 5.0,
-  "m_min_range": 0.5
+  "m_min_range": 0.5,
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Laboratory",
   "f_max_range": 4.0,
   "f_min_range": 0.8,
+  "jubilee_item_name": "",
   "lab_test_code": "LYM#",
   "lab_test_description": "LYM#",
   "lab_test_group": "Laboratory",
@@ -3331,13 +3732,15 @@
   "lab_test_uom": "Cells / cumm",
   "legend_print_position": "Bottom",
   "m_max_range": 4.0,
-  "m_min_range": 0.8
+  "m_min_range": 0.8,
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Laboratory",
   "f_max_range": 40.0,
   "f_min_range": 20.0,
+  "jubilee_item_name": "",
   "lab_test_code": "LYM%",
   "lab_test_description": "LYM%",
   "lab_test_group": "Laboratory",
@@ -3347,13 +3750,15 @@
   "lab_test_uom": "%",
   "legend_print_position": "Bottom",
   "m_max_range": 40.0,
-  "m_min_range": 20.0
+  "m_min_range": 20.0,
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Laboratory",
   "f_max_range": 1.2,
   "f_min_range": 0.12,
+  "jubilee_item_name": "",
   "lab_test_code": "MON#",
   "lab_test_description": "MON#",
   "lab_test_group": "Laboratory",
@@ -3363,13 +3768,15 @@
   "lab_test_uom": "Cells / cumm",
   "legend_print_position": "Bottom",
   "m_max_range": 1.2,
-  "m_min_range": 0.12
+  "m_min_range": 0.12,
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Laboratory",
   "f_max_range": 12.0,
   "f_min_range": 3.0,
+  "jubilee_item_name": "",
   "lab_test_code": "MON%",
   "lab_test_description": "<div class=\"ql-editor read-mode\"><p>MON%</p></div>",
   "lab_test_group": "Laboratory",
@@ -3379,36 +3786,42 @@
   "lab_test_uom": "%",
   "legend_print_position": "Bottom",
   "m_max_range": 12.0,
-  "m_min_range": 3.0
+  "m_min_range": 3.0,
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Laboratory",
   "f_max_range": 0.2,
+  "jubilee_item_name": "",
   "lab_test_code": "ALY#",
   "lab_test_description": "ALY#",
   "lab_test_group": "Laboratory",
   "lab_test_name": "ALY#",
   "lab_test_template_type": "Single",
   "legend_print_position": "Bottom",
-  "m_max_range": 0.2
+  "m_max_range": 0.2,
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Laboratory",
   "f_max_range": 2.0,
+  "jubilee_item_name": "",
   "lab_test_code": "ALY%",
   "lab_test_description": "ALY%",
   "lab_test_group": "Laboratory",
   "lab_test_name": "ALY%",
   "lab_test_template_type": "Single",
   "legend_print_position": "Bottom",
-  "m_max_range": 2.0
+  "m_max_range": 2.0,
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Laboratory",
   "f_max_range": 0.2,
+  "jubilee_item_name": "",
   "lab_test_code": "LIC#",
   "lab_test_description": "LIC#",
   "lab_test_group": "Laboratory",
@@ -3417,12 +3830,14 @@
   "lab_test_template_type": "Single",
   "lab_test_uom": "Cells / cumm",
   "legend_print_position": "Bottom",
-  "m_max_range": 0.2
+  "m_max_range": 0.2,
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Laboratory",
   "f_max_range": 2.5,
+  "jubilee_item_name": "",
   "lab_test_code": "LIC%",
   "lab_test_description": "LIC%",
   "lab_test_group": "Laboratory",
@@ -3431,13 +3846,15 @@
   "lab_test_template_type": "Single",
   "lab_test_uom": "Cells / cumm",
   "legend_print_position": "Bottom",
-  "m_max_range": 2.5
+  "m_max_range": 2.5,
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Laboratory",
   "f_max_range": 16.0,
   "f_min_range": 11.0,
+  "jubilee_item_name": "",
   "lab_test_code": "RDW-CV",
   "lab_test_description": "RDW-CV",
   "lab_test_group": "Laboratory",
@@ -3447,13 +3864,15 @@
   "lab_test_uom": "%",
   "legend_print_position": "Bottom",
   "m_max_range": 16.0,
-  "m_min_range": 11.0
+  "m_min_range": 11.0,
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Laboratory",
   "f_max_range": 56.0,
   "f_min_range": 35.0,
+  "jubilee_item_name": "",
   "lab_test_code": "RDW-SD",
   "lab_test_description": "RDW-SD",
   "lab_test_group": "Laboratory",
@@ -3462,7 +3881,8 @@
   "lab_test_template_type": "Single",
   "legend_print_position": "Bottom",
   "m_max_range": 56.0,
-  "m_min_range": 35.0
+  "m_min_range": 35.0,
+  "nhif_code": ""
  },
  {
   "abbr": "0",
@@ -3471,6 +3891,7 @@
   "department": "Laboratory",
   "f_max_range": 0.47,
   "f_min_range": 0.37,
+  "jubilee_item_name": "Hct",
   "lab_test_code": "HCT",
   "lab_test_description": "HCT",
   "lab_test_group": "Laboratory",
@@ -3478,13 +3899,15 @@
   "lab_test_template_type": "Single",
   "legend_print_position": "Bottom",
   "m_max_range": 0.54,
-  "m_min_range": 0.4
+  "m_min_range": 0.4,
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Laboratory",
   "f_max_range": 12.0,
   "f_min_range": 6.0,
+  "jubilee_item_name": "Mpv",
   "lab_test_code": "MPV",
   "lab_test_description": "MPV",
   "lab_test_group": "Laboratory",
@@ -3493,13 +3916,15 @@
   "lab_test_template_type": "Single",
   "legend_print_position": "Bottom",
   "m_max_range": 12.0,
-  "m_min_range": 6.5
+  "m_min_range": 6.5,
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Laboratory",
   "f_max_range": 17.0,
   "f_min_range": 9.0,
+  "jubilee_item_name": "Pdw",
   "lab_test_code": "PDW",
   "lab_test_description": "PDW",
   "lab_test_group": "Laboratory",
@@ -3508,13 +3933,15 @@
   "lab_test_template_type": "Single",
   "legend_print_position": "Bottom",
   "m_max_range": 17.0,
-  "m_min_range": 9.0
+  "m_min_range": 9.0,
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Clinical Chemistry",
   "f_max_range": 0.282,
   "f_min_range": 0.108,
+  "jubilee_item_name": "",
   "lab_test_code": "PCT",
   "lab_test_description": "PCT",
   "lab_test_group": "Laboratory",
@@ -3525,6 +3952,7 @@
   "legend_print_position": "Bottom",
   "m_max_range": 0.282,
   "m_min_range": 0.108,
+  "nhif_code": "",
   "sample": "Blood",
   "sample_qty": 2.0,
   "sample_uom": "ml"
@@ -3534,6 +3962,7 @@
   "department": "Haematology",
   "f_max_range": 9.0,
   "f_min_range": 1.0,
+  "jubilee_item_name": "",
   "lab_test_code": "Bleeding Time",
   "lab_test_description": "Bleeding Time",
   "lab_test_group": "Laboratory",
@@ -3542,7 +3971,8 @@
   "lab_test_uom": "Minutes",
   "legend_print_position": "Bottom",
   "m_max_range": 9.0,
-  "m_min_range": 1.0
+  "m_min_range": 1.0,
+  "nhif_code": ""
  },
  {
   "abbr": "0",
@@ -3624,12 +4054,14 @@
     "particulars": "D. PTERONYSSINUS"
    }
   ],
+  "jubilee_item_name": "",
   "lab_test_code": "Skin Prick Allergy -Test",
   "lab_test_description": "Skin Prick Allergy Test",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Skin Prick Allergy -Test",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": "SHM999999"
  },
  {
   "abbr": "0",
@@ -3645,16 +4077,19 @@
     "particulars": "Her-2 receptor protein"
    }
   ],
+  "jubilee_item_name": "",
   "lab_test_code": "ImmunoHistochemistry",
   "lab_test_description": "ImmunoHistochemistry",
   "lab_test_group": "Laboratory",
   "lab_test_name": "ImmunoHistochemistry",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Clinical Chemistry",
+  "jubilee_item_name": "",
   "lab_test_code": "Na",
   "lab_test_description": "Urine Sodium (Na)",
   "lab_test_group": "Laboratory",
@@ -3662,6 +4097,7 @@
   "lab_test_template_type": "Single",
   "lab_test_uom": "mmol/L",
   "legend_print_position": "Bottom",
+  "nhif_code": "",
   "sample": "Urine",
   "sample_qty": 3.0,
   "sample_uom": "ml"
@@ -3669,30 +4105,35 @@
  {
   "abbr": "0",
   "department": "Clinical Chemistry",
+  "jubilee_item_name": "",
   "lab_test_code": "Urine Chloride (Cl)",
   "lab_test_description": "<div class=\"ql-editor read-mode\"><p>Urine Chloride (Cl)</p></div>",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Urine Chloride (Cl)",
   "lab_test_template_type": "Single",
   "lab_test_uom": "mmol/L",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Clinical Chemistry",
+  "jubilee_item_name": "",
   "lab_test_code": "Urine Potassium (K)",
   "lab_test_description": "<div class=\"ql-editor read-mode\"><p>Urine Potassium (K)</p></div>",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Urine Potassium (K)",
   "lab_test_template_type": "Single",
   "lab_test_uom": "mmol/L",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Laboratory",
   "f_max_range": 1.5,
   "f_min_range": 0.1,
+  "jubilee_item_name": "",
   "lab_test_code": "MID#",
   "lab_test_description": "MID#",
   "lab_test_group": "Laboratory",
@@ -3702,13 +4143,15 @@
   "lab_test_uom": "Cells / cumm",
   "legend_print_position": "Bottom",
   "m_max_range": 1.5,
-  "m_min_range": 0.1
+  "m_min_range": 0.1,
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Laboratory",
   "f_max_range": 7.0,
   "f_min_range": 2.0,
+  "jubilee_item_name": "",
   "lab_test_code": "GRAN#",
   "lab_test_description": "GRAN#",
   "lab_test_group": "Laboratory",
@@ -3718,13 +4161,15 @@
   "lab_test_uom": "Cells / cumm",
   "legend_print_position": "Bottom",
   "m_max_range": 7.0,
-  "m_min_range": 2.0
+  "m_min_range": 2.0,
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Laboratory",
   "f_max_range": 15.0,
   "f_min_range": 3.0,
+  "jubilee_item_name": "",
   "lab_test_code": "MID%",
   "lab_test_description": "MID%",
   "lab_test_group": "Laboratory",
@@ -3734,13 +4179,15 @@
   "lab_test_uom": "Cells / cumm",
   "legend_print_position": "Bottom",
   "m_max_range": 15.0,
-  "m_min_range": 3.0
+  "m_min_range": 3.0,
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Laboratory",
   "f_max_range": 70.0,
   "f_min_range": 50.0,
+  "jubilee_item_name": "",
   "lab_test_code": "GRAN%",
   "lab_test_description": "GRAN%",
   "lab_test_group": "Laboratory",
@@ -3750,13 +4197,15 @@
   "lab_test_uom": "Cells / cumm",
   "legend_print_position": "Bottom",
   "m_max_range": 70.0,
-  "m_min_range": 50.0
+  "m_min_range": 50.0,
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Laboratory",
   "f_max_range": 45.0,
   "f_min_range": 11.0,
+  "jubilee_item_name": "",
   "lab_test_code": "P-LCR",
   "lab_test_description": "P-LCR",
   "lab_test_group": "Laboratory",
@@ -3766,11 +4215,13 @@
   "lab_test_uom": "Cells / cumm",
   "legend_print_position": "Bottom",
   "m_max_range": 45.0,
-  "m_min_range": 11.0
+  "m_min_range": 11.0,
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Haematology",
+  "jubilee_item_name": "",
   "lab_test_code": "CBC (Kunduchi)",
   "lab_test_description": "CBC (Kunduchi)",
   "lab_test_group": "Laboratory",
@@ -3878,12 +4329,14 @@
   ],
   "lab_test_name": "CBC (Kunduchi)",
   "lab_test_template_type": "Grouped",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": "5091"
  },
  {
   "abbr": "0",
   "department": "Immunology",
   "f_max_range": 6.7,
+  "jubilee_item_name": "",
   "lab_test_code": "Prostate-Specific Antigen (Total)",
   "lab_test_description": "PSA",
   "lab_test_group": "Laboratory",
@@ -3891,13 +4344,15 @@
   "lab_test_template_type": "Single",
   "lab_test_uom": "ng / ml",
   "legend_print_position": "Bottom",
-  "m_max_range": 6.7
+  "m_max_range": 6.7,
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Endocrinology",
   "f_max_range": 100.0,
   "f_min_range": 30.0,
+  "jubilee_item_name": "",
   "lab_test_code": "Vitamin D -VD-T 25-OH",
   "lab_test_description": "Vitamin D -VD-T 25-OH",
   "lab_test_group": "Laboratory",
@@ -3908,12 +4363,14 @@
   "legend_print_position": "Bottom",
   "m_max_range": 100.0,
   "m_min_range": 30.0,
+  "nhif_code": "555927",
   "sample": "Blood",
   "sample_uom": "ml"
  },
  {
   "abbr": "0",
   "department": "Haematology",
+  "jubilee_item_name": "",
   "lab_test_code": "CBC (Mwanza)",
   "lab_test_description": "CBC (Mwanza)",
   "lab_test_group": "Laboratory",
@@ -4062,7 +4519,8 @@
   ],
   "lab_test_name": "CBC (Mwanza)",
   "lab_test_template_type": "Grouped",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": "5091"
  },
  {
   "abbr": "0",
@@ -4072,12 +4530,14 @@
     "particulars": "Stool for Salmonella Typh"
    }
   ],
+  "jubilee_item_name": "",
   "lab_test_code": "Stool for Salmonella Antigen",
   "lab_test_description": "Stool for Salmonella Antigen",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Stool for Salmonella Antigen",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": ""
  },
  {
   "abbr": "0",
@@ -4095,12 +4555,14 @@
     "particulars": "Brucella Melitensis"
    }
   ],
+  "jubilee_item_name": "",
   "lab_test_code": "Brucella Antibodies",
   "lab_test_description": "Brucella Antibodies",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Brucella Antibodies",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": ""
  },
  {
   "abbr": "0",
@@ -4110,12 +4572,14 @@
     "particulars": "Covid 19 Antigen Test"
    }
   ],
+  "jubilee_item_name": "",
   "lab_test_code": "Covid 19 Antigen Test (Mwanza)",
   "lab_test_description": "Covid 19 Antigen Test (Mwanza)",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Covid 19 Antigen Test (Mwanza)",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": ""
  },
  {
   "abbr": "0",
@@ -4125,12 +4589,14 @@
     "particulars": "Malaria Antigen Test"
    }
   ],
+  "jubilee_item_name": "",
   "lab_test_code": "Kioo-Malaria Antigen Test",
   "lab_test_description": "Kioo-Malaria Antigen Test",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Kioo-Malaria Antigen Test",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": ""
  },
  {
   "abbr": "0",
@@ -4141,6 +4607,7 @@
   "f_min_range": 11.0,
   "i_max_range": 22.0,
   "i_min_range": 17.0,
+  "jubilee_item_name": "",
   "lab_test_code": "Kioo-Hemoglobin Estimation (Hb)",
   "lab_test_description": "Kioo-Hemoglobin Estimation (Hb)",
   "lab_test_group": "Laboratory",
@@ -4149,12 +4616,14 @@
   "lab_test_uom": "gm %",
   "legend_print_position": "Bottom",
   "m_max_range": 18.0,
-  "m_min_range": 14.0
+  "m_min_range": 14.0,
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Clinical Chemistry",
   "f_max_range": 6.0,
+  "jubilee_item_name": "",
   "lab_test_code": "Kioo-Blood Sugar (Fasting)",
   "lab_test_description": "ALAF-Blood Sugar (Fasting)",
   "lab_test_group": "Laboratory",
@@ -4162,17 +4631,20 @@
   "lab_test_template_type": "Single",
   "lab_test_uom": "mmol/L",
   "legend_print_position": "Bottom",
-  "m_max_range": 6.0
+  "m_max_range": 6.0,
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Biochemistry",
+  "jubilee_item_name": "",
   "lab_test_code": "Venous Blood Gases",
   "lab_test_description": "Venous",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Venous Blood Gases",
   "lab_test_template_type": "Compound",
   "legend_print_position": "Bottom",
+  "nhif_code": "",
   "normal_test_templates": [
    {
     "lab_test_event": "pH",
@@ -4208,12 +4680,14 @@
     "particulars": "Syphilis Test"
    }
   ],
+  "jubilee_item_name": "",
   "lab_test_code": "Syphilis Test",
   "lab_test_description": "Syphilis Test",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Syphilis Test",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": ""
  },
  {
   "abbr": "0",
@@ -4223,22 +4697,26 @@
     "particulars": "Blood Sample Collection"
    }
   ],
+  "jubilee_item_name": "",
   "lab_test_code": "Blood Sample Collection",
   "lab_test_description": "Blood Sample Collection",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Blood Sample Collection",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Clinical Chemistry",
+  "jubilee_item_name": "",
   "lab_test_code": "CRP & PCT",
   "lab_test_description": "CRP & PCT",
   "lab_test_group": "Laboratory",
   "lab_test_name": "CRP & PCT",
   "lab_test_template_type": "Compound",
   "legend_print_position": "Bottom",
+  "nhif_code": "",
   "normal_test_templates": [
    {
     "lab_test_event": "C - Reactive Protein (CRP)",
@@ -4258,12 +4736,14 @@
  {
   "abbr": "0",
   "department": "Haematology",
+  "jubilee_item_name": "",
   "lab_test_code": "PTT",
   "lab_test_description": "PTT",
   "lab_test_group": "Laboratory",
   "lab_test_name": "PTT",
   "lab_test_template_type": "Compound",
   "legend_print_position": "Bottom",
+  "nhif_code": "",
   "normal_test_templates": [
    {
     "lab_test_event": "Partial Thromboplastin Time (PTT)",
@@ -4279,6 +4759,7 @@
   "abbr": "0",
   "department": "Biochemistry",
   "f_max_range": 0.3,
+  "jubilee_item_name": "",
   "lab_test_code": "Troponin I (Mwanza)",
   "lab_test_description": "Troponin I (Mwanza)",
   "lab_test_group": "Laboratory",
@@ -4286,24 +4767,28 @@
   "lab_test_template_type": "Single",
   "lab_test_uom": "ng / ml",
   "legend_print_position": "Bottom",
-  "m_max_range": 0.3
+  "m_max_range": 0.3,
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "c_max_range": 58.0,
   "department": "Laboratory",
   "f_max_range": 58.0,
+  "jubilee_item_name": "",
   "lab_test_code": "Myoglobin (Mwanza)",
   "lab_test_description": "Myoglobin (Mwanza)",
   "lab_test_group": "Laboratory",
   "lab_test_name": "Myoglobin (Mwanza)",
   "lab_test_template_type": "Single",
   "legend_print_position": "Bottom",
-  "m_max_range": 58.0
+  "m_max_range": 58.0,
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Laboratory",
+  "jubilee_item_name": "",
   "lab_test_code": "Cardiac Triple Marker (CMT - Mwanza)",
   "lab_test_description": "<div class=\"ql-editor read-mode\"><p>Cardiac Triple Marker (CMT - Mwanza)</p></div>",
   "lab_test_group": "Laboratory",
@@ -4326,13 +4811,15 @@
   ],
   "lab_test_name": "Cardiac Triple Marker (CMT - Mwanza)",
   "lab_test_template_type": "Grouped",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Clinical Chemistry",
   "f_max_range": 0.282,
   "f_min_range": 0.108,
+  "jubilee_item_name": "",
   "lab_test_code": "ICU Procalcitonin (PCT) Test",
   "lab_test_description": "ICU Procalcitonin (PCT) Test",
   "lab_test_group": "Laboratory",
@@ -4342,12 +4829,14 @@
   "lab_test_uom": "%",
   "legend_print_position": "Bottom",
   "m_max_range": 0.282,
-  "m_min_range": 0.108
+  "m_min_range": 0.108,
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Clinical Chemistry",
   "f_max_range": 10.0,
+  "jubilee_item_name": "",
   "lab_test_code": "ICU C-Reactive Protein (CRP) Test",
   "lab_test_description": "ICU C-Reactive Protein (CRP) Test",
   "lab_test_group": "Laboratory",
@@ -4355,7 +4844,8 @@
   "lab_test_template_type": "Single",
   "lab_test_uom": "mg/L",
   "legend_print_position": "Bottom",
-  "m_max_range": 10.0
+  "m_max_range": 10.0,
+  "nhif_code": ""
  },
  {
   "abbr": "0",
@@ -4363,6 +4853,7 @@
   "department": "Clinical Chemistry",
   "f_max_range": 100.0,
   "i_max_range": 100.0,
+  "jubilee_item_name": "",
   "lab_test_code": "ICU Brain Natriuretic Peptide (BNP) Test",
   "lab_test_description": "ICU Brain Natriuretic Peptide (BNP) Test",
   "lab_test_group": "Laboratory",
@@ -4370,7 +4861,8 @@
   "lab_test_template_type": "Single",
   "lab_test_uom": "pg/mL",
   "legend_print_position": "Bottom",
-  "m_max_range": 100.0
+  "m_max_range": 100.0,
+  "nhif_code": ""
  },
  {
   "abbr": "0",
@@ -4386,26 +4878,31 @@
     "particulars": "CK-MB"
    }
   ],
+  "jubilee_item_name": "",
   "lab_test_code": "ICU CMT Rapid Test",
   "lab_test_description": "ICU CMT Rapid Test",
   "lab_test_group": "Laboratory",
   "lab_test_name": "ICU CMT Rapid Test",
   "lab_test_template_type": "Descriptive",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Clinical Chemistry",
+  "jubilee_item_name": "",
   "lab_test_code": "Test12",
   "lab_test_description": "Test",
   "lab_test_group": "Lab Test 5",
   "lab_test_name": "Test12",
   "lab_test_template_type": "Single",
-  "legend_print_position": "Bottom"
+  "legend_print_position": "Bottom",
+  "nhif_code": ""
  },
  {
   "abbr": "0",
   "department": "Endocrinology",
+  "jubilee_item_name": "",
   "lab_test_code": "PROG",
   "lab_test_description": "Progesterone",
   "lab_test_group": "Laboratory",
@@ -4413,6 +4910,7 @@
   "lab_test_template_type": "Compound",
   "lab_test_uom": "ng/mL",
   "legend_print_position": "Bottom",
+  "nhif_code": "",
   "normal_test_templates": [
    {
     "allow_blank": 1,
