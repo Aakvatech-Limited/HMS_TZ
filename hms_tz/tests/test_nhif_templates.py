@@ -1,3 +1,5 @@
+from unittest.mock import patch
+
 import frappe
 from frappe.tests.utils import FrappeTestCase
 
@@ -238,6 +240,19 @@ class TestNHIFTemplates(FrappeTestCase):
 			get_codes(frappe.db.get_value("Lab Test Template", "AFB Staining (5003)", "item")), ["5003"]
 		)
 
+	def test_a_code_an_item_already_holds_creates_nothing(self):
+		classify_new_nhif_items(COMPANY)
+		create_mappings(COMPANY, ["T-BED"])
+		holder = "Admission Charges for Premium Wards"
+		frappe.db.set_value(
+			"Item Customer Detail", {"parent": holder, "customer_name": CUSTOMER}, "ref_code", "5003"
+		)
+		self.assertEqual(create_mappings(COMPANY, ["5003"]), ["Created"])
+		self.assertEqual(
+			[(row.reference_name, row.action) for row in get_mapping("5003").created_records],
+			[(holder, "Mapped")],
+		)
+
 	def test_a_bed_item_with_another_code_fails_alone(self):
 		item = frappe.get_doc("Item", "ICU Service Charges")
 		item.append("customer_items", {"customer_name": CUSTOMER, "ref_code": "OTHER"})
@@ -246,13 +261,11 @@ class TestNHIFTemplates(FrappeTestCase):
 		self.assertEqual(create_mappings(COMPANY, ["22", "T-CT"]), ["Failed", "Created"])
 		self.assertIn("already has the NHIF code OTHER", get_mapping("22").error)
 
-	def test_the_setup_step_needs_the_downloads_and_creates_sure_proposals_once(self):
+	@patch("hms_tz.hms_tz.setup_records.creator.load_templates", return_value=[])
+	def test_the_setup_step_needs_the_downloads_and_creates_sure_proposals_once(self, _rows):
 		setting = frappe.db.get_value("HMS TZ Setting", {"company": COMPANY})
 		frappe.db.set_value("HMS TZ Setting", setting, "enable_nhif_api", 0)
-		self.assertEqual(
-			create_nhif_templates(setting, FakeProgress()),
-			"Skipped: the catalogue source is Starter catalogue",
-		)
+		self.assertEqual(create_nhif_templates(setting, FakeProgress()), "NHIF is off")
 		frappe.db.set_value("HMS TZ Setting", setting, "enable_nhif_api", 1)
 		frappe.db.delete("NHIF Price Package")
 		with self.assertRaisesRegex(frappe.ValidationError, "NHIF price package"):
