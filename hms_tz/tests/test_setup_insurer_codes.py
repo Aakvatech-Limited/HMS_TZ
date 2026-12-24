@@ -1,3 +1,5 @@
+from unittest.mock import patch
+
 import frappe
 from frappe.tests.utils import FrappeTestCase
 
@@ -196,3 +198,56 @@ class TestSetupInsurerCodes(FrappeTestCase):
 		self.screen.save({"nhif_code": CODES["nhif"]}, self.items["a"])
 		get_company_setup(COMPANY)
 		self.assertFalse(get_setup_status(self.setting).get_step("Item Customer Detail").completed)
+
+	def use_rows(self, *rows):
+		patcher = patch(
+			"hms_tz.hms_tz.setup_records.catalogue_entries.load_templates", return_value=list(rows)
+		)
+		patcher.start()
+		self.addCleanup(patcher.stop)
+
+	def get_update_matches(self):
+		return get_screen("insurer_codes", COMPANY).get_matches()["matches"]
+
+	def test_the_name_in_the_starter_row_of_the_nhif_code_is_used(self):
+		self.use_rows(
+			{"lab_test_code": "Other name", "nhif_code": CODES["nhif"], "jubilee_item_name": "Iron"}
+		)
+		self.screen.save({"nhif_code": CODES["nhif"]}, self.items["a"])
+		self.add_jubilee_item("T-IRON", "Iron")
+		self.assertEqual(self.get_match_codes(), {self.items["a"]: "T-IRON"})
+
+	def test_rows_sharing_the_code_give_no_name_unless_one_has_the_service_name(self):
+		rows = [
+			{"lab_test_code": name, "nhif_code": CODES["nhif"], "jubilee_item_name": "Iron"}
+			for name in ("First", "Second")
+		]
+		self.use_rows(*rows)
+		self.screen.save({"nhif_code": CODES["nhif"]}, self.items["a"])
+		self.add_jubilee_item("T-IRON", "Iron")
+		self.assertEqual(self.get_match_codes(), {})
+
+	def test_a_code_that_is_no_longer_listed_is_flagged_and_replaced(self):
+		self.screen.save({"jubilee_code": CODES["jubilee"]}, self.items["a"])
+		frappe.db.delete("Jubilee Price Package", {"company": COMPANY, "itemcode": CODES["jubilee"]})
+		self.add_jubilee_item("T-NEW", "_ICODE-A")
+		result = get_screen("insurer_codes", COMPANY).get_records({"link_status": "Jubilee code not listed"})
+		self.assertEqual([record["name"] for record in result["records"]], [self.items["a"]])
+		self.assertEqual(result["unlisted_count"], 1)
+		match = self.get_update_matches()[0]
+		self.assertEqual(
+			(match["current_code"], match["jubilee_code"], match["is_certain"]),
+			(CODES["jubilee"], "T-NEW", True),
+		)
+		self.assertEqual(self.get_codes(self.items["a"]), {JUBILEE_CUSTOMER: CODES["jubilee"]})
+
+	def test_replacing_a_listed_code_is_not_a_sure_match(self):
+		self.screen.save({"jubilee_code": CODES["jubilee"]}, self.items["a"])
+		self.add_jubilee_item("T-NEW", "_ICODE-A")
+		match = self.get_update_matches()[0]
+		self.assertEqual((match["jubilee_code"], match["is_certain"]), ("T-NEW", False))
+
+	def test_a_close_name_never_replaces_a_listed_code(self):
+		self.screen.save({"jubilee_code": CODES["jubilee"]}, self.items["a"])
+		self.add_jubilee_item("T-CLOSE", "_ICODEs-A")
+		self.assertEqual(self.get_update_matches(), [])

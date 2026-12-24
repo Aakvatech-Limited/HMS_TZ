@@ -21,6 +21,13 @@
           :description="`${title} can be added once every settings group of ${company} is complete on the setup page.`"
         />
 
+        <Alert
+          v-if="records.data.unlisted_count"
+          theme="yellow"
+          :title="`Jubilee codes not listed in the Jubilee items: ${records.data.unlisted_count}`"
+          description="The old codes stay on their services until you change them. Use Update Jubilee codes, or open a service and search for its item."
+        />
+
         <section
           v-if="importResult"
           class="rounded-6 border bg-white px-6 py-4 text-base"

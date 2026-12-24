@@ -9,7 +9,7 @@ import {
   getRunRows,
   isGroupRunning,
   isRunActive,
-  getSameNames,
+  getCertainNames,
 } from "../src/data/setupRecords.js";
 
 const doctors = { label: "doctor", plural_label: "doctors" };
@@ -104,10 +104,10 @@ describe("setup records screen", () => {
   });
 });
 
-test("select all in the match review leaves close names unticked", () => {
+test("select all in the match review leaves unsure matches unticked", () => {
   const matches = [
-    { name: "ALP", is_exact: true },
-    { name: "Albumin", is_exact: false },
+    { name: "ALP", is_certain: true },
+    { name: "Albumin", is_certain: false },
   ];
-  assert.deepEqual(getSameNames(matches), ["ALP"]);
+  assert.deepEqual(getCertainNames(matches), ["ALP"]);
 });

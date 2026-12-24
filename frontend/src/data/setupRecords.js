@@ -52,6 +52,6 @@ export const getRunRows = (groups, runs) =>
     }))
   );
 
-/** Records that "select all" ticks in the match review; a close name is only ticked by hand. */
-export const getSameNames = (matches) =>
-  matches.filter((match) => match.is_exact).map((match) => match.name);
+/** Records that "select all" ticks in the match review; an unsure match is only ticked by hand. */
+export const getCertainNames = (matches) =>
+  matches.filter((match) => match.is_certain).map((match) => match.name);

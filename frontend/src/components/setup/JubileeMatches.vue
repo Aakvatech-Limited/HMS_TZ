@@ -1,25 +1,26 @@
 <template>
   <Button
-    label="Review Jubilee matches"
-    icon-left="lucide-list-checks"
+    label="Update Jubilee codes"
+    icon-left="lucide-refresh-cw"
     :loading="loading"
     :disabled="disabled"
     @click="open"
   />
   <Dialog
     v-model:open="isOpen"
-    title="Review Jubilee matches"
+    title="Update Jubilee codes"
     size="5xl"
     :actions="actions"
   >
     <p v-if="!matches.length" class="text-base text-gray-600">
-      No service without a Jubilee code has a Jubilee item of the same or a
-      close name. Open a service to search for its item.
+      No code to change: no other Jubilee item has the name of a service. Open
+      a service to search for its item.
     </p>
     <template v-else>
       <p class="mb-3 text-base text-gray-700">
-        Services with a Jubilee item of the same name are ticked. Those marked
-        "Close name" are not: tick each one only if it is the same service.
+        New codes for a Jubilee item of the same name are ticked. Check each of
+        the others before you tick it: a close name, or a code that replaces
+        one the Jubilee items still list.
         <span v-if="total > matches.length">
           Showing {{ matches.length }} of {{ total }}; review again for the
           rest.
@@ -31,15 +32,16 @@
             <tr>
               <th class="w-10 px-3 py-2">
                 <Checkbox
-                  :model-value="isEverySameNameTicked"
-                  :disabled="!sameNames.length"
-                  aria-label="Select all same names"
-                  @update:model-value="selectSameNames"
+                  :model-value="isEveryCertainTicked"
+                  :disabled="!certainNames.length"
+                  aria-label="Select all sure matches"
+                  @update:model-value="selectCertain"
                 />
               </th>
               <th class="px-3 py-2 font-medium">Service</th>
               <th class="px-3 py-2 font-medium">Jubilee item</th>
               <th class="px-3 py-2 font-medium">Jubilee code</th>
+              <th class="px-3 py-2 font-medium">Replaces</th>
             </tr>
           </thead>
           <tbody>
@@ -67,6 +69,16 @@
                 />
               </td>
               <td class="px-3 py-2 text-gray-700">{{ match.jubilee_code }}</td>
+              <td class="px-3 py-2 text-gray-700">
+                {{ match.current_code }}
+                <Badge
+                  v-if="match.is_unlisted"
+                  class="ml-2"
+                  label="Not listed"
+                  theme="orange"
+                  variant="subtle"
+                />
+              </td>
             </tr>
           </tbody>
         </table>
@@ -77,11 +89,11 @@
 
 <script setup>
 import { serverErrorText, useToast } from "@/composables/useToast";
-import { getSameNames } from "@/data/setupRecords";
+import { getCertainNames } from "@/data/setupRecords";
 import { Badge, Checkbox, Dialog, call } from "frappe-ui";
 import { computed, reactive, ref } from "vue";
 
-/** Jubilee codes proposed by service name; the user confirms them and links them together. */
+/** Jubilee codes proposed by item name; nothing changes until the user confirms them. */
 const props = defineProps({
   company: { type: String, required: true },
   disabled: Boolean,
@@ -98,11 +110,11 @@ const matches = ref([]);
 const total = ref(0);
 const selected = reactive(new Set());
 
-const sameNames = computed(() => getSameNames(matches.value));
-const isEverySameNameTicked = computed(
+const certainNames = computed(() => getCertainNames(matches.value));
+const isEveryCertainTicked = computed(
   () =>
-    sameNames.value.length > 0 &&
-    sameNames.value.every((name) => selected.has(name))
+    certainNames.value.length > 0 &&
+    certainNames.value.every((name) => selected.has(name))
 );
 
 const actions = computed(() => [
@@ -112,7 +124,7 @@ const actions = computed(() => [
     onClick: () => (isOpen.value = false),
   },
   {
-    label: `Link ${selected.size} codes`,
+    label: `Update ${selected.size} codes`,
     variant: "solid",
     loading: linking.value,
     disabled: !selected.size,
@@ -128,7 +140,7 @@ async function open() {
     });
     matches.value = result.matches;
     total.value = result.total;
-    selectSameNames(true);
+    selectCertain(true);
     isOpen.value = true;
   } catch (error) {
     showError(serverErrorText(error));
@@ -142,10 +154,10 @@ function select(name, isSelected) {
   else selected.delete(name);
 }
 
-// Unticking clears everything, including close names ticked by hand.
-function selectSameNames(isSelected) {
+// Unticking clears everything, including matches ticked by hand.
+function selectCertain(isSelected) {
   selected.clear();
-  if (isSelected) sameNames.value.forEach((name) => selected.add(name));
+  if (isSelected) certainNames.value.forEach((name) => selected.add(name));
 }
 
 async function link() {
@@ -158,11 +170,11 @@ async function link() {
         accepted.map((match) => [match.name, match.jubilee_code])
       ),
     });
-    showSuccess(`${result.linked} Jubilee codes linked`);
+    showSuccess(`${result.linked} Jubilee codes updated`);
     const [first] = result.errors;
     if (first) {
       showError(
-        `${result.errors.length} not linked. ${first.service}: ${first.message}`
+        `${result.errors.length} not updated. ${first.service}: ${first.message}`
       );
     }
     isOpen.value = false;
