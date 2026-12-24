@@ -89,8 +89,19 @@ const toControl = (field, doc) => ({
     field.reqd ||
     (field.mandatory_depends_on &&
       evaluateDependsOn(field.mandatory_depends_on, doc)),
-  filters: getLinkFilters(field, doc),
+  filters: field.search_method
+    ? getSearchFilters(doc)
+    : getLinkFilters(field, doc),
   read_only: field.read_only,
+  search_method: field.search_method,
+  detail: field.detail,
+});
+
+/** What a field's own search method needs to know about the record being changed. */
+const getSearchFilters = ({ company, service, service_type }) => ({
+  company,
+  service,
+  service_type,
 });
 
 /** FieldMap sections of one tab, showing only what each doc's depends_on rules allow. */
