@@ -51,3 +51,7 @@ export const getRunRows = (groups, runs) =>
       run: runs[action.key] || null,
     }))
   );
+
+/** Records that "select all" ticks in the match review; a close name is only ticked by hand. */
+export const getSameNames = (matches) =>
+  matches.filter((match) => match.is_exact).map((match) => match.name);
