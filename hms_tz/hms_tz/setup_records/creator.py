@@ -1,8 +1,13 @@
 import frappe
 from frappe import _
 
-from hms_tz.hms_tz.doctype.nhif_template_mapping.nhif_template_creator import NHIFTemplateCreator
-from hms_tz.hms_tz.setup_records.catalogue_entries import SERVICE_GROUPS, load_templates
+from hms_tz.hms_tz.doctype.nhif_template_mapping.nhif_knowledge import get_knowledge
+from hms_tz.hms_tz.doctype.nhif_template_mapping.nhif_template_creator import (
+	NHIFTemplateCreator,
+	create_service_item,
+	fill_links,
+)
+from hms_tz.hms_tz.setup_records.catalogue_entries import CONSULTATION, SERVICE_GROUPS, load_templates
 from hms_tz.hms_tz.setup_records.standard_records import create_template_masters, get_nhif_customer
 from hms_tz.hms_tz.setup_records.template_details import RowValues
 
@@ -54,12 +59,17 @@ class StarterCatalogue(RowValues):
 			self.held_codes = set(self.nhif.coded_items.values())
 		groups = [group for group in SERVICE_GROUPS if self.status.get(group[2])]
 		records = {doctype: load_templates(doctype) for doctype, _name_field, _flag in groups}
-		self.progress.set_total(sum(len(rows) for rows in records.values()))
+		consultations = load_templates(CONSULTATION)
+		total = sum(len(rows) for rows in records.values())
+		self.progress.set_total(total + len(consultations))
 		for doctype, name_field, _flag in groups:
 			for values in sorted(records[doctype], key=self.is_grouped_test):
 				self.progress.advance(added=int(self.insert(doctype, name_field, values)))
-		total = sum(len(rows) for rows in records.values())
-		return _("{0} starter templates in {1} service groups").format(total, len(groups))
+		for values in consultations:
+			self.progress.advance(added=int(self.insert_consultation(values)))
+		return _("{0} starter templates in {1} service groups, {2} consultation items").format(
+			total, len(groups), len(consultations)
+		)
 
 	def is_grouped_test(self, values):
 		"""Grouped lab tests link to the single tests, so they come last."""
@@ -76,6 +86,18 @@ class StarterCatalogue(RowValues):
 		doc.flags.ignore_mandatory = True
 		doc.insert(ignore_permissions=True)
 		self.add_nhif_code(doctype, doc.name, code)
+		return True
+
+	def insert_consultation(self, values):
+		"""A consultation is only an Item; a new one fills the visit type field its name belongs to."""
+		name, code = values["item_name"], values["nhif_code"]
+		if frappe.db.exists("Item", name) or code in self.held_codes:
+			return False
+		knowledge = get_knowledge()
+		create_service_item(name, knowledge.get_item_group("Item"))
+		if self.nhif:
+			self.nhif.add_code(name, code)
+		fill_links(name, filter(None, [knowledge.get_consultation_link(name)]))
 		return True
 
 	def add_nhif_code(self, doctype, name, code):
