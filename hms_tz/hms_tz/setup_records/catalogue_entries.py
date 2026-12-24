@@ -13,14 +13,20 @@ SERVICE_GROUPS = (
 	("Therapy Type", "therapy_type", "offers_therapies"),
 	("Medication", "medication_name", "offers_medications"),
 )
+# Consultations are Items without a template; every facility has them.
+CONSULTATION = "Consultation"
 DATA_FILES = {
+	CONSULTATION: "consultation.json",
 	"Lab Test Template": "lab.json",
 	"Radiology Examination Template": "radiology.json",
 	"Clinical Procedure Template": "procedure.json",
 	"Medication": "medication.json",
 	"Therapy Type": "therapy.json",
 }
-NAME_FIELDS = {doctype: name_field for doctype, name_field, _flag in SERVICE_GROUPS}
+NAME_FIELDS = {
+	CONSULTATION: "item_name",
+	**{doctype: name_field for doctype, name_field, _flag in SERVICE_GROUPS},
+}
 
 
 def load_templates(doctype):
