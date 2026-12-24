@@ -279,3 +279,25 @@ describe("setup settings form", () => {
     assert.equal(template("").type, "Data");
   });
 });
+
+test("a field with its own search method is filtered by the record", () => {
+  const fields = [
+    setting({
+      fieldname: "jubilee_code",
+      fieldtype: "Data",
+      label: "Jubilee code",
+      search_method: "app.search",
+    }),
+  ];
+  const data = {
+    [SETTING]: { service: "ALP", service_type: "Lab Test Template" },
+  };
+  const [tab] = getSettingTabs(fields);
+  const [section] = getVisibleSections(tab, data, "Clinic");
+
+  assert.deepEqual(section.fields[0].filters, {
+    company: "Clinic",
+    service: "ALP",
+    service_type: "Lab Test Template",
+  });
+});
