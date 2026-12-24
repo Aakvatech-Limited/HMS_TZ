@@ -31,6 +31,7 @@ def queue_action_run(company, action):
 	"""Queue one action as a background job and mark its run row Queued.
 
 	An action is a dict with key, label, method, kwargs and doctype, the DocType whose records it changes.
+	The run shows how many records were added, or what the method returns when the action has returns_result.
 	"""
 	if is_job_enqueued(get_job_id(company, action["key"])):
 		frappe.throw(_("{0} is already running for {1}.").format(action["label"], company))
@@ -83,7 +84,7 @@ def run_action_job(company, row, action):
 	set_run(row, status="Running", started_on=now_datetime())
 	before = count_records(action["doctype"], company)
 	try:
-		frappe.get_attr(action["method"])(company=company, **action["kwargs"])
+		returned = frappe.get_attr(action["method"])(company=company, **action["kwargs"])
 	except Exception as error:
 		frappe.db.rollback()
 		error_log = frappe.log_error(
@@ -95,6 +96,8 @@ def run_action_job(company, row, action):
 		return
 	after = count_records(action["doctype"], company)
 	result = _("{0}: {1} → {2} ({3:+})").format(action["doctype"], before, after, after - before)
+	if action.get("returns_result"):
+		result = returned
 	set_run(row, status="Done", finished_on=now_datetime(), result=result)
 
 
