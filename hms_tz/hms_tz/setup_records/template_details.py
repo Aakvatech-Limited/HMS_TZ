@@ -19,15 +19,16 @@ NAME_ONLY_MASTERS = (
 	"Healthcare Points of Care",
 )
 RESULT_TABLES = ("normal_test_templates", "descriptive_test_templates")
+LAB_LIMITS = (
+	"lab_test_uom",
+	"lab_test_normal_range",
+	*(f"{sex}_{end}_range" for sex in "mfci" for end in ("min", "max")),
+)
 # The details of a starter row, never its name or Item. A group is copied only into a template that holds
 # none of its fields, so ranges are never put beside another unit.
 DETAIL_GROUPS = {
 	"Lab Test Template": (
-		(
-			"lab_test_uom",
-			"lab_test_normal_range",
-			*(f"{sex}_{end}_range" for sex in "mfci" for end in ("min", "max")),
-		),
+		LAB_LIMITS,
 		RESULT_TABLES,
 		("sample", "sample_uom", "sample_qty"),
 		("sample_details",),
@@ -137,6 +138,10 @@ class TemplateDetails(RowValues):
 		for group in DETAIL_GROUPS[doctype]:
 			if not any(current.get(field) for field in group):
 				missing.update({field: row[field] for field in group if row.get(field)})
+		# Result tables change the result format, which would hide the ranges or grouped tests of the template.
+		if any(current.get(field) for field in (*LAB_LIMITS, "lab_test_groups")):
+			for table in RESULT_TABLES:
+				missing.pop(table, None)
 		# A sample is refused without its quantity.
 		if "sample" in missing and not missing.get("sample_qty"):
 			del missing["sample"]
