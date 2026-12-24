@@ -228,6 +228,16 @@ def get_nhif_customer(company):
 	)
 
 
+def get_coded_items(customer):
+	"""{Item: code} of the Items that hold a code for the customer."""
+	rows = frappe.get_all(
+		"Item Customer Detail",
+		filters={"parenttype": "Item", "customer_name": customer or "", "ref_code": ["is", "set"]},
+		fields=["parent", "ref_code"],
+	)
+	return {row.parent: row.ref_code for row in rows}
+
+
 def get_schedule_values(row):
 	"""A schedule row of the data file as Practitioner Schedule values, with one time slot per slot_minutes."""
 	slot = timedelta(minutes=row["slot_minutes"])

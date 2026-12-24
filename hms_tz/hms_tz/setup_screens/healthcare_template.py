@@ -2,10 +2,12 @@ import frappe
 from frappe import _
 from frappe.utils import cint, now_datetime
 
+from hms_tz.hms_tz.doctype.setup_action_run.setup_action_run import get_action_runs
 from hms_tz.hms_tz.setup_screens.company_records import CompanyRecords
 from hms_tz.hms_tz.setup_screens.template_coverage import get_templates_without_service_unit
 
 ITEM_GROUP_FILTERS = [["Item Group", "is_group", "=", 0]]
+FILL_DETAILS = "hms_tz.hms_tz.setup_records.template_details.fill_template_details"
 
 
 class HealthcareTemplate(CompanyRecords):
@@ -32,6 +34,31 @@ class HealthcareTemplate(CompanyRecords):
 	page_length = 500
 	has_setup_step = False
 	assigns_service_unit = True
+
+	@property
+	def fill_action(self):
+		return {
+			"key": f"fill_template_details:{self.doctype}",
+			"label": _("Fill template details"),
+			"method": FILL_DETAILS,
+			"kwargs": {"doctype": self.doctype},
+			"doctype": self.doctype,
+			"returns_result": True,
+		}
+
+	@property
+	def action_groups(self):
+		action = {key: self.fill_action[key] for key in ("key", "label")}
+		return [{"label": _("Details"), "actions": [action]}]
+
+	@property
+	def action_runs(self):
+		return get_action_runs(self.company, [self.fill_action["key"]])
+
+	def get_action(self, key):
+		if key != self.fill_action["key"]:
+			return super().get_action(key)
+		return self.fill_action
 
 	@property
 	def list_filter_fields(self):
