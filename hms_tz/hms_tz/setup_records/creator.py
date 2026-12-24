@@ -112,8 +112,9 @@ class StarterCatalogue:
 		return True
 
 	def add_nhif_code(self, doctype, name, code):
+		"""Put the code on the template's Item, unless it took an existing Item that holds a code."""
 		item = frappe.db.get_value(doctype, name, "item") if self.nhif and code else None
-		if item:
+		if item and not self.nhif.get_codes(item):
 			self.nhif.add_code(item, code)
 
 	def get_values(self, doctype, values):
