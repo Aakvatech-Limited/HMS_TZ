@@ -101,7 +101,7 @@ const props = defineProps({
   },
 });
 
-const emit = defineEmits(["update:modelValue", "change"]);
+const emit = defineEmits(["update:modelValue", "change", "select"]);
 
 const attrs = useAttrs();
 
@@ -110,10 +110,9 @@ const valuePropPassed = computed(() => "value" in attrs);
 const value = computed({
   get: () => (valuePropPassed.value ? attrs.value : props.modelValue),
   set: (val) => {
-    return (
-      val?.value &&
-      emit(valuePropPassed.value ? "change" : "update:modelValue", val?.value)
-    );
+    if (!val?.value) return;
+    emit(valuePropPassed.value ? "change" : "update:modelValue", val.value);
+    emit("select", val);
   },
 });
 
