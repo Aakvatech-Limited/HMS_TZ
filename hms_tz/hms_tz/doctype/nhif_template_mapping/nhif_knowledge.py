@@ -97,6 +97,10 @@ class NHIFKnowledge:
 		"""Dosage form and stock UOM of an NHIF dosage text; empty for text the rules do not know."""
 		return self.rules["dosages"].get((dosage or "").strip().lower(), {})
 
+	def is_shared_code(self, code):
+		"""Whether the shipped rows of the code make several services."""
+		return len({row["name"] for row in self.rows_by_code.get(code, []) if row.get("name")}) > 1
+
 	def get_item_group(self, doctype):
 		return self.rules["item_groups"][doctype]
 
