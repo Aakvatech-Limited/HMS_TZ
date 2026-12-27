@@ -316,6 +316,7 @@ import FieldMap from "@/components/controls/FieldMap.vue";
 import JubileeMatches from "@/components/setup/JubileeMatches.vue";
 import SetupLayout from "@/components/setup/SetupLayout.vue";
 import { serverErrorText, useToast } from "@/composables/useToast";
+import { SERVICE_SCREENS } from "@/data/setupNavigation";
 import {
   capitalize,
   getActionOptions,
@@ -487,7 +488,14 @@ watch(
 );
 onBeforeUnmount(() => clearInterval(runPoll));
 
-const title = computed(() => capitalize(screen.data?.plural_label) || "Setup");
+// A service screen is headed by its menu name.
+const title = computed(
+  () =>
+    SERVICE_SCREENS.find((item) => item.service === route.meta.service)
+      ?.label ||
+    capitalize(screen.data?.plural_label) ||
+    "Setup"
+);
 usePageMeta(() => ({ title: `${title.value} - HMS TZ` }));
 
 const dialogSections = computed(() => {
