@@ -23,4 +23,4 @@ def get_renamed(doctype):
 	if doctype == CONSULTATION:
 		return {key: name for name, key in keys.items()}
 	records = frappe.get_all(doctype, filters={"item": ["in", list(keys) or [""]]}, fields=["name", "item"])
-	return {keys[record.item]: record.name for record in records}
+	return {keys[record.item]: record.name for record in records if record.item}
