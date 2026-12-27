@@ -1,7 +1,6 @@
 import frappe
 from frappe.tests.utils import FrappeTestCase
 
-from hms_tz.api.setup import is_rule_true
 from hms_tz.api.setup_records import (
 	get_company_records,
 	get_screen_fields,
@@ -71,17 +70,12 @@ class TestSetupTherapyTypes(FrappeTestCase):
 			[(row.company, row.service_unit) for row in template.company_options], [(COMPANY, self.room)]
 		)
 
-	def test_a_billable_therapy_needs_a_rate_and_a_unit_of_the_company(self):
-		self.assertEqual(
-			frappe.get_meta(DOCTYPE).get_field("rate").mandatory_depends_on, "eval:doc.is_billable;"
-		)
-		self.assertTrue(is_rule_true("eval:doc.is_billable;", {"is_billable": 1}))
-		with self.assertRaisesRegex(frappe.ValidationError, "Rate"):
-			self.save(self.values(is_billable=1, rate=None))
+	def test_a_billable_therapy_needs_no_rate_but_a_unit_of_the_company(self):
 		with self.assertRaisesRegex(frappe.ValidationError, "is not one of the service units of"):
 			self.save(self.values(service_unit=self.foreign_room))
-		self.save(self.values(is_billable=1, rate=15000))
-		self.assertEqual(frappe.db.get_value(DOCTYPE, NAMES[0], "rate"), 15000)
+		# Rates are Item Prices, one per coverage plan.
+		self.save(self.values(is_billable=1, rate=None))
+		self.assertFalse(frappe.db.get_value(DOCTYPE, NAMES[0], "rate"))
 
 	def test_list_filters_by_part_of_the_name(self):
 		self.save(self.values())
