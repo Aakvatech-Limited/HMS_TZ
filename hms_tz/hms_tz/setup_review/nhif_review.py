@@ -16,6 +16,7 @@ from hms_tz.hms_tz.doctype.setup_action_run.setup_action_run import get_action_r
 from hms_tz.hms_tz.setup_records.catalogue_entries import CONSULTATION
 from hms_tz.hms_tz.setup_records.consultation_items import get_consultation_items
 from hms_tz.hms_tz.setup_records.creator import has_uncoded_starter_templates
+from hms_tz.hms_tz.setup_records.jubilee_codes import add_jubilee_codes
 from hms_tz.hms_tz.setup_records.standard_records import get_coded_items, get_nhif_customer
 from hms_tz.hms_tz.setup_review.review import SERVICE_UNIT, CreationReview
 
@@ -102,6 +103,19 @@ class NHIFReview(CreationReview):
 		mapping.proposed_doctype = self.proposed_doctype
 		mapping.set_created(records)
 
+	def get_new_records(self, codes):
+		"""(record, name, NHIF code) of the records the codes' mappings made, not those they were mapped to."""
+		rows = frappe.get_all(
+			"NHIF Template Mapping Record",
+			filters={
+				"parent": ["in", codes or [""]],
+				"reference_doctype": self.record_doctype,
+				"action": "Created",
+			},
+			fields=["parent", "reference_name"],
+		)
+		return [(row.reference_name, row.reference_name, row.parent) for row in rows]
+
 	def get_created_names(self, mappings):
 		"""{code: names of the records it created or was mapped to}."""
 		codes = [mapping.name for mapping in mappings if mapping.status == "Created"]
@@ -179,15 +193,14 @@ class NHIFReview(CreationReview):
 		}
 
 	def create(self, keys, edits=None):
-		statuses = confirm_and_create(
-			self.company,
-			{
-				"name": ["in", keys or [""]],
-				"proposed_doctype": self.proposed_doctype,
-				"status": ["in", OPEN_STATUSES],
-			},
-			edits,
-		)
+		filters = {
+			"name": ["in", keys or [""]],
+			"proposed_doctype": self.proposed_doctype,
+			"status": ["in", OPEN_STATUSES],
+		}
+		opened = frappe.get_all("NHIF Template Mapping", filters=filters, pluck="name")
+		statuses = confirm_and_create(self.company, filters, edits)
+		self.jubilee_count = add_jubilee_codes(self.company, self.service, self.get_new_records(opened))
 		failed = frappe.get_all(
 			"NHIF Template Mapping",
 			filters={"name": ["in", keys or [""]], "status": "Failed"},
