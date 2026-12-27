@@ -5,23 +5,14 @@ from frappe.utils.background_jobs import is_job_enqueued
 from hms_tz.hms_tz.doctype.setup_status.clinic_rules import CLINIC_RULES_STEP
 from hms_tz.hms_tz.doctype.setup_status.foundation import FOUNDATION_STEP
 from hms_tz.hms_tz.doctype.setup_status.setup_status import get_setup_status
-from hms_tz.hms_tz.setup_records.creator import STARTER_STEP
 from hms_tz.hms_tz.setup_records.standard_records import get_standard_record_steps
 
 # Steps that Start setup runs in order. Each method takes (hms_tz_setting, progress, **kwargs) and
 # returns a short text of what it holds. A step must only add what is missing and never change
 # existing records, so it is safe to run again; it counts what it adds with progress.advance(added=).
-# Needs the NHIF items and price package, which the Insurers screen downloads, and the standard masters.
-NHIF_TEMPLATES_STEP = {
-	"key": "nhif_templates",
-	"label": "NHIF templates",
-	"method": "hms_tz.hms_tz.doctype.nhif_template_mapping.nhif_template_mapping.create_nhif_templates",
-}
 SETUP_RUNNER_STEPS = [
 	FOUNDATION_STEP,
 	*get_standard_record_steps(),
-	NHIF_TEMPLATES_STEP,
-	STARTER_STEP,
 	CLINIC_RULES_STEP,
 ]
 
