@@ -335,7 +335,7 @@
   "jubilee_item_name": "Vasopressin Inj",
   "medication_class": "Hormone Analog",
   "medication_name": "Vasopressin Inj",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Vial",
   "strength": 20.0,
   "strength_text": "20IU/ml",
@@ -397,7 +397,7 @@
   "jubilee_item_name": "Unienzyme",
   "medication_class": "Supplement",
   "medication_name": "Unienzyme",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Tablet"
  },
  {
@@ -537,7 +537,7 @@
   "jubilee_item_name": "",
   "medication_class": "Analgesics",
   "medication_name": "Tramadol + Paracetamol (37.5mg+325mg)",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Tablet",
   "strength_text": "37.5+325",
   "strength_uom": "mg"
@@ -577,7 +577,7 @@
   "jubilee_item_name": "Tolvaptan",
   "medication_class": "Vasopressin Receptor Antagonists",
   "medication_name": "Tolvaptan",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Tablet",
   "strength": 30.0,
   "strength_uom": "mg"
@@ -596,7 +596,7 @@
   "jubilee_item_name": "Tobramycin Eye Drops",
   "medication_class": "Antimicrobials",
   "medication_name": "Tobramycin Eye Drops",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Bottle",
   "strength_text": "0.3% in 5mls"
  },
@@ -676,7 +676,7 @@
   "jubilee_item_name": "Thiopental Sodium",
   "medication_class": "Sedative-Hypnotic",
   "medication_name": "Thiopental Sodium",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Vial",
   "strength": 500.0,
   "strength_uom": "mg"
@@ -873,7 +873,7 @@
   "jubilee_item_name": "Suxamethonium Sodium",
   "medication_class": "Skeletal muscle relaxants",
   "medication_name": "Suxamethonium Sodium",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Vial",
   "strength": 100.0,
   "strength_uom": "mg"
@@ -1097,7 +1097,7 @@
   "jubilee_item_name": "Sodium Amidotriozate",
   "medication_class": "Contrast Agent",
   "medication_name": "Sodium Amidotriozate",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Vial"
  },
  {
@@ -1439,7 +1439,7 @@
   "medication_class": "Protectant, Anti Ulcer",
   "medication_name": "Ranitidine 150mg",
   "national_drug_code": "11588",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Tablet",
   "strength": 150.0,
   "strength_text": "150mg",
@@ -1603,7 +1603,7 @@
   "medication_class": "Atypical Antipsychotics",
   "medication_name": "Quetiapine Fumarate",
   "national_drug_code": "12162",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Tablet",
   "strength": 200.0,
   "strength_uom": "mg"
@@ -1664,7 +1664,7 @@
   "jubilee_item_name": "Propofol",
   "medication_class": "Anaesthetic",
   "medication_name": "Propofol",
-  "nhif_code": "SHMH999999",
+  "nhif_code": "",
   "stock_uom": "Vial",
   "strength_text": "10mg/ml",
   "strength_uom": "mg"
@@ -1684,7 +1684,7 @@
   "jubilee_item_name": "Proparacaine Eye Drops",
   "medication_class": "Anesthetics",
   "medication_name": "Proparacaine Eye Drops",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Bottle",
   "strength_text": "0.5% in 5mls"
  },
@@ -2152,7 +2152,7 @@
   "medication_class": "Skeletal muscle relaxants",
   "medication_name": "Pancuronium Bromide Inj",
   "national_drug_code": "11661",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Vial",
   "strength": 10.0,
   "strength_uom": "mg"
@@ -2479,7 +2479,7 @@
   "jubilee_item_name": "Nitroprusside Sodium",
   "medication_class": "Antihypertensive",
   "medication_name": "Nitroprusside Sodium",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Vial",
   "strength": 50.0,
   "strength_uom": "mg"
@@ -2642,7 +2642,7 @@
   "jubilee_item_name": "",
   "medication_class": "Antimicrobials",
   "medication_name": "Natamycin",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Bottle",
   "strength_text": "5% in 5mls"
  },
@@ -2660,7 +2660,7 @@
   "jubilee_item_name": "",
   "medication_class": "Supplement",
   "medication_name": "Nat B Forte",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Tablet"
  },
  {
@@ -3440,7 +3440,7 @@
   "jubilee_item_name": "Liquid Enema",
   "medication_class": "Laxative",
   "medication_name": "Liquid Enema",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Nos",
   "strength": 120.0,
   "strength_uom": "mls"
@@ -3460,7 +3460,7 @@
   "medication_category": "Class S",
   "medication_class": "Antimicrobials",
   "medication_name": "Linezolid",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Tablet",
   "strength": 600.0,
   "strength_uom": "mg"
@@ -3751,7 +3751,7 @@
   "jubilee_item_name": "Ketamine Inj",
   "medication_class": "Anaesthetic",
   "medication_name": "Ketamine Inj",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Vial",
   "strength_text": "50mg/ml",
   "strength_uom": "mg"
@@ -3831,7 +3831,7 @@
   "jubilee_item_name": "",
   "medication_class": "Anaesthetic",
   "medication_name": "Isofluvine Inhaler",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Nos"
  },
  {
@@ -3952,7 +3952,7 @@
   "jubilee_item_name": "Iopamidol Contrast",
   "medication_class": "Contrast Agent",
   "medication_name": "Iopamidol Contrast",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Vial"
  },
  {
@@ -4512,7 +4512,7 @@
   "jubilee_item_name": "Gatifloxacin Eye Drops",
   "medication_class": "Antimicrobials",
   "medication_name": "Gatifloxacin Eye Drops",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Bottle",
   "strength_text": "0.5% in 5mls"
  },
@@ -4696,7 +4696,7 @@
   "jubilee_item_name": "Flumazenil 0.5mg",
   "medication_class": "Antidote, Benzodiazepine Antagonist",
   "medication_name": "Flumazenil 0.5mg",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Vial",
   "strength": 0.5,
   "strength_uom": "mg"
@@ -4716,7 +4716,7 @@
   "medication_category": "Class S",
   "medication_class": "Corticosteroids",
   "medication_name": "Fludrocortisone 0.1mg",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Tablet",
   "strength": 0.1,
   "strength_text": "0.1mg",
@@ -4839,7 +4839,7 @@
   "jubilee_item_name": "Fexofenadine 120mg",
   "medication_class": "Antihistamines",
   "medication_name": "Fexofenadine 120mg",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Tablet",
   "strength": 120.0,
   "strength_text": "120mg",
@@ -5385,7 +5385,7 @@
   "jubilee_item_name": "",
   "medication_class": "Antispasmodic",
   "medication_name": "Trigan D inj",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Vial"
  },
  {
@@ -6602,7 +6602,7 @@
   "jubilee_item_name": "Bupivacaine Inj",
   "medication_class": "Anaesthetic",
   "medication_name": "Bupivacaine Inj",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Vial",
   "strength_text": "0.50%"
  },
@@ -8621,7 +8621,7 @@
   "medication_class": "Nursing Item",
   "medication_name": "Cotton Wool 500gm",
   "national_drug_code": "12045",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Unit",
   "strength_text": "500gm"
  },
@@ -9954,7 +9954,7 @@
   "jubilee_item_name": "Cefuroxime 500mg",
   "medication_class": "Antimicrobials",
   "medication_name": "Cefuroxime 500mg",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Nos",
   "strength": 500.0,
   "strength_text": "500mg",
@@ -9992,7 +9992,7 @@
   "jubilee_item_name": "",
   "medication_class": "debriding agent",
   "medication_name": "Debridace Ointment (Papain, Urea)",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Nos"
  },
  {
@@ -10039,7 +10039,7 @@
   "jubilee_item_name": "",
   "medication_class": "lubricants",
   "medication_name": "K-Y gel",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Nos"
  },
  {
@@ -10215,7 +10215,7 @@
   "jubilee_item_name": "",
   "medication_class": "Consumables",
   "medication_name": "Central Line Kit (Central Venous Catheter)",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Unit"
  },
  {
@@ -10230,7 +10230,7 @@
   "jubilee_item_name": "Chest Drainage Tube Size 20",
   "medication_class": "Consumables",
   "medication_name": "Chest Drainage tube size 20",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Unit"
  },
  {
@@ -10245,7 +10245,7 @@
   "jubilee_item_name": "Chest Drainage Tube Size 30",
   "medication_class": "Consumables",
   "medication_name": "Chest Drainage tube size 30",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Unit"
  },
  {
@@ -10260,7 +10260,7 @@
   "jubilee_item_name": "Chest Drainage Tube Size 32",
   "medication_class": "Consumables",
   "medication_name": "Chest Drainage tube size 32",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Unit"
  },
  {
@@ -10291,7 +10291,7 @@
   "jubilee_item_name": "Permanent Catheter For Dialysis",
   "medication_class": "Consumables",
   "medication_name": "Permanent Catheter for dialysis",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Unit"
  },
  {
@@ -10523,7 +10523,7 @@
   "jubilee_item_name": "Temporary Catheter For Dialysis",
   "medication_class": "Consumables",
   "medication_name": "Temporary Catheter for Dialysis",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Unit"
  },
  {
@@ -10616,7 +10616,7 @@
   "jubilee_item_name": "",
   "medication_class": "Anaesthetic",
   "medication_name": "Halothane inhaler 250ml",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Bottle"
  },
  {
@@ -10650,7 +10650,7 @@
   "jubilee_item_name": "Cefuroxime 1.5g Inj",
   "medication_class": "Antimicrobials",
   "medication_name": "Cefuroxime 1.5g Inj",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Vial",
   "strength_text": "1.5G"
  },
@@ -10685,7 +10685,7 @@
   "medication_category": "Class S",
   "medication_class": "Supplement",
   "medication_name": "Hepamerz Inj (L-Ornithine L- Aspartate)",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Vial"
  },
  {
@@ -10718,7 +10718,7 @@
   "jubilee_item_name": "Milrinone Inj",
   "medication_class": "Antihypertensive",
   "medication_name": "Milrinone Inj",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Vial",
   "strength": 10.0
  },
@@ -10804,7 +10804,7 @@
   "jubilee_item_name": "",
   "medication_class": "Consumables",
   "medication_name": "Endotracheal Tube 5.0 cuffed",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Unit",
   "strength_text": "5.0 cuffed"
  },
@@ -10820,7 +10820,7 @@
   "jubilee_item_name": "",
   "medication_class": "Consumables",
   "medication_name": "Endotracheal Tube 5.5 cuffed",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Unit",
   "strength_text": "5.5 cuffed"
  },
@@ -10836,7 +10836,7 @@
   "jubilee_item_name": "",
   "medication_class": "Consumables",
   "medication_name": "Endotracheal Tube 6.0 cuffed",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Unit",
   "strength_text": "6.0 cuffed"
  },
@@ -10852,7 +10852,7 @@
   "jubilee_item_name": "",
   "medication_class": "Consumables",
   "medication_name": "Endotracheal Tube 6.5 cuffed",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Nos",
   "strength_text": "6.5 cuffed"
  },
@@ -10868,7 +10868,7 @@
   "jubilee_item_name": "",
   "medication_class": "Consumables",
   "medication_name": "Endotracheal Tube 7.0 cuffed",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Unit",
   "strength_text": "7.0 cuffed"
  },
@@ -10884,7 +10884,7 @@
   "jubilee_item_name": "",
   "medication_class": "Consumables",
   "medication_name": "Endotracheal Tube 7.5 cuffed",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Nos",
   "strength_text": "7.5 cuffed"
  },
@@ -10900,7 +10900,7 @@
   "jubilee_item_name": "",
   "medication_class": "Consumables",
   "medication_name": "I.V flow regulator",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Unit"
  },
  {
@@ -10946,7 +10946,7 @@
   "jubilee_item_name": "",
   "medication_class": "Consumables",
   "medication_name": "Oxygen face mask (Adults)",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Unit"
  },
  {
@@ -10961,7 +10961,7 @@
   "jubilee_item_name": "",
   "medication_class": "Consumables",
   "medication_name": "Oxygen face mask (pediatric)",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Nos"
  },
  {
@@ -10976,7 +10976,7 @@
   "jubilee_item_name": "Peritoneal Dialysis Catheter",
   "medication_class": "Consumables",
   "medication_name": "Peritoneal Dialysis Catheter",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Unit"
  },
  {
@@ -11006,7 +11006,7 @@
   "jubilee_item_name": "Tracheostomy Tube 10 Fen",
   "medication_class": "Consumables",
   "medication_name": "Tracheostomy Tube 10 FEN",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Nos"
  },
  {
@@ -11021,7 +11021,7 @@
   "jubilee_item_name": "Tracheostomy Tube 8 Fen",
   "medication_class": "Consumables",
   "medication_name": "Tracheostomy Tube 8 FEN",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Unit"
  },
  {
@@ -11036,7 +11036,7 @@
   "jubilee_item_name": "Tracheostomy Tube 10 Lpc",
   "medication_class": "Consumables",
   "medication_name": "Tracheostomy Tube 10 LPC",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Unit"
  },
  {
@@ -11051,7 +11051,7 @@
   "jubilee_item_name": "Tracheostomy Tube 8 Lpc",
   "medication_class": "Consumables",
   "medication_name": "Tracheostomy Tube 8 LPC",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Unit"
  },
  {
@@ -11082,7 +11082,7 @@
   "jubilee_item_name": "Plasma Expander Iv",
   "medication_class": "Volume Expander",
   "medication_name": "Plasma Expander IV",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Bottle"
  },
  {
@@ -11097,7 +11097,7 @@
   "jubilee_item_name": "Ginsomin",
   "medication_class": "Multivitamin and Mineral Supplements",
   "medication_name": "Ginsomin",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Capsule"
  },
  {
@@ -11147,7 +11147,7 @@
   "medication_category": "Class S",
   "medication_class": "Anticoagulants",
   "medication_name": "Rivaroxaban 20mg",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Tablet",
   "strength": 20.0,
   "strength_text": "20mg",
@@ -11182,7 +11182,7 @@
   "medication_category": "Normal",
   "medication_class": "Antiseptic",
   "medication_name": "Clenora Chlorhexidine MW 0.2% w/v",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Bottle"
  },
  {
@@ -11198,7 +11198,7 @@
   "medication_class": "Antimicrobials",
   "medication_name": "Metronidazole Oral Gel",
   "national_drug_code": "11193",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Tube"
  },
  {
@@ -11228,7 +11228,7 @@
   "jubilee_item_name": "",
   "medication_class": "medical item",
   "medication_name": "Body Bag",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Unit"
  },
  {
@@ -11323,7 +11323,7 @@
   "jubilee_item_name": "",
   "medication_class": "Nursing Item",
   "medication_name": "Nasal Oxygen Prongs (pediatrics)",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Unit"
  },
  {
@@ -11338,7 +11338,7 @@
   "jubilee_item_name": "",
   "medication_class": "Nursing Item",
   "medication_name": "Nasal Oxygen Prongs (Adults)",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Unit"
  },
  {
@@ -11426,7 +11426,7 @@
   "jubilee_item_name": "Endotracheal Tube 2.5 Uncuffed",
   "medication_class": "Consumables",
   "medication_name": "Endotracheal Tube 2.5 Uncuffed",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Unit"
  },
  {
@@ -11441,7 +11441,7 @@
   "jubilee_item_name": "Endotracheal Tube 3.0 Uncuffed",
   "medication_class": "Consumables",
   "medication_name": "Endotracheal Tube 3.0 Uncuffed",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Unit"
  },
  {
@@ -11579,7 +11579,7 @@
   "jubilee_item_name": "Spinal Needle Size 24",
   "medication_class": "Nursing Item",
   "medication_name": "Spinal Needle Size 24",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Unit"
  },
  {
@@ -11594,7 +11594,7 @@
   "jubilee_item_name": "Spinal Needle Size 25",
   "medication_class": "Nursing Item",
   "medication_name": "Spinal Needle Size 25",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Unit"
  },
  {
@@ -11714,7 +11714,7 @@
   "jubilee_item_name": "Syringe 20ml Set",
   "medication_class": "Nursing Item",
   "medication_name": "syringe 20ml set",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "syringe"
  },
  {
@@ -11729,7 +11729,7 @@
   "jubilee_item_name": "Syringe 20cc",
   "medication_class": "Nursing Item",
   "medication_name": "Syringe 20cc",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "syringe"
  },
  {
@@ -11744,7 +11744,7 @@
   "jubilee_item_name": "Syringe 50ml Set",
   "medication_class": "Nursing Item",
   "medication_name": "Syringe 50ml set",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "syringe"
  },
  {
@@ -11759,7 +11759,7 @@
   "jubilee_item_name": "Syringe 50cc Feeding",
   "medication_class": "Nursing Item",
   "medication_name": "Syringe 50cc Feeding",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "syringe"
  },
  {
@@ -11774,7 +11774,7 @@
   "jubilee_item_name": "Syringe 50cc Irrigation",
   "medication_class": "Nursing Item",
   "medication_name": "Syringe 50cc Irrigation",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "syringe"
  },
  {
@@ -12038,7 +12038,7 @@
   "jubilee_item_name": "",
   "medication_class": "medical item",
   "medication_name": "Contour Glucose Machine",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "piece"
  },
  {
@@ -12053,7 +12053,7 @@
   "jubilee_item_name": "",
   "medication_class": "medical item",
   "medication_name": "Accucheck Glucose Machine",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "piece"
  },
  {
@@ -12068,7 +12068,7 @@
   "jubilee_item_name": "Nadoxin Cream",
   "medication_class": "Antimicrobials",
   "medication_name": "Nadoxin cream",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Tube"
  },
  {
@@ -12083,7 +12083,7 @@
   "jubilee_item_name": "Oxoferin",
   "medication_class": "Antiseptic",
   "medication_name": "Oxoferin",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Nos"
  },
  {
@@ -12114,7 +12114,7 @@
   "jubilee_item_name": "Flamar Mx",
   "medication_class": "NSAID",
   "medication_name": "Flamar MX",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Nos"
  },
  {
@@ -12129,7 +12129,7 @@
   "jubilee_item_name": "Diafoot Cream",
   "medication_class": "diabetic foot cream",
   "medication_name": "Diafoot Cream",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Nos"
  },
  {
@@ -12144,7 +12144,7 @@
   "jubilee_item_name": "",
   "medication_class": "Anaesthetic",
   "medication_name": "Xylocaine/Lignocaine 2%",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Nos",
   "strength_text": "2%"
  },
@@ -12164,7 +12164,7 @@
   "medication_class": "Antimicrobials",
   "medication_name": "Clotrimazole Ear drop 1%",
   "national_drug_code": "11400",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Bottle",
   "strength_text": "1%"
  },
@@ -12221,7 +12221,7 @@
   "jubilee_item_name": "Ketotifen Eye Drop",
   "medication_class": "Antihistamine",
   "medication_name": "Ketotifen eye drop",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Nos"
  },
  {
@@ -12253,7 +12253,7 @@
   "jubilee_item_name": "Otrivin Adult",
   "medication_class": "Nasal Decongestant",
   "medication_name": "Otrivin Adult",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Nos"
  },
  {
@@ -12268,7 +12268,7 @@
   "jubilee_item_name": "Otrivin Pediatric",
   "medication_class": "Nasal Decongestant",
   "medication_name": "Otrivin Pediatric",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Nos"
  },
  {
@@ -12287,7 +12287,7 @@
   "medication_class": "Antiglaucoma",
   "medication_name": "Bimatoprost eye drop",
   "national_drug_code": "12144",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Bottle",
   "strength_text": "0.03%"
  },
@@ -12324,7 +12324,7 @@
   "medication_category": "Class S",
   "medication_class": "Nasal Decongestant",
   "medication_name": "Phenylephrine Inj",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Nos",
   "strength_text": "10MG"
  },
@@ -12340,7 +12340,7 @@
   "jubilee_item_name": "",
   "medication_class": "NSAID & Analgesic",
   "medication_name": "Aceclofenac + Paracetamol",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Nos",
   "strength_text": "100mg+500mg"
  },
@@ -12393,7 +12393,7 @@
   "jubilee_item_name": "",
   "medication_class": "Hypolipidaemics",
   "medication_name": "Fenofibrate 200mg",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Nos",
   "strength": 200.0,
   "strength_text": "200mg",
@@ -12428,7 +12428,7 @@
   "jubilee_item_name": "Meftal Spas",
   "medication_class": "NSAID+Antispasmodic",
   "medication_name": "Meftal Spas",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Nos"
  },
  {
@@ -12596,7 +12596,7 @@
   "jubilee_item_name": "",
   "medication_class": "Supplement",
   "medication_name": "Nat D 5000IU",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Nos"
  },
  {
@@ -12693,7 +12693,7 @@
   "medication_category": "Class S",
   "medication_class": "Proton Pump Inhibitors",
   "medication_name": "Esomeprazole Inj 40mg",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Vial",
   "strength_text": "40mg"
  },
@@ -12709,7 +12709,7 @@
   "jubilee_item_name": "Sodium Bicarbonate 500mg",
   "medication_class": "Alkalinizing Agent",
   "medication_name": "Sodium Bicarbonate 500mg",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Nos",
   "strength_text": "500mg"
  },
@@ -12777,7 +12777,7 @@
   "jubilee_item_name": "",
   "medication_class": "Supplement",
   "medication_name": "Nat C",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Tablet",
   "strength_text": "1000mg"
  },
@@ -12949,7 +12949,7 @@
   "jubilee_item_name": "",
   "medication_class": "Consumables",
   "medication_name": "Nebulizer Mask Nairobi (Adult)",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Unit"
  },
  {
@@ -12964,7 +12964,7 @@
   "jubilee_item_name": "",
   "medication_class": "Consumables",
   "medication_name": "Nebulizer Mask Nairobi (Pediatric)",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Unit"
  },
  {
@@ -13118,7 +13118,7 @@
   "jubilee_item_name": "Maxitrol Eye Ointment",
   "medication_class": "Antimicrobial, corticosteroid",
   "medication_name": "Maxitrol Eye Ointment",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Tube"
  },
  {
@@ -13166,7 +13166,7 @@
   "medication_class": "insulin pen",
   "medication_name": "NovoPen",
   "national_drug_code": "300509",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Pen"
  },
  {
@@ -13195,7 +13195,7 @@
   "jubilee_item_name": "High Concentration Oxygen Mask",
   "medication_class": "Consumables",
   "medication_name": "High Concentration Oxygen Mask",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "piece"
  },
  {
@@ -13210,7 +13210,7 @@
   "jubilee_item_name": "",
   "medication_class": "Probiotic",
   "medication_name": "Probiotic / Clasipro (Bacillus Clausii Spores Suspension)",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Bottle"
  },
  {
@@ -13225,7 +13225,7 @@
   "jubilee_item_name": "",
   "medication_class": "Antiseptic",
   "medication_name": "Povidone-Iodine Gargle (Betadine)",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Bottle",
   "strength_text": "2% w/v"
  },
@@ -13242,7 +13242,7 @@
   "jubilee_item_name": "",
   "medication_class": "Alkalinizing Agent",
   "medication_name": "Sodium Bicarbonate Inj 8.4% (25mls)",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "ampule",
   "strength": 8.4,
   "strength_text": "8.4% in 25mls",
@@ -13289,7 +13289,7 @@
   "jubilee_item_name": "",
   "medication_class": "NSAID",
   "medication_name": "Diclofenac Sodium 75mg Extended Release (Dufenac)",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Capsule",
   "strength_text": "75mg"
  },
@@ -13411,7 +13411,7 @@
   "jubilee_item_name": "Dologan Denk",
   "medication_class": "NSAID & Analgesic",
   "medication_name": "Dologan Denk",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Tablet",
   "strength_text": "250mg+200mg+50mg"
  },
@@ -13462,7 +13462,7 @@
   "jubilee_item_name": "",
   "medication_class": "Anti-Inflammatory",
   "medication_name": "Ulinstatin Inj 100,000IU",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Vial",
   "strength": 100000.0,
   "strength_text": "100000IU",
@@ -13509,7 +13509,7 @@
   "jubilee_item_name": "",
   "medication_class": "Consumables",
   "medication_name": "Sanda",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "piece"
  },
  {
@@ -13613,7 +13613,7 @@
   "jubilee_item_name": "Normagut",
   "medication_class": "Probiotic",
   "medication_name": "Normagut",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Capsule",
   "strength": 250.0,
   "strength_text": "250mg",
@@ -13632,7 +13632,7 @@
   "medication_category": "Class S",
   "medication_class": "BPH Medication",
   "medication_name": "Dutasteride 0.5mg",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Capsule",
   "strength": 0.5,
   "strength_text": "0.5mg",
@@ -13650,7 +13650,7 @@
   "jubilee_item_name": "",
   "medication_class": "Consumables",
   "medication_name": "2-way connector for IV Lines",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "piece"
  },
  {
@@ -13665,7 +13665,7 @@
   "jubilee_item_name": "",
   "medication_class": "Macular Degeneration Agents",
   "medication_name": "Ranibizumab Injection ( Lucentis Injection)",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Vial"
  },
  {
@@ -13716,7 +13716,7 @@
   "jubilee_item_name": "Volini Gel 30g",
   "medication_class": "Analgesics",
   "medication_name": "Volini Gel 30g",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Tube",
   "strength": 30.0,
   "strength_text": "30g",
@@ -13767,7 +13767,7 @@
   "jubilee_item_name": "",
   "medication_class": "Supplement",
   "medication_name": "Vitamin C 1000mg (Effervescent tablets)",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "pack",
   "strength": 1000.0,
   "strength_text": "1000mg",
@@ -13785,7 +13785,7 @@
   "jubilee_item_name": "",
   "medication_class": "Decongestant",
   "medication_name": "Dr Colds Tablets (Pack of 4)",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "pack of 4",
   "strength": 537.0,
   "strength_text": "500+30+5+2",
@@ -13837,7 +13837,7 @@
   "jubilee_item_name": "",
   "medication_class": "Consumables",
   "medication_name": "High Flow Nasal Cannula",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "piece"
  },
  {
@@ -13852,7 +13852,7 @@
   "jubilee_item_name": "",
   "medication_class": "NSAID & Analgesic",
   "medication_name": "Ibuberg 400mg (Pack of 10)",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "pack",
   "strength": 400.0,
   "strength_text": "400mg",
@@ -13870,7 +13870,7 @@
   "jubilee_item_name": "Rexedine Antiseptic Mouthwash",
   "medication_class": "Antiseptic",
   "medication_name": "Rexedine Antiseptic Mouthwash",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Bottle"
  },
  {
@@ -13885,7 +13885,7 @@
   "jubilee_item_name": "",
   "medication_class": "Consumables",
   "medication_name": "Hydro-Trach Tracheostomy",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "piece"
  },
  {
@@ -13900,7 +13900,7 @@
   "jubilee_item_name": "Amantadine 100mg",
   "medication_class": "Anti-Parkinsonian",
   "medication_name": "Amantadine 100mg",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Tablet",
   "strength": 100.0,
   "strength_text": "100mg",
@@ -13919,7 +13919,7 @@
   "medication_category": "Class S",
   "medication_class": "CNS Stimulant",
   "medication_name": "Modafinil 200mg",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Tablet",
   "strength": 200.0,
   "strength_text": "200mg",
@@ -13956,7 +13956,7 @@
   "jubilee_item_name": "Liv52",
   "medication_class": "hepatoprotectives",
   "medication_name": "Liv52",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "pack"
  },
  {
@@ -13971,7 +13971,7 @@
   "jubilee_item_name": "Livolin Forte",
   "medication_class": "hepatoprotectives",
   "medication_name": "Livolin Forte",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "pack"
  },
  {
@@ -14004,7 +14004,7 @@
   "jubilee_item_name": "",
   "medication_class": "Supplement",
   "medication_name": "Sub-B Forte",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Capsule"
  },
  {
@@ -14054,7 +14054,7 @@
   "jubilee_item_name": "Slow K 600mg",
   "medication_class": "Supplement",
   "medication_name": "Slow K 600mg",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Tablet",
   "strength": 600.0,
   "strength_text": "600mg",
@@ -14072,7 +14072,7 @@
   "jubilee_item_name": "Desmopressin 0.1mg",
   "medication_class": "Hormones",
   "medication_name": "Desmopressin 0.1mg",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Tablet",
   "strength": 0.1,
   "strength_text": "0.1mg",
@@ -14106,7 +14106,7 @@
   "medication_category": "Normal",
   "medication_class": "Antacids",
   "medication_name": "Magnesium Trisilicate Tablets",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Tablet",
   "strength": 100.0
  },
@@ -14122,7 +14122,7 @@
   "jubilee_item_name": "",
   "medication_class": "Antiretrovirals",
   "medication_name": "Molnupiravir 200mg (Pack of 40)",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "pack",
   "strength": 200.0,
   "strength_text": "200mg",
@@ -14187,7 +14187,7 @@
   "jubilee_item_name": "Tracheostomy Pc Dilation Kit",
   "medication_class": "Consumables",
   "medication_name": "Tracheostomy PC Dilation Kit",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "kit"
  },
  {
@@ -14202,7 +14202,7 @@
   "jubilee_item_name": "Piracetam 400mg",
   "medication_class": "Nootropic",
   "medication_name": "Piracetam 400mg",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Tablet",
   "strength": 400.0,
   "strength_text": "400mg",
@@ -14220,7 +14220,7 @@
   "jubilee_item_name": "Clonazepam 0.5mg",
   "medication_class": "Sedative-Hypnotic",
   "medication_name": "Clonazepam 0.5mg",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Tablet",
   "strength": 0.5,
   "strength_text": "0.5mg",
@@ -14345,7 +14345,7 @@
   "medication_class": "Antimicrobials",
   "medication_name": "Acyclovir 500mg Inj",
   "national_drug_code": "11187",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Vial",
   "strength_text": "500mg"
  },
@@ -14361,7 +14361,7 @@
   "jubilee_item_name": "",
   "medication_class": "NSAID",
   "medication_name": "Ketorolac Tromethamine 30mg/ml Inj",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Vial",
   "strength_text": "30mg/ml"
  },
@@ -14442,7 +14442,7 @@
   "jubilee_item_name": "Tracheostomy Tube 4 Lpc",
   "medication_class": "Consumables",
   "medication_name": "Tracheostomy Tube 4 LPC",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "piece"
  },
  {
@@ -14457,7 +14457,7 @@
   "jubilee_item_name": "Tracheostomy Tube 6 Fen",
   "medication_class": "Consumables",
   "medication_name": "Tracheostomy Tube 6 FEN",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "piece"
  },
  {
@@ -14665,7 +14665,7 @@
   "jubilee_item_name": "Hedralix Cough Syrup",
   "medication_class": "Cough Syrup",
   "medication_name": "Hedralix Cough Syrup",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Bottle",
   "strength_text": "Sugar free"
  },
@@ -14904,7 +14904,7 @@
   "jubilee_item_name": "",
   "medication_class": "Nutrition",
   "medication_name": "Nutrifibre Powder",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "Can"
  },
  {
@@ -15396,7 +15396,7 @@
   "medication_category": "Normal",
   "medication_class": "Probiotic",
   "medication_name": "Ava FemFresh",
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "stock_uom": "pack"
  },
  {
@@ -15598,7 +15598,7 @@
   "jubilee_item_name": "",
   "medication_class": "Blood Glucose Machine",
   "medication_name": "EasyTouch RBG Machine",
-  "nhif_code": "SHM99999",
+  "nhif_code": "",
   "stock_uom": "piece"
  },
  {
