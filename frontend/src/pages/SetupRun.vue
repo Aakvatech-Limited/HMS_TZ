@@ -56,64 +56,74 @@
               variant="solid"
               label="Start setup"
               icon-left="lucide-play"
-              :loading="starting || run.data.is_running"
+              :loading="isBusy"
               :disabled="Boolean(lockReason) || !steps.length"
               @click="start()"
             />
           </div>
 
-          <div v-if="steps.length" class="px-6 pt-4">
-            <Progress :value="progress" size="md" />
-          </div>
-          <p v-else class="px-6 py-8 text-base text-gray-600">
+          <p v-if="!steps.length" class="px-6 py-8 text-base text-gray-600">
             No setup steps are installed yet.
           </p>
 
-          <ul class="divide-y px-6">
-            <li v-for="step in steps" :key="step.step" class="py-4">
-              <div class="flex items-center justify-between gap-4">
-                <div class="flex items-center gap-3 text-base text-gray-900">
-                  <span
-                    class="h-4 w-4 shrink-0"
-                    aria-hidden="true"
-                    :class="[
-                      STATUS_ICONS[step.status],
-                      STATUS_COLOURS[step.status],
-                      { 'animate-spin': step.status === 'Running' },
-                    ]"
-                  />
-                  {{ step.label }}
-                  <Badge
-                    v-if="getStepOwner(step)"
-                    :label="getStepOwner(step)"
-                    theme="blue"
-                    variant="subtle"
+          <ol v-else class="px-6 py-4">
+            <li
+              v-for="(step, index) in shownSteps"
+              :key="step.step"
+              class="relative flex gap-3 pb-5 last:pb-0"
+            >
+              <span
+                v-if="index < shownSteps.length - 1"
+                class="absolute -bottom-1 left-[7.5px] top-5 w-px"
+                :class="
+                  step.status === 'Done' ? 'bg-green-600' : 'bg-gray-300'
+                "
+                aria-hidden="true"
+              />
+              <span
+                class="flex h-5 w-4 shrink-0 items-center justify-center"
+                aria-hidden="true"
+              >
+                <LoadingIndicator
+                  v-if="step.status === 'Running'"
+                  class="h-3.5 w-3.5 text-gray-600"
+                />
+                <span
+                  v-else
+                  class="h-2 w-2 rounded-full"
+                  :class="DOT_COLOURS[step.status]"
+                />
+              </span>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-4">
+                  <div class="flex items-center gap-3 text-base text-gray-900">
+                    {{ step.label }}
+                    <Badge
+                      v-if="getStepOwner(step)"
+                      :label="getStepOwner(step)"
+                      theme="blue"
+                      variant="subtle"
+                    />
+                  </div>
+                  <span class="text-sm text-gray-600">{{
+                    getStepState(step)
+                  }}</span>
+                </div>
+                <div
+                  v-if="step.status === 'Failed'"
+                  class="mt-2 flex flex-wrap items-center justify-between gap-3"
+                >
+                  <p class="text-sm text-red-600">{{ step.error }}</p>
+                  <Button
+                    label="Try again"
+                    icon-left="lucide-refresh-cw"
+                    :disabled="isBusy"
+                    @click="start(step.step)"
                   />
                 </div>
-                <span class="text-sm text-gray-600">{{
-                  getStepState(step)
-                }}</span>
-              </div>
-              <div
-                v-if="step.status === 'Running' || step.status === 'Done'"
-                class="mt-2 pl-7"
-              >
-                <Progress size="sm" :value="getStepPercent(step)" />
-              </div>
-              <div
-                v-if="step.status === 'Failed'"
-                class="ml-7 mt-2 flex flex-wrap items-center justify-between gap-3"
-              >
-                <p class="text-sm text-red-600">{{ step.error }}</p>
-                <Button
-                  label="Try again"
-                  icon-left="lucide-refresh-cw"
-                  :disabled="run.data.is_running"
-                  @click="start(step.step)"
-                />
               </div>
             </li>
-          </ul>
+          </ol>
 
           <div
             v-if="runReport"
@@ -140,33 +150,35 @@
 import SetupLayout from "@/components/setup/SetupLayout.vue";
 import { serverErrorText, useToast } from "@/composables/useToast";
 import {
+  advanceReplay,
   applyStepProgress,
   getLockReason,
   getRunReport,
+  getShownSteps,
   getStepOwner,
-  getStepPercent,
   getStepState,
+  startReplay,
 } from "@/data/setupRun";
 import { useSocket } from "@/socket";
-import { Progress, call, createResource, usePageMeta } from "frappe-ui";
+import {
+  LoadingIndicator,
+  call,
+  createResource,
+  usePageMeta,
+} from "frappe-ui";
 import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 
 usePageMeta(() => ({ title: "Run setup - HMS TZ" }));
 
-const STATUS_ICONS = {
-  Waiting: "lucide-circle",
-  Running: "lucide-loader",
-  Done: "lucide-check-circle",
-  Failed: "lucide-x-circle",
-};
-const STATUS_COLOURS = {
-  Waiting: "text-gray-400",
-  Running: "text-gray-600",
-  Done: "text-green-600",
-  Failed: "text-red-600",
+const DOT_COLOURS = {
+  Waiting: "bg-gray-400",
+  Done: "bg-green-600",
+  Failed: "bg-red-600",
 };
 const POLL_MS = 2000;
+// The least time each step stays on screen, however fast the job is.
+const STEP_MS = 700;
 
 const route = useRoute();
 const router = useRouter();
@@ -174,7 +186,9 @@ const { showError } = useToast();
 
 const company = ref(route.query.company || "");
 const starting = ref(false);
+const replay = ref(null);
 let pollTimer = null;
+let replayTimer = null;
 
 const run = createResource({
   url: "hms_tz.api.setup_run.get_setup_run",
@@ -183,16 +197,17 @@ const run = createResource({
 });
 
 const steps = computed(() => run.data?.steps || []);
+const shownSteps = computed(() => getShownSteps(steps.value, replay.value));
 const doneCount = computed(
-  () => steps.value.filter((step) => step.status === "Done").length
+  () => shownSteps.value.filter((step) => step.status === "Done").length
 );
-const progress = computed(() =>
-  steps.value.length
-    ? Math.round((doneCount.value / steps.value.length) * 100)
-    : 0
+const runReport = computed(() => getRunReport(shownSteps.value));
+const isBusy = computed(
+  () =>
+    starting.value ||
+    Boolean(run.data?.is_running) ||
+    Boolean(replay.value?.loading)
 );
-const runReport = computed(() => getRunReport(steps.value));
-
 const lockReason = computed(() => getLockReason(run.data));
 
 const banner = computed(() => {
@@ -217,7 +232,26 @@ watch(
   () => run.data?.is_running,
   (isRunning) => {
     clearInterval(pollTimer);
-    if (isRunning) pollTimer = setInterval(() => run.reload(), POLL_MS);
+    if (!isRunning) return;
+    pollTimer = setInterval(() => run.reload(), POLL_MS);
+    // A run already going when the page opens: replay from its first unfinished step.
+    replay.value ||= startReplay(
+      steps.value.findIndex((step) => step.status !== "Done")
+    );
+  }
+);
+watch(
+  () => Boolean(replay.value) && !starting.value,
+  (isReplaying) => {
+    clearInterval(replayTimer);
+    if (!isReplaying) return;
+    replayTimer = setInterval(() => {
+      replay.value = advanceReplay(
+        replay.value,
+        steps.value,
+        run.data?.is_running
+      );
+    }, STEP_MS);
   }
 );
 // Live step progress from the setup job; polling above is the fallback without a socket.
@@ -226,11 +260,13 @@ const onProgress = (message) => applyStepProgress(run.data, message);
 onMounted(() => socket?.on("hms_tz_setup_progress", onProgress));
 onBeforeUnmount(() => {
   clearInterval(pollTimer);
+  clearInterval(replayTimer);
   socket?.off("hms_tz_setup_progress", onProgress);
 });
 
 function selectCompany(value) {
   company.value = value;
+  replay.value = null;
   router.replace({ query: { company: value } });
   run.reset();
   run.fetch();
@@ -238,6 +274,9 @@ function selectCompany(value) {
 
 async function start(fromStep = null) {
   starting.value = true;
+  replay.value = startReplay(
+    fromStep ? steps.value.findIndex((step) => step.step === fromStep) : 0
+  );
   try {
     await call("hms_tz.api.setup_run.start_company_setup", {
       company: company.value,
@@ -245,6 +284,7 @@ async function start(fromStep = null) {
     });
     await run.reload();
   } catch (error) {
+    replay.value = null;
     showError(serverErrorText(error));
   } finally {
     starting.value = false;
