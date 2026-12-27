@@ -5,6 +5,7 @@ from frappe.utils import cint
 from hms_tz.api.setup import get_company_setup
 from hms_tz.hms_tz.setup_screens.appointment_type import AppointmentType
 from hms_tz.hms_tz.setup_screens.clinical_procedure_template import ClinicalProcedureTemplate
+from hms_tz.hms_tz.setup_screens.consultation_item import ConsultationItem
 from hms_tz.hms_tz.setup_screens.coverage import Coverage
 from hms_tz.hms_tz.setup_screens.coverage_plan import CoveragePlan
 from hms_tz.hms_tz.setup_screens.insurance_company import InsuranceCompany
@@ -36,6 +37,7 @@ SCREENS = {
 	"procedure_templates": ClinicalProcedureTemplate,
 	"therapy_types": TherapyType,
 	"medications": Medication,
+	"consultation_items": ConsultationItem,
 	"nhif_templates": NHIFTemplateMapping,
 	"insurer_codes": InsurerCodes,
 }
