@@ -11,6 +11,7 @@ from hms_tz.hms_tz.setup_records.consultation_items import get_consultation_item
 from hms_tz.hms_tz.setup_records.standard_records import get_nhif_customer
 from hms_tz.hms_tz.setup_screens.company_records import CompanyRecords
 from hms_tz.hms_tz.setup_screens.jubilee_items import JubileeItems
+from hms_tz.hms_tz.setup_screens.nhif_items import NHIFItems
 
 STEP = "Item Customer Detail"
 # Template DocTypes whose services insurers pay for; each holds the sale Item of the service in item.
@@ -30,9 +31,8 @@ INSURERS = {
 UNLISTED_STATUS = "Jubilee code not listed"
 LINK_STATUSES = ("Unlinked", "No NHIF code", "No Jubilee code", UNLISTED_STATUS)
 FIELD_DEFAULTS = dict.fromkeys(FIELD_KEYS, None) | {"reqd": 0}
-# Most matches proposed at once, so linking them stays within one request.
-MATCH_LIMIT = 200
 SEARCH_METHOD = "hms_tz.api.setup_records.search_jubilee_items"
+NHIF_SEARCH_METHOD = "hms_tz.api.setup_records.search_nhif_items"
 
 
 class InsurerCodes(CompanyRecords):
@@ -56,11 +56,12 @@ class InsurerCodes(CompanyRecords):
 	@cached_property
 	def fields(self):
 		fields = [
-			self.get_field("service", "Service", "Data", read_only=1),
 			self.get_field("service_type", "Service type", "Data", read_only=1),
+			self.get_field("service", "Service", "Data", read_only=1),
 		]
 		fields += [self.get_field(key, f"{label} code", "Data") for key, (_c, _p, label) in INSURERS.items()]
-		# Picked from the downloaded items; the item's name is shown beside the code to identify it.
+		# Picked from the downloaded items; the Jubilee item's name is shown beside the code to identify it.
+		fields[-2].update(search_method=NHIF_SEARCH_METHOD)
 		fields[-1].update(search_method=SEARCH_METHOD, detail="jubilee_item")
 		fields.append(self.get_field("jubilee_item", "Jubilee item", "Data", read_only=1))
 		return fields
@@ -149,6 +150,21 @@ class InsurerCodes(CompanyRecords):
 	def jubilee_items(self):
 		return JubileeItems(self.company)
 
+	@cached_property
+	def nhif_items(self):
+		return NHIFItems(self.company)
+
+	@property
+	def notice(self):
+		"""What still stops Jubilee codes from being set, else None."""
+		if not frappe.db.get_value("HMS TZ Setting", {"company": self.company}, "jubilee_customer_name"):
+			return _("Set the Jubilee customer of {0} in its HMS TZ Setting to set Jubilee codes.").format(
+				self.company
+			)
+		if not self.jubilee_items.items:
+			return _("Download the Jubilee price package of {0} to set Jubilee codes.").format(self.company)
+		return None
+
 	def get_all_records(self):
 		services = self.get_offered_services()
 		codes = self.get_codes(list(services))
@@ -172,60 +188,55 @@ class InsurerCodes(CompanyRecords):
 	def catalogue(self):
 		return CatalogueEntries()
 
-	def get_matches(self):
-		"""Jubilee codes to set or replace by item name, those sure to be right first."""
-		if "jubilee_code" not in self.insurers:
-			return {"matches": [], "total": 0}
-		matches = filter(None, map(self.get_match, self.get_all_records()))
-		matches = sorted(matches, key=lambda match: not match["is_certain"])
-		return {"matches": matches[:MATCH_LIMIT], "total": len(matches)}
-
 	def get_match(self, record):
 		"""The item named as the service's starter file row says, else as the service is named.
 
-		A code that the items still list may have been picked by hand, so only the same name proposes
-		to replace it, and not as a sure match.
+		Only a service without a listed code gets one: a listed code may have been picked by hand.
 		"""
-		service, service_type, current = record["service"], record["service_type"], record["jubilee_code"]
+		if record["jubilee_code"] in self.jubilee_items.items:
+			return None
+		service, service_type = record["service"], record["service_type"]
 		entry = self.catalogue.find(service_type, service, record.get("nhif_code")) or {}
 		name = entry.get("jubilee_item_name") or service
-		is_listed = current in self.jubilee_items.items
 		code = self.jubilee_items.get_exact_code(name, service_type)
 		is_exact = bool(code)
-		if not code and not is_listed:
-			code = self.jubilee_items.get_close_code(name, service_type)
-		if not code or code == current:
+		code = code or self.jubilee_items.get_close_code(name, service_type)
+		if not code:
 			return None
 		return {
-			**record,
-			"current_code": current,
 			"jubilee_code": code,
 			"jubilee_item": self.jubilee_items.get_label(code),
 			"is_exact": is_exact,
-			"is_certain": is_exact and not is_listed,
 		}
 
-	def link_matches(self, codes):
-		"""Set the Jubilee code of each {item: code}; a service that cannot be saved is reported and skipped."""
+	def save_rows(self, rows):
+		"""Set the codes of each {item: {insurer key: code}}; a refused service is reported and skipped."""
 		self.unlocked_setting  # noqa: B018 - refuses before anything is changed
 		services = self.get_offered_services()
-		result = {"linked": 0, "errors": []}
-		for item, code in codes.items():
-			frappe.db.savepoint("link_jubilee_code")
-			try:
-				self.set_codes(services, item, {"jubilee_code": code})
-				result["linked"] += 1
-			except frappe.ValidationError as error:
-				frappe.db.rollback(save_point="link_jubilee_code")
-				service = services.get(item, {}).get("service", item)
-				result["errors"].append({"service": service, "message": strip_html(str(error))})
-			finally:
-				frappe.clear_messages()
+		result = {"saved": [], "errors": {}}
+		for item, values in rows.items():
+			error = self.try_set_codes(services, item, values)
+			if error:
+				result["errors"][item] = error
+			else:
+				result["saved"].append(item)
 		self.tick_step()
 		return result
 
+	def try_set_codes(self, services, item, values):
+		"""Set the codes of one service; return why it was refused, leaving the others to be saved."""
+		frappe.db.savepoint("set_insurer_codes")
+		try:
+			self.set_codes(services, item, values)
+		except (frappe.ValidationError, frappe.PermissionError) as error:
+			frappe.db.rollback(save_point="set_insurer_codes")
+			return strip_html(str(error))
+		finally:
+			frappe.clear_messages()
+		return None
+
 	def get_records(self, list_filters=None):
-		"""The offered services matching the filters, with their codes, and how many of all of them lack a code."""
+		"""The offered services matching the filters, with their codes and suggested Jubilee codes, and how many of all of them lack a code."""
 		records = self.get_all_records()
 		filters = {field: value for field, value in (list_filters or {}).items() if value}
 		unknown = set(filters) - {field["fieldname"] for field in self.list_filter_fields}
@@ -233,9 +244,16 @@ class InsurerCodes(CompanyRecords):
 			frappe.throw(_("{0} cannot filter the services.").format(", ".join(sorted(unknown))))
 		shown = [record for record in records if self.matches(record, filters)]
 		has_more = len(shown) > self.page_length
+		shown = shown[: self.page_length]
+		if "jubilee_code" in self.insurers:
+			for record in shown:
+				record["suggestion"] = self.get_match(record)
 		return {
-			"records": shown[: self.page_length],
+			"records": shown,
 			"has_more": has_more,
+			"notice": self.notice,
+			# Without them the NHIF code is typed, as there is nothing to pick.
+			"has_nhif_items": bool(frappe.db.exists("NHIF Price Package", {"company": self.company})),
 			"unlinked_count": sum(self.is_unlinked(record) for record in records),
 			"unlisted_count": sum(record.get("is_unlisted", False) for record in records),
 		}
@@ -249,9 +267,9 @@ class InsurerCodes(CompanyRecords):
 		if status == _("Unlinked"):
 			return self.is_unlinked(record)
 		if status == _("No NHIF code"):
-			return "nhif_code" in self.insurers and not record.get("nhif_code")
+			return not record.get("nhif_code")
 		if status == _("No Jubilee code"):
-			return "jubilee_code" in self.insurers and not record.get("jubilee_code")
+			return not record.get("jubilee_code")
 		if status == _(UNLISTED_STATUS):
 			return record.get("is_unlisted", False)
 		return True
