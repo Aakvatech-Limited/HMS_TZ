@@ -7,7 +7,6 @@ from hms_tz.hms_tz.doctype.setup_status.setup_runner import (
 	sync_run_steps,
 )
 from hms_tz.hms_tz.doctype.setup_status.setup_status import get_setup_status
-from hms_tz.hms_tz.setup_records.creator import SERVICE_GROUPS
 
 STEP_FIELDS = ("step", "label", "app", "status", "done", "total", "added", "result", "error")
 
@@ -18,7 +17,6 @@ def get_setup_run(company):
 	setup = get_company_setup(company)
 	run = {"setting": setup["setting"], "settings_complete": setup["settings_complete"]}
 	run.update(standard_records=get_standard_record_counts(company), steps=[], is_running=False)
-	run["catalogue"] = None
 	if not setup["setting"]:
 		return run
 
@@ -26,35 +24,7 @@ def get_setup_run(company):
 	sync_run_steps(status)
 	run["is_running"] = is_setup_running(setup["setting"])
 	run["steps"] = [get_step_values(row) for row in status.run_steps]
-	run["catalogue"] = get_catalogue_values(status)
 	return run
-
-
-def get_catalogue_values(status):
-	"""Whether NHIF is on, which decides the source of the templates, and the service groups offered."""
-	return {
-		"nhif_enabled": frappe.db.get_value("HMS TZ Setting", status.hms_tz_setting, "enable_nhif_api"),
-		"groups": [
-			{"fieldname": flag, "label": doctype, "offered": status.get(flag)}
-			for doctype, _name_field, flag in SERVICE_GROUPS
-		],
-	}
-
-
-@frappe.whitelist(methods=["POST"])
-def save_catalogue_choices(company: str, offers: str | dict | None = None):
-	"""Save which service groups the facility offers."""
-	frappe.has_permission("HMS TZ Setting", "write", throw=True)
-	setting = frappe.db.get_value("HMS TZ Setting", {"company": company}, pluck="name")
-	if not setting:
-		frappe.throw(frappe._("Create the HMS TZ Setting of {0} first.").format(company))
-	status = get_setup_status(setting)
-	flags = {flag for _doctype, _name_field, flag in SERVICE_GROUPS}
-	for flag, offered in frappe.parse_json(offers or {}).items():
-		if flag not in flags:
-			frappe.throw(frappe._("{0} is not a service group.").format(flag))
-		status.set(flag, int(bool(offered)))
-	status.save(ignore_permissions=True)
 
 
 def get_step_values(row):
