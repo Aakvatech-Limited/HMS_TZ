@@ -121,7 +121,9 @@ class TestStarterCatalogue(FrappeTestCase):
 	def test_the_shipped_rows_hold_no_hospital_placeholder_code(self):
 		for doctype in DATA_FILES:
 			codes = [row.get("nhif_code") or "" for row in load_templates(doctype)]
-			self.assertEqual([code for code in codes if code.startswith("SHM")], [], doctype)
+			self.assertEqual(
+				[code for code in codes if code.startswith("SHM") or code == "999999"], [], doctype
+			)
 
 	def test_a_consultation_item_takes_its_code_and_fills_the_visit_type(self):
 		frappe.db.set_value("Appointment Type", "Normal Visit", "gp_followup_item", None)
