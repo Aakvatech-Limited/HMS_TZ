@@ -484,10 +484,13 @@ class TestAppointmentInsurance(FrappeTestCase):
 				"payment_mode": "Insurance",
 				"insurance_subscription": NHIF_SUBSCRIPTION,
 				"authorization_number": "AUTH-1",
+				# As Frappe fills it for a user permitted only one mode of payment.
+				"mode_of_payment": "Cash",
 			}
 		)
 
 		self.assertEqual(appointment["authorization_number"], "AUTH-1")
+		self.assertFalse(appointment["mode_of_payment"])
 		self.assertTrue(appointment["ref_vital_signs"])
 
 	def test_create_insurance_subscription_submits_it(self):
