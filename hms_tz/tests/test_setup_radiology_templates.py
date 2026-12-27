@@ -75,9 +75,9 @@ class TestSetupRadiologyTemplates(FrappeTestCase):
 			[(row.company, row.service_unit) for row in template.company_options], [(COMPANY, self.room)]
 		)
 
-	def test_a_billable_template_needs_a_rate_and_a_unit_of_the_company(self):
-		with self.assertRaisesRegex(frappe.ValidationError, "Rate"):
-			self.save(self.values(is_billable=1, rate=None))
+	def test_a_billable_template_needs_no_rate_but_a_unit_of_the_company(self):
+		# Rates are Item Prices, one per coverage plan.
+		self.assertFalse(frappe.get_meta(DOCTYPE).get_field("rate").mandatory_depends_on)
 		with self.assertRaisesRegex(frappe.ValidationError, "is not one of the service units of"):
 			self.save(self.values(service_unit=self.foreign_room))
 
