@@ -5,15 +5,15 @@ import frappe
 
 from hms_tz.hms_tz.setup_records.standard_records import DATA_DIR
 
-# Service groups in creation order: (DocType, name field, Setup Status check of the facility offering it).
+# Service groups: (DocType, name field).
 SERVICE_GROUPS = (
-	("Lab Test Template", "lab_test_code", "offers_lab_tests"),
-	("Radiology Examination Template", "procedure_name", "offers_radiology"),
-	("Clinical Procedure Template", "template", "offers_procedures"),
-	("Therapy Type", "therapy_type", "offers_therapies"),
-	("Medication", "medication_name", "offers_medications"),
+	("Lab Test Template", "lab_test_code"),
+	("Radiology Examination Template", "procedure_name"),
+	("Clinical Procedure Template", "template"),
+	("Therapy Type", "therapy_type"),
+	("Medication", "medication_name"),
 )
-# Consultations are Items without a template; every facility has them.
+# Consultations are Items without a template.
 CONSULTATION = "Consultation"
 DATA_FILES = {
 	CONSULTATION: "consultation.json",
@@ -25,7 +25,7 @@ DATA_FILES = {
 }
 NAME_FIELDS = {
 	CONSULTATION: "item_name",
-	**{doctype: name_field for doctype, name_field, _flag in SERVICE_GROUPS},
+	**dict(SERVICE_GROUPS),
 }
 
 
