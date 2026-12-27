@@ -14,8 +14,14 @@ from hms_tz.hms_tz.doctype.nhif_template_mapping.nhif_template_creator import (
 from hms_tz.hms_tz.doctype.setup_action_run.setup_action_run import queue_action_run
 from hms_tz.hms_tz.setup_records.catalogue_entries import CONSULTATION, load_templates
 from hms_tz.hms_tz.setup_records.consultation_items import CONSULTATION_TAG
+from hms_tz.hms_tz.setup_records.jubilee_codes import add_jubilee_codes
 from hms_tz.hms_tz.setup_records.service_units import get_unit_error, set_template_unit
-from hms_tz.hms_tz.setup_review.review import SERVICE_UNIT, get_group_node_error, get_review
+from hms_tz.hms_tz.setup_review.review import (
+	SERVICE_UNIT,
+	add_jubilee_count,
+	get_group_node_error,
+	get_review,
+)
 from hms_tz.hms_tz.setup_screens.clinical_procedure_template import ClinicalProcedureTemplate
 from hms_tz.hms_tz.setup_screens.lab_test_template import LabTestTemplate
 from hms_tz.hms_tz.setup_screens.medication import Medication
@@ -52,6 +58,9 @@ class ReviewImport:
 		self.company = company
 		self.service = service
 		self.name_field = self.review.name_field
+		# (record, name, NHIF code) of the services the file created.
+		self.created = []
+		self.jubilee_count = 0
 
 	@property
 	def fieldnames(self):
@@ -129,6 +138,7 @@ class ReviewImport:
 			self.import_row(creator, values, extras, row.row_number, result)
 		if result["added"]:
 			self.review.mark_done()
+		self.jubilee_count = add_jubilee_codes(self.company, self.service, self.created)
 		return result
 
 	def import_row(self, creator, values, extras, row_number, result):
@@ -166,6 +176,7 @@ class ReviewImport:
 			creator.add_item(name, code, list(filter(None, [link])), values.get("item_group"))
 			frappe.get_doc("Item", name).add_tag(CONSULTATION_TAG)
 			self.review.record_import(name, name, code)
+			self.created.append((name, name, code))
 			return
 		unit = extras[UNIT_HEADER]
 		if SERVICE_UNIT in self.review.columns:
@@ -176,6 +187,8 @@ class ReviewImport:
 		self.validate_columns(template["reference_name"])
 		set_template_unit(self.service, template["reference_name"], self.company, unit)
 		self.review.record_import(name, template["reference_name"], code)
+		if template["action"] == "Created":
+			self.created.append((template["reference_name"], name, code))
 
 	def validate_columns(self, name):
 		"""Refuse a row that leaves a template without a value it needs, such as a modality type."""
@@ -206,7 +219,9 @@ def validate_file(file_url):
 
 def import_selected(company, service, file_url):
 	"""Screen action: import the file and report each row that was refused."""
-	result = ReviewImport(company, service).import_file(file_url)
+	importer = ReviewImport(company, service)
+	result = importer.import_file(file_url)
 	message = _("{0} added, {1} failed").format(result["added"], len(result["errors"]))
+	message = add_jubilee_count(message, importer.jubilee_count)
 	row_errors = {str(error["row"]): error["message"] for error in result["errors"]}
 	return frappe.as_json({"message": message, "row_errors": row_errors})
