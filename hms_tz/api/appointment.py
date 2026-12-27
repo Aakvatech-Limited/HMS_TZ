@@ -99,6 +99,9 @@ def create_appointment(appointment_data):
 			)
 		# Checked on validate, after free follow-ups and visit types without charges set the amount to 0.
 		appointment_doc.flags.validate_cash_billing = True
+	elif appointment_doc.insurance_subscription:
+		# Frappe fills a user's only permitted mode of payment; "" stops insert from filling it again.
+		appointment_doc.mode_of_payment = ""
 
 	appointment_doc.insert(ignore_permissions=True)
 	# Reload so an unset duration (None) becomes the stored 0; set_only_once compares them on save.
