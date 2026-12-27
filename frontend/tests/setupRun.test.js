@@ -1,12 +1,14 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import {
+  advanceReplay,
   applyStepProgress,
   getLockReason,
   getRunReport,
+  getShownSteps,
   getStepOwner,
-  getStepPercent,
   getStepState,
+  startReplay,
 } from "../src/data/setupRun.js";
 
 const unlocked = {
@@ -80,14 +82,54 @@ describe("setup run page", () => {
     assert.equal(getStepState({ status: "Waiting" }), "waiting");
     assert.equal(getStepState({ status: "Failed" }), "failed");
   });
-  test("a step's progress bar follows its done and total counts", () => {
-    assert.equal(
-      getStepPercent({ status: "Running", done: 3, total: 12 }),
-      25
-    );
-    assert.equal(getStepPercent({ status: "Running", done: 0, total: 0 }), 0);
-    assert.equal(getStepPercent({ status: "Done", done: 0, total: 0 }), 100);
+  const run = (...statuses) =>
+    statuses.map((status, index) => ({ step: `step_${index}`, status }));
+  const shown = (steps, replay) =>
+    getShownSteps(steps, replay).map((step) => step.status);
+
+  test("a finished run is revealed one step at a time", () => {
+    const steps = run("Done", "Done", "Done");
+    let replay = startReplay(0);
+    const frames = [];
+    while (replay) {
+      frames.push(shown(steps, replay));
+      replay = advanceReplay(replay, steps, false);
+    }
+    assert.deepEqual(frames, [
+      ["Running"],
+      ["Done", "Running"],
+      ["Done", "Done", "Running"],
+    ]);
+    assert.deepEqual(shown(steps, replay), ["Done", "Done", "Done"]);
+    assert.equal(steps[0].status, "Done");
   });
+
+  test("the timeline waits on a step the job has not finished", () => {
+    const steps = run("Running", "Waiting");
+    const replay = advanceReplay(startReplay(0), steps, true);
+    assert.deepEqual(shown(steps, replay), ["Running"]);
+    assert.deepEqual(shown(run("Waiting"), startReplay(0)), ["Running"]);
+  });
+
+  test("a failed step loads, then stops the timeline at its error", () => {
+    const steps = run("Done", "Failed", "Waiting");
+    let replay = startReplay(1);
+    assert.deepEqual(shown(steps, replay), ["Done", "Running"]);
+    replay = advanceReplay(replay, steps, false);
+    replay = advanceReplay(replay, steps, false);
+    assert.deepEqual(shown(steps, replay), ["Done", "Failed"]);
+    assert.equal(replay.loading, false);
+  });
+
+  test("a step the job never picked up stops loading", () => {
+    const replay = advanceReplay(startReplay(0), run("Waiting"), false);
+    assert.deepEqual(shown(run("Waiting"), replay), ["Waiting"]);
+  });
+
+  test("there is nothing to replay when no step is unfinished", () => {
+    assert.equal(startReplay(-1), null);
+  });
+
   test("a live progress message updates only its own step and setting", () => {
     const run = {
       setting: "Clinic",
