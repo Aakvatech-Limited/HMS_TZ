@@ -1,3 +1,5 @@
+import re
+
 import frappe
 from frappe import _
 
@@ -13,6 +15,7 @@ from hms_tz.hms_tz.doctype.nhif_template_mapping.nhif_knowledge import (
 	THERAPY,
 	get_knowledge,
 )
+from hms_tz.hms_tz.setup_records.service_units import set_template_unit
 from hms_tz.hms_tz.setup_records.standard_records import (
 	create_template_masters,
 	get_coded_items,
@@ -34,14 +37,20 @@ DEFAULT_UOM = "Nos"
 MAX_NAME_LENGTH = 140
 
 
+FORMATTING_TAGS = re.compile(r"</?(?:a|b|br|i|em|strong|p|div|span|ul|ol|li|code|hr)\b[^<>]*>", re.IGNORECASE)
+
+
 class NHIFTemplateCreator:
 	"""Creates what a confirmed NHIF Template Mapping proposes, and puts the NHIF code on each Item.
 
 	A code that an Item already holds creates nothing. A template or Item that already exists is only given the
-	NHIF code; nothing else of it changes. A new template takes the details of its starter row. Templates are inserted with missing mandatory values, which users complete on the template screens.
+	NHIF code, and the item group and service unit chosen for it; nothing else of it changes. A new template takes the details of its starter row. Templates are inserted with missing mandatory values, which users complete on the template screens.
 	"""
 
-	def __init__(self, company):
+	def __init__(self, company, edits=None):
+		# {NHIF code: {"name", "item_group", "modality_type", "service_unit"}} given on Review and create.
+		self.company = company
+		self.edits = edits or {}
 		self.knowledge = get_knowledge()
 		self.customer = get_nhif_customer(company)
 		if not self.customer:
@@ -52,8 +61,9 @@ class NHIFTemplateCreator:
 	def create(self, mapping):
 		"""Create or map the mapping's records and return them as created_records rows."""
 		item = self.find_item(mapping.nhif_code)
-		if item:
-			return [self.add_item(item, mapping.nhif_code, self.get_links(mapping))]
+		# A code several services share is on the Item of each, and says nothing about the others.
+		if item and not self.knowledge.is_shared_code(mapping.nhif_code):
+			return self.map_held_item(item, mapping)
 		if self.is_known(mapping):
 			return [self.add_known(row, mapping) for row in self.knowledge.rows_by_code[mapping.nhif_code]]
 		if mapping.proposed_doctype in TEMPLATE_DOCTYPES:
@@ -65,6 +75,24 @@ class NHIFTemplateCreator:
 		if mapping.proposed_doctype in (BED, ITEM_ONLY):
 			return [self.add_item(self.get_new_name(mapping), mapping.nhif_code)]
 		frappe.throw(_("{0} creates nothing.").format(mapping.proposed_doctype))
+
+	def map_held_item(self, item, mapping):
+		"""Map the Item that holds the code; a chosen service unit goes to the template of that Item."""
+		code = mapping.nhif_code
+		records = [self.add_item(item, code, self.get_links(mapping))]
+		doctype = mapping.proposed_doctype
+		template = frappe.db.get_value(doctype, {"item": item}) if doctype in TEMPLATE_DOCTYPES else None
+		if template:
+			self.set_modality(doctype, template, code)
+		if not self.get_edit(code).get("service_unit"):
+			return records
+		if not template:
+			frappe.throw(get_no_template_error(doctype, item, code))
+		self.set_unit(doctype, template, code)
+		return [*records, get_record(doctype, template, "Mapped")]
+
+	def get_edit(self, code):
+		return self.edits.get(code, {})
 
 	def get_links(self, mapping):
 		"""The visit type fields the Item of the mapping belongs in."""
@@ -83,7 +111,7 @@ class NHIFTemplateCreator:
 		"""Create a shipped row's record, named after the NHIF item unless the row has a name of its own."""
 		code = mapping.nhif_code
 		if row["doctype"] in TEMPLATE_DOCTYPES:
-			name = row.get("name") or self.get_new_name(mapping)
+			name = self.get_edit(code).get("name") or row.get("name") or self.get_new_name(mapping)
 			values = {
 				**row["values"],
 				**{key: value for key, value in self.get_new_values(mapping).items() if value},
@@ -101,10 +129,18 @@ class NHIFTemplateCreator:
 
 	def add_template(self, doctype, name, values, code):
 		if frappe.db.exists(doctype, name):
-			self.add_code(frappe.db.get_value(doctype, name, "item"), code)
+			item = frappe.db.get_value(doctype, name, "item")
+			self.add_code(item, code)
+			chosen = self.get_edit(code).get("item_group")
+			if item and chosen:
+				replace_item_group(item, chosen)
+			self.set_modality(doctype, name, code)
+			self.set_unit(doctype, name, code)
 			return get_record(doctype, name, "Mapped")
 		values = self.get_template_values(doctype, name, values)
+		values.update(get_edited_fields(doctype, self.get_edit(code)))
 		values.update(self.details.get_missing(doctype, name, code, values))
+		self.add_point_of_care(doctype)
 		template = frappe.get_doc({"doctype": doctype, **values})
 		template.flags.ignore_mandatory = True
 		template.insert(ignore_permissions=True)
@@ -113,8 +149,24 @@ class NHIFTemplateCreator:
 			frappe.throw(
 				_("{0} {1} was created without its Item; see the Error Log.").format(doctype, template.name)
 			)
-		self.add_code(item, code)
+		if code:
+			self.add_code(item, code)
+		self.set_unit(doctype, template.name, code)
 		return get_record(doctype, template.name, "Created")
+
+	def set_modality(self, doctype, name, code):
+		chosen = self.get_edit(code).get("modality_type")
+		if doctype == RADIOLOGY and chosen:
+			frappe.db.set_value(doctype, name, "modality_type", chosen)
+
+	def set_unit(self, doctype, name, code):
+		set_template_unit(doctype, name, self.company, self.get_edit(code).get("service_unit"))
+
+	def add_point_of_care(self, doctype):
+		"""The template takes this point of care by default, so it must exist."""
+		field = frappe.get_meta(doctype).get_field("points_of_care")
+		if field and field.default:
+			self.details.has_record(field.options, field.default)
 
 	def get_template_values(self, doctype, name, values):
 		names = dict.fromkeys(NAME_FIELDS[doctype], name)
@@ -138,6 +190,8 @@ class NHIFTemplateCreator:
 
 	def get_new_name(self, mapping):
 		"""The NHIF item name, with the strength for a medication; the code is added when another code has the name."""
+		if self.get_edit(mapping.nhif_code).get("name"):
+			return self.get_edit(mapping.nhif_code)["name"]
 		name = " ".join((mapping.nhif_item_name or mapping.nhif_code).split())
 		strength = (mapping.strength or "").strip()
 		if mapping.proposed_doctype == MEDICATION and strength and strength.lower() not in name.lower():
@@ -160,13 +214,17 @@ class NHIFTemplateCreator:
 			return True
 		return set(self.get_codes(item)) <= {code}
 
-	def add_item(self, name, code, links=()):
+	def add_item(self, name, code, links=(), item_group=None):
 		"""A service Item for consultations and charges, filling the empty visit type fields it belongs to."""
 		action = "Mapped"
+		chosen = item_group or self.get_edit(code).get("item_group")
 		if not frappe.db.exists("Item", name):
-			create_service_item(name, self.knowledge.get_item_group("Item"))
+			create_service_item(name, chosen or self.knowledge.get_item_group("Item"))
 			action = "Created"
-		self.add_code(name, code)
+		elif chosen:
+			replace_item_group(name, chosen)
+		if code:
+			self.add_code(name, code)
 		fill_links(name, links)
 		return get_record("Item", name, action)
 
@@ -204,6 +262,40 @@ class NHIFTemplateCreator:
 		item_doc = frappe.get_doc("Item", item)
 		item_doc.append("customer_items", {"customer_name": self.customer, "ref_code": code})
 		item_doc.save(ignore_permissions=True)
+
+
+def clean_error(message):
+	"""An error as text: formatting tags removed, and other < > kept without being read as HTML."""
+	return FORMATTING_TAGS.sub("", message).replace("<", "‹").replace(">", "›")
+
+
+def get_no_template_error(doctype, item, code):
+	return _(
+		"The NHIF code {0} is already on Item {1}, which has no {2}, so the service unit cannot be saved."
+	).format(code, item, _(doctype))
+
+
+def get_column_fields(doctype):
+	"""{column of Review and create: the template's field}; a consultation has no template."""
+	if doctype not in TEMPLATE_DOCTYPES:
+		return {}
+	fields = {"item_group": ITEM_GROUP_FIELDS.get(doctype, "item_group")}
+	if doctype == RADIOLOGY:
+		fields["modality_type"] = "modality_type"
+	return fields
+
+
+def get_edited_fields(doctype, edit):
+	return {field: edit[column] for column, field in get_column_fields(doctype).items() if edit.get(column)}
+
+
+def replace_item_group(item, item_group):
+	"""Put the group on the Item and on its templates, which would otherwise write theirs back."""
+	frappe.db.set_value("Item", item, "item_group", item_group)
+	for doctype in TEMPLATE_DOCTYPES:
+		field = ITEM_GROUP_FIELDS.get(doctype, "item_group")
+		for name in frappe.get_all(doctype, filters={"item": item}, pluck="name"):
+			frappe.db.set_value(doctype, name, field, item_group)
 
 
 def create_service_item(name, item_group):
