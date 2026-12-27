@@ -7,11 +7,12 @@
  "field_order": [
   "hms_tz_setting",
   "settings_complete",
-  "offers_lab_tests",
-  "offers_radiology",
-  "offers_procedures",
-  "offers_therapies",
-  "offers_medications",
+  "lab_templates_done",
+  "radiology_templates_done",
+  "procedure_templates_done",
+  "therapy_types_done",
+  "medications_done",
+  "consultation_items_done",
   "nhif_prices_processed",
   "nhif_coverages_processed",
   "jubilee_prices_processed",
@@ -38,34 +39,52 @@
    "label": "Settings Page Complete"
   },
   {
-   "default": "1",
-   "fieldname": "offers_lab_tests",
+   "default": "0",
+   "description": "Ticked once a first record exists; its setup screen shows from then.",
+   "fieldname": "lab_templates_done",
    "fieldtype": "Check",
-   "label": "Offers Lab Tests"
+   "label": "Lab Templates Done",
+   "read_only": 1
   },
   {
-   "default": "1",
-   "fieldname": "offers_radiology",
+   "default": "0",
+   "description": "Ticked once a first record exists; its setup screen shows from then.",
+   "fieldname": "radiology_templates_done",
    "fieldtype": "Check",
-   "label": "Offers Radiology"
+   "label": "Radiology Templates Done",
+   "read_only": 1
   },
   {
-   "default": "1",
-   "fieldname": "offers_procedures",
+   "default": "0",
+   "description": "Ticked once a first record exists; its setup screen shows from then.",
+   "fieldname": "procedure_templates_done",
    "fieldtype": "Check",
-   "label": "Offers Procedures"
+   "label": "Procedure Templates Done",
+   "read_only": 1
   },
   {
-   "default": "1",
-   "fieldname": "offers_therapies",
+   "default": "0",
+   "description": "Ticked once a first record exists; its setup screen shows from then.",
+   "fieldname": "therapy_types_done",
    "fieldtype": "Check",
-   "label": "Offers Therapies"
+   "label": "Therapy Types Done",
+   "read_only": 1
   },
   {
-   "default": "1",
-   "fieldname": "offers_medications",
+   "default": "0",
+   "description": "Ticked once a first record exists; its setup screen shows from then.",
+   "fieldname": "medications_done",
    "fieldtype": "Check",
-   "label": "Offers Medications"
+   "label": "Medications Done",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "description": "Ticked once a first record exists; its setup screen shows from then.",
+   "fieldname": "consultation_items_done",
+   "fieldtype": "Check",
+   "label": "Consultation Items Done",
+   "read_only": 1
   },
   {
    "default": "0",
@@ -122,7 +141,7 @@
  "in_create": 1,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-12-24 12:00:00.000000",
+ "modified": "2026-12-27 15:00:00.000000",
  "modified_by": "Administrator",
  "module": "Hms Tz",
  "name": "Setup Status",
