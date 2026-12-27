@@ -5,6 +5,7 @@ from frappe import _
 from frappe.core.doctype.user_permission.user_permission import get_user_permissions
 from frappe.utils import cstr
 
+from hms_tz.hms_tz.doctype.setup_status.setup_runner import sync_run_steps
 from hms_tz.hms_tz.doctype.setup_status.setup_status import get_setup_status
 
 SETTING_DOCTYPE = "HMS TZ Setting"
@@ -36,7 +37,7 @@ def get_company_setup(company):
 	values = {SETTING_DOCTYPE: get_setting_values(setting), BILLING_DOCTYPE: get_billing_values(company)}
 	groups = get_settings_groups(get_setting_fields(), values)
 	setup = {"setting": setting, "values": values, "groups": groups, "settings_complete": False}
-	setup.update(steps=[], created={})
+	setup.update(steps=[], created={}, run_steps=[])
 	if not setting:
 		return setup
 
@@ -49,6 +50,8 @@ def get_company_setup(company):
 		{"document_type": row.document_type, "completed": row.completed} for row in status.steps
 	]
 	setup["created"] = status.created
+	sync_run_steps(status)
+	setup["run_steps"] = [row.status for row in status.run_steps]
 	return setup
 
 
@@ -82,6 +85,7 @@ def get_setup_navigation(company):
 		"settings_complete": setup["settings_complete"],
 		"steps": setup["steps"],
 		"created": setup["created"],
+		"run_steps": setup["run_steps"],
 		"nhif_templates_to_review": frappe.db.count("NHIF Template Mapping", {"status": "Review"}),
 	}
 
