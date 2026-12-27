@@ -1,5 +1,5 @@
 <template>
-  <SetupLayout :company="company" @select-company="selectCompany">
+  <SetupLayout ref="layout" :company="company" @select-company="selectCompany">
     <header class="border-b bg-white px-6 py-4">
       <h1 class="text-3xl-semibold text-gray-900">Run setup</h1>
     </header>
@@ -187,6 +187,7 @@ const { showError } = useToast();
 const company = ref(route.query.company || "");
 const starting = ref(false);
 const replay = ref(null);
+const layout = ref(null);
 let pollTimer = null;
 let replayTimer = null;
 
@@ -230,8 +231,10 @@ const banner = computed(() => {
 
 watch(
   () => run.data?.is_running,
-  (isRunning) => {
+  (isRunning, wasRunning) => {
     clearInterval(pollTimer);
+    // The sidebar counts the finished steps.
+    if (wasRunning && !isRunning) layout.value?.reload();
     if (!isRunning) return;
     pollTimer = setInterval(() => run.reload(), POLL_MS);
     // A run already going when the page opens: replay from its first unfinished step.

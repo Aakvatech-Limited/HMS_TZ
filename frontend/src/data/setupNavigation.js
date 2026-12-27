@@ -182,11 +182,8 @@ export const getNavigationGroups = (navigation) =>
 
 /** Label of the Run setup button, for example "Run setup · 14 of 19 done". */
 export const getRunLabel = (navigation) => {
-  const steps = navigation?.steps || [];
+  const steps = navigation?.run_steps || [];
   if (!steps.length) return "Run setup";
-  // A service screen is green once anything of it exists, so its step counts as done the same way.
-  const done = steps.filter(
-    (step) => navigation.created?.[step.document_type] ?? step.completed
-  ).length;
+  const done = steps.filter((status) => status === "Done").length;
   return `Run setup · ${done} of ${steps.length} done`;
 };
