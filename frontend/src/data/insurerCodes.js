@@ -27,6 +27,16 @@ export const isRowTicked = (record, entry = {}) =>
 export const canTick = (record, entry = {}) =>
   hasValues(record, { ...entry, choice: true });
 
+/** "Select all" takes rows with something sure to save, never a close name by itself. */
+export const canTickAll = (record, entry = {}) =>
+  hasValues(record, { ...entry, choice: entry.choice === true });
+
+/** What "select all" sets: a close name not yet accepted by hand stays not accepted. */
+export const getTickAllChoice = (record, entry = {}) =>
+  record.suggestion && !record.suggestion.is_exact && entry.choice !== true
+    ? undefined
+    : true;
+
 /** {record name: codes} of the ticked rows that change something. */
 export const getPendingRows = (records, entries) =>
   Object.fromEntries(
