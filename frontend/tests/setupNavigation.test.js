@@ -98,17 +98,13 @@ describe("setup navigation", () => {
     );
   });
 
-  test("Run setup counts a service step as its green screen does", () => {
-    const created = { "Lab Test Template": true };
+  test("Run setup counts the steps of the run, not the setup screens", () => {
+    const run_steps = ["Done", "Failed", "Waiting"];
     assert.equal(
-      getRunLabel({ ...navigation, created }),
-      "Run setup · 3 of 3 done"
+      getRunLabel({ ...navigation, run_steps }),
+      "Run setup · 1 of 3 done"
     );
-  });
-
-  test("Run setup shows how many setup steps are done", () => {
-    assert.equal(getRunLabel(navigation), "Run setup · 2 of 3 done");
-    assert.equal(getRunLabel({ steps: [] }), "Run setup");
+    assert.equal(getRunLabel(navigation), "Run setup");
     assert.equal(getRunLabel(undefined), "Run setup");
   });
 });
