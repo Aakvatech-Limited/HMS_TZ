@@ -1,5 +1,3 @@
-from unittest.mock import patch
-
 import frappe
 from frappe.tests.utils import FrappeTestCase
 
@@ -8,10 +6,8 @@ from hms_tz.hms_tz.doctype.nhif_template_mapping.nhif_template_mapping import (
 	accept_proposals,
 	classify_new_nhif_items,
 	create_mappings,
-	create_nhif_templates,
 )
 from hms_tz.tests.setup_template_helpers import COMPANY, delete_items, prepare_company
-from hms_tz.tests.test_standard_records import FakeProgress
 
 CUSTOMER = "_Test Customer"
 VISIT_TYPE = "Normal Visit"
@@ -260,24 +256,6 @@ class TestNHIFTemplates(FrappeTestCase):
 		classify_new_nhif_items(COMPANY)
 		self.assertEqual(create_mappings(COMPANY, ["22", "T-CT"]), ["Failed", "Created"])
 		self.assertIn("already has the NHIF code OTHER", get_mapping("22").error)
-
-	@patch("hms_tz.hms_tz.setup_records.creator.load_templates", return_value=[])
-	def test_the_setup_step_needs_the_downloads_and_creates_sure_proposals_once(self, _rows):
-		setting = frappe.db.get_value("HMS TZ Setting", {"company": COMPANY})
-		frappe.db.set_value("HMS TZ Setting", setting, "enable_nhif_api", 0)
-		self.assertEqual(create_nhif_templates(setting, FakeProgress()), "NHIF is off")
-		frappe.db.set_value("HMS TZ Setting", setting, "enable_nhif_api", 1)
-		frappe.db.delete("NHIF Price Package")
-		with self.assertRaisesRegex(frappe.ValidationError, "NHIF price package"):
-			create_nhif_templates(setting, FakeProgress())
-		for code in ("5003", "T-CT", "T-BED"):
-			frappe.get_doc({"doctype": "NHIF Price Package", "company": COMPANY, "itemcode": code}).insert()
-		progress = FakeProgress()
-		self.assertEqual(create_nhif_templates(setting, progress), "2 created, 1 review")
-		self.assertEqual((progress.total, progress.added), (2, 2))
-		count = frappe.db.count("Item")
-		self.assertEqual(create_nhif_templates(setting, FakeProgress()), "2 created, 1 review")
-		self.assertEqual(frappe.db.count("Item"), count)
 
 	def test_accepting_proposals_confirms_and_creates_one_doctype(self):
 		classify_new_nhif_items(COMPANY)

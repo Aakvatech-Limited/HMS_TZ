@@ -5,6 +5,8 @@ import frappe
 from frappe import _
 from frappe.model.document import Document
 
+from hms_tz.hms_tz.setup_records.catalogue_entries import CONSULTATION
+from hms_tz.hms_tz.setup_records.consultation_items import get_consultation_items
 from hms_tz.hms_tz.setup_screens.template_coverage import get_templates_without_service_unit
 
 # Setup DocType -> (DocType holding its company link, company field). None counts any record.
@@ -40,6 +42,16 @@ TEMPLATE_STEPS = tuple(
 	for document_type, link in SETUP_STEPS.items()
 	if link == ("Healthcare Company Option", "company")
 )
+
+# Checks ticked once a first record of the service exists; the setup screen of the service shows from then.
+CREATED_CHECKS = {
+	"Lab Test Template": "lab_templates_done",
+	"Radiology Examination Template": "radiology_templates_done",
+	"Clinical Procedure Template": "procedure_templates_done",
+	"Therapy Type": "therapy_types_done",
+	"Medication": "medications_done",
+	CONSULTATION: "consultation_items_done",
+}
 
 # Each company gets a root group automatically, so only rooms count.
 STEP_FILTERS = {"Healthcare Service Unit": [["is_group", "=", 0]]}
@@ -79,6 +91,20 @@ class SetupStatus(Document):
 				title=_("Settings Page Incomplete"),
 			)
 
+	@property
+	def created(self):
+		"""{DocType or Consultation: whether its check is ticked}."""
+		return {service: bool(self.get(check)) for service, check in CREATED_CHECKS.items()}
+
+	def mark_created_checks(self):
+		"""Tick each open check whose service has a record, however it was made."""
+		company = frappe.db.get_value("HMS TZ Setting", self.hms_tz_setting, "company")
+		for service, check in CREATED_CHECKS.items():
+			if not self.get(check) and has_created(service, company):
+				self.set(check, 1)
+				# The page may save this document next, so its timestamp stays.
+				frappe.db.set_value(self.doctype, self.name, check, 1, update_modified=False)
+
 	def mark_steps_with_records(self):
 		"""Tick each open step whose DocType already has a record for the setting's company.
 
@@ -95,6 +121,12 @@ class SetupStatus(Document):
 			if completed != row.completed:
 				row.completed = completed
 				frappe.db.set_value(row.doctype, row.name, "completed", completed)
+
+
+def has_created(service, company):
+	if service == CONSULTATION:
+		return bool(get_consultation_items(company))
+	return bool(frappe.get_all(service, limit=1, pluck="name"))
 
 
 def is_step_done(document_type, company):

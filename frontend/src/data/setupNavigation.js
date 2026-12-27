@@ -1,6 +1,7 @@
 /**
  * Setup screens of the sidebar, grouped by area. A screen with a step is done when that setup step is
- * done; the HMS TZ Setting screen is done when every settings group is complete.
+ * done; the HMS TZ Setting screen is done when every settings group is complete. A screen of a service
+ * is listed only once a first record of the service exists, which Review and create makes.
  */
 export const SETUP_GROUPS = [
   {
@@ -98,34 +99,45 @@ export const SETUP_GROUPS = [
     label: "Templates",
     screens: [
       {
-        label: "Lab templates",
+        label: "Review and create",
+        route: "ReviewCreate",
+        icon: "lucide-list-checks",
+      },
+      {
+        label: "Consultations",
+        route: "ConsultationItems",
+        icon: "lucide-stethoscope",
+        service: "Consultation",
+      },
+      {
+        label: "Labs",
         route: "LabTemplates",
         icon: "lucide-droplet",
-        step: "Lab Test Template",
+        service: "Lab Test Template",
       },
       {
-        label: "Radiology templates",
+        label: "Radiologies",
         route: "RadiologyTemplates",
         icon: "lucide-aperture",
-        step: "Radiology Examination Template",
+        service: "Radiology Examination Template",
       },
       {
-        label: "Procedure templates",
+        label: "Procedures",
         route: "ProcedureTemplates",
         icon: "lucide-scissors",
-        step: "Clinical Procedure Template",
+        service: "Clinical Procedure Template",
       },
       {
-        label: "Therapy types",
+        label: "Therapies",
         route: "TherapyTypes",
         icon: "lucide-heart",
-        step: "Therapy Type",
+        service: "Therapy Type",
       },
       {
         label: "Medications",
         route: "Medications",
         icon: "lucide-thermometer",
-        step: "Medication",
+        service: "Medication",
       },
     ],
   },
@@ -133,8 +145,18 @@ export const SETUP_GROUPS = [
 
 const SETTINGS_STEP = "HMS TZ Setting";
 
+/** The screens of the services, in the order Review and create offers them. */
+export const SERVICE_SCREENS = SETUP_GROUPS.flatMap((group) =>
+  group.screens.filter((screen) => screen.service)
+);
+
+/** Whether the sidebar lists the screen; a service screen waits for the first record of its service. */
+export const isScreenOpen = (screen, navigation) =>
+  !screen.service || Boolean(navigation?.created?.[screen.service]);
+
 /** "done" or "todo" for a screen with a setup step, null for a screen without one. */
 export const getScreenStatus = (screen, navigation) => {
+  if (screen.service) return "done";
   if (!screen.step) return null;
   const isDone =
     screen.step === SETTINGS_STEP
@@ -149,17 +171,22 @@ export const getScreenStatus = (screen, navigation) => {
 export const getNavigationGroups = (navigation) =>
   SETUP_GROUPS.map((group) => ({
     ...group,
-    screens: group.screens.map((screen) => ({
-      ...screen,
-      status: navigation ? getScreenStatus(screen, navigation) : null,
-      toReview: (navigation && navigation[screen.reviewCount]) || 0,
-    })),
+    screens: group.screens
+      .filter((screen) => isScreenOpen(screen, navigation))
+      .map((screen) => ({
+        ...screen,
+        status: navigation ? getScreenStatus(screen, navigation) : null,
+        toReview: (navigation && navigation[screen.reviewCount]) || 0,
+      })),
   }));
 
 /** Label of the Run setup button, for example "Run setup · 14 of 19 done". */
 export const getRunLabel = (navigation) => {
   const steps = navigation?.steps || [];
   if (!steps.length) return "Run setup";
-  const done = steps.filter((step) => step.completed).length;
+  // A service screen is green once anything of it exists, so its step counts as done the same way.
+  const done = steps.filter(
+    (step) => navigation.created?.[step.document_type] ?? step.completed
+  ).length;
   return `Run setup · ${done} of ${steps.length} done`;
 };

@@ -1,0 +1,68 @@
+[
+    {
+        "name": "Lab Test Template-lab_test_rate-mandatory_depends_on",
+        "doctype_or_field": "DocField",
+        "doc_type": "Lab Test Template",
+        "field_name": "lab_test_rate",
+        "property": "mandatory_depends_on",
+        "property_type": "Data",
+        "value": "",
+        "is_system_generated": 0,
+        "doctype": "Property Setter"
+    },
+    {
+        "name": "Lab Test Template-is_billable-default",
+        "doctype_or_field": "DocField",
+        "doc_type": "Lab Test Template",
+        "field_name": "is_billable",
+        "property": "default",
+        "property_type": "Text",
+        "value": "0",
+        "is_system_generated": 0,
+        "doctype": "Property Setter"
+    },
+    {
+        "name": "Radiology Examination Template-rate-mandatory_depends_on",
+        "doctype_or_field": "DocField",
+        "doc_type": "Radiology Examination Template",
+        "field_name": "rate",
+        "property": "mandatory_depends_on",
+        "property_type": "Data",
+        "value": "",
+        "is_system_generated": 0,
+        "doctype": "Property Setter"
+    },
+    {
+        "name": "Clinical Procedure Template-rate-mandatory_depends_on",
+        "doctype_or_field": "DocField",
+        "doc_type": "Clinical Procedure Template",
+        "field_name": "rate",
+        "property": "mandatory_depends_on",
+        "property_type": "Data",
+        "value": "",
+        "is_system_generated": 0,
+        "doctype": "Property Setter"
+    },
+    {
+        "name": "Therapy Type-rate-mandatory_depends_on",
+        "doctype_or_field": "DocField",
+        "doc_type": "Therapy Type",
+        "field_name": "rate",
+        "property": "mandatory_depends_on",
+        "property_type": "Data",
+        "value": "",
+        "is_system_generated": 0,
+        "doctype": "Property Setter"
+    },
+    {
+        "name": "Medication-rate-mandatory_depends_on",
+        "doctype_or_field": "DocField",
+        "doc_type": "Medication",
+        "field_name": "rate",
+        "property": "mandatory_depends_on",
+        "property_type": "Data",
+        "value": "",
+        "is_system_generated": 0,
+        "doctype": "Property Setter"
+    }
+]

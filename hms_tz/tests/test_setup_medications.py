@@ -74,11 +74,12 @@ class TestSetupMedications(FrappeTestCase):
 			[(COMPANY, self.pharmacy)],
 		)
 
-	def test_a_billable_medication_needs_a_rate_and_a_unit_of_the_company(self):
-		with self.assertRaisesRegex(frappe.ValidationError, "Rate"):
-			self.save(self.values(is_billable=1, rate=None))
+	def test_a_billable_medication_needs_no_rate_but_a_unit_of_the_company(self):
 		with self.assertRaisesRegex(frappe.ValidationError, "is not one of the service units of"):
 			self.save(self.values(service_unit=self.foreign_pharmacy))
+		# Rates are Item Prices, one per coverage plan.
+		self.save(self.values(is_billable=1, rate=None))
+		self.assertFalse(frappe.db.get_value(DOCTYPE, NAMES[0], "rate"))
 
 	def test_changing_a_medication_keeps_its_name(self):
 		name = self.save(self.values())

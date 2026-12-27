@@ -35,17 +35,20 @@ def get_company_setup(company):
 	setting = frappe.db.get_value(SETTING_DOCTYPE, {"company": company})
 	values = {SETTING_DOCTYPE: get_setting_values(setting), BILLING_DOCTYPE: get_billing_values(company)}
 	groups = get_settings_groups(get_setting_fields(), values)
-	setup = {"setting": setting, "values": values, "groups": groups, "settings_complete": False, "steps": []}
+	setup = {"setting": setting, "values": values, "groups": groups, "settings_complete": False}
+	setup.update(steps=[], created={})
 	if not setting:
 		return setup
 
 	status = get_setup_status(setting)
 	status.mark_steps_with_records()
+	status.mark_created_checks()
 	status.set_settings_complete(not any(group["missing"] for group in groups))
 	setup["settings_complete"] = bool(status.settings_complete)
 	setup["steps"] = [
 		{"document_type": row.document_type, "completed": row.completed} for row in status.steps
 	]
+	setup["created"] = status.created
 	return setup
 
 
@@ -78,6 +81,7 @@ def get_setup_navigation(company):
 	return {
 		"settings_complete": setup["settings_complete"],
 		"steps": setup["steps"],
+		"created": setup["created"],
 		"nhif_templates_to_review": frappe.db.count("NHIF Template Mapping", {"status": "Review"}),
 	}
 

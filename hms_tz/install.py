@@ -5,17 +5,34 @@ import frappe
 from erpnext import get_default_company
 from healthcare.setup import setup_healthcare
 
+from hms_tz.patches.custom_fields.create_custom_fields import create_fields_from_json
 from hms_tz.patches.custom_fields.create_custom_fields import execute as create_custom_fields
+from hms_tz.patches.custom_fields.create_custom_fields import load_json as load_custom_fields_json
+from hms_tz.patches.property_setter.create_property_setters import (
+	create_property_setter_from_json,
+	load_json,
+)
 from hms_tz.patches.property_setter.create_property_setters import execute as create_property_setters
 
 ROLES = ("Healthcare Practitioner", "Healthcare Receptionist", "Healthcare Pharmacist")
+
+
+TEMPLATE_RATE_SETTERS = "28_template_rates.json"
+STARTER_ROW_FIELDS = "77_starter_row.json"
 
 
 def after_install():
 	"""Hook called after hms_tz app installation on a site."""
 	create_roles()
 	create_accounting_dimensions()
+	create_template_rate_property_setters()
+	create_fields_from_json(load_custom_fields_json(STARTER_ROW_FIELDS))
 	frappe.db.commit()
+
+
+def create_template_rate_property_setters():
+	"""A new site runs no after_migrate on install, and its templates must not ask for a rate meanwhile."""
+	create_property_setter_from_json(load_json(TEMPLATE_RATE_SETTERS))
 
 
 def create_roles():

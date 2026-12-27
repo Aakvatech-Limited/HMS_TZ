@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, test } from "node:test";
 import {
+  SERVICE_SCREENS,
   SETUP_GROUPS,
   getNavigationGroups,
   getRunLabel,
@@ -52,7 +53,6 @@ describe("setup navigation", () => {
   test("a screen is done when its setup step is done", () => {
     const screens = getScreens(getNavigationGroups(navigation));
     assert.equal(screens["Practitioners"].status, "done");
-    assert.equal(screens["Lab templates"].status, "todo");
     assert.equal(screens["Service Units"].status, "todo");
     assert.equal(screens["NHIF items"].status, null);
   });
@@ -80,9 +80,49 @@ describe("setup navigation", () => {
     assert.equal(screens["Practitioners"].status, null);
   });
 
+  test("a service screen is listed only once its service has a record", () => {
+    const before = getScreens(getNavigationGroups(navigation));
+    assert.ok(before["Review and create"]);
+    assert.equal(before["Labs"], undefined);
+    assert.equal(before["Consultations"], undefined);
+    const created = { "Lab Test Template": true, Consultation: false };
+    const after = getScreens(getNavigationGroups({ ...navigation, created }));
+    assert.equal(after["Labs"].status, "done");
+    assert.equal(after["Consultations"], undefined);
+  });
+
+  test("consultation items come before the templates", () => {
+    assert.deepEqual(
+      SERVICE_SCREENS.map((screen) => screen.service).slice(0, 2),
+      ["Consultation", "Lab Test Template"]
+    );
+  });
+
+  test("Run setup counts a service step as its green screen does", () => {
+    const created = { "Lab Test Template": true };
+    assert.equal(
+      getRunLabel({ ...navigation, created }),
+      "Run setup · 3 of 3 done"
+    );
+  });
+
   test("Run setup shows how many setup steps are done", () => {
     assert.equal(getRunLabel(navigation), "Run setup · 2 of 3 done");
     assert.equal(getRunLabel({ steps: [] }), "Run setup");
     assert.equal(getRunLabel(undefined), "Run setup");
   });
+});
+
+test("the service screens carry their short names", () => {
+  assert.deepEqual(
+    SERVICE_SCREENS.map((screen) => screen.label),
+    [
+      "Consultations",
+      "Labs",
+      "Radiologies",
+      "Procedures",
+      "Therapies",
+      "Medications",
+    ]
+  );
 });

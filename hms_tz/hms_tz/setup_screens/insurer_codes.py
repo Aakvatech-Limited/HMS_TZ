@@ -7,7 +7,8 @@ from frappe.utils import strip_html
 from hms_tz.api.setup import FIELD_KEYS
 from hms_tz.hms_tz.doctype.setup_status.setup_status import complete_setup_step
 from hms_tz.hms_tz.setup_records.catalogue_entries import CONSULTATION, CatalogueEntries
-from hms_tz.hms_tz.setup_records.standard_records import get_coded_items, get_nhif_customer
+from hms_tz.hms_tz.setup_records.consultation_items import get_consultation_items
+from hms_tz.hms_tz.setup_records.standard_records import get_nhif_customer
 from hms_tz.hms_tz.setup_screens.company_records import CompanyRecords
 from hms_tz.hms_tz.setup_screens.jubilee_items import JubileeItems
 
@@ -118,17 +119,12 @@ class InsurerCodes(CompanyRecords):
 			):
 				if template.item:
 					services[template.item] = {"service": template.name, "service_type": doctype}
-		for item in self.get_consultation_items():
+		for item in self.get_enabled_consultation_items():
 			services.setdefault(item, {"service": item, "service_type": CONSULTATION})
 		return services
 
-	def get_consultation_items(self):
-		"""Enabled Items named as a consultation row or holding its NHIF code, as NHIF built ones do."""
-		rows = self.catalogue.get_rows(CONSULTATION).values()
-		codes = {row["nhif_code"] for row in rows}
-		coded = get_coded_items(get_nhif_customer(self.company))
-		names = [row["item_name"] for row in rows]
-		names += [item for item, code in coded.items() if code in codes]
+	def get_enabled_consultation_items(self):
+		names = get_consultation_items(self.company)
 		return frappe.get_all("Item", filters={"name": ["in", names or [""]], "disabled": 0}, pluck="name")
 
 	def get_codes(self, items):

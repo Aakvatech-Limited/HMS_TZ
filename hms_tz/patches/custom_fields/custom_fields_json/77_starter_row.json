@@ -1,0 +1,15 @@
+[
+    {
+        "doctype": "Custom Field",
+        "dt": "Item",
+        "fieldname": "hms_tz_starter_row",
+        "fieldtype": "Data",
+        "hidden": 1,
+        "insert_after": "description",
+        "label": "Starter Row",
+        "name": "Item-hms_tz_starter_row",
+        "no_copy": 1,
+        "read_only": 1,
+        "search_index": 1
+    }
+]
