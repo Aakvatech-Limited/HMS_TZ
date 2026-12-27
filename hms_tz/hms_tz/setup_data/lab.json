@@ -287,7 +287,7 @@
   "lab_test_uom": "mg/L",
   "legend_print_position": "Bottom",
   "m_max_range": 10.0,
-  "nhif_code": "SHM999999",
+  "nhif_code": "",
   "sample_details": "< 10"
  },
  {
@@ -4061,7 +4061,7 @@
   "lab_test_name": "Skin Prick Allergy -Test",
   "lab_test_template_type": "Descriptive",
   "legend_print_position": "Bottom",
-  "nhif_code": "SHM999999"
+  "nhif_code": ""
  },
  {
   "abbr": "0",
