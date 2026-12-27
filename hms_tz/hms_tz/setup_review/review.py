@@ -35,6 +35,8 @@ class CreationReview:
 	"""
 
 	source = None
+	# How many of the services just created got a Jubilee code.
+	jubilee_count = 0
 
 	def __init__(self, company, service):
 		if service not in CREATED_CHECKS:
@@ -250,6 +252,10 @@ class CreationReview:
 		get_setup_status(setting).mark_created_checks()
 
 
+def add_jubilee_count(message, count):
+	return _("{0}, {1} with a Jubilee code").format(message, count) if count else message
+
+
 def get_group_node_error(item_group):
 	"""An Item cannot sit on a group that only holds other groups."""
 	if item_group and frappe.db.get_value("Item Group", item_group, "is_group"):
@@ -272,4 +278,5 @@ def create_selected(company, service, keys, edits=None):
 	created, row_errors = review.create([cstr(key) for key in keys], edits)
 	review.mark_done()
 	message = _("{0} created, {1} failed").format(created, len(row_errors))
+	message = add_jubilee_count(message, review.jubilee_count)
 	return frappe.as_json({"message": message, "row_errors": row_errors})
