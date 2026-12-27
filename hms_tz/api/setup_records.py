@@ -2,7 +2,7 @@ import frappe
 from frappe import _
 from frappe.utils import cint
 
-from hms_tz.api.setup import get_company_setup
+from hms_tz.api.setup import SETTING_DOCTYPE, get_company_setup
 from hms_tz.hms_tz.setup_screens.appointment_type import AppointmentType
 from hms_tz.hms_tz.setup_screens.clinical_procedure_template import ClinicalProcedureTemplate
 from hms_tz.hms_tz.setup_screens.consultation_item import ConsultationItem
@@ -41,6 +41,15 @@ SCREENS = {
 	"nhif_templates": NHIFTemplateMapping,
 	"insurer_codes": InsurerCodes,
 }
+
+
+def get_code_screen(company, permission="read"):
+	"""The insurer codes screen of a company the user may see; its items and codes are that company's only."""
+	screen = get_screen("insurer_codes", company)
+	frappe.has_permission(screen.doctype, permission, throw=True)
+	setting = frappe.db.get_value(SETTING_DOCTYPE, {"company": company})
+	frappe.has_permission(SETTING_DOCTYPE, "read", doc=setting, throw=True)
+	return screen
 
 
 def get_screen(screen, company=None):
@@ -130,28 +139,19 @@ def get_record_child_rows(screen, company, name, start=0):
 	return records.get_child_rows(name, start)
 
 
-@frappe.whitelist(methods=["POST"])
-def get_code_matches(company: str):
-	"""Jubilee codes proposed to set or replace on the company's services."""
-	screen = get_screen("insurer_codes", company)
-	frappe.has_permission(screen.doctype, "read", throw=True)
-	return screen.get_matches()
-
-
-@frappe.whitelist(methods=["POST"])
-def link_code_matches(company: str, codes: str | dict):
-	"""Link the accepted {item: Jubilee code} proposals."""
-	screen = get_screen("insurer_codes", company)
-	frappe.has_permission(screen.doctype, "write", throw=True)
-	return screen.link_matches(frappe.parse_json(codes))
-
-
 @frappe.whitelist(methods=["GET", "POST"])
 def search_jubilee_items(txt: str = "", filters: str | dict | None = None, page_length: str | int = 20):
 	"""Picker rows of Jubilee items; filters hold the company, the service and its service_type."""
 	filters = frappe.parse_json(filters) or {}
-	screen = get_screen("insurer_codes", filters.get("company"))
-	frappe.has_permission(screen.doctype, "read", throw=True)
+	screen = get_code_screen(filters.get("company"))
 	return screen.jubilee_items.search(
 		txt, filters.get("service"), filters.get("service_type"), cint(page_length)
 	)
+
+
+@frappe.whitelist(methods=["GET", "POST"])
+def search_nhif_items(txt: str = "", filters: str | dict | None = None, page_length: str | int = 20):
+	"""Picker rows of NHIF items; filters hold the company and the service."""
+	filters = frappe.parse_json(filters) or {}
+	screen = get_code_screen(filters.get("company"))
+	return screen.nhif_items.search(txt, filters.get("service"), cint(page_length))
