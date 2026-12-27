@@ -62,6 +62,18 @@ class JubileeItems:
 	def words(self):
 		return {code: get_words(item["name"]) for code, item in self.items.items()}
 
+	@cached_property
+	def words_by_category(self):
+		"""{service type: {code: words}}, filled as close names are asked for."""
+		return {}
+
+	def get_category_words(self, service_type):
+		if service_type not in self.words_by_category:
+			self.words_by_category[service_type] = {
+				code: words for code, words in self.words.items() if self.is_of_category(code, service_type)
+			}
+		return self.words_by_category[service_type]
+
 	def is_unlisted(self, code):
 		"""Whether the downloaded items no longer list a service's code; never before any are downloaded."""
 		return bool(code and self.items and code not in self.items)
@@ -84,7 +96,7 @@ class JubileeItems:
 	def get_close_code(self, service, service_type):
 		"""The item of the service's category whose name is nearly the service's; None when unsure."""
 		target = get_words(service)
-		names = {code: words for code, words in self.words.items() if self.is_of_category(code, service_type)}
+		names = self.get_category_words(service_type)
 		parts = sorted(EXACT_PARTS.findall(target))
 		hits = [
 			(score, code)

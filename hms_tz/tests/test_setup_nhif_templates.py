@@ -13,6 +13,7 @@ from hms_tz.api.setup_records import (
 from hms_tz.hms_tz.doctype.nhif_template_mapping.nhif_template_mapping import (
 	accept_proposals,
 	classify_new_nhif_items,
+	retry_failed,
 )
 from hms_tz.tests.setup_template_helpers import COMPANY
 from hms_tz.tests.test_nhif_templates import (
@@ -96,3 +97,32 @@ class TestSetupNHIFTemplates(FrappeTestCase):
 		with patch.object(type(screen), "action_runs", {"accept:Bed Item": {"status": "Done"}}):
 			labels = [action["label"] for action in screen.action_groups[0]["actions"]]
 		self.assertIn("Bed Item (0)", labels)
+
+	def test_accept_and_retry_put_the_jubilee_code_on_new_services(self):
+		setting = {"company": COMPANY}
+		previous = frappe.db.get_value("HMS TZ Setting", setting, "jubilee_customer_name")
+		frappe.db.set_value("HMS TZ Setting", setting, "jubilee_customer_name", "_Test Customer 1")
+		self.addCleanup(frappe.db.set_value, "HMS TZ Setting", setting, "jubilee_customer_name", previous)
+		services = {"T-XR": "X-Ray Left Femur AP and Lateral", "T-XR2": "X-Ray Right Femur AP and Lateral"}
+		add_nhif_item("T-XR2", services["T-XR2"], 5, 11)
+		classify_new_nhif_items(COMPANY)
+		for code, name in services.items():
+			package = frappe.get_doc(
+				{
+					"doctype": "Jubilee Price Package",
+					"company": COMPANY,
+					"itemcode": f"JUB-{code}",
+					"itemname": f"1:{name}-X-Ray - ( 700 TZS )",
+					"cleanname": name,
+				}
+			).insert()
+			self.addCleanup(package.delete)
+		proposed = get_mapping("T-XR").proposed_doctype
+		frappe.db.set_value("NHIF Template Mapping", "T-XR2", "status", "Ignored")
+		accept_proposals(COMPANY, proposed)
+		frappe.db.set_value("NHIF Template Mapping", "T-XR2", "status", "Failed")
+		retry_failed(COMPANY)
+		for code, name in services.items():
+			item = frappe.db.get_value(proposed, name, "item")
+			filters = {"parenttype": "Item", "parent": item, "customer_name": "_Test Customer 1"}
+			self.assertEqual(frappe.db.get_value("Item Customer Detail", filters, "ref_code"), f"JUB-{code}")

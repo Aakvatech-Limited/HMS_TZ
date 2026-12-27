@@ -9,7 +9,8 @@ import {
   getRunRows,
   isGroupRunning,
   isRunActive,
-  getCertainNames,
+  getCodesDownloadUrl,
+  getImportErrorRows,
 } from "../src/data/setupRecords.js";
 
 const doctors = { label: "doctor", plural_label: "doctors" };
@@ -104,10 +105,17 @@ describe("setup records screen", () => {
   });
 });
 
-test("select all in the match review leaves unsure matches unticked", () => {
-  const matches = [
-    { name: "ALP", is_certain: true },
-    { name: "Albumin", is_certain: false },
-  ];
-  assert.deepEqual(getCertainNames(matches), ["ALP"]);
+test("the codes file is asked for by company", () => {
+  assert.equal(
+    getCodesDownloadUrl("A & B"),
+    "/api/method/hms_tz.api.insurer_codes.download_codes?company=A+%26+B"
+  );
+});
+
+test("refused import rows are listed in file order", () => {
+  assert.deepEqual(getImportErrorRows({ 10: "No code", 2: "Unknown" }), [
+    { row: 2, message: "Unknown" },
+    { row: 10, message: "No code" },
+  ]);
+  assert.deepEqual(getImportErrorRows(), []);
 });

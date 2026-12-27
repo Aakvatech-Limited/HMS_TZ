@@ -52,6 +52,14 @@ export const getRunRows = (groups, runs) =>
     }))
   );
 
-/** Records that "select all" ticks in the match review; an unsure match is only ticked by hand. */
-export const getCertainNames = (matches) =>
-  matches.filter((match) => match.is_certain).map((match) => match.name);
+/** Address of the file of a company's insurer codes. */
+export const getCodesDownloadUrl = (company) =>
+  `/api/method/hms_tz.api.insurer_codes.download_codes?${new URLSearchParams({
+    company,
+  })}`;
+
+/** The rows an import refused, in file order, from the server's row number to message map. */
+export const getImportErrorRows = (errors = {}) =>
+  Object.entries(errors)
+    .map(([row, message]) => ({ row: Number(row), message }))
+    .sort((first, second) => first.row - second.row);

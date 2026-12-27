@@ -60,4 +60,7 @@ class CatalogueReview(CreationReview):
 		mark_renamed(self.service, record, key)
 
 	def create(self, keys, edits=None):
-		return StarterCatalogue(self.company).create(self.service, keys, edits)
+		catalogue = StarterCatalogue(self.company)
+		result = catalogue.create(self.service, keys, edits)
+		self.jubilee_count = catalogue.jubilee_count
+		return result

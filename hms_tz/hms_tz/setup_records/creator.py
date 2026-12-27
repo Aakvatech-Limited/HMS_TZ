@@ -22,6 +22,7 @@ from hms_tz.hms_tz.setup_records.catalogue_entries import (
 	load_templates,
 )
 from hms_tz.hms_tz.setup_records.consultation_items import CONSULTATION_TAG, get_consultation_items
+from hms_tz.hms_tz.setup_records.jubilee_codes import add_jubilee_codes
 from hms_tz.hms_tz.setup_records.renamed_rows import get_renamed, mark_renamed
 from hms_tz.hms_tz.setup_records.service_units import set_template_unit
 from hms_tz.hms_tz.setup_records.standard_records import (
@@ -57,6 +58,7 @@ class StarterCatalogue(RowValues):
 		super().__init__()
 		self.company = company
 		self.customer = get_nhif_customer(company)
+		self.jubilee_count = 0
 
 	@cached_property
 	def nhif(self):
@@ -138,12 +140,12 @@ class StarterCatalogue(RowValues):
 				edits[need] = {"service_unit": unit, **edits.get(need, {})}
 		chosen -= self.get_taken(doctype)
 		rows = [row for row in load_templates(doctype) if row[name_field] in chosen]
-		created, errors = 0, {}
+		created, errors = [], {}
 		for values in sorted(rows, key=self.is_grouped_test):
 			frappe.db.savepoint("starter_catalogue")
 			try:
-				self.insert(doctype, values, edits.get(values[name_field]))
-				created += 1
+				record = self.insert(doctype, values, edits.get(values[name_field]))
+				created.append((record, values[name_field], values.get("nhif_code")))
 			except Exception as error:
 				frappe.db.rollback(save_point="starter_catalogue")
 				frappe.log_error(
@@ -154,7 +156,8 @@ class StarterCatalogue(RowValues):
 				errors[values[name_field]] = clean_error(str(error))
 			finally:
 				frappe.clear_messages()
-		return created, errors
+		self.jubilee_count = add_jubilee_codes(self.company, doctype, created)
+		return len(created), errors
 
 	def is_grouped_test(self, values):
 		"""Grouped lab tests link to the single tests, so they come last."""
@@ -163,8 +166,7 @@ class StarterCatalogue(RowValues):
 	def insert(self, doctype, values, edit=None):
 		edit = edit or {}
 		if doctype == CONSULTATION:
-			self.insert_consultation(values, edit)
-			return
+			return self.insert_consultation(values, edit)
 		key = values[NAME_FIELDS[doctype]]
 		values = {**link_renamed_tests(doctype, values), **get_edited_fields(doctype, edit)}
 		if edit.get("name"):
@@ -182,6 +184,7 @@ class StarterCatalogue(RowValues):
 		set_template_unit(doctype, doc.name, self.company, edit.get("service_unit"))
 		if edit.get("name"):
 			mark_renamed(doctype, doc.name, key)
+		return doc.name
 
 	def insert_consultation(self, values, edit):
 		"""A consultation is only an Item; a new one fills the visit type field its starter name belongs to."""
@@ -195,6 +198,7 @@ class StarterCatalogue(RowValues):
 		if new_name:
 			mark_renamed(CONSULTATION, name, values["item_name"])
 			frappe.get_doc("Item", name).add_tag(CONSULTATION_TAG)
+		return name
 
 	def add_nhif_code(self, doctype, name, code):
 		"""Put the code on the template's Item, unless it took an existing Item that holds a code."""

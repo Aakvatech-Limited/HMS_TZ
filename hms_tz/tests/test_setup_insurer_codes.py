@@ -2,17 +2,22 @@ from unittest.mock import patch
 
 import frappe
 from frappe.tests.utils import FrappeTestCase
+from frappe.utils.file_manager import save_file
+from frappe.utils.xlsxutils import make_xlsx, read_xlsx_file_from_attached_file
 
+from hms_tz.api.insurer_codes import download_codes, import_codes, save_codes
 from hms_tz.api.setup import get_company_setup
-from hms_tz.api.setup_records import get_screen
+from hms_tz.api.setup_records import get_screen, search_jubilee_items, search_nhif_items
 from hms_tz.hms_tz.doctype.nhif_template_mapping.nhif_template_creator import create_service_item
 from hms_tz.hms_tz.doctype.setup_status.setup_status import get_setup_status
+from hms_tz.hms_tz.setup_screens.insurer_codes import InsurerCodes
 from hms_tz.tests.setup_template_helpers import COMPANY, delete_items, delete_templates, prepare_company
 
 LAB = "Lab Test Template"
 NHIF_CUSTOMER = "_Test Customer"
 JUBILEE_CUSTOMER = "_Test Customer 1"
 CODES = {"nhif": "T-NHIF-1", "jubilee": "T-JUB-1"}
+HEADER = ["Service type", "Service", "NHIF code", "Jubilee code", "Jubilee item name"]
 TEMPLATES = ("_ICODE-A", "_ICODE-B", "_ICODE-OFF", "_ICODE-NONE")
 
 
@@ -162,9 +167,12 @@ class TestSetupInsurerCodes(FrappeTestCase):
 		).insert()
 		self.addCleanup(frappe.db.delete, "Jubilee Price Package", {"company": COMPANY, "itemcode": code})
 
+	def get_suggestions(self, list_filters=None):
+		records = get_screen("insurer_codes", COMPANY).get_records(list_filters)["records"]
+		return {record["name"]: record["suggestion"] for record in records if record["suggestion"]}
+
 	def get_match_codes(self):
-		matches = get_screen("insurer_codes", COMPANY).get_matches()["matches"]
-		return {match["name"]: match["jubilee_code"] for match in matches}
+		return {name: match["jubilee_code"] for name, match in self.get_suggestions().items()}
 
 	def test_the_item_with_the_service_name_is_proposed(self):
 		self.add_jubilee_item("T-MATCH", "_icode a")
@@ -183,24 +191,70 @@ class TestSetupInsurerCodes(FrappeTestCase):
 	def test_a_close_name_is_proposed_apart_from_the_same_name(self):
 		self.add_jubilee_item("T-CLOSE", "_ICODEs-A")
 		self.add_jubilee_item("T-SAME", "_ICODE-B")
-		matches = get_screen("insurer_codes", COMPANY).get_matches()["matches"]
+		suggestions = self.get_suggestions()
 		self.assertEqual(
-			[(match["jubilee_code"], match["is_exact"]) for match in matches],
-			[("T-SAME", True), ("T-CLOSE", False)],
+			{name: (match["jubilee_code"], match["is_exact"]) for name, match in suggestions.items()},
+			{self.items["a"]: ("T-CLOSE", False), self.items["b"]: ("T-SAME", True)},
 		)
+
+	def test_every_listed_service_gets_its_suggestion_and_only_those(self):
+		self.add_jubilee_item("T-A", "_ICODE-A")
+		self.add_jubilee_item("T-B", "_ICODE-B")
+		self.assertEqual(list(self.get_suggestions({"service": "_ICODE-B"})), [self.items["b"]])
+		with patch.object(InsurerCodes, "page_length", 1):
+			self.assertEqual(list(self.get_suggestions()), [self.items["a"]])
 
 	def test_another_strength_is_not_a_close_name(self):
 		self.add_jubilee_item("T-STRENGTH", "_ICODE-A 5mg")
 		self.assertEqual(self.get_match_codes(), {})
 
-	def test_linking_matches_skips_the_ones_that_fail(self):
+	def test_saving_rows_sets_both_codes_and_reports_the_refused_row(self):
 		self.add_jubilee_item("T-MATCH", "_ICODE-A")
-		result = self.screen.link_matches({self.items["a"]: "T-MATCH", self.items["b"]: "T-NOPE"})
-		self.assertEqual(result["linked"], 1)
-		self.assertEqual([error["service"] for error in result["errors"]], ["_ICODE-B"])
-		self.assertEqual(self.get_codes(self.items["a"]), {JUBILEE_CUSTOMER: "T-MATCH"})
+		result = save_codes(
+			COMPANY,
+			{
+				self.items["a"]: {"nhif_code": CODES["nhif"], "jubilee_code": "T-MATCH"},
+				self.items["b"]: {"nhif_code": CODES["nhif"], "jubilee_code": "T-NOPE"},
+			},
+		)
+		self.assertEqual(result["saved"], [self.items["a"]])
+		self.assertIn("not an item code", result["errors"][self.items["b"]])
+		self.assertEqual(
+			self.get_codes(self.items["a"]), {NHIF_CUSTOMER: CODES["nhif"], JUBILEE_CUSTOMER: "T-MATCH"}
+		)
+		self.assertEqual(self.get_codes(self.items["b"]), {})
 		record = self.screen.get_records()["records"][0]
 		self.assertEqual(record["jubilee_item"], "_ICODE-A-Lab Fees - ( 700 TZS )")
+
+	def test_nhif_search_lists_each_code_once_closest_to_the_service_first(self):
+		for code, name, scheme in (
+			("T-N-ALP", "Alkaline Phosphatase", "1"),
+			("T-N-ALP", "Alkaline Phosphatase", "2"),
+			("T-N-ALB", "Albumin", "1"),
+		):
+			values = {"company": COMPANY, "itemcode": code, "itemname": name, "schemeid": scheme}
+			frappe.get_doc({"doctype": "NHIF Price Package", **values}).insert()
+		self.addCleanup(
+			frappe.db.delete, "NHIF Price Package", {"company": COMPANY, "itemcode": ["like", "T-N-%"]}
+		)
+		filters = {"company": COMPANY, "service": "Albumin"}
+		self.assertEqual([row["value"] for row in search_nhif_items("t-n-", filters)], ["T-N-ALB", "T-N-ALP"])
+		self.assertEqual([row["value"] for row in search_nhif_items("phosph alk", filters)], ["T-N-ALP"])
+		self.assertTrue(self.screen.get_records()["has_nhif_items"])
+
+	def test_items_of_another_company_never_appear(self):
+		for doctype in ("NHIF Price Package", "Jubilee Price Package"):
+			values = {"doctype": doctype, "company": "_Test Company 1", "itemcode": "T-OTHER"}
+			values |= {"itemname": "1:_ICODE-A-Lab Fees - ( 700 TZS )", "cleanname": "_ICODE-A"}
+			frappe.get_doc(values).insert(ignore_links=True)
+			self.addCleanup(frappe.db.delete, doctype, {"itemcode": "T-OTHER"})
+		filters = {"company": COMPANY, "service": "_ICODE-A", "service_type": LAB}
+		for search in (search_nhif_items, search_jubilee_items):
+			self.assertNotIn("T-OTHER", [row["value"] for row in search("", filters)])
+			self.assertEqual(search("t-other", filters), [])
+		self.assertEqual(self.get_suggestions(), {})
+		result = save_codes(COMPANY, {self.items["a"]: {"nhif_code": "T-OTHER"}})
+		self.assertEqual(result["saved"], [])
 
 	def test_search_finds_items_by_words_or_code(self):
 		self.add_jubilee_item("T-ALP", "Alkaline Phosphatase")
@@ -220,9 +274,6 @@ class TestSetupInsurerCodes(FrappeTestCase):
 		)
 		patcher.start()
 		self.addCleanup(patcher.stop)
-
-	def get_update_matches(self):
-		return get_screen("insurer_codes", COMPANY).get_matches()["matches"]
 
 	def test_the_name_in_the_starter_row_of_the_nhif_code_is_used(self):
 		self.use_rows(
@@ -249,23 +300,14 @@ class TestSetupInsurerCodes(FrappeTestCase):
 		result = get_screen("insurer_codes", COMPANY).get_records({"link_status": "Jubilee code not listed"})
 		self.assertEqual([record["name"] for record in result["records"]], [self.items["a"]])
 		self.assertEqual(result["unlisted_count"], 1)
-		match = self.get_update_matches()[0]
-		self.assertEqual(
-			(match["current_code"], match["jubilee_code"], match["is_certain"]),
-			(CODES["jubilee"], "T-NEW", True),
-		)
+		match = self.get_suggestions()[self.items["a"]]
+		self.assertEqual((match["jubilee_code"], match["is_exact"]), ("T-NEW", True))
 		self.assertEqual(self.get_codes(self.items["a"]), {JUBILEE_CUSTOMER: CODES["jubilee"]})
 
-	def test_replacing_a_listed_code_is_not_a_sure_match(self):
+	def test_a_listed_code_gets_no_suggestion(self):
 		self.screen.save({"jubilee_code": CODES["jubilee"]}, self.items["a"])
 		self.add_jubilee_item("T-NEW", "_ICODE-A")
-		match = self.get_update_matches()[0]
-		self.assertEqual((match["jubilee_code"], match["is_certain"]), ("T-NEW", False))
-
-	def test_a_close_name_never_replaces_a_listed_code(self):
-		self.screen.save({"jubilee_code": CODES["jubilee"]}, self.items["a"])
-		self.add_jubilee_item("T-CLOSE", "_ICODEs-A")
-		self.assertEqual(self.get_update_matches(), [])
+		self.assertEqual(self.get_suggestions(), {})
 
 	def test_an_unlisted_code_left_unchanged_does_not_block_the_other(self):
 		self.screen.save({"jubilee_code": CODES["jubilee"]}, self.items["a"])
@@ -290,3 +332,53 @@ class TestSetupInsurerCodes(FrappeTestCase):
 		records = get_screen("insurer_codes", COMPANY).get_records({"service_type": "Consultation"})
 		self.assertEqual([record["name"] for record in records["records"]], ["_ICODE Consultation"])
 		self.assertEqual(self.get_match_codes(), {"_ICODE Consultation": "T-GP"})
+
+	def upload(self, *rows, header=HEADER):
+		content = make_xlsx([header, *rows], "codes").getvalue()
+		return save_file(f"{frappe.generate_hash()}.xlsx", content, None, None, is_private=1).file_url
+
+	def test_the_download_holds_every_service_with_its_codes(self):
+		self.screen.save({"nhif_code": CODES["nhif"]}, self.items["a"])
+		self.add_jubilee_item("T-MATCH", "_ICODE-B")
+		with patch.object(InsurerCodes, "page_length", 1):
+			download_codes(COMPANY)
+		rows = read_xlsx_file_from_attached_file(fcontent=frappe.response["filecontent"])
+		self.assertEqual(rows[0], HEADER)
+		self.assertEqual(rows[1][:3], [LAB, "_ICODE-A", CODES["nhif"]])
+		self.assertEqual(rows[2][4], "Suggested: _ICODE-B-Lab Fees - ( 700 TZS )")
+
+	def test_import_saves_good_rows_and_reports_bad_ones(self):
+		self.screen.save({"nhif_code": CODES["nhif"]}, self.items["a"])
+		file_url = self.upload(
+			[LAB, "_ICODE-A", "", CODES["jubilee"], "ignored"],
+			[LAB, "_ICODE-B", "T-NOPE", "", ""],
+			[LAB, "_ICODE-OFF", CODES["nhif"], "", ""],
+			[LAB, "_ICODE-B", "", "", ""],
+		)
+		result = import_codes(COMPANY, file_url)
+		self.assertEqual(result["updated"], 1)
+		self.assertEqual(sorted(result["errors"]), ["3", "4"])
+		self.assertEqual(
+			self.get_codes(self.items["a"]),
+			{NHIF_CUSTOMER: CODES["nhif"], JUBILEE_CUSTOMER: CODES["jubilee"]},
+		)
+		self.assertEqual(self.get_codes(self.items["b"]), {})
+		self.assertEqual(import_codes(COMPANY, file_url)["updated"], 0)
+
+	def test_import_refuses_a_file_without_the_columns(self):
+		with self.assertRaisesRegex(frappe.ValidationError, "columns"):
+			import_codes(COMPANY, self.upload(["x"], header=["Service"]))
+
+	def test_import_refuses_a_file_that_was_not_uploaded(self):
+		with self.assertRaises(frappe.PermissionError):
+			import_codes(COMPANY, "/private/files/_no_such_codes.xlsx")
+
+	def test_the_notice_says_what_jubilee_lacks(self):
+		self.assertIsNone(self.screen.get_records()["notice"])
+		frappe.db.delete("Jubilee Price Package", {"company": COMPANY})
+		self.assertIn("Download", get_screen("insurer_codes", COMPANY).notice)
+		frappe.db.set_value("HMS TZ Setting", self.setting, "jubilee_customer_name", "")
+		frappe.clear_document_cache("HMS TZ Setting", self.setting)
+		result = get_screen("insurer_codes", COMPANY).get_records({"link_status": "No Jubilee code"})
+		self.assertIn("Jubilee customer", result["notice"])
+		self.assertEqual(len(result["records"]), 2)

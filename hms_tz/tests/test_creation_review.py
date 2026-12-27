@@ -225,6 +225,27 @@ class TestCreationReview(FrappeTestCase):
 		default = get_knowledge().get_item_group("Item")
 		self.assertEqual(frappe.db.get_value("Item", OWN_CONSULTATION, "item_group"), default)
 
+	def add_jubilee_item(self, code, name, category):
+		frappe.get_doc(
+			{
+				"doctype": "Jubilee Price Package",
+				"company": COMPANY,
+				"itemcode": code,
+				"itemname": f"1:{name}-{category} - ( 700 TZS )",
+				"cleanname": name,
+			}
+		).insert()
+		self.addCleanup(frappe.db.delete, "Jubilee Price Package", {"company": COMPANY, "itemcode": code})
+
+	def test_new_services_take_the_jubilee_code_of_the_same_name(self):
+		frappe.db.set_value("HMS TZ Setting", self.setting, "jubilee_customer_name", "_Test Customer 1")
+		self.add_jubilee_item("T-JUB-LAB", SINGLE, "Lab Fees")
+		self.add_jubilee_item("T-JUB-ONE", SUGGESTED, "Procedure Fees")
+		self.add_jubilee_item("T-JUB-TWO", SUGGESTED, "Procedure Fees")
+		self.assertEqual(create_message(COMPANY, LAB, [SINGLE]), "1 created, 0 failed, 1 with a Jubilee code")
+		self.assertIn("T-JUB-LAB", self.get_codes(frappe.db.get_value(LAB, SINGLE, "item")))
+		self.assertEqual(create_message(COMPANY, PROCEDURE, [SUGGESTED]), "1 created, 0 failed")
+
 	def test_service_units_are_read_once_for_all_rows(self):
 		frappe.local.request_cache.clear()
 		with patch.object(frappe, "get_all", wraps=frappe.get_all) as get_all:

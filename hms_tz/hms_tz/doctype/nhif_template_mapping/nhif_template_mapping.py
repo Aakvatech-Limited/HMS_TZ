@@ -9,12 +9,15 @@ from frappe.utils import now_datetime
 
 from hms_tz.hms_tz.doctype.nhif_template_mapping.nhif_classifier import NHIFClassifier
 from hms_tz.hms_tz.doctype.nhif_template_mapping.nhif_knowledge import (
+	CONSULTATION,
 	IGNORE,
 	TEMPLATE_DOCTYPES,
 	get_entry,
 	get_knowledge,
 )
 from hms_tz.hms_tz.doctype.nhif_template_mapping.nhif_template_creator import NHIFTemplateCreator
+from hms_tz.hms_tz.setup_records.catalogue_entries import CONSULTATION as CONSULTATION_SERVICE
+from hms_tz.hms_tz.setup_records.jubilee_codes import add_jubilee_codes
 from hms_tz.hms_tz.setup_records.standard_records import create_template_masters
 
 NHIF_ITEM_FIELDS = ("itemcode", "itemname", "itemtypeid", "servicetypeid", "strength", "dosage")
@@ -135,11 +138,44 @@ def confirm_and_create(company, filters, edits=None):
 
 def accept_proposals(company, proposed_doctype):
 	"""Screen action: accept every proposed or review mapping of one proposed doctype and create its records."""
-	confirm_and_create(
+	confirm_and_create_with_jubilee_codes(
 		company, {"status": ["in", ["Proposed", "Review"]], "proposed_doctype": proposed_doctype}
 	)
 
 
 def retry_failed(company):
 	"""Screen action: confirm and create again every failed mapping."""
-	confirm_and_create(company, {"status": "Failed"})
+	confirm_and_create_with_jubilee_codes(company, {"status": "Failed"})
+
+
+def confirm_and_create_with_jubilee_codes(company, filters):
+	"""For the screen actions; Review and create adds the Jubilee codes itself."""
+	names = frappe.get_all("NHIF Template Mapping", filters=filters, pluck="name")
+	confirm_and_create(company, filters)
+	for service_type, created in get_new_services(names).items():
+		add_jubilee_codes(company, service_type, created)
+
+
+def get_new_services(names):
+	"""{service type: [(record, name, NHIF code)]} of the services the mappings made."""
+	consultations = set(
+		frappe.get_all(
+			"NHIF Template Mapping",
+			filters={"name": ["in", names or [""]], "proposed_doctype": CONSULTATION},
+			pluck="name",
+		)
+	)
+	rows = frappe.get_all(
+		"NHIF Template Mapping Record",
+		filters={"parent": ["in", names or [""]], "action": "Created"},
+		fields=["parent", "reference_doctype", "reference_name"],
+	)
+	services = {}
+	for row in rows:
+		service_type = row.reference_doctype
+		if service_type == "Item" and row.parent in consultations:
+			service_type = CONSULTATION_SERVICE
+		elif service_type not in TEMPLATE_DOCTYPES:
+			continue
+		services.setdefault(service_type, []).append((row.reference_name, row.reference_name, row.parent))
+	return services
