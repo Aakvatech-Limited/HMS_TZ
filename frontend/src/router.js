@@ -98,31 +98,48 @@ const routes = [
     path: "/setup/lab-templates",
     name: "LabTemplates",
     component: () => import("@/pages/SetupRecords.vue"),
+    meta: { service: "Lab Test Template" },
     props: { screen: "lab_templates" },
   },
   {
     path: "/setup/radiology-templates",
     name: "RadiologyTemplates",
     component: () => import("@/pages/SetupRecords.vue"),
+    meta: { service: "Radiology Examination Template" },
     props: { screen: "radiology_templates" },
   },
   {
     path: "/setup/procedure-templates",
     name: "ProcedureTemplates",
     component: () => import("@/pages/SetupRecords.vue"),
+    meta: { service: "Clinical Procedure Template" },
     props: { screen: "procedure_templates" },
   },
   {
     path: "/setup/therapy-types",
     name: "TherapyTypes",
     component: () => import("@/pages/SetupRecords.vue"),
+    meta: { service: "Therapy Type" },
     props: { screen: "therapy_types" },
   },
   {
     path: "/setup/medications",
     name: "Medications",
     component: () => import("@/pages/SetupRecords.vue"),
+    meta: { service: "Medication" },
     props: { screen: "medications" },
+  },
+  {
+    path: "/setup/consultation-items",
+    name: "ConsultationItems",
+    component: () => import("@/pages/SetupRecords.vue"),
+    meta: { service: "Consultation" },
+    props: { screen: "consultation_items" },
+  },
+  {
+    path: "/setup/review-and-create",
+    name: "ReviewCreate",
+    component: () => import("@/pages/ReviewCreate.vue"),
   },
   {
     path: "/setup/nhif-templates",
@@ -178,6 +195,26 @@ router.beforeEach(async (to, from) => {
   } catch (error) {
     // The company is a convenience: the page still opens and the user selects one.
     console.error("Default company lookup failed", error);
+  }
+  return true;
+});
+
+/** A service screen opens only once its service has a record; before that Review and create makes one. */
+router.beforeEach(async (to) => {
+  const { service } = to.meta;
+  const { company } = to.query;
+  if (!service || !company || !session.isLoggedIn) return true;
+
+  try {
+    const navigation = await call("hms_tz.api.setup.get_setup_navigation", {
+      company,
+    });
+    if (!navigation.created?.[service]) {
+      return { name: "ReviewCreate", query: { company, service } };
+    }
+  } catch (error) {
+    // The page reports its own load errors, such as a missing permission.
+    console.error("Setup navigation lookup failed", error);
   }
   return true;
 });
