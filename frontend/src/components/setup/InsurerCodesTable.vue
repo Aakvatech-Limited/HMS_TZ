@@ -100,7 +100,12 @@
 
 <script setup>
 import InsurerCodeCell from "@/components/setup/InsurerCodeCell.vue";
-import { canTick, isRowTicked } from "@/data/insurerCodes";
+import {
+  canTick,
+  canTickAll,
+  getTickAllChoice,
+  isRowTicked,
+} from "@/data/insurerCodes";
 import { Button, Checkbox } from "frappe-ui";
 import { computed } from "vue";
 
@@ -121,7 +126,9 @@ const CODE_FIELDS = ["nhif_code", "jubilee_code"];
 
 const entries = computed(() => props.edits.entries.value);
 const tickable = computed(() =>
-  props.records.filter((record) => canTick(record, entries.value[record.name]))
+  props.records.filter((record) =>
+    canTickAll(record, entries.value[record.name])
+  )
 );
 const isEveryTicked = computed(
   () =>
@@ -138,7 +145,9 @@ function getEditorField(field) {
 
 function tickAll(isTicked) {
   for (const record of tickable.value) {
-    props.edits.setChoice(record, isTicked);
+    const choice =
+      isTicked && getTickAllChoice(record, entries.value[record.name]);
+    props.edits.setChoice(record, choice);
   }
 }
 
