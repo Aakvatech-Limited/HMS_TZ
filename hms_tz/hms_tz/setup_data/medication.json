@@ -13260,7 +13260,7 @@
   "jubilee_item_name": "Arterial Transducer Kit",
   "medication_class": "Consumables",
   "medication_name": "Arterial Transducer Kit",
-  "nhif_code": "999999",
+  "nhif_code": "",
   "stock_uom": "kit"
  },
  {
@@ -13274,7 +13274,7 @@
   "jubilee_item_name": "Arterial Line Kit",
   "medication_class": "Consumables",
   "medication_name": "Arterial Line Kit",
-  "nhif_code": "999999",
+  "nhif_code": "",
   "stock_uom": "kit"
  },
  {
