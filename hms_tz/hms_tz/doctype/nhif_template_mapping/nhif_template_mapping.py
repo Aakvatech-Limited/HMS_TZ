@@ -1,8 +1,6 @@
 # Copyright (c) 2026, Aakvatech and contributors
 # For license information, please see license.txt
 
-from collections import Counter
-
 import frappe
 from frappe import _
 from frappe.model.document import Document
@@ -17,7 +15,6 @@ from hms_tz.hms_tz.doctype.nhif_template_mapping.nhif_knowledge import (
 	get_knowledge,
 )
 from hms_tz.hms_tz.doctype.nhif_template_mapping.nhif_template_creator import NHIFTemplateCreator
-from hms_tz.hms_tz.setup_records.creator import has_uncoded_starter_templates
 from hms_tz.hms_tz.setup_records.standard_records import create_template_masters
 
 NHIF_ITEM_FIELDS = ("itemcode", "itemname", "itemtypeid", "servicetypeid", "strength", "dosage")
@@ -98,9 +95,9 @@ def get_confirmed_entries():
 	]
 
 
-def create_mappings(company, names):
+def create_mappings(company, names, edits=None):
 	"""Create the records of the mappings; a failed mapping keeps its error and the others go on."""
-	creator = NHIFTemplateCreator(company)
+	creator = NHIFTemplateCreator(company, edits)
 	return [create_mapping(creator, name) for name in names]
 
 
@@ -123,7 +120,7 @@ def create_mapping(creator, name):
 	return mapping.status
 
 
-def confirm_and_create(company, filters):
+def confirm_and_create(company, filters, edits=None):
 	"""Confirm the mappings that match the filters, then create their records."""
 	names = frappe.get_all("NHIF Template Mapping", filters=filters, pluck="name", order_by="nhif_code asc")
 	to_create = []
@@ -133,7 +130,7 @@ def confirm_and_create(company, filters):
 		mapping.save(ignore_permissions=True)
 		if mapping.status == "Confirmed":
 			to_create.append(name)
-	return create_mappings(company, to_create)
+	return create_mappings(company, to_create, edits)
 
 
 def accept_proposals(company, proposed_doctype):
@@ -146,39 +143,3 @@ def accept_proposals(company, proposed_doctype):
 def retry_failed(company):
 	"""Screen action: confirm and create again every failed mapping."""
 	confirm_and_create(company, {"status": "Failed"})
-
-
-def create_nhif_templates(setting, progress):
-	"""Setup runner step: classify the company's NHIF items, then create every sure proposal.
-
-	Where the starter catalogue already made services without an NHIF code, the proposals are only listed,
-	as creating them could make a service twice.
-	"""
-	company = frappe.db.get_value("HMS TZ Setting", setting, "company")
-	if not frappe.db.get_value("HMS TZ Setting", setting, "enable_nhif_api"):
-		return _("NHIF is off")
-	if not frappe.db.exists("NHIF Price Package", {"company": company}) or not frappe.db.count("NHIF Item"):
-		frappe.throw(
-			_("Get the NHIF items and the NHIF price package of {0} on the Insurers screen first.").format(
-				company
-			)
-		)
-	classify_new_nhif_items(company)
-	creator = NHIFTemplateCreator(company)
-	if has_uncoded_starter_templates(creator):
-		return _(
-			"Starter catalogue templates exist, so nothing was created. Accept the proposals on the NHIF templates page: {0}"
-		).format(get_summary())
-	names = frappe.get_all(
-		"NHIF Template Mapping", filters={"status": "Proposed"}, pluck="name", order_by="nhif_code asc"
-	)
-	progress.set_total(len(names))
-	for name in names:
-		progress.advance(added=int(create_mapping(creator, name) == "Created"))
-	return get_summary()
-
-
-def get_summary():
-	"""Mappings per status, for example "120 created, 30 review"."""
-	counts = Counter(frappe.get_all("NHIF Template Mapping", pluck="status"))
-	return ", ".join(f"{count} {status.lower()}" for status, count in sorted(counts.items()))
