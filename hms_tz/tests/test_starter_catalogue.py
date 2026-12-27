@@ -4,8 +4,9 @@ import frappe
 from frappe.tests.utils import FrappeTestCase
 
 from hms_tz.hms_tz.doctype.setup_status.setup_status import get_setup_status
-from hms_tz.hms_tz.setup_records.catalogue_entries import NAME_FIELDS
+from hms_tz.hms_tz.setup_records.catalogue_entries import DATA_FILES, NAME_FIELDS, load_templates
 from hms_tz.hms_tz.setup_records.creator import StarterCatalogue
+from hms_tz.hms_tz.setup_records.renamed_rows import get_renamed
 from hms_tz.tests.setup_template_helpers import COMPANY, delete_items, delete_templates, prepare_company
 
 LAB = "Lab Test Template"
@@ -105,6 +106,22 @@ class TestStarterCatalogue(FrappeTestCase):
 	def test_a_new_template_takes_the_nhif_code_of_its_row(self):
 		self.create_all()
 		self.assertEqual(self.get_nhif_codes("_STARTER-HB"), ["T-STARTER-HB"])
+
+	def test_a_row_without_an_nhif_code_is_created_without_one(self):
+		rows = [{**STARTER_ROWS[LAB][0], "nhif_code": ""}]
+		with patch.dict(STARTER_ROWS, {LAB: rows}):
+			self.assertEqual(StarterCatalogue(COMPANY).create(LAB, NAMES[LAB]), (1, {}))
+		self.assertEqual(self.get_nhif_codes("_STARTER-HB"), [])
+
+	def test_a_template_without_an_item_is_not_taken_as_renamed(self):
+		self.create_all()
+		frappe.db.set_value(LAB, "_STARTER-HB", "item", None)
+		self.assertEqual(get_renamed(LAB), {})
+
+	def test_the_shipped_rows_hold_no_hospital_placeholder_code(self):
+		for doctype in DATA_FILES:
+			codes = [row.get("nhif_code") or "" for row in load_templates(doctype)]
+			self.assertEqual([code for code in codes if code.startswith("SHM")], [], doctype)
 
 	def test_a_consultation_item_takes_its_code_and_fills_the_visit_type(self):
 		frappe.db.set_value("Appointment Type", "Normal Visit", "gp_followup_item", None)
