@@ -1,5 +1,5 @@
 <template>
-  <SetupLayout :company="company" @select-company="selectCompany">
+  <SetupLayout ref="layout" :company="company" @select-company="selectCompany">
     <header class="border-b bg-white px-6 py-4">
       <h1 class="text-3xl-semibold text-gray-900">{{ title }}</h1>
     </header>
@@ -15,6 +15,12 @@
 
       <template v-else>
         <Alert
+          v-if="records.data.notice"
+          theme="amber"
+          :title="records.data.notice"
+        />
+
+        <Alert
           v-if="!records.data.settings_complete"
           theme="blue"
           title="Complete the settings first"
@@ -23,9 +29,9 @@
 
         <Alert
           v-if="records.data.unlisted_count"
-          theme="yellow"
+          theme="amber"
           :title="`Jubilee codes not listed in the Jubilee items: ${records.data.unlisted_count}`"
-          description="The old codes stay on their services until you change them. Use Update Jubilee codes, or open a service and search for its item."
+          description="The old codes stay on their services until you change them. Tick a suggested code and update, or click the code to search for its item."
         />
 
         <section
@@ -91,11 +97,19 @@
                   :loading="isGroupRunning(group, actionRuns)"
                 />
               </Dropdown>
-              <JubileeMatches
+              <InsurerCodeFiles
                 v-if="screen.data.proposes_codes"
                 :company="company"
                 :disabled="!records.data.settings_complete"
-                @linked="records.reload()"
+                @imported="reloadWithSidebar"
+              />
+              <SaveCodes
+                v-if="screen.data.proposes_codes"
+                :company="company"
+                :rows="codeEdits.pending.value"
+                :disabled="!records.data.settings_complete"
+                @saving="savingCodes = $event"
+                @saved="onCodesSaved"
               />
               <Button
                 v-if="screen.data.assigns_service_unit"
@@ -142,11 +156,29 @@
             <FieldMap :sections="filterSections" :data="filterData" />
           </div>
           <p
+            v-if="hiddenCount"
+            class="border-b px-6 py-2 text-sm text-gray-600"
+          >
+            Unsaved rows not listed here: {{ hiddenCount }}. Update saves them
+            too.
+          </p>
+          <p
             v-if="!records.data.records.length"
             class="px-6 py-8 text-base text-gray-600"
           >
             No {{ screen.data.plural_label }} yet.
           </p>
+          <div v-else-if="screen.data.proposes_codes" class="overflow-x-auto">
+            <InsurerCodesTable
+              :fields="screen.data.fields"
+              :records="records.data.records"
+              :edits="codeEdits"
+              :company="company"
+              :disabled="!records.data.settings_complete || savingCodes"
+              :jubilee-disabled="Boolean(records.data.notice)"
+              :has-nhif-items="records.data.has_nhif_items"
+            />
+          </div>
           <div v-else class="overflow-x-auto">
             <table class="w-full text-left text-base">
               <thead class="border-b text-sm text-gray-600">
@@ -313,8 +345,11 @@
 
 <script setup>
 import FieldMap from "@/components/controls/FieldMap.vue";
-import JubileeMatches from "@/components/setup/JubileeMatches.vue";
+import InsurerCodeFiles from "@/components/setup/InsurerCodeFiles.vue";
+import InsurerCodesTable from "@/components/setup/InsurerCodesTable.vue";
+import SaveCodes from "@/components/setup/SaveCodes.vue";
 import SetupLayout from "@/components/setup/SetupLayout.vue";
+import { useCodeEdits } from "@/composables/useCodeEdits";
 import { serverErrorText, useToast } from "@/composables/useToast";
 import { SERVICE_SCREENS } from "@/data/setupNavigation";
 import {
@@ -354,6 +389,7 @@ const router = useRouter();
 const { showSuccess, showError } = useToast();
 
 const company = ref(route.query.company || "");
+const layout = ref(null);
 const data = reactive({});
 const dialogOpen = ref(false);
 const editing = ref(null);
@@ -372,6 +408,7 @@ const childRows = ref({ fields: [], rows: [], total: 0 });
 const loadingChildRows = ref(false);
 
 const filterData = reactive({});
+const savingCodes = ref(false);
 const assignment = reactive({});
 const assignOpen = ref(false);
 const assigning = ref(false);
@@ -392,6 +429,20 @@ const records = createResource({
   }),
   auto: Boolean(company.value),
 });
+
+const listedRecords = computed(() => records.data?.records || []);
+const codeEdits = useCodeEdits(company, listedRecords);
+const hiddenCount = computed(() => {
+  const listed = new Set(listedRecords.value.map((record) => record.name));
+  return Object.keys(codeEdits.pending.value).filter(
+    (name) => !listed.has(name)
+  ).length;
+});
+
+async function onCodesSaved(result) {
+  codeEdits.applyResult(result);
+  await records.reload();
+}
 
 const filterSections = computed(() => {
   const doctype = screen.data?.doctype;
@@ -537,6 +588,11 @@ function selectCompany(value) {
   resetFilters();
   records.reset();
   records.fetch();
+}
+
+function reloadWithSidebar() {
+  records.reload();
+  layout.value.reload();
 }
 
 function openRecord(record) {
