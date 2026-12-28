@@ -14,7 +14,13 @@ from hms_tz.patches.property_setter.create_property_setters import (
 )
 from hms_tz.patches.property_setter.create_property_setters import execute as create_property_setters
 
-ROLES = ("Healthcare Practitioner", "Healthcare Receptionist", "Healthcare Pharmacist")
+ROLES = (
+	"Healthcare Practitioner",
+	"Healthcare Receptionist",
+	"Healthcare Pharmacist",
+	"LRPMT Returns",
+	"Healthcare Head Pharmacist",
+)
 
 
 TEMPLATE_RATE_SETTERS = "28_template_rates.json"
@@ -36,7 +42,7 @@ def create_template_rate_property_setters():
 
 
 def create_roles():
-	"""Create the practitioner, receptionist and pharmacist roles that hms_tz screens and reports grant access to."""
+	"""Create the roles that hms_tz sites assign to their users."""
 	for role in ROLES:
 		if not frappe.db.exists("Role", role):
 			frappe.get_doc({"doctype": "Role", "role_name": role, "desk_access": 1}).insert(
