@@ -20,6 +20,8 @@ ROLES = (
 	"Healthcare Pharmacist",
 	"LRPMT Returns",
 	"Healthcare Head Pharmacist",
+	"Healthcare Radiologist",
+	"Healthcare Labetech",
 )
 
 
