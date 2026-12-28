@@ -1,0 +1,368 @@
+[
+	{
+		"mtuha": "Hypertension"
+	},
+	{
+		"mtuha": "GIT Diseases"
+	},
+	{
+		"mtuha": "Other Non-infectious"
+	},
+	{
+		"mtuha": "Diabetes"
+	},
+	{
+		"mtuha": "Diagnoses"
+	},
+	{
+		"mtuha": "Other"
+	},
+	{
+		"mtuha": "Pneumonia"
+	},
+	{
+		"mtuha": "Severe"
+	},
+	{
+		"mtuha": "Renal Failure"
+	},
+	{
+		"mtuha": "Upper Respiratory Infections (Pharyngitis, Tonsillitis, Rhinitis)"
+	},
+	{
+		"mtuha": "Malaria Blood Slide Positive"
+	},
+	{
+		"mtuha": "Skin Infection"
+	},
+	{
+		"mtuha": "Fungal"
+	},
+	{
+		"mtuha": "Neonatal Tetanus"
+	},
+	{
+		"mtuha": "Emergencies"
+	},
+	{
+		"mtuha": "Ill Defined Symptoms (no Diagnosis)"
+	},
+	{
+		"mtuha": "Skin Diseases"
+	},
+	{
+		"mtuha": "Non-infectious"
+	},
+	{
+		"mtuha": "Urinary Tract Infections (UTI)"
+	},
+	{
+		"mtuha": "Neurosis"
+	},
+	{
+		"mtuha": "Bronchial Asthma"
+	},
+	{
+		"mtuha": "Surgical conditions"
+	},
+	{
+		"mtuha": "Non-Fungal"
+	},
+	{
+		"mtuha": "Eye Diseases"
+	},
+	{
+		"mtuha": "Rheumatoid and Joint Diseases"
+	},
+	{
+		"mtuha": "Anemia"
+	},
+	{
+		"mtuha": "Mild/Moderate"
+	},
+	{
+		"mtuha": "Thyroid Diseases"
+	},
+	{
+		"mtuha": "Peptic Ulcers"
+	},
+	{
+		"mtuha": "Liver Diseases"
+	},
+	{
+		"mtuha": "Cardiovascular Diseases"
+	},
+	{
+		"mtuha": "Intestinal Worms"
+	},
+	{
+		"mtuha": "Sickle Cell Disease"
+	},
+	{
+		"mtuha": "Periodontal Conditions"
+	},
+	{
+		"mtuha": "Dental Caries"
+	},
+	{
+		"mtuha": "Diarrhea with no dehydration"
+	},
+	{
+		"mtuha": "Infectious"
+	},
+	{
+		"mtuha": "Total Number Refracted (people)"
+	},
+	{
+		"mtuha": "Hyperopia (eyes)"
+	},
+	{
+		"mtuha": "Infertility"
+	},
+	{
+		"mtuha": "Acute Flaccid Paralysis"
+	},
+	{
+		"mtuha": "Cholera"
+	},
+	{
+		"mtuha": "Dysentery"
+	},
+	{
+		"mtuha": "Measles"
+	},
+	{
+		"mtuha": "Meningitis"
+	},
+	{
+		"mtuha": "Plague"
+	},
+	{
+		"mtuha": "Relapsing Fever (Louse borne typhus)"
+	},
+	{
+		"mtuha": "Yellow Fever"
+	},
+	{
+		"mtuha": "Influenza"
+	},
+	{
+		"mtuha": "Typhoid"
+	},
+	{
+		"mtuha": "Rabies"
+	},
+	{
+		"mtuha": "Onchocerciasis"
+	},
+	{
+		"mtuha": "Trypanosomiasis"
+	},
+	{
+		"mtuha": "Viral haemorrhagic fever"
+	},
+	{
+		"mtuha": "Diarrhea with some dehydration"
+	},
+	{
+		"mtuha": "Diarrhea with severe dehydration"
+	},
+	{
+		"mtuha": "Schistosomiasis"
+	},
+	{
+		"mtuha": "Malaria mRDT positive"
+	},
+	{
+		"mtuha": "Malaria, clinical (No Test)"
+	},
+	{
+		"mtuha": "Malaria in Pregnancy"
+	},
+	{
+		"mtuha": "STI Genital Discharge Syndrome (GDS)"
+	},
+	{
+		"mtuha": "STI Genital Ulcer Disease (GUD)"
+	},
+	{
+		"mtuha": "STI Pelvic Inflammatory Diseases (PID)"
+	},
+	{
+		"mtuha": "Sexually Transmitted Infections, Other"
+	},
+	{
+		"mtuha": "Tuberculosis"
+	},
+	{
+		"mtuha": "Leprosy"
+	},
+	{
+		"mtuha": "Anemia, Mild/Moderate"
+	},
+	{
+		"mtuha": "Anemia, Severe"
+	},
+	{
+		"mtuha": "Ear Infection, Acute"
+	},
+	{
+		"mtuha": "Ear Infection, Chronic"
+	},
+	{
+		"mtuha": "Eye Diseases, Infectious"
+	},
+	{
+		"mtuha": "Eye Diseases, Non-Infectious"
+	},
+	{
+		"mtuha": "Eye Diseases, Injuries"
+	},
+	{
+		"mtuha": "Skin Diseases, Non-infectious"
+	},
+	{
+		"mtuha": "Skin Infection, Non-Fungal"
+	},
+	{
+		"mtuha": "Skin Infection, Fungal"
+	},
+	{
+		"mtuha": "Fungal Infection, Non-Skin"
+	},
+	{
+		"mtuha": "Osteomyelitis"
+	},
+	{
+		"mtuha": "Neonatal Sepsis"
+	},
+	{
+		"mtuha": "Low birth weight and Prematurity complications"
+	},
+	{
+		"mtuha": "Birth asphyxia"
+	},
+	{
+		"mtuha": "Pneumonia, Non-Severe"
+	},
+	{
+		"mtuha": "Pneumonia, Severe"
+	},
+	{
+		"mtuha": "Cerebral Palsy"
+	},
+	{
+		"mtuha": "Gynaecological diseases, Other"
+	},
+	{
+		"mtuha": "Kwashiorkor"
+	},
+	{
+		"mtuha": "Marasmus"
+	},
+	{
+		"mtuha": "Marasmic Kwashiorkor"
+	},
+	{
+		"mtuha": "Moderate Malnutrition"
+	},
+	{
+		"mtuha": "Vitamin A Deficiency"
+	},
+	{
+		"mtuha": "Other Nutritional Disorders"
+	},
+	{
+		"mtuha": "Periodontal Diseases"
+	},
+	{
+		"mtuha": "Dental Emergency Care"
+	},
+	{
+		"mtuha": "Dental Conditions, Other"
+	},
+	{
+		"mtuha": "Fractures / Dislocation"
+	},
+	{
+		"mtuha": "Burn"
+	},
+	{
+		"mtuha": "Poisoning"
+	},
+	{
+		"mtuha": "Road Traffic Accidents"
+	},
+	{
+		"mtuha": "Pregnancy Complications"
+	},
+	{
+		"mtuha": "Abortion"
+	},
+	{
+		"mtuha": "Snake and Insect Bites"
+	},
+	{
+		"mtuha": "Animal Bites (suspected Rabies)"
+	},
+	{
+		"mtuha": "Animal Bites (No suspected Rabies)"
+	},
+	{
+		"mtuha": "Emergencies, Other"
+	},
+	{
+		"mtuha": "Surgical conditions, Other"
+	},
+	{
+		"mtuha": "Epilepsy"
+	},
+	{
+		"mtuha": "Psychoses"
+	},
+	{
+		"mtuha": "Substance abuse"
+	},
+	{
+		"mtuha": "Rheumatic-Fever"
+	},
+	{
+		"mtuha": "Cardiovascular Diseases, Other"
+	},
+	{
+		"mtuha": "GIT Disease, Other Non-infectious"
+	},
+	{
+		"mtuha": "Neoplasms/Cancer"
+	},
+	{
+		"mtuha": "Waliopewa Rufaa"
+	},
+	{
+		"mtuha": "Presbyopia"
+	},
+	{
+		"mtuha": "Hyperopia"
+	},
+	{
+		"mtuha": "Myopia"
+	},
+	{
+		"mtuha": "Astigmatism"
+	},
+	{
+		"mtuha": "Endocrine disorders"
+	},
+	{
+		"mtuha": "Deaths"
+	},
+	{
+		"mtuha": "Mahudhurio ya Marudio"
+	},
+	{
+		"mtuha": "Mahudhurio ya kwanza/wagonjwa wapya (kwenye kituo husika kwa tatizo fulani la kiafya)"
+	},
+	{
+		"mtuha": "Wagonjwa waliohudhuria kwa mara ya kwanza mwaka huo(*), kituo chochote nchini"
+	}
+]
