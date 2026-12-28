@@ -355,10 +355,8 @@ def get_sales_items(price_list: str, warehouse: str, item_codes: str) -> dict:
 
 
 def get_default_price_list(company):
-	"""The price list a walk-in pays: the company's default, else the selling default."""
-	return frappe.get_cached_value("Company", company, "default_price_list") or frappe.db.get_single_value(
-		"Selling Settings", "selling_price_list"
-	)
+	"""The cash price list of the company, else None."""
+	return frappe.get_cached_value("HMS TZ Setting", company, "default_price_list")
 
 
 @frappe.whitelist(methods=["POST"])
