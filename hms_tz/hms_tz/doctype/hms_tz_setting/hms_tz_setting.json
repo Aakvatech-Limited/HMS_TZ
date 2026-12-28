@@ -8,6 +8,7 @@
  "engine": "InnoDB",
  "field_order": [
   "company",
+  "default_price_list",
   "column_break_zmnx",
   "facility_code",
   "patient_appointment_conf_section",
@@ -470,6 +471,13 @@
    "label": "Allow Discharge Patient With Pending Unbilled Invoices"
   },
   {
+   "description": "Cash Price list for Uncovered items prescribed on Insurance encounter",
+   "fieldname": "default_price_list",
+   "fieldtype": "Link",
+   "label": "Default Price List",
+   "options": "Price List"
+  },
+  {
    "fieldname": "column_break_zmnx",
    "fieldtype": "Column Break"
   },
@@ -778,7 +786,7 @@
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-12-16 18:00:00.000000",
+ "modified": "2026-12-28 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "Hms Tz",
  "name": "HMS TZ Setting",
