@@ -37,7 +37,7 @@ class TestSetupWorkflows(FrappeTestCase):
 
 	def test_step_runs_last_in_the_runner(self):
 		self.assertEqual(SETUP_RUNNER_STEPS[-1]["key"], "workflows")
-		self.assertEqual(len(SETUP_RUNNER_STEPS), 18)
+		self.assertEqual(len(SETUP_RUNNER_STEPS), 19)
 
 	def test_each_document_type_gets_its_active_workflow(self):
 		self.assertEqual(self.run_step().added, 5)
