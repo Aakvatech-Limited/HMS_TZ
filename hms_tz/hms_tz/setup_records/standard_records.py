@@ -104,6 +104,12 @@ STANDARD_RECORDS = [
 		# The facility sets its own fee and fee Item, so these required fields stay empty.
 		"ignore_mandatory": True,
 	},
+	{
+		"doctype": "MTUHA",
+		"file": "mtuha.json",
+		"name_field": "mtuha",
+		"label": "MTUHA diagnoses",
+	},
 ]
 
 INSURERS_FILE = "insurance_companies.json"
