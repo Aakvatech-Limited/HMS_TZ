@@ -1,0 +1,14 @@
+{
+ "doctype": "Number Card",
+ "name": "Hospital Audit Revenue Assurance 90 Days",
+ "label": "Hospital Audit Revenue Assurance 90 Days",
+ "type": "Custom",
+ "document_type": "Healthcare Service Order",
+ "method": "hms_tz.hospital_audit_analytics.card_billing",
+ "module": "Hms Tz",
+ "is_standard": 1,
+ "is_public": 0,
+ "show_percentage_stats": 0,
+ "filters_json": "{}",
+ "filters_config": "[]"
+}

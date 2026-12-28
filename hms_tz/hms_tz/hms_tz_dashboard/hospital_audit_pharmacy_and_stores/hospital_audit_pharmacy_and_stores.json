@@ -1,0 +1,19 @@
+{
+ "doctype": "Dashboard",
+ "name": "Hospital Audit Pharmacy and Stores",
+ "dashboard_name": "Hospital Audit Pharmacy and Stores",
+ "module": "Hms Tz",
+ "is_standard": 1,
+ "is_default": 0,
+ "charts": [
+  {
+   "chart": "Hospital Audit Pharmacy and Stores Trend",
+   "width": "Full"
+  }
+ ],
+ "cards": [
+  {
+   "card": "Hospital Audit Pharmacy and Stores 90 Days"
+  }
+ ]
+}

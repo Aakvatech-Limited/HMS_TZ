@@ -1,0 +1,14 @@
+{
+ "doctype": "Number Card",
+ "name": "Hospital Audit Adoption 90 Days",
+ "label": "Hospital Audit Adoption 90 Days",
+ "type": "Custom",
+ "document_type": "User",
+ "method": "hms_tz.hospital_audit_analytics.card_adoption",
+ "module": "Hms Tz",
+ "is_standard": 1,
+ "is_public": 0,
+ "show_percentage_stats": 0,
+ "filters_json": "{}",
+ "filters_config": "[]"
+}

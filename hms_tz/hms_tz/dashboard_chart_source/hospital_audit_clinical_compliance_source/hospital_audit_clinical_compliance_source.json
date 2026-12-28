@@ -1,0 +1,7 @@
+{
+ "doctype": "Dashboard Chart Source",
+ "name": "Hospital Audit Clinical Compliance Source",
+ "source_name": "Hospital Audit Clinical Compliance Source",
+ "module": "Hms Tz",
+ "timeseries": 0
+}

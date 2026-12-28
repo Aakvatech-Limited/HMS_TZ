@@ -1,0 +1,54 @@
+{
+ "doctype": "Dashboard",
+ "name": "Hospital Audit Management Overview",
+ "dashboard_name": "Hospital Audit Management Overview",
+ "module": "Hms Tz",
+ "is_standard": 1,
+ "is_default": 0,
+ "charts": [
+  {
+   "chart": "Hospital Audit Adoption Trend",
+   "width": "Half"
+  },
+  {
+   "chart": "Hospital Audit Module Usage Trend",
+   "width": "Half"
+  },
+  {
+   "chart": "Hospital Audit Clinical Compliance Trend",
+   "width": "Half"
+  },
+  {
+   "chart": "Hospital Audit Revenue Assurance Trend",
+   "width": "Half"
+  },
+  {
+   "chart": "Hospital Audit Pharmacy and Stores Trend",
+   "width": "Half"
+  },
+  {
+   "chart": "Hospital Audit Internal Controls Trend",
+   "width": "Half"
+  }
+ ],
+ "cards": [
+  {
+   "card": "Hospital Audit Adoption 90 Days"
+  },
+  {
+   "card": "Hospital Audit Module Usage 90 Days"
+  },
+  {
+   "card": "Hospital Audit Clinical Compliance 90 Days"
+  },
+  {
+   "card": "Hospital Audit Revenue Assurance 90 Days"
+  },
+  {
+   "card": "Hospital Audit Pharmacy and Stores 90 Days"
+  },
+  {
+   "card": "Hospital Audit Internal Controls 90 Days"
+  }
+ ]
+}

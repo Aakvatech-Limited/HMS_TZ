@@ -1,0 +1,7 @@
+{
+ "doctype": "Dashboard Chart Source",
+ "name": "Hospital Audit Revenue Assurance Source",
+ "source_name": "Hospital Audit Revenue Assurance Source",
+ "module": "Hms Tz",
+ "timeseries": 0
+}
