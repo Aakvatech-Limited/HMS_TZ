@@ -118,3 +118,20 @@ class TestSetupWorkflows(FrappeTestCase):
 		for document_type in ("Therapy Session", "Delivery Note"):
 			states = self.get_workflow(document_type).states
 			self.assertNotIn("2", [str(row.doc_status) for row in states])
+
+	def test_status_can_change_after_submit_where_a_transition_sets_it(self):
+		for name in frappe.get_all(
+			"Property Setter",
+			filters={
+				"doc_type": ["in", self.doctypes],
+				"field_name": "status",
+				"property": "allow_on_submit",
+			},
+			pluck="name",
+		):
+			frappe.delete_doc("Property Setter", name, force=True)
+
+		self.run_step()
+
+		for doctype in ("Lab Test", "Clinical Procedure"):
+			self.assertTrue(frappe.get_meta(doctype).get_field("status").allow_on_submit, doctype)
