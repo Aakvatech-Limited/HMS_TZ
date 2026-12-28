@@ -124,9 +124,13 @@ def create_sales_order_from_encounter(doc, items, allow_md_change_request=False)
 			"price_list",
 		)
 	if not price_list:
-		price_list = frappe.get_cached_value("Company", doc.get("company"), "default_price_list")
+		price_list = frappe.get_cached_value("HMS TZ Setting", doc.get("company"), "default_price_list")
 	if not price_list:
-		frappe.throw("Please set Price List in Mode of Payment or Company")
+		frappe.throw(
+			_(
+				"Please set Price List in Mode of Payment or Default Price List in HMS TZ Setting for {0}"
+			).format(doc.get("company"))
+		)
 
 	mobile = frappe.get_cached_value("Patient", doc.get("patient"), "mobile")
 	customer = frappe.get_cached_value("Patient", doc.get("patient"), "customer")
