@@ -167,6 +167,8 @@ const form = reactive({
 const rows = ref([]);
 
 onMounted(async () => {
+  if (!props.defaultPriceList)
+    showError(`Set Default Price List in HMS TZ Setting for ${props.company}`);
   const template = await callMethod(
     DEFAULT_ITEM_TAX_TEMPLATE_METHOD,
     { company: props.company },
