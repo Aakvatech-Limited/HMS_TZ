@@ -9,7 +9,7 @@
  "filters": [],
  "idx": 0,
  "is_standard": "Yes",
- "modified": "2021-07-17 14:56:55.409451",
+ "modified": "2026-12-28 10:30:08.000000",
  "modified_by": "Administrator",
  "module": "Hms Tz",
  "name": "Patient Time Report",
@@ -56,7 +56,7 @@
    "role": "Healthcare Receptionist"
   },
   {
-   "role": "Healthcare Lab Tech"
+   "role": "Healthcare Labetech"
   },
   {
    "role": "Healthcare Head Lab Tech"
