@@ -1,5 +1,6 @@
 import frappe
 from frappe import _
+from frappe.custom.doctype.property_setter.property_setter import make_property_setter
 
 from hms_tz.hms_tz.setup_records.standard_records import load_records
 
@@ -54,6 +55,7 @@ def create_workflow(workflow, state_styles):
 	doc.create_custom_field_for_workflow_state()
 	set_states_from_status(doc)
 	doc.insert(ignore_permissions=True)
+	allow_status_after_submit(doc)
 
 
 def set_states_from_status(workflow):
@@ -75,6 +77,14 @@ def set_states_from_status(workflow):
 			state.state,
 			update_modified=False,
 		)
+
+
+def allow_status_after_submit(workflow):
+	"""A transition of a submitted record sets its status, which Frappe refuses unless the field allows it."""
+	if not any(state.update_field == "status" and str(state.doc_status) == "1" for state in workflow.states):
+		return
+	if not frappe.get_meta(workflow.document_type).get_field("status").allow_on_submit:
+		make_property_setter(workflow.document_type, "status", "allow_on_submit", 1, "Check")
 
 
 def add_role(role):
