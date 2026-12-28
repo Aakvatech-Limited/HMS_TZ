@@ -198,3 +198,11 @@ class TestStandardRecordCreation(FrappeTestCase):
 			)
 			expected = {"encounter_fee": 0, "encounter_fee_item": None, "create_sales_invoice": 0}
 			self.assertEqual(saved, expected)
+
+	def test_every_mtuha_diagnosis_is_created(self):
+		names = [row["mtuha"] for row in load_records("mtuha.json")]
+		for name in names:
+			frappe.delete_doc("MTUHA", name, force=True, ignore_missing=True)
+		results = create_for("_Test Company")
+		self.assertEqual(results["MTUHA"][3], len(names))
+		self.assertEqual(set(names) - set(frappe.get_all("MTUHA", pluck="name")), set())
