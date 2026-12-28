@@ -33,8 +33,8 @@ class TestSetupClinicRules(FrappeTestCase):
 		progress = FakeProgress()
 		return set_clinic_rules(self.setting.name, progress), progress
 
-	def test_step_runs_last_in_the_runner(self):
-		self.assertEqual(SETUP_RUNNER_STEPS[-1]["key"], "clinic_rules")
+	def test_step_runs_before_the_workflows(self):
+		self.assertEqual(SETUP_RUNNER_STEPS[-2]["key"], "clinic_rules")
 
 	def test_clinic_values_are_set_on_existing_fields(self):
 		self.run_step()

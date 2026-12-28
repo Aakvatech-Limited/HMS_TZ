@@ -6,6 +6,7 @@ from hms_tz.hms_tz.doctype.setup_status.clinic_rules import CLINIC_RULES_STEP
 from hms_tz.hms_tz.doctype.setup_status.foundation import FOUNDATION_STEP
 from hms_tz.hms_tz.doctype.setup_status.setup_status import get_setup_status
 from hms_tz.hms_tz.setup_records.standard_records import get_standard_record_steps
+from hms_tz.hms_tz.setup_records.workflows import WORKFLOWS_STEP
 
 # Steps that Start setup runs in order. Each method takes (hms_tz_setting, progress, **kwargs) and
 # returns a short text of what it holds. A step must only add what is missing and never change
@@ -14,6 +15,7 @@ SETUP_RUNNER_STEPS = [
 	FOUNDATION_STEP,
 	*get_standard_record_steps(),
 	CLINIC_RULES_STEP,
+	WORKFLOWS_STEP,
 ]
 
 # Other installed apps add steps of the same shape to their hooks.py; they run after the HMS TZ steps:
@@ -63,17 +65,28 @@ def get_runner_step(key):
 
 def sync_run_steps(status):
 	"""Keep one run step row per runner step, in runner order, without losing the results of earlier runs."""
+	steps = get_runner_steps()
+	wanted = [(step["key"], step["label"], step["app"]) for step in steps]
+	if get_run_step_keys(status) == wanted:
+		return
+	# The setup page and its sidebar load together, so lock and reload before saving.
+	status.flags.for_update = True
+	status.reload()
+	if get_run_step_keys(status) == wanted:
+		return
 	rows = {row.step: row for row in status.run_steps}
-	before = [(row.step, row.label, row.app) for row in status.run_steps]
 	status.set("run_steps", [])
-	for step in get_runner_steps():
+	for step in steps:
 		row = rows.get(step["key"])
 		status.append("run_steps", row.as_dict() if row else {"step": step["key"], "status": "Waiting"})
 		status.run_steps[-1].update(
 			{"label": step["label"], "app": step["app"], "idx": len(status.run_steps)}
 		)
-	if [(row.step, row.label, row.app) for row in status.run_steps] != before:
-		status.save(ignore_permissions=True)
+	status.save(ignore_permissions=True)
+
+
+def get_run_step_keys(status):
+	return [(row.step, row.label, row.app) for row in status.run_steps]
 
 
 def get_job_id(setting):

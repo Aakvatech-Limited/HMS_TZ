@@ -1,0 +1,420 @@
+{
+	"state_styles": {
+		"Cancelled": "",
+		"Changes Made": "Danger",
+		"Changes Requested": "",
+		"Completed": "Success",
+		"Draft": "Danger",
+		"In Progress": "Primary",
+		"Is Return": "",
+		"Lab Results Reviewed": "Success",
+		"Lab Test Requested": "Danger",
+		"Not Serviced": "Warning",
+		"Pending": "Primary",
+		"Return Issued": "",
+		"Sample Analyzed": "Primary",
+		"Sample Collected": "Primary",
+		"Submitted": "Success",
+		"Submitted but Not Serviced": "Danger"
+	},
+	"workflows": [
+		{
+			"workflow_name": "Lab",
+			"document_type": "Lab Test",
+			"states": [
+				{
+					"state": "Lab Test Requested",
+					"doc_status": "0",
+					"allow_edit": "Healthcare Labetech"
+				},
+				{
+					"state": "Not Serviced",
+					"doc_status": "0",
+					"allow_edit": "System Manager",
+					"update_field": "status",
+					"update_value": "Not Serviced"
+				},
+				{
+					"state": "Sample Collected",
+					"doc_status": "0",
+					"allow_edit": "Healthcare Labetech"
+				},
+				{
+					"state": "Sample Analyzed",
+					"doc_status": "0",
+					"allow_edit": "Healthcare Labetech"
+				},
+				{
+					"state": "Lab Results Reviewed",
+					"doc_status": "1",
+					"allow_edit": "Healthcare Labetech"
+				},
+				{
+					"state": "Submitted but Not Serviced",
+					"doc_status": "1",
+					"allow_edit": "System Manager",
+					"update_field": "status",
+					"update_value": "Not Serviced"
+				},
+				{
+					"state": "Cancelled",
+					"doc_status": "2",
+					"allow_edit": "System Manager"
+				}
+			],
+			"transitions": [
+				{
+					"state": "Lab Test Requested",
+					"action": "Collect",
+					"next_state": "Sample Collected",
+					"allowed": "Healthcare Labetech"
+				},
+				{
+					"state": "Lab Test Requested",
+					"action": "Not Serviced",
+					"next_state": "Not Serviced",
+					"allowed": "LRPMT Returns"
+				},
+				{
+					"state": "Sample Collected",
+					"action": "Analyze",
+					"next_state": "Sample Analyzed",
+					"allowed": "Healthcare Labetech"
+				},
+				{
+					"state": "Sample Collected",
+					"action": "Not Serviced",
+					"next_state": "Not Serviced",
+					"allowed": "LRPMT Returns"
+				},
+				{
+					"state": "Sample Analyzed",
+					"action": "Review",
+					"next_state": "Lab Results Reviewed",
+					"allowed": "Healthcare Labetech"
+				},
+				{
+					"state": "Sample Analyzed",
+					"action": "Reject",
+					"next_state": "Lab Test Requested",
+					"allowed": "Healthcare Labetech"
+				},
+				{
+					"state": "Sample Analyzed",
+					"action": "Not Serviced",
+					"next_state": "Not Serviced",
+					"allowed": "LRPMT Returns"
+				},
+				{
+					"state": "Lab Results Reviewed",
+					"action": "Not Serviced",
+					"next_state": "Submitted but Not Serviced",
+					"allowed": "LRPMT Returns"
+				},
+				{
+					"state": "Lab Results Reviewed",
+					"action": "Cancel",
+					"next_state": "Cancelled",
+					"allowed": "System Manager"
+				}
+			]
+		},
+		{
+			"workflow_name": "Radiology",
+			"document_type": "Radiology Examination",
+			"states": [
+				{
+					"state": "Draft",
+					"doc_status": "0",
+					"allow_edit": "System Manager"
+				},
+				{
+					"state": "Not Serviced",
+					"doc_status": "0",
+					"allow_edit": "System Manager"
+				},
+				{
+					"state": "Submitted",
+					"doc_status": "1",
+					"allow_edit": "Healthcare Radiologist"
+				},
+				{
+					"state": "Submitted but Not Serviced",
+					"doc_status": "1",
+					"allow_edit": "System Manager"
+				}
+			],
+			"transitions": [
+				{
+					"state": "Draft",
+					"action": "Submit",
+					"next_state": "Submitted",
+					"allowed": "Healthcare Radiologist"
+				},
+				{
+					"state": "Draft",
+					"action": "Not Serviced",
+					"next_state": "Not Serviced",
+					"allowed": "LRPMT Returns"
+				},
+				{
+					"state": "Submitted",
+					"action": "Not Serviced",
+					"next_state": "Submitted but Not Serviced",
+					"allowed": "LRPMT Returns"
+				}
+			]
+		},
+		{
+			"workflow_name": "Procedure",
+			"document_type": "Clinical Procedure",
+			"states": [
+				{
+					"state": "Draft",
+					"doc_status": "0",
+					"allow_edit": "Healthcare Practitioner"
+				},
+				{
+					"state": "Not Serviced",
+					"doc_status": "0",
+					"allow_edit": "System Manager",
+					"update_field": "status",
+					"update_value": "Not Serviced"
+				},
+				{
+					"state": "Pending",
+					"doc_status": "1",
+					"allow_edit": "Healthcare Practitioner"
+				},
+				{
+					"state": "In Progress",
+					"doc_status": "1",
+					"allow_edit": "Healthcare Practitioner",
+					"update_field": "status",
+					"update_value": "In Progress"
+				},
+				{
+					"state": "Completed",
+					"doc_status": "1",
+					"allow_edit": "Healthcare Practitioner",
+					"update_field": "status",
+					"update_value": "Completed"
+				},
+				{
+					"state": "Submitted but Not Serviced",
+					"doc_status": "1",
+					"allow_edit": "System Manager",
+					"update_field": "status",
+					"update_value": "Not Serviced"
+				}
+			],
+			"transitions": [
+				{
+					"state": "Draft",
+					"action": "Submit",
+					"next_state": "Pending",
+					"allowed": "Healthcare Practitioner"
+				},
+				{
+					"state": "Draft",
+					"action": "Not Serviced",
+					"next_state": "Not Serviced",
+					"allowed": "LRPMT Returns"
+				},
+				{
+					"state": "Pending",
+					"action": "Start",
+					"next_state": "In Progress",
+					"allowed": "Healthcare Practitioner"
+				},
+				{
+					"state": "In Progress",
+					"action": "Complete",
+					"next_state": "Completed",
+					"allowed": "Healthcare Practitioner"
+				},
+				{
+					"state": "Pending",
+					"action": "Not Serviced",
+					"next_state": "Submitted but Not Serviced",
+					"allowed": "LRPMT Returns"
+				},
+				{
+					"state": "In Progress",
+					"action": "Not Serviced",
+					"next_state": "Submitted but Not Serviced",
+					"allowed": "LRPMT Returns"
+				},
+				{
+					"state": "Completed",
+					"action": "Not Serviced",
+					"next_state": "Submitted but Not Serviced",
+					"allowed": "LRPMT Returns"
+				}
+			]
+		},
+		{
+			"workflow_name": "Therapy",
+			"document_type": "Therapy Session",
+			"states": [
+				{
+					"state": "Draft",
+					"doc_status": "0",
+					"allow_edit": "Healthcare Practitioner"
+				},
+				{
+					"state": "Not Serviced",
+					"doc_status": "0",
+					"allow_edit": "Healthcare Administrator"
+				},
+				{
+					"state": "Submitted",
+					"doc_status": "1",
+					"allow_edit": "Healthcare Practitioner"
+				},
+				{
+					"state": "Submitted but Not Serviced",
+					"doc_status": "1",
+					"allow_edit": "Healthcare Administrator"
+				}
+			],
+			"transitions": [
+				{
+					"state": "Draft",
+					"action": "Not Serviced",
+					"next_state": "Not Serviced",
+					"allowed": "LRPMT Returns"
+				},
+				{
+					"state": "Draft",
+					"action": "Submit",
+					"next_state": "Submitted",
+					"allowed": "Healthcare Practitioner"
+				},
+				{
+					"state": "Submitted",
+					"action": "Not Serviced",
+					"next_state": "Submitted but Not Serviced",
+					"allowed": "LRPMT Returns"
+				}
+			]
+		},
+		{
+			"workflow_name": "Dispensing",
+			"document_type": "Delivery Note",
+			"states": [
+				{
+					"state": "Draft",
+					"doc_status": "0",
+					"allow_edit": "Healthcare Pharmacist"
+				},
+				{
+					"state": "Changes Requested",
+					"doc_status": "0",
+					"allow_edit": "System Manager"
+				},
+				{
+					"state": "Changes Made",
+					"doc_status": "0",
+					"allow_edit": "Healthcare Pharmacist"
+				},
+				{
+					"state": "Not Serviced",
+					"doc_status": "0",
+					"allow_edit": "System Manager"
+				},
+				{
+					"state": "Submitted",
+					"doc_status": "1",
+					"allow_edit": "System Manager"
+				},
+				{
+					"state": "Return Issued",
+					"doc_status": "1",
+					"allow_edit": "Healthcare Pharmacist"
+				},
+				{
+					"state": "Is Return",
+					"doc_status": "1",
+					"allow_edit": "System Manager"
+				}
+			],
+			"transitions": [
+				{
+					"state": "Draft",
+					"action": "Submit",
+					"next_state": "Submitted",
+					"allowed": "Healthcare Pharmacist"
+				},
+				{
+					"state": "Draft",
+					"action": "Return",
+					"next_state": "Is Return",
+					"allowed": "LRPMT Returns",
+					"condition": "doc.is_return == 1"
+				},
+				{
+					"state": "Submitted",
+					"action": "Issue Returns",
+					"next_state": "Return Issued",
+					"allowed": "LRPMT Returns"
+				},
+				{
+					"state": "Draft",
+					"action": "Request Changes",
+					"next_state": "Changes Requested",
+					"allowed": "Healthcare Pharmacist",
+					"condition": "doc.reference_doctype == \"Patient Encounter\""
+				},
+				{
+					"state": "Draft",
+					"action": "Make Changes",
+					"next_state": "Changes Made",
+					"allowed": "Healthcare Practitioner"
+				},
+				{
+					"state": "Draft",
+					"action": "Not Serviced",
+					"next_state": "Not Serviced",
+					"allowed": "LRPMT Returns"
+				},
+				{
+					"state": "Changes Requested",
+					"action": "Make Changes",
+					"next_state": "Changes Made",
+					"allowed": "Healthcare Practitioner"
+				},
+				{
+					"state": "Changes Requested",
+					"action": "Not Serviced",
+					"next_state": "Not Serviced",
+					"allowed": "LRPMT Returns"
+				},
+				{
+					"state": "Changes Made",
+					"action": "Submit",
+					"next_state": "Submitted",
+					"allowed": "Healthcare Pharmacist"
+				},
+				{
+					"state": "Changes Made",
+					"action": "Request Changes",
+					"next_state": "Changes Requested",
+					"allowed": "Healthcare Pharmacist"
+				},
+				{
+					"state": "Changes Made",
+					"action": "Not Serviced",
+					"next_state": "Not Serviced",
+					"allowed": "LRPMT Returns"
+				},
+				{
+					"state": "Not Serviced",
+					"action": "Reject",
+					"next_state": "Draft",
+					"allowed": "System Manager"
+				}
+			]
+		}
+	]
+}
