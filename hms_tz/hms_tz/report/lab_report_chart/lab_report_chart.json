@@ -10,7 +10,7 @@
  "idx": 0,
  "is_standard": "Yes",
  "letter_head": "SHM-Hospital Letter Head",
- "modified": "2021-07-26 11:28:31.285099",
+ "modified": "2026-12-28 10:30:08.000000",
  "modified_by": "Administrator",
  "module": "Hms Tz",
  "name": "Lab Report Chart",
@@ -36,7 +36,7 @@
    "role": "Healthcare Nursing"
   },
   {
-   "role": "Healthcare Lab Tech"
+   "role": "Healthcare Labetech"
   },
   {
    "role": "Healthcare Head Lab Tech"
