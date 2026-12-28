@@ -259,11 +259,18 @@ class TestSalesOrders(FrappeTestCase):
 			)
 
 	def test_list_offers_the_company_price_list(self):
-		frappe.db.set_value("Company", COMPANY, "default_price_list", "_Test SO Dialog Cash")
+		insert("HMS TZ Setting", COMPANY, company=COMPANY, default_price_list="_Test SO Dialog Cash")
 
 		page = sales_orders.get_sales_orders(COMPANY, today(), today())
 
 		self.assertEqual(page["default_price_list"], "_Test SO Dialog Cash")
+
+	def test_list_has_no_price_list_without_the_hms_tz_setting_value(self):
+		frappe.db.set_single_value("Selling Settings", "selling_price_list", "_Test SO Dialog Selling")
+
+		page = sales_orders.get_sales_orders(COMPANY, today(), today())
+
+		self.assertIsNone(page["default_price_list"])
 
 	def test_item_tax_template_adds_its_tax_rows(self):
 		frappe.db.set_single_value("Accounts Settings", "add_taxes_from_item_tax_template", 1)
