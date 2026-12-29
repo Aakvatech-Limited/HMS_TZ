@@ -1,3 +1,5 @@
+from unittest.mock import patch
+
 import frappe
 from frappe.tests.utils import FrappeTestCase
 from frappe.utils import add_to_date
@@ -59,6 +61,15 @@ class TestClaimLock(FrappeTestCase):
 		nested.acquire()
 		nested.release()
 		self.assertTrue(self.other_request.value)
+
+	def test_new_claim_saves_without_a_lock(self):
+		# The Desk form sends a new claim with no name, scheduled creation with __islocal only
+		for doctype in ("NHIF Patient Claim", "Jubilee Patient Claim"):
+			claim = frappe.new_doc(doctype)
+			with patch.object(type(claim), "insert") as insert:
+				claim.save()
+			insert.assert_called_once()
+			self.assertFalse(get_held_claim_locks())
 
 	def test_submit_needs_claim_items(self):
 		self.assertRaisesRegex(

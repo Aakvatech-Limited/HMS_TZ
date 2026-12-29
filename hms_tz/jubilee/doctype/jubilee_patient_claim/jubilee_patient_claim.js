@@ -16,7 +16,7 @@ frappe.ui.form.on("Jubilee Patient Claim", {
   refresh: function (frm) {
     $("[data-action='delete_all_rows']").hide();
 
-    if (frm.doc.docstatus === 0 && frm.doc.authorization_no) {
+    if (!frm.is_new() && frm.doc.docstatus === 0 && frm.doc.authorization_no) {
       frm.add_custom_button(__("Re-concile Repeated Items"), () => {
         frappe
           .call({
