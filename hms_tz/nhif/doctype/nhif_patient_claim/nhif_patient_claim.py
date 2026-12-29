@@ -1361,6 +1361,7 @@ def reconcile_repeated_items(claim_no):
 			return unique_items
 
 	claim_doc = frappe.get_cached_doc("NHIF Patient Claim", claim_no)
+	claim_doc.check_permission("write")
 	claim_doc.allow_changes = 1
 	claim_doc.nhif_patient_claim_item = reconcile_items(claim_doc.nhif_patient_claim_item)
 	claim_doc.original_nhif_patient_claim_item = reconcile_items(claim_doc.original_nhif_patient_claim_item)
