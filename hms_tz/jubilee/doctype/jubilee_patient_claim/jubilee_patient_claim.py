@@ -1109,6 +1109,8 @@ class JubileePatientClaim(ClaimDocument):
 
 	@frappe.whitelist()
 	def reconcile_repeated_items(self):
+		self.check_permission("write")
+
 		def reconcile_items(claim_items):
 			unique_items = []
 			repeated_items = []
