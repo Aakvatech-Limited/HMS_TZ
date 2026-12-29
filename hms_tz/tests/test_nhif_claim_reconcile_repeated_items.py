@@ -64,6 +64,11 @@ class TestNHIFClaimReconcileRepeatedItems(FrappeTestCase):
 		self.assertEqual(self.get_quantities("nhif_patient_claim_item"), [8])
 		self.assertEqual(self.get_quantities("original_nhif_patient_claim_item"), [8])
 
+	def test_reconcile_needs_write_permission(self):
+		with self.set_user("Guest"):
+			self.assertRaises(frappe.PermissionError, reconcile_repeated_items, CLAIM_NAME)
+		self.assertEqual(len(self.get_quantities("nhif_patient_claim_item")), 8)
+
 	def test_saving_reconciled_claim_does_not_copy_rows_to_original(self):
 		reconcile_repeated_items(CLAIM_NAME)
 		for _ in range(3):
