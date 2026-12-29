@@ -10,6 +10,7 @@ from hms_tz.nhif.api.patient_appointment import (
 	change_visit_type,
 	get_cash_amount,
 	get_consulting_charge_item,
+	get_practitioner_service_unit,
 	is_booking_by_department,
 	validate_cancellable,
 	validate_cash_billing,
@@ -236,6 +237,10 @@ def update_appointment(
 		return False
 
 	change_visit_type(appointment_doc, visit_type)
+	if "practitioner" in changes or "appointment_date" in changes:
+		set_service_unit_of_practitioner(
+			appointment_doc, changes.get("practitioner") or appointment_doc.practitioner, new_appointment_date
+		)
 	if changes:
 		appointment_doc.update(changes)
 		appointment_doc.save(ignore_permissions=True)
@@ -329,6 +334,19 @@ def set_department_of_practitioner(appointment_doc, practitioner):
 		"Patient Appointment", appointment_doc.name, "department", department, update_modified=False
 	)
 	appointment_doc.department = department
+
+
+def set_service_unit_of_practitioner(appointment_doc, practitioner, date):
+	"""The service unit follows a new practitioner or date; written first, as the department is."""
+	if not practitioner:
+		return
+	service_unit = get_practitioner_service_unit(practitioner, date, appointment_doc.company)
+	if not service_unit or service_unit == appointment_doc.service_unit:
+		return
+	frappe.db.set_value(
+		"Patient Appointment", appointment_doc.name, "service_unit", service_unit, update_modified=False
+	)
+	appointment_doc.service_unit = service_unit
 
 
 def validate_editable(appointment_doc):
