@@ -216,7 +216,9 @@ def set_department_practitioner(doc, method):
 			"Healthcare Practitioner", doc.practitioner, "department"
 		)
 		if not doc.healthcare_service_unit:
-			doc.healthcare_service_unit = get_practitioner_service_unit(doc.practitioner, doc.encounter_date)
+			doc.healthcare_service_unit = get_practitioner_service_unit(
+				doc.practitioner, doc.encounter_date, doc.company
+			)
 
 
 def validate_department_practitioner(doc, method):
