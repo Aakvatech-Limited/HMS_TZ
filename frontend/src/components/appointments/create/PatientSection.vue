@@ -83,14 +83,11 @@
             @change="(value) => (form.newPatient[field.name] = value)"
           />
         </div>
-        <div>
-          <FieldLabel label="Patient signature" />
-          <SignaturePad
-            v-model="form.newPatient.patient_signature"
-            :width="300"
-            :height="90"
-          />
-        </div>
+      </div>
+      <!-- A signature pad moves the pointer over the whole screen, so a small box is too small to sign in -->
+      <div class="mx-auto w-full max-w-[720px]">
+        <FieldLabel label="Patient signature" />
+        <SignaturePad v-model="form.newPatient.patient_signature" />
       </div>
       <details class="text-sm text-gray-600">
         <summary class="cursor-pointer font-medium">
