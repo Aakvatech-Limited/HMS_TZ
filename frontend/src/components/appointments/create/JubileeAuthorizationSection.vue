@@ -8,9 +8,6 @@
             : "Insurance details"
         }}
       </h3>
-      <Badge v-if="form.payment === 'Jubilee'" theme="amber" variant="subtle">
-        Jubilee only
-      </Badge>
     </div>
 
     <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:items-end">
