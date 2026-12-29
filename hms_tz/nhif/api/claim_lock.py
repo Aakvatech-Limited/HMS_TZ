@@ -96,6 +96,10 @@ class ClaimDocument(Document):
 	"""Base controller for patient claims: every save and submit runs inside a ClaimLock."""
 
 	def _save(self, *args, **kwargs):
+		# A new claim has no saved row to compare or lock; Frappe inserts it from here
+		if self.is_new() or not self.name:
+			return super()._save(*args, **kwargs)
+
 		lock = ClaimLock(self)
 		lock.acquire()
 		try:
