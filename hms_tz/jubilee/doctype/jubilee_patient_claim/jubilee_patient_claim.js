@@ -21,15 +21,13 @@ frappe.ui.form.on("Jubilee Patient Claim", {
         frappe
           .call({
             method: "reconcile_repeated_items",
-            args: {
-              self: frm.doc,
-            },
+            doc: frm.doc,
             freeze: true,
             freeze_message: __('<i class="fa fa-spinner fa-spin fa-4x"></i>'),
           })
           .then((r) => {
             if (r.message) {
-              frm.refresh();
+              frm.reload_doc();
             }
           });
       });
