@@ -26,6 +26,13 @@ from hms_tz.nhif.api.healthcare_utils import get_discount_percent, get_item_rate
 def before_insert(doc, method):
 	validate_patient_can_book(doc.patient)
 	get_patient_customer(doc.patient)
+	set_service_unit(doc)
+
+
+def set_service_unit(doc):
+	"""The Desk sets the unit from the picked slot; the appointments page and server inserts send none."""
+	if doc.practitioner and not doc.service_unit:
+		doc.service_unit = get_practitioner_service_unit(doc.practitioner, doc.appointment_date, doc.company)
 
 
 def validate_patient_can_book(patient):
@@ -529,6 +536,13 @@ def make_encounter(doc, method):
 	encounter_doc.encounter_time = nowtime()
 	encounter_doc.encounter_category = "Appointment"
 	encounter_doc.poc_reference_no = ""
+	# Appointments booked without a unit; otherwise the unit is fetched from the appointment on save
+	if encounter_doc.practitioner and not frappe.db.get_value(
+		"Patient Appointment", source_name, "service_unit"
+	):
+		encounter_doc.healthcare_service_unit = get_practitioner_service_unit(
+			encounter_doc.practitioner, _date, encounter_doc.company
+		)
 
 	encounter_doc.save(ignore_permissions=True)
 	frappe.msgprint(_(f"Patient Encounter {encounter_doc.name} created"))
@@ -1011,7 +1025,7 @@ def sync_department_appointment(encounter):
 			"practitioner_name": encounter_doc.practitioner_name,
 			"department": encounter_doc.medical_department,
 			"service_unit": get_practitioner_service_unit(
-				encounter_doc.practitioner, encounter_doc.encounter_date
+				encounter_doc.practitioner, encounter_doc.encounter_date, encounter_doc.company
 			),
 		}
 		# department and service_unit are set only once on the form, so they are written directly.
@@ -1035,18 +1049,27 @@ def sync_department_appointment(encounter):
 		)
 
 
-def get_practitioner_service_unit(practitioner, date):
-	"""The service unit of the practitioner on the date, from the sources the appointment uses: a present
-	Practitioner Availability event, else the practitioner's schedule row for the weekday."""
-	from hms_tz.hms_tz.doctype.patient_appointment.patient_appointment import get_present_event
+def get_practitioner_service_unit(practitioner, date, company):
+	"""The service unit of the practitioner on the date in the company, from the sources the appointment uses:
+	a present Practitioner Availability event, else the practitioner's schedule row for the weekday."""
+	from hms_tz.hms_tz.doctype.patient_appointment.patient_appointment import (
+		get_present_event,
+		remove_events_by_repeat_on,
+	)
+
+	def is_of_company(service_unit):
+		return frappe.get_cached_value("Healthcare Service Unit", service_unit, "company") == company
 
 	date = getdate(date)
-	for event in get_present_event(practitioner, date):
-		if event.service_unit:
+	events = get_present_event(practitioner, date) or []
+	# A repeating event counts only on the days it repeats on, as for the Desk slots
+	repeating, repeating_today = remove_events_by_repeat_on(events, date)
+	for event in [event for event in events if event not in repeating] + repeating_today:
+		if event.service_unit and is_of_company(event.service_unit):
 			return event.service_unit
 	weekday = date.strftime("%A")
 	for row in frappe.get_cached_doc("Healthcare Practitioner", practitioner).practitioner_schedules:
-		if row.service_unit and row.schedule:
+		if row.service_unit and row.schedule and is_of_company(row.service_unit):
 			time_slots = frappe.get_cached_doc("Practitioner Schedule", row.schedule).time_slots
 			if any(slot.day == weekday for slot in time_slots):
 				return row.service_unit
