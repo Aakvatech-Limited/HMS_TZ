@@ -68,6 +68,12 @@ class TestJubileeClaimReconcileRepeatedItems(FrappeTestCase):
 		self.get_claim().reconcile_repeated_items()
 		self.assertEqual(self.get_quantities("original_jubilee_patient_claim_item"), [8])
 
+	def test_reconcile_needs_write_permission(self):
+		claim = self.get_claim()
+		with self.set_user("Guest"):
+			self.assertRaises(frappe.PermissionError, claim.reconcile_repeated_items)
+		self.assertEqual(len(self.get_quantities("jubilee_patient_claim_item")), 8)
+
 	def test_new_claim_row_is_still_copied_to_original(self):
 		claim = self.get_claim()
 		claim.append("jubilee_patient_claim_item", claim_row("_PP-NEW", item_code="5064", unit_price=150000))
