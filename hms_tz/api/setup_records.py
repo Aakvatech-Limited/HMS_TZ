@@ -13,6 +13,7 @@ from hms_tz.hms_tz.setup_screens.insurer_codes import InsurerCodes
 from hms_tz.hms_tz.setup_screens.jubilee_update import JubileeUpdate
 from hms_tz.hms_tz.setup_screens.lab_test_template import LabTestTemplate
 from hms_tz.hms_tz.setup_screens.medication import Medication
+from hms_tz.hms_tz.setup_screens.mode_of_payment import ModeOfPayment
 from hms_tz.hms_tz.setup_screens.nhif_item import NHIFItem
 from hms_tz.hms_tz.setup_screens.nhif_scheme import NHIFScheme
 from hms_tz.hms_tz.setup_screens.nhif_template_mapping import NHIFTemplateMapping
@@ -40,6 +41,7 @@ SCREENS = {
 	"consultation_items": ConsultationItem,
 	"nhif_templates": NHIFTemplateMapping,
 	"insurer_codes": InsurerCodes,
+	"modes_of_payment": ModeOfPayment,
 }
 
 
