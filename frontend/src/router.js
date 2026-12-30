@@ -148,6 +148,12 @@ const routes = [
     props: { screen: "nhif_templates" },
   },
   {
+    path: "/setup/user-permissions",
+    name: "UserPermissions",
+    component: () => import("@/pages/SetupRecords.vue"),
+    props: { screen: "user_permissions" },
+  },
+  {
     path: "/setup/run",
     name: "SetupRun",
     component: () => import("@/pages/SetupRun.vue"),
