@@ -551,9 +551,11 @@ const title = computed(
 );
 usePageMeta(() => ({ title: `${title.value} - HMS TZ` }));
 
-// A password is never read back, so it has no list column.
+// A password is never read back and a form_only field is never listed, so neither has a list column.
 const listFields = computed(() =>
-  screen.data.fields.filter((field) => field.fieldtype !== "Password")
+  screen.data.fields.filter(
+    (field) => field.fieldtype !== "Password" && !field.form_only
+  )
 );
 
 const dialogSections = computed(() => {
