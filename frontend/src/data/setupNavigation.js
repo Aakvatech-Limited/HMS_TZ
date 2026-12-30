@@ -39,6 +39,17 @@ export const SETUP_GROUPS = [
     ],
   },
   {
+    label: "Staff",
+    screens: [
+      {
+        label: "Users",
+        route: "Users",
+        icon: "lucide-user-plus",
+        step: "User",
+      },
+    ],
+  },
+  {
     label: "Insurance",
     screens: [
       {
