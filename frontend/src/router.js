@@ -148,6 +148,12 @@ const routes = [
     props: { screen: "nhif_templates" },
   },
   {
+    path: "/setup/modes-of-payment",
+    name: "ModesOfPayment",
+    component: () => import("@/pages/SetupRecords.vue"),
+    props: { screen: "modes_of_payment" },
+  },
+  {
     path: "/setup/run",
     name: "SetupRun",
     component: () => import("@/pages/SetupRun.vue"),
