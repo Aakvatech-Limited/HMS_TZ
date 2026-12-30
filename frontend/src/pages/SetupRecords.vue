@@ -591,8 +591,8 @@ function selectCompany(value) {
 }
 
 function reloadWithSidebar() {
-  records.reload();
   layout.value.reload();
+  return records.reload();
 }
 
 function openRecord(record) {
@@ -636,7 +636,7 @@ async function save() {
     const label = capitalize(screen.data.label);
     showSuccess(editing.value ? `${label} saved` : `${label} added`);
     dialogOpen.value = false;
-    await records.reload();
+    await reloadWithSidebar();
   } catch (error) {
     showError(serverErrorText(error));
   } finally {
@@ -690,7 +690,7 @@ async function importFile(file) {
       company: company.value,
       file_url: file.file_url,
     });
-    await records.reload();
+    await reloadWithSidebar();
   } catch (error) {
     showError(serverErrorText(error));
   } finally {
