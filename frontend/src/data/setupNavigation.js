@@ -42,6 +42,12 @@ export const SETUP_GROUPS = [
     label: "Billing",
     screens: [
       {
+        label: "Modes of payment",
+        route: "ModesOfPayment",
+        icon: "lucide-credit-card",
+        step: "Mode of Payment",
+      },
+      {
         label: "POS profiles",
         route: "POSProfiles",
         icon: "lucide-shopping-cart",
