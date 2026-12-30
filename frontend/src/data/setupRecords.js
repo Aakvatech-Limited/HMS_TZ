@@ -8,10 +8,11 @@ export const getCountText = (count, screen, hasMore = false) => {
   return hasMore ? `First ${text}, filter to see the others` : text;
 };
 
-/** Dialog fields; a set_only_once field, such as the one that names the record, is read only when changing it. */
+/** Dialog fields; a set_only_once field is read only when changing, an add_reqd field required when adding. */
 export const getDialogFields = (fields, isEditing, isReadOnly = false) =>
   fields.map((field) => ({
     ...field,
+    reqd: field.reqd || (!isEditing && field.add_reqd),
     read_only:
       isReadOnly ||
       field.read_only ||
