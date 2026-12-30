@@ -3,6 +3,7 @@ from functools import cached_property
 import frappe
 from frappe import _
 from frappe.core.doctype.user.user import get_all_roles
+from frappe.email.doctype.email_account.email_account import EmailAccount
 
 from hms_tz.hms_tz.setup_screens.permitted_records import PermittedRecords
 
@@ -14,7 +15,8 @@ class UserAccount(PermittedRecords):
 	"""Setup screen of staff logins: every user except website users, Administrator and Guest.
 
 	Access is given by one role profile, or by roles. Frappe keeps both at a higher permission level, so
-	only users with that level see or change them.
+	only users with that level see or change them. With an outgoing email account a new user gets the welcome
+	email; without one a password is set here.
 	"""
 
 	doctype = "User"
@@ -25,18 +27,27 @@ class UserAccount(PermittedRecords):
 		"last_name": {},
 		"mobile_no": {},
 		"email": {"set_only_once": 1},
-		# The desk hides it once saved by a form rule the screen cannot read.
-		"send_welcome_email": {"set_only_once": 1, "depends_on": None},
-		"new_password": {},
+		"new_password": {"add_reqd": 1},
 	}
 	match_field = "email"
 	import_tables = {"role_profiles": ["role_profile"], "roles": ["role"]}
 
 	@cached_property
+	def has_outgoing_email(self):
+		"""Whether Frappe has a default outgoing account, not counting its stand-in for muted emails."""
+		return bool(
+			EmailAccount.find_one_by_filters(enable_outgoing=1, default_outgoing=1)
+			or EmailAccount.find_from_config()
+		)
+
+	@cached_property
 	def fields(self):
+		fields = super().fields
+		if self.has_outgoing_email:
+			fields = [field for field in fields if field["fieldname"] != "new_password"]
 		permitted = frappe.new_doc(self.doctype)
 		if not permitted.has_permlevel_access_to("roles"):
-			return super().fields
+			return fields
 		read_only = int(not permitted.has_permlevel_access_to("roles", permission_type="write"))
 		role_fields = [
 			{
@@ -52,9 +63,7 @@ class UserAccount(PermittedRecords):
 				"options": get_all_roles(),
 			},
 		]
-		return super().fields + [
-			self.get_screen_field(field, {"read_only": read_only}) for field in role_fields
-		]
+		return fields + [self.get_screen_field(field, {"read_only": read_only}) for field in role_fields]
 
 	@property
 	def export_fieldnames(self):
@@ -83,12 +92,22 @@ class UserAccount(PermittedRecords):
 			record.role_profile = next(iter(profiles.get(record.name, [])), None)
 			record.role_names = ", ".join(sorted(roles.get(record.name, [])))
 
-	def validate(self, doc):
+	def save_record(self, values, name=None):
+		if values.get("new_password") and self.has_outgoing_email:
+			frappe.throw(_("Passwords are not set here; the user resets it by email."))
+		return super().save_record(values, name)
+
+	def validate_staff_user(self, doc):
 		if doc.name in frappe.STANDARD_USERS or (not doc.is_new() and doc.user_type == "Website User"):
 			frappe.throw(_("{0} is not a staff user.").format(doc.name))
+
+	def validate(self, doc):
+		self.validate_staff_user(doc)
 		is_access_changed = self.set_access(doc)
-		if doc.is_new() and not (doc.new_password or doc.send_welcome_email):
-			frappe.throw(_("Set a password or send the welcome email, so the user can log in."))
+		if doc.is_new():
+			doc.send_welcome_email = int(self.has_outgoing_email)
+			if not (self.has_outgoing_email or doc.new_password):
+				frappe.throw(_("Set a password; there is no email account to send the welcome email."))
 		if doc.is_new() or is_access_changed:
 			self.validate_desk_access(doc)
 
