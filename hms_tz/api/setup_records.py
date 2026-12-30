@@ -108,6 +108,8 @@ def get_company_records(screen, company, list_filters=None):
 @frappe.whitelist(methods=["POST"])
 def save_company_record(screen, company, values, name=None):
 	"""Add a record, or change one of the company's records."""
+	# The Error Log keeps the request and redacts top level keys only, not a password inside values.
+	frappe.form_dict.pop("values", None)
 	return get_screen(screen, company).save(frappe.parse_json(values), name)
 
 
