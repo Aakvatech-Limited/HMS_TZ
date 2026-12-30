@@ -148,6 +148,12 @@ const routes = [
     props: { screen: "nhif_templates" },
   },
   {
+    path: "/setup/pos-profiles",
+    name: "POSProfiles",
+    component: () => import("@/pages/SetupRecords.vue"),
+    props: { screen: "pos_profiles" },
+  },
+  {
     path: "/setup/run",
     name: "SetupRun",
     component: () => import("@/pages/SetupRun.vue"),
