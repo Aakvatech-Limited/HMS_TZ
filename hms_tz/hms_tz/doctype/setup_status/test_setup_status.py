@@ -66,6 +66,18 @@ class TestSetupStatus(FrappeTestCase):
 		second.mark_steps_with_records()
 		self.assertTrue(self.is_completed("Medical Department"))
 
+	def test_requests_that_load_together_both_add_a_new_step(self):
+		frappe.db.delete("Setup Status Item", {"parent": SETTING, "document_type": "User"})
+		first, second = self.get_status(), self.get_status()
+		modified = first.modified
+		first.insert_missing_steps()
+		second.insert_missing_steps()
+		status = self.get_status()
+		self.assertEqual([row.document_type for row in status.steps].count("User"), 1)
+		self.assertEqual(status.modified, modified)
+		complete_setup_step(SETTING, "User")
+		self.assertTrue(self.is_completed("User"))
+
 	def test_company_root_group_does_not_count_as_a_room(self):
 		frappe.get_doc(
 			{
