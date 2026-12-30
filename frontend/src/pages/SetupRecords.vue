@@ -184,7 +184,7 @@
               <thead class="border-b text-sm text-gray-600">
                 <tr>
                   <th
-                    v-for="field in screen.data.fields"
+                    v-for="field in listFields"
                     :key="field.fieldname"
                     class="whitespace-nowrap px-6 py-3 font-medium"
                   >
@@ -205,7 +205,7 @@
                   @click="openRecord(record)"
                 >
                   <td
-                    v-for="field in screen.data.fields"
+                    v-for="field in listFields"
                     :key="field.fieldname"
                     class="px-6 py-3 text-gray-900"
                   >
@@ -549,6 +549,11 @@ const title = computed(
 );
 usePageMeta(() => ({ title: `${title.value} - HMS TZ` }));
 
+// A password is never read back, so it has no list column.
+const listFields = computed(() =>
+  screen.data.fields.filter((field) => field.fieldtype !== "Password")
+);
+
 const dialogSections = computed(() => {
   const doctype = screen.data?.doctype;
   const fields = getDialogFields(
@@ -591,8 +596,8 @@ function selectCompany(value) {
 }
 
 function reloadWithSidebar() {
-  records.reload();
   layout.value.reload();
+  return records.reload();
 }
 
 function openRecord(record) {
@@ -636,7 +641,7 @@ async function save() {
     const label = capitalize(screen.data.label);
     showSuccess(editing.value ? `${label} saved` : `${label} added`);
     dialogOpen.value = false;
-    await records.reload();
+    await reloadWithSidebar();
   } catch (error) {
     showError(serverErrorText(error));
   } finally {
@@ -690,7 +695,7 @@ async function importFile(file) {
       company: company.value,
       file_url: file.file_url,
     });
-    await records.reload();
+    await reloadWithSidebar();
   } catch (error) {
     showError(serverErrorText(error));
   } finally {
