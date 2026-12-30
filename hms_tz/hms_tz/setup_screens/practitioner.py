@@ -19,6 +19,7 @@ class Practitioner(CompanyRecords):
 		"last_name": {},
 		"tz_mct_code": {"reqd": 1},
 		"nhif_physician_qualification": {},
+		"bypass_vitals": {},
 		"department": {},
 		"mobile_phone": {},
 		"op_consulting_charge_item": {
