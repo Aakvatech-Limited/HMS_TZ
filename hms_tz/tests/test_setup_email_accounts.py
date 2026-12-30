@@ -115,11 +115,13 @@ class TestSetupEmailAccounts(FrappeTestCase):
 			self.save(self.values())
 		self.assertFalse(frappe.db.exists("Email Account", {"email_id": ADDRESS}))
 
-	def test_the_step_needs_an_account_with_outgoing_enabled(self):
+	def test_the_step_needs_the_default_outgoing_account(self):
 		frappe.db.set_value("Email Account", {"enable_outgoing": 1}, "enable_outgoing", 0)
 		name = self.save(self.values(enable_outgoing=0))
 		self.assertFalse(self.is_step_done())
 		self.save(self.values(), name=name)
+		self.assertFalse(self.is_step_done())
+		self.save(self.values(default_outgoing=1), name=name)
 		self.assertTrue(self.is_step_done())
 		self.save(self.values(enable_outgoing=0), name=name)
 		self.assertFalse(self.is_step_done())
