@@ -166,6 +166,12 @@ const routes = [
     props: { screen: "medical_departments" },
   },
   {
+    path: "/setup/users",
+    name: "Users",
+    component: () => import("@/pages/SetupRecords.vue"),
+    props: { screen: "users" },
+  },
+  {
     path: "/setup/run",
     name: "SetupRun",
     component: () => import("@/pages/SetupRun.vue"),

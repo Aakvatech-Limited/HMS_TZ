@@ -304,7 +304,7 @@ class CompanyRecords:
 			self.company,
 			export_fields=export_fields,
 			export_data=samples == "all" or cint(samples) > 0,
-			export_filters=self.filters,
+			export_filters=self.get_filters(),
 			export_page_length=None if samples == "all" else cint(samples),
 			file_type=file_type,
 		)
