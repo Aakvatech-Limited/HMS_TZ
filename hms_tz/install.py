@@ -22,6 +22,9 @@ ROLES = (
 	"Healthcare Head Pharmacist",
 	"Healthcare Radiologist",
 	"Healthcare Labetech",
+	"Healthcare Nurse",
+	"Healthcare Clinician",
+	"Healthcare Physiotherapy",
 )
 
 
