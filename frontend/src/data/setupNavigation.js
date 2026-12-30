@@ -70,6 +70,12 @@ export const SETUP_GROUPS = [
         icon: "lucide-user-plus",
         step: "User",
       },
+      {
+        label: "User permissions",
+        route: "UserPermissions",
+        icon: "lucide-lock",
+        step: "User Permission",
+      },
     ],
   },
   {

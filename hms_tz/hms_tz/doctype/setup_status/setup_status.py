@@ -33,10 +33,11 @@ SETUP_STEPS = {
 	"Item Customer Detail": None,
 	"POS Profile": ("POS Profile", "company"),
 	"User": None,
+	"User Permission": None,
 }
 
 # Steps ticked by their screen once its work is done, not by the first record of the DocType.
-SCREEN_STEPS = ("Item Customer Detail", "User")
+SCREEN_STEPS = ("Item Customer Detail", "User", "User Permission")
 
 # Steps done only while every enabled template has a service unit of the company, so they can be unticked.
 TEMPLATE_STEPS = tuple(

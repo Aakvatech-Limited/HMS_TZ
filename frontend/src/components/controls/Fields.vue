@@ -68,7 +68,7 @@
       :value="data[section.doctype][field.name]"
       :doctype="field.options"
       :filters="field.filters || {}"
-      @change="(value) => (data[section.doctype][field.name] = value)"
+      @change="(value) => setLinked(field, value)"
       :placeholder="field.placeholder || field.label"
       :onCreate="field.create"
     />
@@ -131,6 +131,16 @@ function setPicked(field, option, isPicked) {
   const others = getPicked(field).filter((value) => value !== option);
   const picked = isPicked ? [...others, option] : others;
   props.data[props.section.doctype][field.name] = picked.join(", ");
+}
+
+// A new DocType makes the value picked from the old one meaningless, as in the desk.
+function setLinked(field, value) {
+  const doc = props.data[props.section.doctype];
+  if (doc[field.name] === value) return;
+  doc[field.name] = value;
+  for (const other of props.section.fields) {
+    if (other.linked_by === field.name) doc[other.name] = "";
+  }
 }
 
 function setSearched(field, value) {
