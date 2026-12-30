@@ -34,6 +34,7 @@ SETUP_STEPS = {
 	"POS Profile": ("POS Profile", "company"),
 	"User": None,
 	"User Permission": None,
+	"Email Account": None,
 }
 
 # Steps ticked by their screen once its work is done, not by the first record of the DocType.
@@ -46,6 +47,9 @@ TEMPLATE_STEPS = tuple(
 	if link == ("Healthcare Company Option", "company")
 )
 
+# Steps checked on every load, so they can be unticked.
+RECHECKED_STEPS = (*TEMPLATE_STEPS, "Email Account")
+
 # Checks ticked once a first record of the service exists; the setup screen of the service shows from then.
 CREATED_CHECKS = {
 	"Lab Test Template": "lab_templates_done",
@@ -56,8 +60,12 @@ CREATED_CHECKS = {
 	CONSULTATION: "consultation_items_done",
 }
 
-# Each company gets a root group automatically, so only rooms count.
-STEP_FILTERS = {"Healthcare Service Unit": [["is_group", "=", 0]]}
+# Each company gets a root group automatically, so only rooms count. Only the default outgoing account
+# sends the welcome email.
+STEP_FILTERS = {
+	"Healthcare Service Unit": [["is_group", "=", 0]],
+	"Email Account": [["enable_outgoing", "=", 1], ["default_outgoing", "=", 1]],
+}
 
 
 class SetupStatus(Document):
@@ -125,13 +133,14 @@ class SetupStatus(Document):
 	def mark_steps_with_records(self):
 		"""Tick each open step whose DocType already has a record for the setting's company.
 
-		A template step is checked every time, as new templates have no service unit yet. Rows are written one
+		A template step is checked every time, as new templates have no service unit yet, and so is the email
+		step, as outgoing can be disabled again. Rows are written one
 		by one: the setup page and its sidebar load together, and saving the document would fail for one of them.
 		"""
 		company = frappe.db.get_value("HMS TZ Setting", self.hms_tz_setting, "company")
 		for row in self.steps:
 			if row.document_type in SCREEN_STEPS or (
-				row.completed and row.document_type not in TEMPLATE_STEPS
+				row.completed and row.document_type not in RECHECKED_STEPS
 			):
 				continue
 			completed = int(is_step_done(row.document_type, company))
