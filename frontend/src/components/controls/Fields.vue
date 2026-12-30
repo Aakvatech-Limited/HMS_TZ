@@ -41,6 +41,18 @@
       v-model="data[section.doctype][field.name]"
       :placeholder="field.placeholder || field.label"
     />
+    <div
+      v-else-if="field.type === 'MultiCheck'"
+      class="grid max-h-48 justify-items-start gap-2 overflow-y-auto rounded-4 border p-3"
+    >
+      <Checkbox
+        v-for="option in field.options"
+        :key="option"
+        :modelValue="getPicked(field).includes(option)"
+        :label="option"
+        @update:modelValue="(isPicked) => setPicked(field, option, isPicked)"
+      />
+    </div>
     <Checkbox
       v-else-if="field.type === 'Check'"
       v-model="data[section.doctype][field.name]"
@@ -106,6 +118,18 @@ const props = defineProps({
 });
 
 const SEARCH_PAGE_LENGTH = 20;
+
+// A MultiCheck keeps its picked options as one comma separated value.
+function getPicked(field) {
+  const value = props.data[props.section.doctype][field.name] || "";
+  return value.split(", ").filter(Boolean);
+}
+
+function setPicked(field, option, isPicked) {
+  const others = getPicked(field).filter((value) => value !== option);
+  const picked = isPicked ? [...others, option] : others;
+  props.data[props.section.doctype][field.name] = picked.join(", ");
+}
 
 function setSearched(field, value) {
   props.data[props.section.doctype][field.name] = value;
