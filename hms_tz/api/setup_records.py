@@ -20,6 +20,7 @@ from hms_tz.hms_tz.setup_screens.nhif_update import NHIFUpdate
 from hms_tz.hms_tz.setup_screens.practitioner import Practitioner
 from hms_tz.hms_tz.setup_screens.radiology_examination_template import RadiologyExaminationTemplate
 from hms_tz.hms_tz.setup_screens.therapy_type import TherapyType
+from hms_tz.hms_tz.setup_screens.user_permission import UserPermission
 
 # Setup screens of company records, by the key the page route passes.
 SCREENS = {
@@ -40,6 +41,7 @@ SCREENS = {
 	"consultation_items": ConsultationItem,
 	"nhif_templates": NHIFTemplateMapping,
 	"insurer_codes": InsurerCodes,
+	"user_permissions": UserPermission,
 }
 
 
