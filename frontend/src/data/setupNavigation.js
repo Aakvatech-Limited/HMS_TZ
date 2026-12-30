@@ -39,6 +39,17 @@ export const SETUP_GROUPS = [
     ],
   },
   {
+    label: "Staff",
+    screens: [
+      {
+        label: "User permissions",
+        route: "UserPermissions",
+        icon: "lucide-lock",
+        step: "User Permission",
+      },
+    ],
+  },
+  {
     label: "Insurance",
     screens: [
       {
