@@ -73,6 +73,20 @@ class SetupStatus(Document):
 			if document_type not in listed:
 				self.append("steps", {"document_type": document_type})
 
+	def insert_missing_steps(self):
+		"""Store the missing step rows without saving the document.
+
+		The setup page and its sidebar load together, and saving the document would fail for one of them. The
+		row name is fixed, so the request that comes second adds nothing.
+		"""
+		listed = len(self.steps)
+		self.add_missing_steps()
+		for row in self.steps[listed:]:
+			row.name = f"{self.name}-{row.document_type}"
+			row.db_insert(ignore_if_duplicate=True)
+			# A later save of this document updates the row instead of inserting it again.
+			row.__dict__.pop("__islocal", None)
+
 	def get_step(self, document_type):
 		for row in self.steps:
 			if row.document_type == document_type:
@@ -151,10 +165,7 @@ def get_setup_status(hms_tz_setting):
 	"""The Setup Status of a setting, created with every step when it is missing."""
 	if frappe.db.exists("Setup Status", hms_tz_setting):
 		status = frappe.get_doc("Setup Status", hms_tz_setting)
-		step_count = len(status.steps)
-		status.add_missing_steps()
-		if len(status.steps) != step_count:
-			status.save(ignore_permissions=True)
+		status.insert_missing_steps()
 		return status
 	return frappe.get_doc({"doctype": "Setup Status", "hms_tz_setting": hms_tz_setting}).insert(
 		ignore_permissions=True
