@@ -12,11 +12,14 @@ from hms_tz.hms_tz.setup_screens.insurance_company import InsuranceCompany
 from hms_tz.hms_tz.setup_screens.insurer_codes import InsurerCodes
 from hms_tz.hms_tz.setup_screens.jubilee_update import JubileeUpdate
 from hms_tz.hms_tz.setup_screens.lab_test_template import LabTestTemplate
+from hms_tz.hms_tz.setup_screens.medical_department import MedicalDepartment
 from hms_tz.hms_tz.setup_screens.medication import Medication
+from hms_tz.hms_tz.setup_screens.mode_of_payment import ModeOfPayment
 from hms_tz.hms_tz.setup_screens.nhif_item import NHIFItem
 from hms_tz.hms_tz.setup_screens.nhif_scheme import NHIFScheme
 from hms_tz.hms_tz.setup_screens.nhif_template_mapping import NHIFTemplateMapping
 from hms_tz.hms_tz.setup_screens.nhif_update import NHIFUpdate
+from hms_tz.hms_tz.setup_screens.pos_profile import PosProfile
 from hms_tz.hms_tz.setup_screens.practitioner import Practitioner
 from hms_tz.hms_tz.setup_screens.radiology_examination_template import RadiologyExaminationTemplate
 from hms_tz.hms_tz.setup_screens.therapy_type import TherapyType
@@ -41,6 +44,9 @@ SCREENS = {
 	"consultation_items": ConsultationItem,
 	"nhif_templates": NHIFTemplateMapping,
 	"insurer_codes": InsurerCodes,
+	"modes_of_payment": ModeOfPayment,
+	"pos_profiles": PosProfile,
+	"medical_departments": MedicalDepartment,
 	"users": UserAccount,
 }
 

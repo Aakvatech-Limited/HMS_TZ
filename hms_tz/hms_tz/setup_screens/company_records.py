@@ -11,6 +11,21 @@ from hms_tz.hms_tz.doctype.setup_action_run.setup_action_run import queue_action
 from hms_tz.hms_tz.doctype.setup_status.setup_status import complete_setup_step, get_setup_status
 
 
+class CompanyExporter(Exporter):
+	"""The import template exporter, leaving out the company table rows of other companies."""
+
+	def __init__(self, doctype, company_table, company, **kwargs):
+		self.company_table = company_table
+		self.company = company
+		super().__init__(doctype, **kwargs)
+
+	def get_data_as_docs(self):
+		for doc in super().get_data_as_docs():
+			if rows := doc.get(self.company_table):
+				doc[self.company_table] = [row for row in rows if row.company == self.company]
+			yield doc
+
+
 class CompanyRecords:
 	"""A setup screen of one company's records of one DocType: list, add, change, template and import.
 
@@ -283,8 +298,10 @@ class CompanyRecords:
 		export_fields = {self.doctype: self.export_fieldnames, **self.import_tables}
 		if self.company_table:
 			export_fields[self.company_table] = ["company", *self.company_table_fields]
-		return Exporter(
+		return CompanyExporter(
 			self.doctype,
+			self.company_table,
+			self.company,
 			export_fields=export_fields,
 			export_data=samples == "all" or cint(samples) > 0,
 			export_filters=self.get_filters(),

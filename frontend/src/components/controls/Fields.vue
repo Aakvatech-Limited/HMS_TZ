@@ -30,8 +30,10 @@
     >
       <template #item-label="{ option }">
         <div class="min-w-0">
-          <p class="truncate">{{ option.description }}</p>
-          <p class="text-xs text-gray-600">{{ option.value }}</p>
+          <p class="truncate">{{ option.description || option.value }}</p>
+          <p v-if="option.description" class="text-xs text-gray-600">
+            {{ option.value }}
+          </p>
         </div>
       </template>
     </Link>

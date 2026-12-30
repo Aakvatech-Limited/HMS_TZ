@@ -36,6 +36,29 @@ export const SETUP_GROUPS = [
         icon: "lucide-calendar",
         step: "Appointment Type",
       },
+      {
+        label: "Medical departments",
+        route: "MedicalDepartments",
+        icon: "lucide-building",
+        step: "Medical Department",
+      },
+    ],
+  },
+  {
+    label: "Billing",
+    screens: [
+      {
+        label: "Modes of payment",
+        route: "ModesOfPayment",
+        icon: "lucide-credit-card",
+        step: "Mode of Payment",
+      },
+      {
+        label: "POS profiles",
+        route: "POSProfiles",
+        icon: "lucide-shopping-cart",
+        step: "POS Profile",
+      },
     ],
   },
   {

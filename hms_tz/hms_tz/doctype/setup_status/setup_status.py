@@ -31,6 +31,7 @@ SETUP_STEPS = {
 	"Therapy Type": ("Healthcare Company Option", "company"),
 	"Accounting Dimension": None,
 	"Item Customer Detail": None,
+	"POS Profile": ("POS Profile", "company"),
 	"User": None,
 }
 
