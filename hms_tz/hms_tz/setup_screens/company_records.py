@@ -104,6 +104,11 @@ class CompanyRecords:
 			field["fieldname"] for field in self.fields if field["fieldname"] not in self.company_table_fields
 		]
 
+	@property
+	def export_fieldnames(self):
+		"""The DocType columns of the import template."""
+		return self.fieldnames
+
 	@cached_property
 	def company_table_doctype(self):
 		return frappe.get_meta(self.doctype).get_field(self.company_table).options
@@ -124,8 +129,7 @@ class CompanyRecords:
 
 	def get_records(self, list_filters=None):
 		"""The company's records matching the list filters, at most page_length, and whether more match."""
-		records = frappe.get_all(
-			self.doctype,
+		records = self.query_records(
 			filters=self.get_filters(list_filters),
 			fields=list(dict.fromkeys(["name", self.title_field, *self.fieldnames])),
 			order_by=self.order_by or f"{self.title_field} asc",
@@ -136,6 +140,10 @@ class CompanyRecords:
 		if self.company_table:
 			self.add_company_rows(records)
 		return {"records": records, "has_more": has_more}
+
+	def query_records(self, **query):
+		"""The list query; a screen that must apply the user's permissions overrides it."""
+		return frappe.get_all(self.doctype, **query)
 
 	def get_filters(self, list_filters=None):
 		"""The screen's own filters with the conditions of the filled list filters."""
@@ -287,7 +295,7 @@ class CompanyRecords:
 
 	def get_exporter(self, samples="0", file_type="Excel"):
 		"""The template exporter: screen fields, company table and import tables, with the sample records."""
-		export_fields = {self.doctype: self.fieldnames, **self.import_tables}
+		export_fields = {self.doctype: self.export_fieldnames, **self.import_tables}
 		if self.company_table:
 			export_fields[self.company_table] = ["company", *self.company_table_fields]
 		return CompanyExporter(

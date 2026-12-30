@@ -154,6 +154,12 @@ const routes = [
     props: { screen: "modes_of_payment" },
   },
   {
+    path: "/setup/pos-profiles",
+    name: "POSProfiles",
+    component: () => import("@/pages/SetupRecords.vue"),
+    props: { screen: "pos_profiles" },
+  },
+  {
     path: "/setup/run",
     name: "SetupRun",
     component: () => import("@/pages/SetupRun.vue"),

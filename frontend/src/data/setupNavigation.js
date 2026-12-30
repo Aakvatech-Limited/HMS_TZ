@@ -47,6 +47,12 @@ export const SETUP_GROUPS = [
         icon: "lucide-credit-card",
         step: "Mode of Payment",
       },
+      {
+        label: "POS profiles",
+        route: "POSProfiles",
+        icon: "lucide-shopping-cart",
+        step: "POS Profile",
+      },
     ],
   },
   {
