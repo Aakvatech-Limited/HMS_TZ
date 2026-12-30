@@ -31,10 +31,11 @@ SETUP_STEPS = {
 	"Therapy Type": ("Healthcare Company Option", "company"),
 	"Accounting Dimension": None,
 	"Item Customer Detail": None,
+	"User": None,
 }
 
 # Steps ticked by their screen once its work is done, not by the first record of the DocType.
-SCREEN_STEPS = ("Item Customer Detail",)
+SCREEN_STEPS = ("Item Customer Detail", "User")
 
 # Steps done only while every enabled template has a service unit of the company, so they can be unticked.
 TEMPLATE_STEPS = tuple(
