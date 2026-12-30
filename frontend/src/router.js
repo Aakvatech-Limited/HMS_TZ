@@ -148,6 +148,12 @@ const routes = [
     props: { screen: "nhif_templates" },
   },
   {
+    path: "/setup/medical-departments",
+    name: "MedicalDepartments",
+    component: () => import("@/pages/SetupRecords.vue"),
+    props: { screen: "medical_departments" },
+  },
+  {
     path: "/setup/run",
     name: "SetupRun",
     component: () => import("@/pages/SetupRun.vue"),
