@@ -56,6 +56,8 @@ class CompanyRecords:
 	proposes_codes = False
 	# Whether users add records here, by hand or by template; False when records only come from an API.
 	has_add_actions = True
+	# Whether those records can also come from a filled template.
+	has_import = True
 	# Whether records are only viewed here, never added or changed; such a screen also sets has_add_actions False.
 	is_read_only = False
 	# List order; None sorts by the title field.
@@ -288,9 +290,14 @@ class CompanyRecords:
 		if not self.has_add_actions:
 			frappe.throw(_("{0} are not added on this screen.").format(self.plural_label))
 
+	def validate_import(self):
+		self.validate_add_actions()
+		if not self.has_import:
+			frappe.throw(_("{0} are not imported from a template.").format(self.plural_label))
+
 	def download_template(self, samples="0", file_type="Excel"):
 		"""Frappe's import template with the screen fields and, as samples, "all" or that many records."""
-		self.validate_add_actions()
+		self.validate_import()
 		self.get_exporter(samples, file_type).build_response()
 
 	def get_exporter(self, samples="0", file_type="Excel"):
@@ -311,7 +318,7 @@ class CompanyRecords:
 
 	def import_file(self, file_url):
 		"""Add or change records from a filled template; a failed row is reported and skipped."""
-		self.validate_add_actions()
+		self.validate_import()
 		setting = self.unlocked_setting
 		import_file = ImportFile(self.doctype, file_url, import_type="Insert or Update Records")
 		result = {"added": 0, "changed": 0, "errors": []}
