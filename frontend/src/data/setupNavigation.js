@@ -36,6 +36,12 @@ export const SETUP_GROUPS = [
         icon: "lucide-calendar",
         step: "Appointment Type",
       },
+      {
+        label: "Medical departments",
+        route: "MedicalDepartments",
+        icon: "lucide-building",
+        step: "Medical Department",
+      },
     ],
   },
   {
