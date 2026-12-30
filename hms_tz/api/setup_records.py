@@ -8,6 +8,7 @@ from hms_tz.hms_tz.setup_screens.clinical_procedure_template import ClinicalProc
 from hms_tz.hms_tz.setup_screens.consultation_item import ConsultationItem
 from hms_tz.hms_tz.setup_screens.coverage import Coverage
 from hms_tz.hms_tz.setup_screens.coverage_plan import CoveragePlan
+from hms_tz.hms_tz.setup_screens.email_account import EmailAccount
 from hms_tz.hms_tz.setup_screens.insurance_company import InsuranceCompany
 from hms_tz.hms_tz.setup_screens.insurer_codes import InsurerCodes
 from hms_tz.hms_tz.setup_screens.jubilee_update import JubileeUpdate
@@ -52,6 +53,7 @@ SCREENS = {
 	"medical_departments": MedicalDepartment,
 	"users": UserAccount,
 	"user_permissions": UserPermission,
+	"email_accounts": EmailAccount,
 }
 
 
@@ -81,6 +83,7 @@ def get_screen_fields(screen):
 		"plural_label": records.plural_label,
 		"title_field": records.title_field,
 		"has_add_actions": records.has_add_actions,
+		"has_import": records.has_import,
 		"is_read_only": records.is_read_only,
 		"has_child_rows": bool(records.child_table),
 		"assigns_service_unit": records.assigns_service_unit,
@@ -108,6 +111,8 @@ def get_company_records(screen, company, list_filters=None):
 @frappe.whitelist(methods=["POST"])
 def save_company_record(screen, company, values, name=None):
 	"""Add a record, or change one of the company's records."""
+	# The Error Log keeps the request and redacts top level keys only, not a password inside values.
+	frappe.form_dict.pop("values", None)
 	return get_screen(screen, company).save(frappe.parse_json(values), name)
 
 
