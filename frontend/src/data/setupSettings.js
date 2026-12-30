@@ -93,12 +93,16 @@ const toControl = (field, doc) => ({
     ? getSearchFilters(doc)
     : getLinkFilters(field, doc),
   read_only: field.read_only,
+  linked_by:
+    field.linked_by ||
+    (field.fieldtype === "Dynamic Link" ? field.options : undefined),
   search_method: field.search_method,
   detail: field.detail,
 });
 
 /** What a field's own search method needs to know about the record being changed. */
-const getSearchFilters = ({ company, service, service_type }) => ({
+const getSearchFilters = ({ company, service, service_type, allow }) => ({
+  allow,
   company,
   service,
   service_type,
