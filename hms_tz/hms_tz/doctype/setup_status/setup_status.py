@@ -31,6 +31,7 @@ SETUP_STEPS = {
 	"Therapy Type": ("Healthcare Company Option", "company"),
 	"Accounting Dimension": None,
 	"Item Customer Detail": None,
+	"POS Profile": ("POS Profile", "company"),
 }
 
 # Steps ticked by their screen once its work is done, not by the first record of the DocType.

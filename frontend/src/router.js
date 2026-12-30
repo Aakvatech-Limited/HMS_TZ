@@ -148,6 +148,18 @@ const routes = [
     props: { screen: "nhif_templates" },
   },
   {
+    path: "/setup/modes-of-payment",
+    name: "ModesOfPayment",
+    component: () => import("@/pages/SetupRecords.vue"),
+    props: { screen: "modes_of_payment" },
+  },
+  {
+    path: "/setup/pos-profiles",
+    name: "POSProfiles",
+    component: () => import("@/pages/SetupRecords.vue"),
+    props: { screen: "pos_profiles" },
+  },
+  {
     path: "/setup/medical-departments",
     name: "MedicalDepartments",
     component: () => import("@/pages/SetupRecords.vue"),
