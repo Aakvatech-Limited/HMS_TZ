@@ -176,6 +176,9 @@ class TestSetupUsers(FrappeTestCase):
 		self.assertEqual(self.roles(MANAGER), {MANAGER_ROLE})
 
 	def test_import_adds_and_changes_users_and_reports_bad_rows(self):
+		# A template holds no password, so importing new users needs the welcome email.
+		self.addCleanup(frappe.conf.pop, "mail_server", None)
+		frappe.conf.mail_server = "smtp.example.com"
 		make_user(WEBSITE)
 		rows = [(STAFF, "Imported", 1, "Accounts User"), (WEBSITE, "Web", 0, "System Manager")]
 		result = import_company_records(SCREEN, COMPANY, self.template(*rows))
