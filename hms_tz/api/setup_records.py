@@ -21,6 +21,7 @@ from hms_tz.hms_tz.setup_screens.nhif_template_mapping import NHIFTemplateMappin
 from hms_tz.hms_tz.setup_screens.nhif_update import NHIFUpdate
 from hms_tz.hms_tz.setup_screens.pos_profile import PosProfile
 from hms_tz.hms_tz.setup_screens.practitioner import Practitioner
+from hms_tz.hms_tz.setup_screens.price_list import PriceList
 from hms_tz.hms_tz.setup_screens.radiology_examination_template import RadiologyExaminationTemplate
 from hms_tz.hms_tz.setup_screens.therapy_type import TherapyType
 from hms_tz.hms_tz.setup_screens.user_account import UserAccount
@@ -45,6 +46,7 @@ SCREENS = {
 	"consultation_items": ConsultationItem,
 	"nhif_templates": NHIFTemplateMapping,
 	"insurer_codes": InsurerCodes,
+	"price_lists": PriceList,
 	"modes_of_payment": ModeOfPayment,
 	"pos_profiles": PosProfile,
 	"medical_departments": MedicalDepartment,
