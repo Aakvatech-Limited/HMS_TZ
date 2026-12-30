@@ -184,7 +184,7 @@
               <thead class="border-b text-sm text-gray-600">
                 <tr>
                   <th
-                    v-for="field in screen.data.fields"
+                    v-for="field in listFields"
                     :key="field.fieldname"
                     class="whitespace-nowrap px-6 py-3 font-medium"
                   >
@@ -205,7 +205,7 @@
                   @click="openRecord(record)"
                 >
                   <td
-                    v-for="field in screen.data.fields"
+                    v-for="field in listFields"
                     :key="field.fieldname"
                     class="px-6 py-3 text-gray-900"
                   >
@@ -548,6 +548,11 @@ const title = computed(
     "Setup"
 );
 usePageMeta(() => ({ title: `${title.value} - HMS TZ` }));
+
+// A password is never read back, so it has no list column.
+const listFields = computed(() =>
+  screen.data.fields.filter((field) => field.fieldtype !== "Password")
+);
 
 const dialogSections = computed(() => {
   const doctype = screen.data?.doctype;
