@@ -143,20 +143,11 @@ watch(filtersKey, () => reload(text.value));
 // A new search aborts the one before it, so fast typing never shows an older reply.
 const options = useMethod(props.searchMethod, {
   transform: (data) => {
-    let allData = data.map((option) => {
-      return {
-        ...option,
-        label: option.value,
-        value: option.value,
-      };
-    });
-    if (!props.hideMe && props.doctype == "User") {
-      allData.unshift({
-        label: "@me",
-        value: "@me",
-      });
-    }
-    return allData;
+    return data.map((option) => ({
+      ...option,
+      label: option.value,
+      value: option.value,
+    }));
   },
 });
 
