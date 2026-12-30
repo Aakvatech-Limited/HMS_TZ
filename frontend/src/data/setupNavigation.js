@@ -13,6 +13,12 @@ export const SETUP_GROUPS = [
         icon: "lucide-settings",
         step: "HMS TZ Setting",
       },
+      {
+        label: "Email accounts",
+        route: "EmailAccounts",
+        icon: "lucide-mail",
+        step: "Email Account",
+      },
     ],
   },
   {

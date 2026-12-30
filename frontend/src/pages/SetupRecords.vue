@@ -119,29 +119,31 @@
                 @click="openAssign"
               />
               <template v-if="screen.data.has_add_actions">
-                <Dropdown :options="templateOptions">
-                  <Button
-                    label="Download template"
-                    icon-left="lucide-download"
-                    icon-right="lucide-chevron-down"
-                  />
-                </Dropdown>
-                <FileUploader
-                  :file-types="['.csv', '.xlsx']"
-                  private
-                  @success="importFile"
-                  @failure="(error) => showError(serverErrorText(error))"
-                >
-                  <template #default="{ openFileSelector, uploading }">
+                <template v-if="screen.data.has_import">
+                  <Dropdown :options="templateOptions">
                     <Button
-                      label="Import"
-                      icon-left="lucide-upload"
-                      :loading="uploading || importing"
-                      :disabled="!records.data.settings_complete"
-                      @click="openFileSelector()"
+                      label="Download template"
+                      icon-left="lucide-download"
+                      icon-right="lucide-chevron-down"
                     />
-                  </template>
-                </FileUploader>
+                  </Dropdown>
+                  <FileUploader
+                    :file-types="['.csv', '.xlsx']"
+                    private
+                    @success="importFile"
+                    @failure="(error) => showError(serverErrorText(error))"
+                  >
+                    <template #default="{ openFileSelector, uploading }">
+                      <Button
+                        label="Import"
+                        icon-left="lucide-upload"
+                        :loading="uploading || importing"
+                        :disabled="!records.data.settings_complete"
+                        @click="openFileSelector()"
+                      />
+                    </template>
+                  </FileUploader>
+                </template>
                 <Button
                   variant="solid"
                   :label="`Add ${screen.data.label}`"

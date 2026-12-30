@@ -184,6 +184,12 @@ const routes = [
     props: { screen: "user_permissions" },
   },
   {
+    path: "/setup/email-accounts",
+    name: "EmailAccounts",
+    component: () => import("@/pages/SetupRecords.vue"),
+    props: { screen: "email_accounts" },
+  },
+  {
     path: "/setup/run",
     name: "SetupRun",
     component: () => import("@/pages/SetupRun.vue"),
