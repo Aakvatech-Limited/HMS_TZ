@@ -30,8 +30,10 @@
     >
       <template #item-label="{ option }">
         <div class="min-w-0">
-          <p class="truncate">{{ option.description }}</p>
-          <p class="text-xs text-gray-600">{{ option.value }}</p>
+          <p class="truncate">{{ option.description || option.value }}</p>
+          <p v-if="option.description" class="text-xs text-gray-600">
+            {{ option.value }}
+          </p>
         </div>
       </template>
     </Link>
@@ -54,7 +56,7 @@
       :value="data[section.doctype][field.name]"
       :doctype="field.options"
       :filters="field.filters || {}"
-      @change="(value) => (data[section.doctype][field.name] = value)"
+      @change="(value) => setLinked(field, value)"
       :placeholder="field.placeholder || field.label"
       :onCreate="field.create"
     />
@@ -106,6 +108,16 @@ const props = defineProps({
 });
 
 const SEARCH_PAGE_LENGTH = 20;
+
+// A new DocType makes the value picked from the old one meaningless, as in the desk.
+function setLinked(field, value) {
+  const doc = props.data[props.section.doctype];
+  if (doc[field.name] === value) return;
+  doc[field.name] = value;
+  for (const other of props.section.fields) {
+    if (other.linked_by === field.name) doc[other.name] = "";
+  }
+}
 
 function setSearched(field, value) {
   props.data[props.section.doctype][field.name] = value;
