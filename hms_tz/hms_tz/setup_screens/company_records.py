@@ -109,8 +109,7 @@ class CompanyRecords:
 
 	def get_records(self, list_filters=None):
 		"""The company's records matching the list filters, at most page_length, and whether more match."""
-		records = frappe.get_all(
-			self.doctype,
+		records = self.query_records(
 			filters=self.get_filters(list_filters),
 			fields=list(dict.fromkeys(["name", self.title_field, *self.fieldnames])),
 			order_by=self.order_by or f"{self.title_field} asc",
@@ -121,6 +120,10 @@ class CompanyRecords:
 		if self.company_table:
 			self.add_company_rows(records)
 		return {"records": records, "has_more": has_more}
+
+	def query_records(self, **query):
+		"""The list query; a screen that must apply the user's permissions overrides it."""
+		return frappe.get_all(self.doctype, **query)
 
 	def get_filters(self, list_filters=None):
 		"""The screen's own filters with the conditions of the filled list filters."""
@@ -279,7 +282,7 @@ class CompanyRecords:
 			self.doctype,
 			export_fields=export_fields,
 			export_data=samples == "all" or cint(samples) > 0,
-			export_filters=self.filters,
+			export_filters=self.get_filters(),
 			export_page_length=None if samples == "all" else cint(samples),
 			file_type=file_type,
 		)
