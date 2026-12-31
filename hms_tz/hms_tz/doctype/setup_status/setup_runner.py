@@ -5,6 +5,7 @@ from frappe.utils.background_jobs import is_job_enqueued
 from hms_tz.hms_tz.doctype.setup_status.clinic_rules import CLINIC_RULES_STEP
 from hms_tz.hms_tz.doctype.setup_status.foundation import FOUNDATION_STEP
 from hms_tz.hms_tz.doctype.setup_status.setup_status import get_setup_status
+from hms_tz.hms_tz.setup_records.permissions import PERMISSIONS_STEP
 from hms_tz.hms_tz.setup_records.standard_records import get_standard_record_steps
 from hms_tz.hms_tz.setup_records.workflows import WORKFLOWS_STEP
 
@@ -16,6 +17,7 @@ SETUP_RUNNER_STEPS = [
 	*get_standard_record_steps(),
 	CLINIC_RULES_STEP,
 	WORKFLOWS_STEP,
+	PERMISSIONS_STEP,
 ]
 
 # Other installed apps add steps of the same shape to their hooks.py; they run after the HMS TZ steps:

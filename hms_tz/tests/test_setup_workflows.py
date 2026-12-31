@@ -35,9 +35,9 @@ class TestSetupWorkflows(FrappeTestCase):
 		create_workflows(None, progress)
 		return progress
 
-	def test_step_runs_last_in_the_runner(self):
-		self.assertEqual(SETUP_RUNNER_STEPS[-1]["key"], "workflows")
-		self.assertEqual(len(SETUP_RUNNER_STEPS), 19)
+	def test_step_runs_before_the_permissions(self):
+		self.assertEqual(SETUP_RUNNER_STEPS[-2]["key"], "workflows")
+		self.assertEqual(len(SETUP_RUNNER_STEPS), 20)
 
 	def test_each_document_type_gets_its_active_workflow(self):
 		self.assertEqual(self.run_step().added, 5)

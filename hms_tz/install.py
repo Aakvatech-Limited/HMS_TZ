@@ -21,7 +21,7 @@ ROLES = (
 	"LRPMT Returns",
 	"Healthcare Head Pharmacist",
 	"Healthcare Radiologist",
-	"Healthcare Labetech",
+	"Healthcare Labtech",
 	"Healthcare Nurse",
 	"Healthcare Clinician",
 	"Healthcare Physiotherapy",
