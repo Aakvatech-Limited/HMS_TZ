@@ -25,7 +25,7 @@
 				{
 					"state": "Lab Test Requested",
 					"doc_status": "0",
-					"allow_edit": "Healthcare Labetech"
+					"allow_edit": "Healthcare Labtech"
 				},
 				{
 					"state": "Not Serviced",
@@ -37,17 +37,17 @@
 				{
 					"state": "Sample Collected",
 					"doc_status": "0",
-					"allow_edit": "Healthcare Labetech"
+					"allow_edit": "Healthcare Labtech"
 				},
 				{
 					"state": "Sample Analyzed",
 					"doc_status": "0",
-					"allow_edit": "Healthcare Labetech"
+					"allow_edit": "Healthcare Labtech"
 				},
 				{
 					"state": "Lab Results Reviewed",
 					"doc_status": "1",
-					"allow_edit": "Healthcare Labetech"
+					"allow_edit": "Healthcare Labtech"
 				},
 				{
 					"state": "Submitted but Not Serviced",
@@ -67,7 +67,7 @@
 					"state": "Lab Test Requested",
 					"action": "Collect",
 					"next_state": "Sample Collected",
-					"allowed": "Healthcare Labetech"
+					"allowed": "Healthcare Labtech"
 				},
 				{
 					"state": "Lab Test Requested",
@@ -79,7 +79,7 @@
 					"state": "Sample Collected",
 					"action": "Analyze",
 					"next_state": "Sample Analyzed",
-					"allowed": "Healthcare Labetech"
+					"allowed": "Healthcare Labtech"
 				},
 				{
 					"state": "Sample Collected",
@@ -91,13 +91,13 @@
 					"state": "Sample Analyzed",
 					"action": "Review",
 					"next_state": "Lab Results Reviewed",
-					"allowed": "Healthcare Labetech"
+					"allowed": "Healthcare Labtech"
 				},
 				{
 					"state": "Sample Analyzed",
 					"action": "Reject",
 					"next_state": "Lab Test Requested",
-					"allowed": "Healthcare Labetech"
+					"allowed": "Healthcare Labtech"
 				},
 				{
 					"state": "Sample Analyzed",
